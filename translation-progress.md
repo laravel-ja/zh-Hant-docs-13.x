@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 48/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 52/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -30,7 +30,7 @@
 | 6 | ai.md | 109 | 未訳 |
 | 7 | structure.md | 177 | 未訳 |
 | 8 | frontend.md | 175 | 未訳 |
-| 9 | starter-kits.md | 607 | 未訳 |
+| 9 | starter-kits.md | 607 | 完了 |
 | 10 | deployment.md | 255 | 未訳 |
 | 11 | lifecycle.md | 74 | 未訳 |
 | 12 | container.md | 815 | 完了 |
@@ -49,7 +49,7 @@
 | 25 | session.md | 409 | 未訳 |
 | 26 | validation.md | 3325 | 完了 |
 | 27 | errors.md | 497 | 未訳 |
-| 28 | logging.md | 592 | 未訳 |
+| 28 | logging.md | 592 | 完了 |
 | 29 | artisan.md | 1046 | 完了 |
 | 30 | broadcasting.md | 2149 | 完了 |
 | 31 | cache.md | 817 | 完了 |
@@ -71,14 +71,14 @@
 | 47 | rate-limiting.md | 152 | 未訳 |
 | 48 | search.md | 317 | 未訳 |
 | 49 | strings.md | 4118 | 完了 |
-| 50 | scheduling.md | 670 | 未訳 |
+| 50 | scheduling.md | 670 | 完了 |
 | 51 | authentication.md | 843 | 完了 |
 | 52 | authorization.md | 869 | 完了 |
 | 53 | verification.md | 167 | 未訳 |
 | 54 | encryption.md | 81 | 未訳 |
 | 55 | hashing.md | 122 | 未訳 |
 | 56 | passwords.md | 256 | 未訳 |
-| 57 | database.md | 635 | 未訳 |
+| 57 | database.md | 635 | 完了 |
 | 58 | queries.md | 1776 | 完了 |
 | 59 | pagination.md | 416 | 未訳 |
 | 60 | migrations.md | 1664 | 完了 |

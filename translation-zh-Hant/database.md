@@ -1,92 +1,92 @@
-# Database: Getting Started
+# 資料庫：入門
 
-- [Introduction](#introduction)
-    - [Configuration](#configuration)
-    - [Read and Write Connections](#read-and-write-connections)
-    - [Pooled PostgreSQL Connections](#pooled-postgresql-connections)
-- [Running SQL Queries](#running-queries)
-    - [Using Multiple Database Connections](#using-multiple-database-connections)
-    - [Running Analytical Queries on Vitess](#running-analytical-queries-on-vitess)
-    - [Listening for Query Events](#listening-for-query-events)
-    - [Monitoring Cumulative Query Time](#monitoring-cumulative-query-time)
-- [Database Transactions](#database-transactions)
-- [Connecting to the Database CLI](#connecting-to-the-database-cli)
-- [Inspecting Your Databases](#inspecting-your-databases)
-- [Monitoring Your Databases](#monitoring-your-databases)
+- [簡介](#introduction)
+    - [設定](#configuration)
+    - [讀取與寫入連線](#read-and-write-connections)
+    - [集區式 PostgreSQL 連線](#pooled-postgresql-connections)
+- [執行 SQL 查詢](#running-queries)
+    - [使用多個資料庫連線](#using-multiple-database-connections)
+    - [在 Vitess 上執行分析查詢](#running-analytical-queries-on-vitess)
+    - [監聽查詢事件](#listening-for-query-events)
+    - [監控累計查詢時間](#monitoring-cumulative-query-time)
+- [資料庫交易](#database-transactions)
+- [連線至資料庫 CLI](#connecting-to-the-database-cli)
+- [檢查資料庫](#inspecting-your-databases)
+- [監控資料庫](#monitoring-your-databases)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Almost every modern web application interacts with a database. Laravel makes interacting with databases extremely simple across a variety of supported databases using raw SQL, a [fluent query builder](/docs/{{version}}/queries), and the [Eloquent ORM](/docs/{{version}}/eloquent). Currently, Laravel provides first-party support for five databases:
+幾乎每個現代網頁應用程式都會與資料庫互動。Laravel 讓您使用原始 SQL、[流暢的查詢建構器](/docs/{{version}}/queries)和 [Eloquent ORM](/docs/{{version}}/eloquent)，輕鬆地與各種支援的資料庫互動。目前，Laravel 為五種資料庫提供官方支援：
 
 <div class="content-list" markdown="1">
 
-- MariaDB 10.3+ ([Version Policy](https://mariadb.org/about/#maintenance-policy))
-- MySQL 5.7+ ([Version Policy](https://en.wikipedia.org/wiki/MySQL#Release_history))
-- PostgreSQL 10.0+ ([Version Policy](https://www.postgresql.org/support/versioning/))
+- MariaDB 10.3+ ([版本政策](https://mariadb.org/about/#maintenance-policy))
+- MySQL 5.7+ ([版本政策](https://en.wikipedia.org/wiki/MySQL#Release_history))
+- PostgreSQL 10.0+ ([版本政策](https://www.postgresql.org/support/versioning/))
 - SQLite 3.26.0+
-- SQL Server 2017+ ([Version Policy](https://docs.microsoft.com/en-us/lifecycle/products/?products=sql-server))
+- SQL Server 2017+ ([版本政策](https://docs.microsoft.com/en-us/lifecycle/products/?products=sql-server))
 
 </div>
 
-Additionally, MongoDB is supported via the `mongodb/laravel-mongodb` package, which is officially maintained by MongoDB. Check out the [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) documentation for more information.
+此外，Laravel 也透過由 MongoDB 官方維護的 `mongodb/laravel-mongodb` 套件來支援 MongoDB。如需更多資訊，請查看 [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) 說明文件。
 
 <a name="configuration"></a>
-### Configuration
+### 設定
 
-The configuration for Laravel's database services is located in your application's `config/database.php` configuration file. In this file, you may define all of your database connections, as well as specify which connection should be used by default. Most of the configuration options within this file are driven by the values of your application's environment variables. Examples for most of Laravel's supported database systems are provided in this file.
+Laravel 資料庫服務的設定位於應用程式的 `config/database.php` 設定檔中。在此檔案中，您可以定義所有資料庫連線，並指定預設應使用哪個連線。此檔案中的大多數設定選項都取決於應用程式的環境變數值。本檔案也提供 Laravel 所支援之大多數資料庫系統的範例。
 
-By default, Laravel's sample [environment configuration](/docs/{{version}}/configuration#environment-configuration) is ready to use with [Laravel Sail](/docs/{{version}}/sail), which is a Docker configuration for developing Laravel applications on your local machine. However, you are free to modify your database configuration as needed for your local database.
+依照預設，Laravel 的範例[環境設定](/docs/{{version}}/configuration#environment-configuration)已可與 [Laravel Sail](/docs/{{version}}/sail) 搭配使用；Sail 是用來在本機開發 Laravel 應用程式的 Docker 設定。不過，您可以自由修改資料庫設定，以符合本機資料庫的需求。
 
 <a name="sqlite-configuration"></a>
-#### SQLite Configuration
+#### SQLite 設定
 
-SQLite databases are contained within a single file on your filesystem. You can create a new SQLite database using the `touch` command in your terminal: `touch database/database.sqlite`. After the database has been created, you may easily configure your environment variables to point to this database by placing the absolute path to the database in the `DB_DATABASE` environment variable:
+SQLite 資料庫包含在檔案系統上的單一檔案中。您可以在終端機中使用 `touch` 指令建立新的 SQLite 資料庫：`touch database/database.sqlite`。建立資料庫之後，只要將資料庫的絕對路徑放入 `DB_DATABASE` 環境變數，就能輕鬆設定環境變數指向此資料庫：
 
 ```ini
 DB_CONNECTION=sqlite
 DB_DATABASE=/absolute/path/to/database.sqlite
 ```
 
-By default, foreign key constraints are enabled for SQLite connections. If you would like to disable them, you should set the `DB_FOREIGN_KEYS` environment variable to `false`:
+依照預設，SQLite 連線會啟用外部鍵條件約束。如果您想停用它們，應將 `DB_FOREIGN_KEYS` 環境變數設為 `false`：
 
 ```ini
 DB_FOREIGN_KEYS=false
 ```
 
 > [!NOTE]
-> If you use the [Laravel installer](/docs/{{version}}/installation#creating-a-laravel-project) to create your Laravel application and select SQLite as your database, Laravel will automatically create a `database/database.sqlite` file and run the default [database migrations](/docs/{{version}}/migrations) for you.
+> 如果您使用 [Laravel 安裝程式](/docs/{{version}}/installation#creating-a-laravel-project)建立 Laravel 應用程式，並選擇 SQLite 作為資料庫，Laravel 會自動為您建立 `database/database.sqlite` 檔案，並執行預設的[資料庫遷移](/docs/{{version}}/migrations)。
 
 <a name="mssql-configuration"></a>
-#### Microsoft SQL Server Configuration
+#### Microsoft SQL Server 設定
 
-To use a Microsoft SQL Server database, you should ensure that you have the `sqlsrv` and `pdo_sqlsrv` PHP extensions installed as well as any dependencies they may require such as the Microsoft SQL ODBC driver.
+若要使用 Microsoft SQL Server 資料庫，您應確保已安裝 `sqlsrv` 與 `pdo_sqlsrv` PHP 擴充功能，以及它們可能需要的一切相依套件，例如 Microsoft SQL ODBC 驅動程式。
 
 <a name="configuration-using-urls"></a>
-#### Configuration Using URLs
+#### 使用 URL 設定
 
-Typically, database connections are configured using multiple configuration values such as `host`, `database`, `username`, `password`, etc. Each of these configuration values has its own corresponding environment variable. This means that when configuring your database connection information on a production server, you need to manage several environment variables.
+通常，資料庫連線會使用多重設定值來設定，例如 `host`、`database`、`username`、`password` 等。這些設定值各有其對應的環境變數。這表示，當您在正式伺服器上設定資料庫連線資訊時，需要管理數個環境變數。
 
-Some managed database providers such as AWS and Heroku provide a single database "URL" that contains all of the connection information for the database in a single string. An example database URL may look something like the following:
+某些託管資料庫供應商（例如 AWS 與 Heroku）會提供單一資料庫「URL」，以單一字串包含資料庫的所有連線資訊。資料庫 URL 的範例可能如下所示：
 
 ```html
 mysql://root:password@127.0.0.1/forge?charset=UTF-8
 ```
 
-These URLs typically follow a standard schema convention:
+這些 URL 通常遵循標準的結構慣例：
 
 ```html
 driver://username:password@host:port/database?options
 ```
 
-For convenience, Laravel supports these URLs as an alternative to configuring your database with multiple configuration options. If the `url` (or corresponding `DB_URL` environment variable) configuration option is present, it will be used to extract the database connection and credential information.
+為了方便起見，Laravel 支援這些 URL，作為以多個設定選項設定資料庫的替代方式。如果存在 `url`（或對應的 `DB_URL` 環境變數）設定選項，就會用它來擷取資料庫連線與認證資料。
 
 <a name="read-and-write-connections"></a>
-### Read and Write Connections
+### 讀取與寫入連線
 
-Sometimes you may wish to use one database connection for SELECT statements, and another for INSERT, UPDATE, and DELETE statements. Laravel makes this a breeze, and the proper connections will always be used whether you are using raw queries, the query builder, or the Eloquent ORM.
+有時您可能希望使用一個資料庫連線處理 SELECT 陳述式，另一個連線處理 INSERT、UPDATE 和 DELETE 陳述式。Laravel 讓這變得輕而易舉，而且無論您使用的是原始查詢、查詢建構器或 Eloquent ORM，一律都會使用正確的連線。
 
-To see how read / write connections should be configured, let's look at this example:
+若要了解讀取／寫入連線應如何設定，請看以下範例：
 
 ```php
 'mysql' => [
@@ -122,16 +122,16 @@ To see how read / write connections should be configured, let's look at this exa
 ],
 ```
 
-Note that three keys have been added to the configuration array: `read`, `write` and `sticky`. The `read` and `write` keys have array values containing a single key: `host`. The rest of the database options for the `read` and `write` connections will be merged from the main `mysql` configuration array.
+請注意，設定陣列中已加入三個索引鍵：`read`、`write` 和 `sticky`。`read` 和 `write` 索引鍵的陣列值各自包含單一索引鍵：`host`。`read` 和 `write` 連線的其餘資料庫選項，會從主要的 `mysql` 設定陣列合併。
 
-You only need to place items in the `read` and `write` arrays if you wish to override the values from the main `mysql` array. So, in this case, `192.168.1.1` will be used as the host for the "read" connection, while `192.168.1.3` will be used for the "write" connection. The database credentials, prefix, character set, and all other options in the main `mysql` array will be shared across both connections. When multiple values exist in the `host` configuration array, a database host will be randomly chosen for each request.
+只有在您想覆寫主要 `mysql` 陣列中的值時，才需要將項目放入 `read` 和 `write` 陣列。因此，在此情況下，`192.168.1.1` 將作為「讀取」連線的主機，而 `192.168.1.3` 將作為「寫入」連線的主機。主要的 `mysql` 陣列中的資料庫認證資料、前置詞、字元集和所有其他選項，都會由這兩個連線共用。當 `host` 設定陣列中有多個值時，每次請求都會隨機選擇一個資料庫主機。
 
 <a name="the-sticky-option"></a>
-#### The `sticky` Option
+#### `sticky` 選項
 
-The `sticky` option is an *optional* value that can be used to allow the immediate reading of records that have been written to the database during the current request cycle. If the `sticky` option is enabled and a "write" operation has been performed against the database during the current request cycle, any further "read" operations will use the "write" connection. This ensures that any data written during the request cycle can be immediately read back from the database during that same request. It is up to you to decide if this is the desired behavior for your application.
+`sticky` 選項是*選用*值，可用來讓目前請求週期內寫入資料庫的記錄立即可被讀取。如果啟用 `sticky` 選項，且在目前請求週期內已對資料庫執行「寫入」操作，則後續任何「讀取」操作都會使用「寫入」連線。這可確保在請求週期內寫入的任何資料，都能在同一個請求期間立即從資料庫讀回。這是否為您應用程式想要的行為，由您自行決定。
 
-If you need to perform write operations without triggering stickiness for subsequent reads (for example, updating job progress or recording audit timestamps), you may execute the operations within the `withoutAffectingStickiness` method:
+如果您需要執行寫入操作，但不希望觸發後續讀取的黏著效果（例如更新任務進度或記錄稽核時間戳記），可以在 `withoutAffectingStickiness` 方法中執行這些操作：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -144,11 +144,11 @@ DB::withoutAffectingStickiness(function () {
 ```
 
 <a name="preventing-stale-database-reads"></a>
-#### Preventing Stale Database Reads
+#### 避免讀取到過期的資料庫資料
 
-While the `sticky` option only affects the current request, the `Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads` middleware allows subsequent requests in the same session to read recently written data from the write connection. This can help prevent users from seeing stale data while your read replicas catch up with the write database.
+雖然 `sticky` 選項只影響目前的請求，但 `Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads` 中介層可讓同一工作階段中的後續請求，從寫入連線讀取最近寫入的資料。這有助於避免使用者在讀取複本趕上寫入資料庫之前，看到過期的資料。
 
-To enable this behavior, append the middleware to the `web` middleware group in your application's `bootstrap/app.php` file:
+若要啟用此行為，請將此中介層附加到應用程式 `bootstrap/app.php` 檔案的 `web` 中介層群組：
 
 ```php
 use Illuminate\Foundation\Configuration\Middleware;
@@ -161,7 +161,7 @@ use Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads;
 })
 ```
 
-The middleware tracks writes to the default database connection in the user's session. By default, requests within two seconds of a write will use the write connection for reads on that connection. You may customize this duration using the middleware's `for` method:
+此中介層會在使用者工作階段中追蹤對預設資料庫連線的寫入。依照預設，在寫入後兩秒內的請求，於該連線上進行讀取時會使用寫入連線。您可以使用中介層的 `for` 方法自訂此持續時間：
 
 ```php
 $middleware->web(append: [
@@ -169,12 +169,12 @@ $middleware->web(append: [
 ]);
 ```
 
-Since this middleware relies on the session, it must run after the `Illuminate\Session\Middleware\StartSession` middleware. It does not affect reads made by other sessions or on other database connections.
+由於此中介層依賴工作階段，因此必須在 `Illuminate\Session\Middleware\StartSession` 中介層之後執行。它不會影響其他工作階段或其他資料庫連線所做的讀取。
 
 <a name="using-the-write-connection-for-reads"></a>
-#### Using the Write Connection for Reads
+#### 使用寫入連線進行讀取
 
-If you need to ensure that all reads on a connection use the write database while executing a callback, you may use the connection's `usingWritePdo` method:
+如果您需要確保在執行回呼期間，某個連線上的所有讀取都使用寫入資料庫，可以使用該連線的 `usingWritePdo` 方法：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -182,14 +182,14 @@ use Illuminate\Support\Facades\DB;
 $users = DB::connection()->usingWritePdo(fn ($connection) => $connection->table('users')->get());
 ```
 
-This also applies to Eloquent queries and relationship queries executed within the callback using the same connection. The method returns the callback's result and restores the connection's previous read preference when the callback finishes, even if an exception is thrown.
+這也適用於在回呼中使用同一連線執行的 Eloquent 查詢與關聯查詢。此方法會傳回回呼的結果，並在回呼完成時還原連線先前偏好的讀取設定，即使擲出例外也一樣。
 
 <a name="pooled-postgresql-connections"></a>
-### Pooled PostgreSQL Connections
+### 集區式 PostgreSQL 連線
 
-Many managed PostgreSQL providers offer transaction-mode connection pooling through services such as PgBouncer or connection proxying. These poolers are ideal for application queries, but some schema operations, migrations, and maintenance commands require a direct database connection.
+許多託管 PostgreSQL 供應商會透過 PgBouncer 或連線代理等服務，提供交易模式的連線集區。這些集區非常適合應用程式查詢，但某些結構描述操作、遷移和維護指令需要直接的資料庫連線。
 
-To use a transaction pooler with PostgreSQL, configure the pooled connection as usual and provide direct connection details via the `direct` configuration option:
+若要在 PostgreSQL 中使用交易集區，請照常設定集區連線，並透過 `direct` 設定選項提供直接連線的詳細資料：
 
 ```php
 'pgsql' => [
@@ -206,29 +206,29 @@ To use a transaction pooler with PostgreSQL, configure the pooled connection as 
 ],
 ```
 
-When a PostgreSQL connection is configured as pooled, Laravel automatically enables emulated prepares for the pooled connection. The direct connection inherits any options not explicitly defined in the `direct` configuration and uses native prepares by default.
+當 PostgreSQL 連線設定為集區模式時，Laravel 會自動為集區連線啟用模擬的預備陳述式。直接連線會繼承 `direct` 設定中未明確指定的任何選項，且預設使用原生預備陳述式。
 
-Laravel automatically uses the direct connection for migrations, schema dumps and restores, `db:wipe`, `db:show`, and `db:table`. The `db` command also uses the direct connection by default when pooled mode is enabled and a direct connection is configured; you may pass the `--pooled` option to connect to the pooled connection instead:
+Laravel 會自動使用直接連線來執行遷移、結構描述傾印與還原、`db:wipe`、`db:show` 和 `db:table`。當啟用集區模式且已設定直接連線時，`db` 指令預設也會使用直接連線；您可以改為傳遞 `--pooled` 選項來連線至集區連線：
 
 ```shell
 php artisan db --pooled
 ```
 
-If you need to explicitly use the direct connection in your application, append the `::direct` suffix to the connection name:
+如果您需要在應用程式中明確使用直接連線，請在連線名稱後附加 `::direct` 尾碼：
 
 ```php
 DB::connection('pgsql::direct')->statement('create extension if not exists "uuid-ossp"');
 ```
 
 <a name="running-queries"></a>
-## Running SQL Queries
+## 執行 SQL 查詢
 
-Once you have configured your database connection, you may run queries using the `DB` facade. The `DB` facade provides methods for each type of query: `select`, `update`, `insert`, `delete`, and `statement`.
+設定好資料庫連線之後，您可以使用 `DB` 門面執行查詢。`DB` 門面為每種查詢類型提供方法：`select`、`update`、`insert`、`delete` 和 `statement`。
 
 <a name="running-a-select-query"></a>
-#### Running a Select Query
+#### 執行 SELECT 查詢
 
-To run a basic SELECT query, you may use the `select` method on the `DB` facade:
+若要執行基本的 SELECT 查詢，您可以使用 `DB` 門面上的 `select` 方法：
 
 ```php
 <?php
@@ -252,9 +252,9 @@ class UserController extends Controller
 }
 ```
 
-The first argument passed to the `select` method is the SQL query, while the second argument is any parameter bindings that need to be bound to the query. Typically, these are the values of the `where` clause constraints. Parameter binding provides protection against SQL injection.
+傳遞給 `select` 方法的第一個引數是 SQL 查詢，第二個引數則是任何需要繫結至查詢的參數繫結。通常這些是 `where` 子句條件約束的值。參數繫結可提供防範 SQL 插入攻擊的保護。
 
-The `select` method will always return an `array` of results. Each result within the array will be a PHP `stdClass` object representing a record from the database:
+`select` 方法一律會傳回 `array` 型別的結果。陣列中的每個結果都會是代表資料庫記錄的 PHP `stdClass` 物件：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -267,9 +267,9 @@ foreach ($users as $user) {
 ```
 
 <a name="selecting-scalar-values"></a>
-#### Selecting Scalar Values
+#### 選取純量值
 
-Sometimes your database query may result in a single, scalar value. Instead of being required to retrieve the query's scalar result from a record object, Laravel allows you to retrieve this value directly using the `scalar` method:
+有時您的資料庫查詢可能只會產生單一的純量值。Laravel 讓您不必從記錄物件擷取查詢的純量結果，而是可以直接使用 `scalar` 方法擷取此值：
 
 ```php
 $burgers = DB::scalar(
@@ -278,9 +278,9 @@ $burgers = DB::scalar(
 ```
 
 <a name="selecting-multiple-result-sets"></a>
-#### Selecting Multiple Result Sets
+#### 選取多個結果集
 
-If your application calls stored procedures that return multiple result sets, you may use the `selectResultSets` method to retrieve all of the result sets returned by the stored procedure:
+如果您的應用程式呼叫會傳回多個結果集的預存程序，您可以使用 `selectResultSets` 方法擷取預存程序傳回的所有結果集：
 
 ```php
 [$options, $notifications] = DB::selectResultSets(
@@ -289,18 +289,18 @@ If your application calls stored procedures that return multiple result sets, yo
 ```
 
 <a name="using-named-bindings"></a>
-#### Using Named Bindings
+#### 使用具名繫結
 
-Instead of using `?` to represent your parameter bindings, you may execute a query using named bindings:
+您可以改為使用具名繫結來執行查詢，而不必使用 `?` 來表示參數繫結：
 
 ```php
 $results = DB::select('select * from users where id = :id', ['id' => 1]);
 ```
 
 <a name="running-an-insert-statement"></a>
-#### Running an Insert Statement
+#### 執行插入陳述式
 
-To execute an `insert` statement, you may use the `insert` method on the `DB` facade. Like `select`, this method accepts the SQL query as its first argument and bindings as its second argument:
+若要執行 `insert` 陳述式，您可以使用 `DB` 門面上的 `insert` 方法。與 `select` 相同，此方法接受 SQL 查詢作為第一個引數，並接受繫結作為第二個引數：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -309,9 +309,9 @@ DB::insert('insert into users (id, name) values (?, ?)', [1, 'Marc']);
 ```
 
 <a name="running-an-update-statement"></a>
-#### Running an Update Statement
+#### 執行更新陳述式
 
-The `update` method should be used to update existing records in the database. The number of rows affected by the statement is returned by the method:
+`update` 方法應使用於更新資料庫中現有的記錄。此方法會傳回陳述式所影響的資料列數：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -323,9 +323,9 @@ $affected = DB::update(
 ```
 
 <a name="running-a-delete-statement"></a>
-#### Running a Delete Statement
+#### 執行刪除陳述式
 
-The `delete` method should be used to delete records from the database. Like `update`, the number of rows affected will be returned by the method:
+`delete` 方法應使用於從資料庫刪除記錄。與 `update` 相同，此方法會傳回受影響的資料列數：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -334,41 +334,41 @@ $deleted = DB::delete('delete from users');
 ```
 
 <a name="running-a-general-statement"></a>
-#### Running a General Statement
+#### 執行一般陳述式
 
-Some database statements do not return any value. For these types of operations, you may use the `statement` method on the `DB` facade:
+某些資料庫陳述式不會傳回任何值。對於這類操作，您可以使用 `DB` 門面上的 `statement` 方法：
 
 ```php
 DB::statement('drop table users');
 ```
 
 <a name="running-an-unprepared-statement"></a>
-#### Running an Unprepared Statement
+#### 執行未預備的陳述式
 
-Sometimes you may want to execute an SQL statement without binding any values. You may use the `DB` facade's `unprepared` method to accomplish this:
+有時您可能想要執行 SQL 陳述式而不繫結任何值。您可以使用 `DB` 門面的 `unprepared` 方法來完成：
 
 ```php
 DB::unprepared('update users set votes = 100 where name = "Dries"');
 ```
 
 > [!WARNING]
-> Since unprepared statements do not bind parameters, they may be vulnerable to SQL injection. You should never allow user controlled values within an unprepared statement.
+> 由於未預備的陳述式不會繫結參數，因此可能容易受到 SQL 插入攻擊。您絕不應在未預備的陳述式中允許使用者控制的任何值。
 
 <a name="implicit-commits-in-transactions"></a>
-#### Implicit Commits
+#### 隱式提交
 
-When using the `DB` facade's `statement` and `unprepared` methods within transactions you must be careful to avoid statements that cause [implicit commits](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html). These statements will cause the database engine to indirectly commit the entire transaction, leaving Laravel unaware of the database's transaction level. An example of such a statement is creating a database table:
+在交易中使用 `DB` 門面的 `statement` 與 `unprepared` 方法時，您必須小心避免會造成[隱式提交](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html)的陳述式。這些陳述式會導致資料庫引擎間接提交整個交易，讓 Laravel 無法得知資料庫目前的交易層級。建立資料庫資料表就是這類陳述式的例子：
 
 ```php
 DB::unprepared('create table a (col varchar(1) null)');
 ```
 
-Please refer to the MySQL manual for [a list of all statements](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html) that trigger implicit commits.
+如需會觸發隱式提交的[所有陳述式清單](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html)，請參閱 MySQL 手冊。
 
 <a name="using-multiple-database-connections"></a>
-### Using Multiple Database Connections
+### 使用多個資料庫連線
 
-If your application defines multiple connections in your `config/database.php` configuration file, you may access each connection via the `connection` method provided by the `DB` facade. The connection name passed to the `connection` method should correspond to one of the connections listed in your `config/database.php` configuration file or configured at runtime using the `config` helper:
+如果您的應用程式在 `config/database.php` 設定檔中定義了多個連線，您可以透過 `DB` 門面提供的 `connection` 方法存取每個連線。傳遞給 `connection` 方法的連線名稱，應對應到 `config/database.php` 設定檔中列出的其中一個連線，或是在執行階段使用 `config` 輔助函式設定的連線：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -376,16 +376,16 @@ use Illuminate\Support\Facades\DB;
 $users = DB::connection('sqlite')->select(/* ... */);
 ```
 
-You may access the raw, underlying PDO instance of a connection using the `getPdo` method on a connection instance:
+您可以使用連線執行個體上的 `getPdo` 方法，存取連線原始且底層的 PDO 執行個體：
 
 ```php
 $pdo = DB::connection()->getPdo();
 ```
 
 <a name="running-analytical-queries-on-vitess"></a>
-### Running Analytical Queries on Vitess
+### 在 Vitess 上執行分析查詢
 
-When using a Vitess database, such as PlanetScale, you may use the `olap` method to execute analytical queries using the OLAP workload:
+使用 Vitess 資料庫（例如 PlanetScale）時，您可以使用 `olap` 方法，透過 OLAP 工作負載執行分析查詢：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -397,18 +397,18 @@ $totals = DB::connection('mysql')->olap(fn ($connection) => $connection->table('
 );
 ```
 
-Laravel sets the workload on both the read and write connections, then resets it to OLTP when the callback finishes, even if an exception is thrown. The `olap` method returns the callback's result. On MySQL connections that are not using Vitess, the callback is executed without changing the workload.
+Laravel 會在讀取與寫入連線上設定工作負載，並在回呼完成時將其重設為 OLTP，即使擲出例外也一樣。`olap` 方法會傳回回呼的結果。在未使用 Vitess 的 MySQL 連線上，會在不變更工作負載的情況下執行回呼。
 
-You may determine whether a MySQL connection is using Vitess via the `isVitess` method:
+您可以透過 `isVitess` 方法判斷 MySQL 連線是否使用 Vitess：
 
 ```php
 $isVitess = DB::connection('mysql')->isVitess();
 ```
 
 <a name="listening-for-query-events"></a>
-### Listening for Query Events
+### 監聽查詢事件
 
-If you would like to specify a closure that is invoked for each SQL query executed by your application, you may use the `DB` facade's `listen` method. This method can be useful for logging queries or debugging. You may register your query listener closure in the `boot` method of a [service provider](/docs/{{version}}/providers):
+如果您想指定一個閉包，讓應用程式每執行一個 SQL 查詢時就呼叫它，可以使用 `DB` 門面的 `listen` 方法。此方法可用於記錄查詢或除錯。您可以在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中註冊查詢事件的閉包監聽器：
 
 ```php
 <?php
@@ -445,9 +445,9 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="monitoring-cumulative-query-time"></a>
-### Monitoring Cumulative Query Time
+### 監控累計查詢時間
 
-A common performance bottleneck of modern web applications is the amount of time they spend querying databases. Thankfully, Laravel can invoke a closure or callback of your choice when it spends too much time querying the database during a single request. To get started, provide a query time threshold (in milliseconds) and closure to the `whenQueryingForLongerThan` method. You may invoke this method in the `boot` method of a [service provider](/docs/{{version}}/providers):
+現代網頁應用程式常見的效能瓶頸之一，是花費在查詢資料庫的時間。所幸，當 Laravel 在單一請求期間花費過多時間查詢資料庫時，可以叫用您選擇的閉包或回呼。若要開始使用，請將查詢時間臨界值（以毫秒為單位）與閉包提供給 `whenQueryingForLongerThan` 方法。您可以在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中叫用此方法：
 
 ```php
 <?php
@@ -482,9 +482,9 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="database-transactions"></a>
-## Database Transactions
+## 資料庫交易
 
-You may use the `transaction` method provided by the `DB` facade to run a set of operations within a database transaction. If an exception is thrown within the transaction closure, the transaction will automatically be rolled back and the exception is re-thrown. If the closure executes successfully, the transaction will automatically be committed. You don't need to worry about manually rolling back or committing while using the `transaction` method:
+您可以使用 `DB` 門面提供的 `transaction` 方法，在資料庫交易中執行一組操作。如果在交易閉包內擲出例外，交易會自動回溯，並重新擲出該例外。如果閉包成功執行，交易會自動提交。使用 `transaction` 方法時，您不必擔心手動回溯或提交：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -497,9 +497,9 @@ DB::transaction(function () {
 ```
 
 <a name="handling-deadlocks"></a>
-#### Handling Deadlocks
+#### 處理死結
 
-The `transaction` method accepts an optional second argument which defines the number of times a transaction should be retried when a deadlock occurs. Once these attempts have been exhausted, an exception will be thrown:
+`transaction` 方法接受一個選用的第二引數，用來定義發生死結時應重試交易的次數。這些嘗試用盡之後，就會擲出例外：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -512,9 +512,9 @@ DB::transaction(function () {
 ```
 
 <a name="manually-using-transactions"></a>
-#### Manually Using Transactions
+#### 手動使用交易
 
-If you would like to begin a transaction manually and have complete control over rollbacks and commits, you may use the `beginTransaction` method provided by the `DB` facade:
+如果您想手動開始交易，並完全控制回溯與提交，可以使用 `DB` 門面提供的 `beginTransaction` 方法：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -522,58 +522,58 @@ use Illuminate\Support\Facades\DB;
 DB::beginTransaction();
 ```
 
-You can rollback the transaction via the `rollBack` method:
+您可以透過 `rollBack` 方法回溯交易：
 
 ```php
 DB::rollBack();
 ```
 
-Lastly, you can commit a transaction via the `commit` method:
+最後，您可以透過 `commit` 方法提交交易：
 
 ```php
 DB::commit();
 ```
 
 > [!NOTE]
-> The `DB` facade's transaction methods control the transactions for both the [query builder](/docs/{{version}}/queries) and [Eloquent ORM](/docs/{{version}}/eloquent).
+> `DB` 門面的交易方法會同時控制[查詢建構器](/docs/{{version}}/queries)與 [Eloquent ORM](/docs/{{version}}/eloquent) 的交易。
 
 <a name="connecting-to-the-database-cli"></a>
-## Connecting to the Database CLI
+## 連線至資料庫 CLI
 
-If you would like to connect to your database's CLI, you may use the `db` Artisan command:
+如果您想連線至資料庫的 CLI，可以使用 `db` Artisan 指令：
 
 ```shell
 php artisan db
 ```
 
-If needed, you may specify a database connection name to connect to a database connection that is not the default connection:
+如有需要，您可以指定資料庫連線名稱，以連線至非預設的資料庫連線：
 
 ```shell
 php artisan db mysql
 ```
 
 <a name="inspecting-your-databases"></a>
-## Inspecting Your Databases
+## 檢查資料庫
 
-Using the `db:show` and `db:table` Artisan commands, you can get valuable insight into your database and its associated tables. To see an overview of your database, including its size, type, number of open connections, and a summary of its tables, you may use the `db:show` command:
+使用 `db:show` 和 `db:table` Artisan 指令，您可以深入瞭解資料庫及其相關資料表。若要查看資料庫的概覽，包括其大小、類型、開啟的連線數，以及資料表摘要，可以使用 `db:show` 指令：
 
 ```shell
 php artisan db:show
 ```
 
-You may specify which database connection should be inspected by providing the database connection name to the command via the `--database` option:
+您可以透過 `--database` 選項將資料庫連線名稱提供給指令，以指定要檢查哪個資料庫連線：
 
 ```shell
 php artisan db:show --database=pgsql
 ```
 
-If you would like to include table row counts and database view details within the output of the command, you may provide the `--counts` and `--views` options, respectively. On large databases, retrieving row counts and view details can be slow:
+如果您想在指令的輸出中包含資料表的資料列計數與資料庫視圖的詳細資料，可以分別提供 `--counts` 與 `--views` 選項。在大型資料庫上，擷取資料列計數與視圖詳細資料可能會很慢：
 
 ```shell
 php artisan db:show --counts --views
 ```
 
-In addition, you may use the following `Schema` methods to inspect your database:
+此外，您可以使用下列 `Schema` 方法來檢查資料庫：
 
 ```php
 use Illuminate\Support\Facades\Schema;
@@ -585,33 +585,33 @@ $indexes = Schema::getIndexes('users');
 $foreignKeys = Schema::getForeignKeys('users');
 ```
 
-If you would like to inspect a database connection that is not your application's default connection, you may use the `connection` method:
+如果您想檢查非應用程式預設連線的資料庫連線，可以使用 `connection` 方法：
 
 ```php
 $columns = Schema::connection('sqlite')->getColumns('users');
 ```
 
 <a name="table-overview"></a>
-#### Table Overview
+#### 資料表概覽
 
-If you would like to get an overview of an individual table within your database, you may execute the `db:table` Artisan command. This command provides a general overview of a database table, including its columns, types, attributes, keys, and indexes:
+如果您想取得資料庫中個別資料表的概覽，可以執行 `db:table` Artisan 指令。此指令會提供資料表的一般概覽，包括其欄位、類型、屬性、索引鍵和索引：
 
 ```shell
 php artisan db:table users
 ```
 
 <a name="monitoring-your-databases"></a>
-## Monitoring Your Databases
+## 監控資料庫
 
-Using the `db:monitor` Artisan command, you can instruct Laravel to dispatch an `Illuminate\Database\Events\DatabaseBusy` event if your database is managing more than a specified number of open connections.
+使用 `db:monitor` Artisan 指令，您可以指示 Laravel 在資料庫目前管理的開啟連線數超過指定數量時，派送 `Illuminate\Database\Events\DatabaseBusy` 事件。
 
-To get started, you should schedule the `db:monitor` command to [run every minute](/docs/{{version}}/scheduling). The command accepts the names of the database connection configurations that you wish to monitor as well as the maximum number of open connections that should be tolerated before dispatching an event:
+若要開始使用，您應將 `db:monitor` 指令排程為[每分鐘執行](/docs/{{version}}/scheduling)。此指令接受您想監控的資料庫連線設定名稱，以及派送事件前可容忍的最大開啟連線數：
 
 ```shell
 php artisan db:monitor --databases=mysql,pgsql --max=100
 ```
 
-Scheduling this command alone is not enough to trigger a notification alerting you of the number of open connections. When the command encounters a database that has an open connection count that exceeds your threshold, a `DatabaseBusy` event will be dispatched. You should listen for this event within your application's `AppServiceProvider` in order to send a notification to you or your development team:
+僅排程此指令，還不足以觸發通知來提醒您開啟連線的數量。當指令遇到開啟連線數超過臨界值的資料庫時，會派送 `DatabaseBusy` 事件。您應在應用程式的 `AppServiceProvider` 中監聽此事件，以便向您或您的開發團隊傳送通知：
 
 ```php
 use App\Notifications\DatabaseApproachingMaxConnections;

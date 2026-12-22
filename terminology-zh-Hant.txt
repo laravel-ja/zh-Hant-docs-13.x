@@ -130,3 +130,12 @@
 # pivot table = 中介表 / has many relationships = 一對多關聯 / trashed = 已丟進垃圾桶
 # recycle = 回收（見出し）・重複使用（本文）
 #
+# 翻訳中に確定した用語（第13波・2026-12-22）
+# sub-minute scheduled tasks = 分鐘內排程任務 / hook は英語のまま / Day Constraints = 星期條件約束
+# odd hour = 每個奇數小時 / cron entry = cron 項目 / cron configuration entry = cron 設定項目
+# daylight saving time = 日光節約時間 / source control = 版本控制
+# pooled connection = 集區式連線 / connection pool・pooler = 連線集區／集區 / read replica = 讀取複本
+# emulated prepares = 模擬的預備陳述式 / native prepares = 原生預備陳述式 / stickiness = 黏著效果
+# AI agents = AI 代理 / channel（日誌）= 通道 / formatter = 格式化器 / processor = 處理器
+# truncation（ログ）= 截斷（既存の「清空」は別文脈）
+#
