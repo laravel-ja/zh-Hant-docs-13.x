@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 8/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 12/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -86,7 +86,7 @@
 | 62 | redis.md | 519 | 未訳 |
 | 63 | mongodb.md | 107 | 未訳 |
 | 64 | eloquent.md | 2030 | 未訳 |
-| 65 | eloquent-relationships.md | 2652 | 未訳 |
+| 65 | eloquent-relationships.md | 2652 | 完了 |
 | 66 | eloquent-collections.md | 391 | 未訳 |
 | 67 | eloquent-mutators.md | 1150 | 未訳 |
 | 68 | eloquent-resources.md | 1308 | 未訳 |
@@ -95,16 +95,16 @@
 | 71 | ai-getting-started.md | 37 | 未訳 |
 | 72 | ai-sdk.md | 3971 | 完了 |
 | 73 | converse.md | 2995 | 完了 |
-| 74 | mcp.md | 2561 | 未訳 |
+| 74 | mcp.md | 2561 | 完了 |
 | 75 | boost.md | 497 | 未訳 |
 | 76 | agent-kit.md | 409 | 未訳 |
 | 77 | testing.md | 280 | 未訳 |
-| 78 | http-tests.md | 2239 | 未訳 |
+| 78 | http-tests.md | 2239 | 完了 |
 | 79 | console-tests.md | 225 | 未訳 |
 | 80 | dusk.md | 2687 | 完了 |
 | 81 | database-testing.md | 304 | 未訳 |
 | 82 | mocking.md | 297 | 未訳 |
-| 83 | billing.md | 2650 | 未訳 |
+| 83 | billing.md | 2650 | 完了 |
 | 84 | cashier-paddle.md | 1583 | 未訳 |
 | 85 | envoy.md | 332 | 未訳 |
 | 86 | fortify.md | 753 | 未訳 |

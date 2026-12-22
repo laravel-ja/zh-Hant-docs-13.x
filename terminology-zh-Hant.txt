@@ -36,3 +36,13 @@
 # screenshot = 螢幕擷取畫面 / modal = 強制回應視窗 / truncation = 清空 / assertion = 斷言
 # desired capabilities = 所需能力 / mouseover = 滑鼠移入
 #
+# 翻訳中に確定した用語（第3波・2026-12-22）
+# pivot は英語のまま / has one of many = 多個中取一 / belongs to = 屬於 / has one = 擁有一個
+# eager loading = 預先載入 / lazy loading = 延遲載入 / hydrate = 填入 / activity feed = 活動摘要
+# comment = 留言 / billing portal = 帳務入口網站 / proration = 按比例計費 / anchor date = 錨定日期
+# meter = 計量器 / usage based billing = 依用量計費 / off-session = 離線
+# Payment Intent・Setup Intent・Payment Element・Stripe Checkout は英語のまま
+# completion = 補全 / annotation = 註解 / attribute = 屬性 / primitive = 基本項目
+# translation layer = 轉譯層 / dotfiles = 以點開頭的檔案（dotfiles） / scaffold = 搭建～骨架
+# fluent = 流暢 / streamed response = 串流回應 / Component = 元件 / redirect back = 重新導向回上一頁
+#
