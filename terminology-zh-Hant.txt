@@ -211,3 +211,9 @@
 # hasher = 雜湊器 / rainbow tables = 彩虹表 / plain-text = 純文字
 # Concurrency = 並行 / associative array = 關聯式陣列
 #
+# 翻訳中に確定した用語（第26波・2026-12-22）
+# Agent Skills = 代理技能（目次・見出し）/ introspection = 內省 / version-aware = 具版本感知
+# document（MongoDB）= 文件（file = 檔案と区別）/ collection = 集合 / aggregation = 彙總
+# replica set = 複本集 / IP Access List = IP 存取清單 / hosting = 託管 / tamper = 竄改
+# kernel = 核心 / bootstrapper = 啟動器 / bootstrapping = 啟動程序
+#

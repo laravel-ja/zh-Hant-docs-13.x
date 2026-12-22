@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 100/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 104/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -27,12 +27,12 @@
 | 3 | contributions.md | 178 | 完了 |
 | 4 | installation.md | 337 | 完了 |
 | 5 | configuration.md | 416 | 完了 |
-| 6 | ai.md | 109 | 未訳 |
+| 6 | ai.md | 109 | 完了 |
 | 7 | structure.md | 177 | 完了 |
 | 8 | frontend.md | 175 | 完了 |
 | 9 | starter-kits.md | 607 | 完了 |
 | 10 | deployment.md | 255 | 完了 |
-| 11 | lifecycle.md | 74 | 未訳 |
+| 11 | lifecycle.md | 74 | 完了 |
 | 12 | container.md | 815 | 完了 |
 | 13 | providers.md | 218 | 完了 |
 | 14 | facades.md | 366 | 完了 |
@@ -75,7 +75,7 @@
 | 51 | authentication.md | 843 | 完了 |
 | 52 | authorization.md | 869 | 完了 |
 | 53 | verification.md | 167 | 完了 |
-| 54 | encryption.md | 81 | 未訳 |
+| 54 | encryption.md | 81 | 完了 |
 | 55 | hashing.md | 122 | 完了 |
 | 56 | passwords.md | 256 | 完了 |
 | 57 | database.md | 635 | 完了 |
@@ -84,7 +84,7 @@
 | 60 | migrations.md | 1664 | 完了 |
 | 61 | seeding.md | 156 | 完了 |
 | 62 | redis.md | 519 | 完了 |
-| 63 | mongodb.md | 107 | 未訳 |
+| 63 | mongodb.md | 107 | 完了 |
 | 64 | eloquent.md | 2030 | 完了 |
 | 65 | eloquent-relationships.md | 2652 | 完了 |
 | 66 | eloquent-collections.md | 391 | 完了 |
