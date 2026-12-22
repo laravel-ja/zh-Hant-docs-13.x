@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 96/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 100/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -38,7 +38,7 @@
 | 14 | facades.md | 366 | 完了 |
 | 15 | routing.md | 1070 | 完了 |
 | 16 | middleware.md | 549 | 完了 |
-| 17 | csrf.md | 147 | 未訳 |
+| 17 | csrf.md | 147 | 完了 |
 | 18 | controllers.md | 811 | 完了 |
 | 19 | requests.md | 973 | 完了 |
 | 20 | responses.md | 1106 | 完了 |
@@ -54,7 +54,7 @@
 | 30 | broadcasting.md | 2149 | 完了 |
 | 31 | cache.md | 817 | 完了 |
 | 32 | collections.md | 4479 | 完了 |
-| 33 | concurrency.md | 112 | 未訳 |
+| 33 | concurrency.md | 112 | 完了 |
 | 34 | context.md | 453 | 完了 |
 | 35 | contracts.md | 159 | 完了 |
 | 36 | events.md | 1362 | 完了 |
@@ -76,7 +76,7 @@
 | 52 | authorization.md | 869 | 完了 |
 | 53 | verification.md | 167 | 完了 |
 | 54 | encryption.md | 81 | 未訳 |
-| 55 | hashing.md | 122 | 未訳 |
+| 55 | hashing.md | 122 | 完了 |
 | 56 | passwords.md | 256 | 完了 |
 | 57 | database.md | 635 | 完了 |
 | 58 | queries.md | 1776 | 完了 |
@@ -127,6 +127,6 @@
 | 103 | socialite.md | 302 | 完了 |
 | 104 | telescope.md | 513 | 完了 |
 | 105 | valet.md | 560 | 完了 |
-| 106 | documentation.md | 118 | 未訳 |
+| 106 | documentation.md | 118 | 完了 |
 | 107 | license.md | 20 | 原文維持 |
 | 108 | readme.md | 7 | 未訳 |

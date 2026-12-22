@@ -206,3 +206,8 @@
 # middleware alias = 中介層別名 / signed = 簽章 / production = 正式環境
 # decay rate = 衰減率 / cache store = 快取存放區
 #
+# 翻訳中に確定した用語（第25波・2026-12-22）
+# cross-site request forgery = 跨站請求偽造 / same-origin = 同源 / same-site = 同網站 / vulnerability = 漏洞
+# hasher = 雜湊器 / rainbow tables = 彩虹表 / plain-text = 純文字
+# Concurrency = 並行 / associative array = 關聯式陣列
+#
