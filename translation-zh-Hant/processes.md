@@ -1,34 +1,34 @@
-# Processes
+# 處理程序
 
-- [Introduction](#introduction)
-- [Invoking Processes](#invoking-processes)
-    - [Process Options](#process-options)
-    - [Process Output](#process-output)
-    - [Pipelines](#process-pipelines)
-- [Asynchronous Processes](#asynchronous-processes)
-    - [Process IDs and Signals](#process-ids-and-signals)
-    - [Asynchronous Process Output](#asynchronous-process-output)
-    - [Asynchronous Process Timeouts](#asynchronous-process-timeouts)
-- [Concurrent Processes](#concurrent-processes)
-    - [Naming Pool Processes](#naming-pool-processes)
-    - [Pool Process IDs and Signals](#pool-process-ids-and-signals)
-- [Testing](#testing)
-    - [Faking Processes](#faking-processes)
-    - [Faking Specific Processes](#faking-specific-processes)
-    - [Faking Process Sequences](#faking-process-sequences)
-    - [Faking Asynchronous Process Lifecycles](#faking-asynchronous-process-lifecycles)
-    - [Available Assertions](#available-assertions)
-    - [Preventing Stray Processes](#preventing-stray-processes)
+- [簡介](#introduction)
+- [叫用處理程序](#invoking-processes)
+    - [處理程序選項](#process-options)
+    - [處理程序輸出](#process-output)
+    - [管線](#process-pipelines)
+- [非同步處理程序](#asynchronous-processes)
+    - [處理程序 ID 與訊號](#process-ids-and-signals)
+    - [非同步處理程序輸出](#asynchronous-process-output)
+    - [非同步處理程序逾時](#asynchronous-process-timeouts)
+- [並行處理程序](#concurrent-processes)
+    - [為集區處理程序命名](#naming-pool-processes)
+    - [集區處理程序 ID 與訊號](#pool-process-ids-and-signals)
+- [測試](#testing)
+    - [模擬處理程序](#faking-processes)
+    - [模擬特定處理程序](#faking-specific-processes)
+    - [模擬處理程序序列](#faking-process-sequences)
+    - [模擬非同步處理程序的生命週期](#faking-asynchronous-process-lifecycles)
+    - [可用的斷言](#available-assertions)
+    - [防止未預期的處理程序](#preventing-stray-processes)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Laravel provides an expressive, minimal API around the [Symfony Process component](https://symfony.com/doc/current/components/process.html), allowing you to conveniently invoke external processes from your Laravel application. Laravel's process features are focused on the most common use cases and a wonderful developer experience.
+Laravel 圍繞 [Symfony Process 元件](https://symfony.com/doc/current/components/process.html) 提供了一個具表達力且精簡的 API，讓您可以從 Laravel 應用程式中方便地叫用外部處理程序。Laravel 的處理程序功能著重於最常見的使用案例，並提供絕佳的開發者體驗。
 
 <a name="invoking-processes"></a>
-## Invoking Processes
+## 叫用處理程序
 
-To invoke a process, you may use the `run` and `start` methods offered by the `Process` facade. The `run` method will invoke a process and wait for the process to finish executing, while the `start` method is used for asynchronous process execution. We'll examine both approaches within this documentation. First, let's examine how to invoke a basic, synchronous process and inspect its result:
+若要叫用處理程序，您可以使用 `Process` 門面提供的 `run` 與 `start` 方法。`run` 方法會叫用處理程序並等待該處理程序執行完畢，而 `start` 方法則用於非同步執行處理程序。我們將在本說明文件中探討這兩種方式。首先，讓我們來看看如何叫用一個基本的同步處理程序，並檢視其結果：
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -38,7 +38,7 @@ $result = Process::run('ls -la');
 return $result->output();
 ```
 
-Of course, the `Illuminate\Contracts\Process\ProcessResult` instance returned by the `run` method offers a variety of helpful methods that may be used to inspect the process result:
+當然，`run` 方法所傳回的 `Illuminate\Contracts\Process\ProcessResult` 執行個體提供了許多實用的方法，可用來檢視處理程序的結果：
 
 ```php
 $result = Process::run('ls -la');
@@ -52,9 +52,9 @@ $result->exitCode();
 ```
 
 <a name="throwing-exceptions"></a>
-#### Throwing Exceptions
+#### 擲出例外
 
-If you have a process result and would like to throw an instance of `Illuminate\Process\Exceptions\ProcessFailedException` if the exit code is greater than zero (thus indicating failure), you may use the `throw` and `throwIf` methods. If the process did not fail, the `ProcessResult` instance will be returned:
+如果您持有處理程序結果，並希望在結束代碼大於零（表示失敗）時擲出 `Illuminate\Process\Exceptions\ProcessFailedException` 的執行個體，您可以使用 `throw` 與 `throwIf` 方法。如果處理程序沒有失敗，則會傳回 `ProcessResult` 執行個體：
 
 ```php
 $result = Process::run('ls -la')->throw();
@@ -63,38 +63,38 @@ $result = Process::run('ls -la')->throwIf($condition);
 ```
 
 <a name="process-options"></a>
-### Process Options
+### 處理程序選項
 
-Of course, you may need to customize the behavior of a process before invoking it. Thankfully, Laravel allows you to tweak a variety of process features, such as the working directory, timeout, and environment variables.
+當然，您可能需要在叫用處理程序之前自訂其行為。幸運的是，Laravel 讓您可以調整多種處理程序功能，例如工作目錄、逾時與環境變數。
 
 <a name="working-directory-path"></a>
-#### Working Directory Path
+#### 工作目錄路徑
 
-You may use the `path` method to specify the working directory of the process. If this method is not invoked, the process will inherit the working directory of the currently executing PHP script:
+您可以使用 `path` 方法來指定處理程序的工作目錄。如果沒有叫用此方法，處理程序將會繼承目前執行中 PHP 指令碼的工作目錄：
 
 ```php
 $result = Process::path(__DIR__)->run('ls -la');
 ```
 
 <a name="input"></a>
-#### Input
+#### 輸入
 
-You may provide input via the "standard input" of the process using the `input` method:
+您可以使用 `input` 方法，透過處理程序的「標準輸入」提供輸入：
 
 ```php
 $result = Process::input('Hello World')->run('cat');
 ```
 
 <a name="timeouts"></a>
-#### Timeouts
+#### 逾時
 
-By default, processes will throw an instance of `Illuminate\Process\Exceptions\ProcessTimedOutException` after executing for more than 60 seconds. However, you can customize this behavior via the `timeout` method:
+依照預設，處理程序在執行超過 60 秒後會擲出 `Illuminate\Process\Exceptions\ProcessTimedOutException` 的執行個體。不過，您可以使用 `timeout` 方法來自訂此行為：
 
 ```php
 $result = Process::timeout(120)->run('bash import.sh');
 ```
 
-The `timeout` and `idleTimeout` methods also accept `CarbonInterval` instances:
+`timeout` 與 `idleTimeout` 方法也接受 `CarbonInterval` 執行個體：
 
 ```php
 use function Illuminate\Support\minutes;
@@ -102,22 +102,22 @@ use function Illuminate\Support\minutes;
 $result = Process::timeout(minutes(2))->run('bash import.sh');
 ```
 
-Or, if you would like to disable the process timeout entirely, you may invoke the `forever` method:
+或者，如果您想完全停用處理程序逾時，可以叫用 `forever` 方法：
 
 ```php
 $result = Process::forever()->run('bash import.sh');
 ```
 
-The `idleTimeout` method may be used to specify the maximum number of seconds the process may run without returning any output:
+`idleTimeout` 方法可用來指定處理程序在未傳回任何輸出的情況下，最多可以執行的秒數：
 
 ```php
 $result = Process::timeout(60)->idleTimeout(30)->run('bash import.sh');
 ```
 
 <a name="environment-variables"></a>
-#### Environment Variables
+#### 環境變數
 
-Environment variables may be provided to the process via the `env` method. The invoked process will also inherit all of the environment variables defined by your system:
+您可以透過 `env` 方法將環境變數提供給處理程序。被叫用的處理程序也會繼承您系統所定義的所有環境變數：
 
 ```php
 $result = Process::forever()
@@ -125,7 +125,7 @@ $result = Process::forever()
     ->run('bash import.sh');
 ```
 
-If you wish to remove an inherited environment variable from the invoked process, you may provide that environment variable with a value of `false`:
+如果您想從被叫用的處理程序中移除某個繼承的環境變數，可以為該環境變數提供 `false` 作為值：
 
 ```php
 $result = Process::forever()
@@ -134,21 +134,21 @@ $result = Process::forever()
 ```
 
 <a name="tty-mode"></a>
-#### TTY Mode
+#### TTY 模式
 
-The `tty` method may be used to enable TTY mode for your process. TTY mode connects the input and output of the process to the input and output of your program, allowing your process to open an editor like Vim or Nano as a process:
+`tty` 方法可用來為您的處理程序啟用 TTY 模式。TTY 模式會將處理程序的輸入與輸出連接到您程式的輸入與輸出，讓您的處理程序可以將 Vim 或 Nano 這類編輯器當作處理程序開啟：
 
 ```php
 Process::forever()->tty()->run('vim');
 ```
 
 > [!WARNING]
-> TTY mode is not supported on Windows.
+> TTY 模式不支援 Windows。
 
 <a name="process-output"></a>
-### Process Output
+### 處理程序輸出
 
-As previously discussed, process output may be accessed using the `output` (stdout) and `errorOutput` (stderr) methods on a process result:
+如先前所討論，您可以使用處理程序結果上的 `output`（stdout）與 `errorOutput`（stderr）方法來存取處理程序輸出：
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -159,7 +159,7 @@ echo $result->output();
 echo $result->errorOutput();
 ```
 
-However, output may also be gathered in real-time by passing a closure as the second argument to the `run` method. The closure will receive two arguments: the "type" of output (`stdout` or `stderr`) and the output string itself:
+不過，您也可以將閉包作為第二個引數傳遞給 `run` 方法，即時收集輸出。該閉包會接收兩個引數：輸出的「類型」（`stdout` 或 `stderr`）以及輸出字串本身：
 
 ```php
 $result = Process::run('ls -la', function (string $type, string $output) {
@@ -167,7 +167,7 @@ $result = Process::run('ls -la', function (string $type, string $output) {
 });
 ```
 
-Laravel also offers the `seeInOutput` and `seeInErrorOutput` methods, which provide a convenient way to determine if a given string was contained in the process' output:
+Laravel 也提供 `seeInOutput` 與 `seeInErrorOutput` 方法，讓您可以方便地判斷處理程序的輸出中是否包含指定的字串：
 
 ```php
 if (Process::run('ls -la')->seeInOutput('laravel')) {
@@ -176,9 +176,9 @@ if (Process::run('ls -la')->seeInOutput('laravel')) {
 ```
 
 <a name="disabling-process-output"></a>
-#### Disabling Process Output
+#### 停用處理程序輸出
 
-If your process is writing a significant amount of output that you are not interested in, you can conserve memory by disabling output retrieval entirely. To accomplish this, invoke the `quietly` method while building the process:
+如果您的處理程序產生大量您不感興趣的輸出，您可以完全停用輸出擷取來節省記憶體。若要達成此目的，請在建構處理程序時叫用 `quietly` 方法：
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -187,9 +187,9 @@ $result = Process::quietly()->run('bash import.sh');
 ```
 
 <a name="process-pipelines"></a>
-### Pipelines
+### 管線
 
-Sometimes you may want to make the output of one process the input of another process. This is often referred to as "piping" the output of a process into another. The `pipe` method provided by the `Process` facades makes this easy to accomplish. The `pipe` method will execute the piped processes synchronously and return the process result for the last process in the pipeline:
+有時您可能會想讓一個處理程序的輸出成為另一個處理程序的輸入。這通常被稱為將處理程序的輸出「管線化」到另一個處理程序。`Process` 門面提供的 `pipe` 方法讓這件事變得輕鬆容易。`pipe` 方法會同步執行管線中的處理程序，並傳回管線中最後一個處理程序的處理程序結果：
 
 ```php
 use Illuminate\Process\Pipe;
@@ -205,7 +205,7 @@ if ($result->successful()) {
 }
 ```
 
-If you do not need to customize the individual processes that make up the pipeline, you may simply pass an array of command strings to the `pipe` method:
+如果您不需要自訂組成管線的各個處理程序，您可以直接將指令字串的陣列傳遞給 `pipe` 方法：
 
 ```php
 $result = Process::pipe([
@@ -214,7 +214,7 @@ $result = Process::pipe([
 ]);
 ```
 
-The process output may be gathered in real-time by passing a closure as the second argument to the `pipe` method. The closure will receive two arguments: the "type" of output (`stdout` or `stderr`) and the output string itself:
+您可以將閉包作為第二個引數傳遞給 `pipe` 方法，即時收集處理程序輸出。該閉包會接收兩個引數：輸出的「類型」（`stdout` 或 `stderr`）以及輸出字串本身：
 
 ```php
 $result = Process::pipe(function (Pipe $pipe) {
@@ -225,7 +225,7 @@ $result = Process::pipe(function (Pipe $pipe) {
 });
 ```
 
-Laravel also allows you to assign string keys to each process within a pipeline via the `as` method. This key will also be passed to the output closure provided to the `pipe` method, allowing you to determine which process the output belongs to:
+Laravel 也允許您透過 `as` 方法為管線中的每個處理程序指派字串鍵。此鍵也會傳遞給提供給 `pipe` 方法的輸出閉包，讓您可以判斷輸出屬於哪個處理程序：
 
 ```php
 $result = Process::pipe(function (Pipe $pipe) {
@@ -237,9 +237,9 @@ $result = Process::pipe(function (Pipe $pipe) {
 ```
 
 <a name="asynchronous-processes"></a>
-## Asynchronous Processes
+## 非同步處理程序
 
-While the `run` method invokes processes synchronously, the `start` method may be used to invoke a process asynchronously. This allows your application to continue performing other tasks while the process runs in the background. Once the process has been invoked, you may utilize the `running` method to determine if the process is still running:
+`run` 方法會同步叫用處理程序，而 `start` 方法則可用來非同步地叫用處理程序。這讓您的應用程式可以在處理程序於背景執行的同時，繼續執行其他任務。處理程序一旦被叫用後，您可以使用 `running` 方法來判斷該處理程序是否仍在執行：
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -251,7 +251,7 @@ while ($process->running()) {
 $result = $process->wait();
 ```
 
-As you may have noticed, you may invoke the `wait` method to wait until the process is finished executing and retrieve the `ProcessResult` instance:
+您可能已經注意到，您可以叫用 `wait` 方法來等待處理程序執行完畢，並取得 `ProcessResult` 執行個體：
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -262,9 +262,9 @@ $result = $process->wait();
 ```
 
 <a name="process-ids-and-signals"></a>
-### Process IDs and Signals
+### 處理程序 ID 與訊號
 
-The `id` method may be used to retrieve the operating system assigned process ID of the running process:
+`id` 方法可用來取得執行中處理程序由作業系統指派的處理程序 ID：
 
 ```php
 $process = Process::start('bash import.sh');
@@ -272,16 +272,16 @@ $process = Process::start('bash import.sh');
 return $process->id();
 ```
 
-You may use the `signal` method to send a "signal" to the running process. A list of predefined signal constants can be found within the [PHP documentation](https://www.php.net/manual/en/pcntl.constants.php):
+您可以使用 `signal` 方法向執行中的處理程序傳送「訊號」。預先定義的訊號常數清單可以在 [PHP 說明文件](https://www.php.net/manual/en/pcntl.constants.php) 中找到：
 
 ```php
 $process->signal(SIGUSR2);
 ```
 
 <a name="asynchronous-process-output"></a>
-### Asynchronous Process Output
+### 非同步處理程序輸出
 
-While an asynchronous process is running, you may access its entire current output using the `output` and `errorOutput` methods; however, you may utilize the `latestOutput` and `latestErrorOutput` to access the output from the process that has occurred since the output was last retrieved:
+當非同步處理程序正在執行時，您可以使用 `output` 與 `errorOutput` 方法來存取其目前的全部輸出；不過，您可以使用 `latestOutput` 與 `latestErrorOutput` 來存取自上次取得輸出以來，處理程序所產生的輸出：
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -294,7 +294,7 @@ while ($process->running()) {
 }
 ```
 
-Like the `run` method, output may also be gathered in real-time from asynchronous processes by passing a closure as the second argument to the `start` method. The closure will receive two arguments: the "type" of output (`stdout` or `stderr`) and the output string itself:
+與 `run` 方法相同，您也可以將閉包作為第二個引數傳遞給 `start` 方法，從非同步處理程序即時收集輸出。該閉包會接收兩個引數：輸出的「類型」（`stdout` 或 `stderr`）以及輸出字串本身：
 
 ```php
 $process = Process::start('bash import.sh', function (string $type, string $output) {
@@ -304,7 +304,7 @@ $process = Process::start('bash import.sh', function (string $type, string $outp
 $result = $process->wait();
 ```
 
-Instead of waiting until the process has finished, you may use the `waitUntil` method to stop waiting based on the output of the process. Laravel will stop waiting for the process to finish when the closure given to the `waitUntil` method returns `true`:
+您不必等到處理程序執行完畢，而是可以使用 `waitUntil` 方法，依據處理程序的輸出來停止等待。當提供給 `waitUntil` 方法的閉包傳回 `true` 時，Laravel 就會停止等待該處理程序完成：
 
 ```php
 $process = Process::start('bash import.sh');
@@ -315,9 +315,9 @@ $process->waitUntil(function (string $type, string $output) {
 ```
 
 <a name="asynchronous-process-timeouts"></a>
-### Asynchronous Process Timeouts
+### 非同步處理程序逾時
 
-While an asynchronous process is running, you may verify that the process has not timed out using the `ensureNotTimedOut` method. This method will throw a [timeout exception](#timeouts) if the process has timed out:
+當非同步處理程序正在執行時，您可以使用 `ensureNotTimedOut` 方法來確認該處理程序尚未逾時。如果處理程序已逾時，此方法會擲出[逾時例外](#timeouts)：
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -332,11 +332,11 @@ while ($process->running()) {
 ```
 
 <a name="concurrent-processes"></a>
-## Concurrent Processes
+## 並行處理程序
 
-Laravel also makes it a breeze to manage a pool of concurrent, asynchronous processes, allowing you to easily execute many tasks simultaneously. To get started, invoke the `pool` method, which accepts a closure that receives an instance of `Illuminate\Process\Pool`.
+Laravel 也讓管理由並行、非同步處理程序組成的集區變得輕鬆容易，讓您可以同時執行許多任務。開始使用時，請叫用 `pool` 方法，該方法接受一個閉包，而此閉包會接收 `Illuminate\Process\Pool` 的執行個體。
 
-Within this closure, you may define the processes that belong to the pool. Once a process pool is started via the `start` method, you may access the [collection](/docs/{{version}}/collections) of running processes via the `running` method:
+在此閉包中，您可以定義屬於該集區的處理程序。一旦透過 `start` 方法啟動處理程序集區後，您就可以透過 `running` 方法存取執行中處理程序的[集合](/docs/{{version}}/collections)：
 
 ```php
 use Illuminate\Process\Pool;
@@ -357,7 +357,7 @@ while ($pool->running()->isNotEmpty()) {
 $results = $pool->wait();
 ```
 
-As you can see, you may wait for all of the pool processes to finish executing and resolve their results via the `wait` method. The `wait` method returns an array accessible object that allows you to access the `ProcessResult` instance of each process in the pool by its key:
+如您所見，您可以透過 `wait` 方法等待集區中所有處理程序執行完畢，並解析它們的結果。`wait` 方法會傳回一個可像陣列一樣存取的物件，讓您可以依鍵來存取集區中每個處理程序的 `ProcessResult` 執行個體：
 
 ```php
 $results = $pool->wait();
@@ -365,7 +365,7 @@ $results = $pool->wait();
 echo $results[0]->output();
 ```
 
-Or, for convenience, the `concurrently` method may be used to start an asynchronous process pool and immediately wait on its results. This can provide particularly expressive syntax when combined with PHP's array destructuring capabilities:
+或者，為了方便起見，您可以使用 `concurrently` 方法來啟動非同步處理程序集區，並立即等待其結果。當與 PHP 的陣列解構功能結合時，這可以提供特別具表達力的語法：
 
 ```php
 [$first, $second, $third] = Process::concurrently(function (Pool $pool) {
@@ -378,9 +378,9 @@ echo $first->output();
 ```
 
 <a name="naming-pool-processes"></a>
-### Naming Pool Processes
+### 為集區處理程序命名
 
-Accessing process pool results via a numeric key is not very expressive; therefore, Laravel allows you to assign string keys to each process within a pool via the `as` method. This key will also be passed to the closure provided to the `start` method, allowing you to determine which process the output belongs to:
+透過數值鍵來存取處理程序集區的結果並不是很具表達力；因此，Laravel 允許您透過 `as` 方法為集區中的每個處理程序指派字串鍵。此鍵也會傳遞給提供給 `start` 方法的閉包，讓您可以判斷輸出屬於哪個處理程序：
 
 ```php
 $pool = Process::pool(function (Pool $pool) {
@@ -397,29 +397,29 @@ return $results['first']->output();
 ```
 
 <a name="pool-process-ids-and-signals"></a>
-### Pool Process IDs and Signals
+### 集區處理程序 ID 與訊號
 
-Since the process pool's `running` method provides a collection of all invoked processes within the pool, you may easily access the underlying pool process IDs:
+由於處理程序集區的 `running` 方法會提供集區中所有被叫用處理程序的集合，您可以輕鬆存取底層的集區處理程序 ID：
 
 ```php
 $processIds = $pool->running()->map->id();
 ```
 
-And, for convenience, you may invoke the `signal` method on a process pool to send a signal to every process within the pool:
+此外，為了方便起見，您可以在處理程序集區上叫用 `signal` 方法，向集區中的每個處理程序傳送訊號：
 
 ```php
 $pool->signal(SIGUSR2);
 ```
 
 <a name="testing"></a>
-## Testing
+## 測試
 
-Many Laravel services provide functionality to help you easily and expressively write tests, and Laravel's process service is no exception. The `Process` facade's `fake` method allows you to instruct Laravel to return stubbed / dummy results when processes are invoked.
+許多 Laravel 服務都提供功能，協助您輕鬆且具表達力地撰寫測試，Laravel 的處理程序服務也不例外。`Process` 門面的 `fake` 方法可讓您指示 Laravel 在叫用處理程序時傳回存根／虛擬結果。
 
 <a name="faking-processes"></a>
-### Faking Processes
+### 模擬處理程序
 
-To explore Laravel's ability to fake processes, let's imagine a route that invokes a process:
+為了探討 Laravel 模擬處理程序的能力，讓我們想像一個會叫用處理程序的路由：
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -432,7 +432,7 @@ Route::get('/import', function () {
 });
 ```
 
-When testing this route, we can instruct Laravel to return a fake, successful process result for every invoked process by calling the `fake` method on the `Process` facade with no arguments. In addition, we can even [assert](#available-assertions) that a given process was "run":
+在測試此路由時，我們可以呼叫 `Process` 門面上的 `fake` 方法且不傳入任何引數，指示 Laravel 為每個被叫用的處理程序傳回模擬的成功處理程序結果。此外，我們甚至可以[斷言](#available-assertions)指定的處理程序已被「執行」：
 
 ```php tab=Pest
 <?php
@@ -487,7 +487,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-As discussed, invoking the `fake` method on the `Process` facade will instruct Laravel to always return a successful process result with no output. However, you may easily specify the output and exit code for faked processes using the `Process` facade's `result` method:
+如先前所討論，在 `Process` 門面上叫用 `fake` 方法會指示 Laravel 一律傳回沒有輸出的成功處理程序結果。不過，您可以透過 `Process` 門面的 `result` 方法，輕鬆為模擬的處理程序指定輸出與結束代碼：
 
 ```php
 Process::fake([
@@ -500,11 +500,11 @@ Process::fake([
 ```
 
 <a name="faking-specific-processes"></a>
-### Faking Specific Processes
+### 模擬特定處理程序
 
-As you may have noticed in a previous example, the `Process` facade allows you to specify different fake results per process by passing an array to the `fake` method.
+您可能已經在先前的範例中注意到，`Process` 門面允許您將陣列傳遞給 `fake` 方法，為每個處理程序指定不同的模擬結果。
 
-The array's keys should represent command patterns that you wish to fake and their associated results. The `*` character may be used as a wildcard character. Any process commands that have not been faked will actually be invoked. You may use the `Process` facade's `result` method to construct stub / fake results for these commands:
+陣列的鍵應代表您想模擬的指令模式，而其值則為對應的結果。`*` 字元可用作萬用字元。任何尚未被模擬的處理程序指令都會實際被叫用。您可以使用 `Process` 門面的 `result` 方法，為這些指令建構存根／模擬結果：
 
 ```php
 Process::fake([
@@ -517,7 +517,7 @@ Process::fake([
 ]);
 ```
 
-If you do not need to customize the exit code or error output of a faked process, you may find it more convenient to specify the fake process results as simple strings:
+如果您不需要自訂模擬處理程序的結束代碼或錯誤輸出，您可能會發現直接將模擬的處理程序結果指定為簡單字串更為方便：
 
 ```php
 Process::fake([
@@ -527,9 +527,9 @@ Process::fake([
 ```
 
 <a name="faking-process-sequences"></a>
-### Faking Process Sequences
+### 模擬處理程序序列
 
-If the code you are testing invokes multiple processes with the same command, you may wish to assign a different fake process result to each process invocation. You may accomplish this via the `Process` facade's `sequence` method:
+如果您正在測試的程式碼使用相同指令叫用多個處理程序，您可能希望為每次處理程序叫用指派不同的模擬處理程序結果。您可以透過 `Process` 門面的 `sequence` 方法來達成：
 
 ```php
 Process::fake([
@@ -540,11 +540,11 @@ Process::fake([
 ```
 
 <a name="faking-asynchronous-process-lifecycles"></a>
-### Faking Asynchronous Process Lifecycles
+### 模擬非同步處理程序的生命週期
 
-Thus far, we have primarily discussed faking processes which are invoked synchronously using the `run` method. However, if you are attempting to test code that interacts with asynchronous processes invoked via `start`, you may need a more sophisticated approach to describing your fake processes.
+到目前為止，我們主要討論的是模擬使用 `run` 方法同步叫用的處理程序。不過，如果您想要測試與透過 `start` 叫用的非同步處理程序互動的程式碼，您可能需要更精密的方式來描述您模擬的處理程序。
 
-For example, let's imagine the following route which interacts with an asynchronous process:
+例如，讓我們想像以下這個會與非同步處理程序互動的路由：
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -562,7 +562,7 @@ Route::get('/import', function () {
 });
 ```
 
-To properly fake this process, we need to be able to describe how many times the `running` method should return `true`. In addition, we may want to specify multiple lines of output that should be returned in sequence. To accomplish this, we can use the `Process` facade's `describe` method:
+為了妥善模擬此處理程序，我們需要能夠描述 `running` 方法應該傳回 `true` 多少次。此外，我們可能還想指定應依序傳回的多行輸出。為了達成此目的，我們可以使用 `Process` 門面的 `describe` 方法：
 
 ```php
 Process::fake([
@@ -575,17 +575,17 @@ Process::fake([
 ]);
 ```
 
-Let's dig into the example above. Using the `output` and `errorOutput` methods, we may specify multiple lines of output that will be returned in sequence. The `exitCode` method may be used to specify the final exit code of the fake process. Finally, the `iterations` method may be used to specify how many times the `running` method should return `true`.
+讓我們深入探討上方的範例。使用 `output` 與 `errorOutput` 方法，我們可以指定依序傳回的多行輸出。`exitCode` 方法可用來指定模擬處理程序的最終結束代碼。最後，`iterations` 方法可用來指定 `running` 方法應該傳回 `true` 的次數。
 
 <a name="available-assertions"></a>
-### Available Assertions
+### 可用的斷言
 
-As [previously discussed](#faking-processes), Laravel provides several process assertions for your feature tests. We'll discuss each of these assertions below.
+如[先前所討論](#faking-processes)，Laravel 為您的功能測試提供了數個處理程序斷言。我們將在下方討論這些斷言。
 
 <a name="assert-process-ran"></a>
 #### assertRan
 
-Assert that a given process was invoked:
+斷言指定的處理程序已被叫用：
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -593,15 +593,15 @@ use Illuminate\Support\Facades\Process;
 Process::assertRan('ls -la');
 ```
 
-When the process was invoked with an array of arguments, you may pass the same array to the assertion:
+當處理程序是以引數陣列叫用時，您可以將相同的陣列傳遞給該斷言：
 
 ```php
 Process::assertRan(['php', 'artisan', 'migrate']);
 ```
 
-The `assertRanTimes` and `assertDidntRun` methods also accept array commands.
+`assertRanTimes` 與 `assertDidntRun` 方法也接受陣列形式的指令。
 
-The `assertRan` method also accepts a closure, which will receive an instance of a process and a process result, allowing you to inspect the process' configured options. If this closure returns `true`, the assertion will "pass":
+`assertRan` 方法也接受一個閉包，該閉包會接收處理程序執行個體與處理程序結果，讓您可以檢視處理程序所設定的選項。如果此閉包傳回 `true`，該斷言就會「通過」：
 
 ```php
 Process::assertRan(fn ($process, $result) =>
@@ -611,12 +611,12 @@ Process::assertRan(fn ($process, $result) =>
 );
 ```
 
-The `$process` passed to the `assertRan` closure is an instance of `Illuminate\Process\PendingProcess`, while the `$result` is an instance of `Illuminate\Contracts\Process\ProcessResult`.
+傳遞給 `assertRan` 閉包的 `$process` 是 `Illuminate\Process\PendingProcess` 的執行個體，而 `$result` 則是 `Illuminate\Contracts\Process\ProcessResult` 的執行個體。
 
 <a name="assert-process-didnt-run"></a>
 #### assertDidntRun
 
-Assert that a given process was not invoked:
+斷言指定的處理程序未被叫用：
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -624,7 +624,7 @@ use Illuminate\Support\Facades\Process;
 Process::assertDidntRun('ls -la');
 ```
 
-Like the `assertRan` method, the `assertDidntRun` method also accepts a closure, which will receive an instance of a process and a process result, allowing you to inspect the process' configured options. If this closure returns `true`, the assertion will "fail":
+與 `assertRan` 方法相同，`assertDidntRun` 方法也接受一個閉包，該閉包會接收處理程序執行個體與處理程序結果，讓您可以檢視處理程序所設定的選項。如果此閉包傳回 `true`，該斷言就會「失敗」：
 
 ```php
 Process::assertDidntRun(fn (PendingProcess $process, ProcessResult $result) =>
@@ -635,7 +635,7 @@ Process::assertDidntRun(fn (PendingProcess $process, ProcessResult $result) =>
 <a name="assert-process-ran-times"></a>
 #### assertRanTimes
 
-Assert that a given process was invoked a given number of times:
+斷言指定的處理程序被叫用了指定的次數：
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -643,7 +643,7 @@ use Illuminate\Support\Facades\Process;
 Process::assertRanTimes('ls -la', times: 3);
 ```
 
-The `assertRanTimes` method also accepts a closure, which will receive an instance of `PendingProcess` and `ProcessResult`, allowing you to inspect the process' configured options. If this closure returns `true` and the process was invoked the specified number of times, the assertion will "pass":
+`assertRanTimes` 方法也接受一個閉包，該閉包會接收 `PendingProcess` 與 `ProcessResult` 執行個體，讓您可以檢視處理程序所設定的選項。如果此閉包傳回 `true`，且處理程序被叫用了指定的次數，該斷言就會「通過」：
 
 ```php
 Process::assertRanTimes(function (PendingProcess $process, ProcessResult $result) {
@@ -654,7 +654,7 @@ Process::assertRanTimes(function (PendingProcess $process, ProcessResult $result
 <a name="assert-processes-ran-in-order"></a>
 #### assertRanInOrder
 
-Assert that processes were invoked in a given order:
+斷言處理程序依指定的順序被叫用：
 
 ```php
 Process::assertRanInOrder([
@@ -663,12 +663,12 @@ Process::assertRanInOrder([
 ]);
 ```
 
-The `assertRanInOrder` method accepts command strings, arrays of command arguments, or closures like the other process assertions.
+與其他處理程序斷言相同，`assertRanInOrder` 方法接受指令字串、指令引數陣列或閉包。
 
 <a name="preventing-stray-processes"></a>
-### Preventing Stray Processes
+### 防止未預期的處理程序
 
-If you would like to ensure that all invoked processes have been faked throughout your individual test or complete test suite, you can call the `preventStrayProcesses` method. After calling this method, any processes that do not have a corresponding fake result will throw an exception rather than starting an actual process:
+如果您想確保在個別測試或整個測試套件中，所有被叫用的處理程序都已被模擬，您可以呼叫 `preventStrayProcesses` 方法。呼叫此方法之後，任何沒有對應模擬結果的處理程序都會擲出例外，而不是啟動實際的處理程序：
 
 ```php
 use Illuminate\Support\Facades\Process;

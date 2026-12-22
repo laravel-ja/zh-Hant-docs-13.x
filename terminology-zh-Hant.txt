@@ -122,3 +122,11 @@
 # passkey = 通行密鑰 / two-factor authentication = 雙因素驗證 / recovery code = 復原碼
 # headless = 無頭 / invokable class = 可叫用的類別 / configured = 設定
 #
+# 翻訳中に確定した用語（第12波・2026-12-22）
+# Swoole table = 資料表 / column（表の列）= 欄位 / tick・ticker は英語のまま
+# directive = 選項 / binary = 二進位檔 / image = 映像檔 / Precognition は製品名のまま英語
+# precognitive request = 預知請求 / uncompromised = 未遭外洩
+# stray processes = 未預期的處理程序 / pipeline = 管線 / piping = 管線化
+# pivot table = 中介表 / has many relationships = 一對多關聯 / trashed = 已丟進垃圾桶
+# recycle = 回收（見出し）・重複使用（本文）
+#
