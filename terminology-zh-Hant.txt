@@ -184,3 +184,9 @@
 # view creator = 視圖建立者 / compiled on demand = 視需要編譯
 # spy = 間諜（コード表記は英語のまま）/ time travel = 時間旅行 / feature test class = 基底功能測試類別
 #
+# 翻訳中に確定した用語（第21波・2026-12-22）
+# preset = 預設集 / opinionated = 有主見的 / linting = 檢查程式碼風格 / docblock は英語のまま
+# opt in = 選擇加入 / short key = 短索引鍵 / library = 程式庫 / magic methods = 魔術方法
+# helper methods = 輔助方法 / password broker = 密碼代理程式 / slug = 代稱（slug）
+# localization = 本地化（validation）／在地化（mail・passwords の既訳。表記揺れ・見直し対象）
+#

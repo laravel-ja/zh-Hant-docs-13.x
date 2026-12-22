@@ -1,53 +1,53 @@
-# Testing: Getting Started
+# 測試：入門
 
-- [Introduction](#introduction)
-- [Environment](#environment)
-- [Creating Tests](#creating-tests)
-- [Running Tests](#running-tests)
-    - [Running Tests in Parallel](#running-tests-in-parallel)
-    - [Reporting Test Coverage](#reporting-test-coverage)
-    - [Profiling Tests](#profiling-tests)
-- [Configuration Caching](#configuration-caching)
+- [簡介](#introduction)
+- [環境](#environment)
+- [建立測試](#creating-tests)
+- [執行測試](#running-tests)
+    - [平行執行測試](#running-tests-in-parallel)
+    - [回報測試涵蓋範圍](#reporting-test-coverage)
+    - [效能剖析測試](#profiling-tests)
+- [設定快取](#configuration-caching)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Laravel is built with testing in mind. In fact, support for testing with [Pest](https://pestphp.com) and [PHPUnit](https://phpunit.de) is included out of the box and a `phpunit.xml` file is already set up for your application. The framework also ships with convenient helper methods that allow you to expressively test your applications.
+Laravel 在設計時就考量到測試。事實上，[Pest](https://pestphp.com) 與 [PHPUnit](https://phpunit.de) 的測試支援已內建其中，而且您的應用程式也已經設定好 `phpunit.xml` 檔案。此框架還附帶了方便的輔助方法，讓您能夠以具表達力的方式測試您的應用程式。
 
-By default, your application's `tests` directory contains two directories: `Feature` and `Unit`. Unit tests are tests that focus on a very small, isolated portion of your code. In fact, most unit tests probably focus on a single method. Tests within your "Unit" test directory do not boot your Laravel application and therefore are unable to access your application's database or other framework services.
+預設情況下，您應用程式的 `tests` 目錄包含兩個目錄：`Feature` 與 `Unit`。單元測試是專注於程式碼中極小且獨立部分的測試。事實上，大多數單元測試可能只專注於單一方法。您 "Unit" 測試目錄中的測試不會啟動您的 Laravel 應用程式，因此無法存取您應用程式的資料庫或其他框架服務。
 
-Feature tests may test a larger portion of your code, including how several objects interact with each other or even a full HTTP request to a JSON endpoint. **Generally, most of your tests should be feature tests. These types of tests provide the most confidence that your system as a whole is functioning as intended.**
+功能測試可以測試您程式碼中較大的部分，包括數個物件之間如何互動，甚至是對 JSON 端點發出完整的 HTTP 請求。**一般而言，您大部分的測試應該是功能測試。這類測試最能讓您確信您的系統整體而言正按預期運作。**
 
-An `ExampleTest.php` file is provided in both the `Feature` and `Unit` test directories. After installing a new Laravel application, execute the `vendor/bin/pest`, `vendor/bin/phpunit`, or `php artisan test` commands to run your tests.
+`Feature` 與 `Unit` 測試目錄中都提供了 `ExampleTest.php` 檔案。安裝新的 Laravel 應用程式之後，請執行 `vendor/bin/pest`、`vendor/bin/phpunit` 或 `php artisan test` 指令來執行您的測試。
 
 <a name="environment"></a>
-## Environment
+## 環境
 
-When running tests, Laravel will automatically set the [configuration environment](/docs/{{version}}/configuration#environment-configuration) to `testing` because of the environment variables defined in the `phpunit.xml` file. Laravel also automatically configures the session and cache to the `array` driver so that no session or cache data will be persisted while testing.
+執行測試時，Laravel 會自動將[設定環境](/docs/{{version}}/configuration#environment-configuration)設為 `testing`，因為 `phpunit.xml` 檔案中定義了環境變數。Laravel 也會自動將工作階段與快取設定為 `array` 驅動程式，因此在測試期間不會保存任何工作階段或快取資料。
 
-You are free to define other testing environment configuration values as necessary. The `testing` environment variables may be configured in your application's `phpunit.xml` file, but make sure to clear your configuration cache using the `config:clear` Artisan command before running your tests!
+您可以視需要自由定義其他測試環境設定值。`testing` 環境變數可以在您應用程式的 `phpunit.xml` 檔案中設定，但請務必在執行測試之前，使用 `config:clear` Artisan 指令清除您的設定快取！
 
 <a name="the-env-testing-environment-file"></a>
-#### The `.env.testing` Environment File
+#### `.env.testing` 環境檔案
 
-In addition, you may create a `.env.testing` file in the root of your project. This file will be used instead of the `.env` file when running Pest and PHPUnit tests or executing Artisan commands with the `--env=testing` option.
+此外，您可以在專案根目錄中建立 `.env.testing` 檔案。當執行 Pest 與 PHPUnit 測試，或是以 `--env=testing` 選項執行 Artisan 指令時，此檔案將會取代 `.env` 檔案來使用。
 
 <a name="creating-tests"></a>
-## Creating Tests
+## 建立測試
 
-To create a new test case, use the `make:test` Artisan command. By default, tests will be placed in the `tests/Feature` directory:
+若要建立新的測試案例，請使用 `make:test` Artisan 指令。預設情況下，測試會放在 `tests/Feature` 目錄中：
 
 ```shell
 php artisan make:test UserTest
 ```
 
-If you would like to create a test within the `tests/Unit` directory, you may use the `--unit` option when executing the `make:test` command:
+如果您想要在 `tests/Unit` 目錄中建立測試，可以在執行 `make:test` 指令時使用 `--unit` 選項：
 
 ```shell
 php artisan make:test UserTest --unit
 ```
 
-If you have a test class that mostly relies on Laravel's testing features, but a specific test method does not need the framework booted, you may apply the `#[UnitTest]` attribute to that method to skip booting the application for just that test.
+如果您的測試類別大多依賴 Laravel 的測試功能，但某個特定測試方法不需要啟動框架，您可以將 `#[UnitTest]` 屬性套用至該方法，以便僅針對該測試略過啟動應用程式。
 
 ```php tab=PHPUnit
 <?php
@@ -73,9 +73,9 @@ class LocationServiceTest extends TestCase
 ```
 
 > [!NOTE]
-> Test stubs may be customized using [stub publishing](/docs/{{version}}/artisan#stub-customization).
+> 測試存根可以使用[存根發佈](/docs/{{version}}/artisan#stub-customization)來自訂。
 
-Once the test has been generated, you may define test as you normally would using Pest or PHPUnit. To run your tests, execute the `vendor/bin/pest`, `vendor/bin/phpunit`, or `php artisan test` command from your terminal:
+測試產生之後，您就可以像平常使用 Pest 或 PHPUnit 一樣定義您的測試。若要執行測試，請從終端機執行 `vendor/bin/pest`、`vendor/bin/phpunit` 或 `php artisan test` 指令：
 
 ```php tab=Pest
 <?php
@@ -105,12 +105,12 @@ class ExampleTest extends TestCase
 ```
 
 > [!WARNING]
-> If you define your own `setUp` / `tearDown` methods within a test class, be sure to call the respective `parent::setUp()` / `parent::tearDown()` methods on the parent class. Typically, you should invoke `parent::setUp()` at the start of your own `setUp` method, and `parent::tearDown()` at the end of your `tearDown` method.
+> 如果您在測試類別中定義自己的 `setUp` / `tearDown` 方法，請務必呼叫父類別上對應的 `parent::setUp()` / `parent::tearDown()` 方法。通常，您應該在自己 `setUp` 方法的開頭呼叫 `parent::setUp()`，並在自己 `tearDown` 方法的結尾呼叫 `parent::tearDown()`。
 
 <a name="running-tests"></a>
-## Running Tests
+## 執行測試
 
-As mentioned previously, once you've written tests, you may run them using `pest` or `phpunit`:
+如先前所述，撰寫好測試之後，您可以使用 `pest` 或 `phpunit` 來執行它們：
 
 ```shell tab=Pest
 ./vendor/bin/pest
@@ -120,22 +120,22 @@ As mentioned previously, once you've written tests, you may run them using `pest
 ./vendor/bin/phpunit
 ```
 
-In addition to the `pest` or `phpunit` commands, you may use the `test` Artisan command to run your tests. The Artisan test runner provides verbose test reports in order to ease development and debugging:
+除了 `pest` 或 `phpunit` 指令之外，您也可以使用 `test` Artisan 指令來執行測試。Artisan 測試執行器會提供詳細的測試報告，以便於開發與除錯：
 
 ```shell
 php artisan test
 ```
 
-Any arguments that can be passed to the `pest` or `phpunit` commands may also be passed to the Artisan `test` command:
+任何可以傳遞給 `pest` 或 `phpunit` 指令的引數，也都可以傳遞給 Artisan `test` 指令：
 
 ```shell
 php artisan test --testsuite=Feature --stop-on-failure
 ```
 
 <a name="running-tests-in-parallel"></a>
-### Running Tests in Parallel
+### 平行執行測試
 
-By default, Laravel and Pest / PHPUnit execute your tests sequentially within a single process. However, you may greatly reduce the amount of time it takes to run your tests by running tests simultaneously across multiple processes. To get started, you should install the `brianium/paratest` Composer package as a "dev" dependency. Then, include the `--parallel` option when executing the `test` Artisan command:
+預設情況下，Laravel 與 Pest / PHPUnit 會在單一處理程序中依序執行您的測試。不過，您可以透過在多個處理程序之間同時執行測試，大幅減少執行測試所需的時間。首先，您應該將 `brianium/paratest` Composer 套件安裝為 "dev" 相依套件。然後，在執行 `test` Artisan 指令時加入 `--parallel` 選項：
 
 ```shell
 composer require brianium/paratest --dev
@@ -143,32 +143,32 @@ composer require brianium/paratest --dev
 php artisan test --parallel
 ```
 
-By default, Laravel will create as many processes as there are available CPU cores on your machine. However, you may adjust the number of processes using the `--processes` option:
+預設情況下，Laravel 會建立與您機器上可用 CPU 核心數量相同的處理程序。不過，您可以使用 `--processes` 選項調整處理程序的數量：
 
 ```shell
 php artisan test --parallel --processes=4
 ```
 
 > [!WARNING]
-> When running tests in parallel, some Pest / PHPUnit options (such as `--do-not-cache-result`) may not be available.
+> 平行執行測試時，某些 Pest / PHPUnit 選項（例如 `--do-not-cache-result`）可能無法使用。
 
 <a name="parallel-testing-and-databases"></a>
-#### Parallel Testing and Databases
+#### 平行測試與資料庫
 
-As long as you have configured a primary database connection, Laravel automatically handles creating and migrating a test database for each parallel process that is running your tests. The test databases will be suffixed with a process token which is unique per process. For example, if you have two parallel test processes, Laravel will create and use `your_db_test_1` and `your_db_test_2` test databases.
+只要您設定了主要資料庫連線，Laravel 就會自動為執行您測試的每個平行處理程序建立並遷移測試資料庫。測試資料庫會加上每個處理程序唯一的處理程序權杖作為後綴。例如，如果您有兩個平行測試處理程序，Laravel 會建立並使用 `your_db_test_1` 與 `your_db_test_2` 測試資料庫。
 
-By default, test databases persist between calls to the `test` Artisan command so that they can be used again by subsequent `test` invocations. However, you may re-create them using the `--recreate-databases` option:
+預設情況下，測試資料庫會在多次呼叫 `test` Artisan 指令之間保留，以便後續的 `test` 呼叫能夠再次使用它們。不過，您可以使用 `--recreate-databases` 選項重新建立它們：
 
 ```shell
 php artisan test --parallel --recreate-databases
 ```
 
 <a name="parallel-testing-hooks"></a>
-#### Parallel Testing Hooks
+#### 平行測試 Hook
 
-Occasionally, you may need to prepare certain resources used by your application's tests so they may be safely used by multiple test processes.
+有時您可能需要準備應用程式測試所使用的特定資源，以便多個測試處理程序都能安全地使用它們。
 
-Using the `ParallelTesting` facade, you may specify code to be executed on the `setUp` and `tearDown` of a process or test case. The given closures receive the `$token` and `$testCase` variables that contain the process token and the current test case, respectively:
+使用 `ParallelTesting` 門面，您可以指定要在處理程序或測試案例的 `setUp` 與 `tearDown` 時執行的程式碼。指定的閉包會接收 `$token` 與 `$testCase` 變數，其中分別包含處理程序權杖與目前的測試案例：
 
 ```php
 <?php
@@ -212,46 +212,46 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="accessing-the-parallel-testing-token"></a>
-#### Accessing the Parallel Testing Token
+#### 存取平行測試權杖
 
-If you would like to access the current parallel process "token" from any other location in your application's test code, you may use the `token` method. This token is a unique, string identifier for an individual test process and may be used to segment resources across parallel test processes. For example, Laravel automatically appends this token to the end of the test databases created by each parallel testing process:
+如果您想從應用程式測試程式碼中的任何其他位置存取目前的平行處理程序 "token"，可以使用 `token` 方法。此權杖是單一測試處理程序的唯一字串識別碼，可用來在平行測試處理程序之間區隔資源。例如，Laravel 會自動將此權杖附加到每個平行測試處理程序所建立之測試資料庫的結尾：
 
     $token = ParallelTesting::token();
 
 <a name="reporting-test-coverage"></a>
-### Reporting Test Coverage
+### 回報測試涵蓋範圍
 
 > [!WARNING]
-> This feature requires [Xdebug](https://xdebug.org) or [PCOV](https://pecl.php.net/package/pcov).
+> 此功能需要 [Xdebug](https://xdebug.org) 或 [PCOV](https://pecl.php.net/package/pcov)。
 
-When running your application tests, you may want to determine whether your test cases are actually covering the application code and how much application code is used when running your tests. To accomplish this, you may provide the `--coverage` option when invoking the `test` command:
+執行應用程式測試時，您可能想要判斷測試案例是否確實涵蓋應用程式程式碼，以及執行測試時使用了多少應用程式程式碼。若要達成此目的，您可以在叫用 `test` 指令時提供 `--coverage` 選項：
 
 ```shell
 php artisan test --coverage
 ```
 
 <a name="enforcing-a-minimum-coverage-threshold"></a>
-#### Enforcing a Minimum Coverage Threshold
+#### 強制執行最低涵蓋範圍臨界值
 
-You may use the `--min` option to define a minimum test coverage threshold for your application. The test suite will fail if this threshold is not met:
+您可以使用 `--min` 選項來為您的應用程式定義最低測試涵蓋範圍臨界值。如果未達到此臨界值，測試套件將會失敗：
 
 ```shell
 php artisan test --coverage --min=80.3
 ```
 
 <a name="profiling-tests"></a>
-### Profiling Tests
+### 效能剖析測試
 
-The Artisan test runner also includes a convenient mechanism for listing your application's slowest tests. Invoke the `test` command with the `--profile` option to be presented with a list of your ten slowest tests, allowing you to easily investigate which tests can be improved to speed up your test suite:
+Artisan 測試執行器也包含一個方便的機制，可列出您應用程式中執行最慢的測試。以 `--profile` 選項叫用 `test` 指令，就會為您呈現最慢的十個測試清單，讓您輕鬆調查哪些測試可以改進，以加快測試套件的執行速度：
 
 ```shell
 php artisan test --profile
 ```
 
 <a name="configuration-caching"></a>
-## Configuration Caching
+## 設定快取
 
-When running tests, Laravel boots the application for each individual test method. Without a cached configuration file, each configuration file in your application must be loaded at the start of a test. To build the configuration once and re-use it for all tests in a single run, you may use the `Illuminate\Foundation\Testing\WithCachedConfig` trait:
+執行測試時，Laravel 會為每個個別測試方法啟動應用程式。如果沒有快取的設定檔案，您應用程式中的每個設定檔案都必須在測試開始時載入。若要在單次執行中建立設定一次並將其重複用於所有測試，您可以使用 `Illuminate\Foundation\Testing\WithCachedConfig` trait：
 
 ```php tab=Pest
 <?php

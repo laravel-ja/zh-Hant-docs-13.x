@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 80/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 84/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -62,7 +62,7 @@
 | 38 | helpers.md | 3816 | 完了 |
 | 39 | http-client.md | 991 | 完了 |
 | 40 | images.md | 465 | 完了 |
-| 41 | localization.md | 287 | 未訳 |
+| 41 | localization.md | 287 | 完了 |
 | 42 | mail.md | 1656 | 完了 |
 | 43 | notifications.md | 2031 | 完了 |
 | 44 | packages.md | 477 | 完了 |
@@ -77,7 +77,7 @@
 | 53 | verification.md | 167 | 未訳 |
 | 54 | encryption.md | 81 | 未訳 |
 | 55 | hashing.md | 122 | 未訳 |
-| 56 | passwords.md | 256 | 未訳 |
+| 56 | passwords.md | 256 | 完了 |
 | 57 | database.md | 635 | 完了 |
 | 58 | queries.md | 1776 | 完了 |
 | 59 | pagination.md | 416 | 完了 |
@@ -98,7 +98,7 @@
 | 74 | mcp.md | 2561 | 完了 |
 | 75 | boost.md | 497 | 完了 |
 | 76 | agent-kit.md | 409 | 完了 |
-| 77 | testing.md | 280 | 未訳 |
+| 77 | testing.md | 280 | 完了 |
 | 78 | http-tests.md | 2239 | 完了 |
 | 79 | console-tests.md | 225 | 未訳 |
 | 80 | dusk.md | 2687 | 完了 |
@@ -116,7 +116,7 @@
 | 92 | octane.md | 711 | 完了 |
 | 93 | passport.md | 1431 | 完了 |
 | 94 | pennant.md | 1210 | 完了 |
-| 95 | pint.md | 292 | 未訳 |
+| 95 | pint.md | 292 | 完了 |
 | 96 | precognition.md | 704 | 完了 |
 | 97 | prompts.md | 1604 | 完了 |
 | 98 | pulse.md | 834 | 完了 |
