@@ -1,71 +1,71 @@
 # Agent Kit
 
-- [Introduction](#introduction)
-- [Creating an Application](#creating-an-application)
-    - [Configuring Your AI Provider](#configuring-your-ai-provider)
-    - [Application Structure](#application-structure)
-- [Building Your First Agent](#building-your-first-agent)
-    - [Writing the Instructions](#writing-the-instructions)
-    - [Giving the Agent a Tool](#giving-the-agent-a-tool)
-    - [Registering the Bot](#registering-the-bot)
-    - [Chatting With the Agent](#chatting-with-the-agent)
-    - [Evaluating the Agent](#evaluating-the-agent)
-    - [Deploying the Agent](#deploying-the-agent)
-    - [Connecting the Agent to Slack](#connecting-the-agent-to-slack)
-- [Next Steps](#next-steps)
+- [簡介](#introduction)
+- [建立應用程式](#creating-an-application)
+    - [設定您的 AI 服務提供者](#configuring-your-ai-provider)
+    - [應用程式結構](#application-structure)
+- [建立您的第一個代理](#building-your-first-agent)
+    - [撰寫指示](#writing-the-instructions)
+    - [為代理提供工具](#giving-the-agent-a-tool)
+    - [註冊機器人](#registering-the-bot)
+    - [與代理聊天](#chatting-with-the-agent)
+    - [評估代理](#evaluating-the-agent)
+    - [部署代理](#deploying-the-agent)
+    - [將代理連線到 Slack](#connecting-the-agent-to-slack)
+- [後續步驟](#next-steps)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-[Agent Kit](https://github.com/laravel/agent-kit) is a Laravel starter kit for building AI agents that work alongside your team in Slack, Telegram, GitHub, and Microsoft Teams. It brings together the [Laravel AI SDK](/docs/{{version}}/ai-sdk) for writing your agents and tools, [Laravel Converse](/docs/{{version}}/converse) for connecting them to chat platforms, and [Laravel MCP](/docs/{{version}}/mcp) for calling tools on external MCP servers. Conversation memory, webhook routing, and queue processing are already configured, so you can focus on what your agent does.
+[Agent Kit](https://github.com/laravel/agent-kit) 是一個 Laravel 入門套件，用於建立能在 Slack、Telegram、GitHub 與 Microsoft Teams 中與您的團隊並肩工作的 AI 代理。它整合了用於撰寫代理與工具的 [Laravel AI SDK](/docs/{{version}}/ai-sdk)、用於將它們連線到聊天平台的 [Laravel Converse](/docs/{{version}}/converse)，以及用於呼叫外部 MCP 伺服器上工具的 [Laravel MCP](/docs/{{version}}/mcp)。對話記憶、Webhook 路由與佇列處理皆已設定完成，因此您可以專注於代理要完成的工作。
 
-Agent Kit doesn't include a web frontend or user authentication. If you want users to chat with your agent on your application's own pages, start from one of Laravel's full-stack [starter kits](/docs/{{version}}/starter-kits) and follow the Converse [web chat guide](/docs/{{version}}/converse#web-chat) instead.
+Agent Kit 不包含網頁前端或使用者身分驗證。如果您想要使用者在您應用程式自己的頁面上與代理聊天，請改為從 Laravel 的全端[入門套件](/docs/{{version}}/starter-kits)之一開始，並依照 Converse 的[網頁聊天指南](/docs/{{version}}/converse#web-chat)操作。
 
 <a name="creating-an-application"></a>
-## Creating an Application
+## 建立應用程式
 
-Agent Kit requires PHP 8.4 or higher. Create a new application using Composer's `create-project` command:
+Agent Kit 需要 PHP 8.4 或更新版本。請使用 Composer 的 `create-project` 指令建立新的應用程式：
 
 ```shell
 composer create-project laravel/agent-kit my-agent
 ```
 
-This command installs your application's dependencies, creates its `.env` file and SQLite database, generates an application key, and runs your database migrations. It then runs the [Laravel Boost](/docs/{{version}}/boost) installer, which asks which coding agents you use, such as Claude Code or Cursor, and sets up guidelines for the AI SDK, Converse, and Agent Kit.
+此指令會安裝您應用程式的相依套件、建立其 `.env` 檔案與 SQLite 資料庫、產生應用程式金鑰，並執行您的資料庫遷移。接著它會執行 [Laravel Boost](/docs/{{version}}/boost) 安裝程式，詢問您使用哪些編碼代理（例如 Claude Code 或 Cursor），並為 AI SDK、Converse 與 Agent Kit 設定指南。
 
 <a name="configuring-your-ai-provider"></a>
-### Configuring Your AI Provider
+### 設定您的 AI 服務提供者
 
-A new application uses OpenAI by default. Add your OpenAI API key to `.env`:
+新的應用程式預設使用 OpenAI。請將您的 OpenAI API 金鑰加入 `.env`：
 
 ```ini
 OPENAI_API_KEY=sk-your-key
 ```
 
-You may use any provider the [AI SDK supports](/docs/{{version}}/ai-sdk#provider-support). For example, if you'd rather use Anthropic, set `ANTHROPIC_API_KEY` in `.env` and change the `default` option in `config/ai.php` to `anthropic`.
+您可以使用 [AI SDK 支援](/docs/{{version}}/ai-sdk#provider-support)的任何服務提供者。例如，如果您想改用 Anthropic，請在 `.env` 中設定 `ANTHROPIC_API_KEY`，並將 `config/ai.php` 中的 `default` 選項變更為 `anthropic`。
 
 <a name="application-structure"></a>
-### Application Structure
+### 應用程式結構
 
-Agent Kit follows Laravel's [directory structure](/docs/{{version}}/structure), trimmed down for agents with a few additions:
+Agent Kit 沿用 Laravel 的[目錄結構](/docs/{{version}}/structure)，並針對代理進行精簡，另加少許新增項目：
 
 <div class="content-list" markdown="1">
 
-- `app/Ai/Agents` holds your agents. A new application starts with an `Assistant` agent.
-- `app/Ai/Tools` holds the tools your agents can call. Artisan creates this directory the first time you run `make:tool`.
-- `routes/bot.php` registers the bots that connect your agents to chat platforms.
-- `tests/Evals` holds your evals, which send real prompts to your agents and grade their answers.
+- `app/Ai/Agents` 存放您的代理。新的應用程式會從一個 `Assistant` 代理開始。
+- `app/Ai/Tools` 存放代理可以呼叫的工具。第一次執行 `make:tool` 時，Artisan 會建立此目錄。
+- `routes/bot.php` 註冊將您的代理連線到聊天平台的機器人。
+- `tests/Evals` 存放您的評估，這些評估會將真實的提示傳送給您的代理，並為其回答評分。
 
 </div>
 
 <a name="building-your-first-agent"></a>
-## Building Your First Agent
+## 建立您的第一個代理
 
-To see how the pieces fit together, we'll build a weather agent that answers questions in Slack. You'll write its instructions, give it a tool that looks up live weather data, chat with it in your terminal, verify its answers with an eval, and connect it to Slack.
+為了瞭解這些元件如何搭配運作，我們將建立一個會在 Slack 中回答問題的天氣代理。您會撰寫它的指示、給它一個查詢即時天氣資料的工具、在終端機中與它聊天、以評估驗證它的回答，然後將它連線到 Slack。
 
 <a name="writing-the-instructions"></a>
-### Writing the Instructions
+### 撰寫指示
 
-A new application starts with an `Assistant` agent in `app/Ai/Agents/Assistant.php`. The class defines the instructions the agent follows and the tools it can call:
+新的應用程式會從 `app/Ai/Agents/Assistant.php` 中的 `Assistant` 代理開始。該類別定義代理遵循的指示以及它可以呼叫的工具：
 
 ```php
 <?php
@@ -109,9 +109,9 @@ class Assistant implements Agent, Conversational, HasTools
 }
 ```
 
-The [`RemembersConversations`](/docs/{{version}}/ai-sdk#remembering-conversations) trait stores each conversation in your database, so the agent keeps earlier messages from a Slack thread in its conversation history.
+[`RemembersConversations`](/docs/{{version}}/ai-sdk#remembering-conversations) trait 會將每段對話儲存在您的資料庫中，因此代理會在對話歷史記錄中保留 Slack 討論串中較早的訊息。
 
-An agent's `instructions` method may return a plain string or a [Blade view](/docs/{{version}}/blade). Returning a view lets you include live application data, such as today's date, directly in the prompt. Because a new application doesn't include a `resources` directory, create `resources/views/instructions/assistant.blade.php`:
+代理的 `instructions` 方法可以傳回純字串或 [Blade 視圖](/docs/{{version}}/blade)。傳回視圖可讓您直接將即時的應用程式資料（例如今天的日期）包含在提示中。由於新的應用程式不包含 `resources` 目錄，請建立 `resources/views/instructions/assistant.blade.php`：
 
 ```blade
 You are a weather assistant for a team spread across many cities.
@@ -123,7 +123,7 @@ Always name the city a reading is for.
 Today is {{ now()->toFormattedDateString() }}.
 ```
 
-Next, update `app/Ai/Agents/Assistant.php` so its `instructions` method returns that view:
+接著，更新 `app/Ai/Agents/Assistant.php`，讓其 `instructions` 方法傳回該視圖：
 
 ```php
 /**
@@ -136,15 +136,15 @@ public function instructions(): Stringable|string
 ```
 
 <a name="giving-the-agent-a-tool"></a>
-### Giving the Agent a Tool
+### 為代理提供工具
 
-Tools let an agent look up live data and take actions. Without a tool, the model can only draw on what it learned during training, so it has no way to check today's weather. Generate a weather tool using the `make:tool` Artisan command:
+工具讓代理可以查詢即時資料並執行動作。沒有工具時，模型只能依據訓練時學到的內容，因此無法查詢今天的天氣。請使用 `make:tool` Artisan 指令產生天氣工具：
 
 ```shell
 php artisan make:tool CurrentWeatherTool
 ```
 
-Every tool defines three methods: `description` explains what the tool does, `schema` declares the arguments it accepts, and `handle` runs when the model calls it. This tool fetches live weather data from [Open-Meteo](https://open-meteo.com), which is free and doesn't require an API key. Replace the contents of `app/Ai/Tools/CurrentWeatherTool.php` with the following:
+每個工具都定義三個方法：`description` 說明工具的功能、`schema` 宣告它接受的引數，而 `handle` 會在模型呼叫它時執行。此工具會從 [Open-Meteo](https://open-meteo.com) 擷取即時天氣資料，該服務免費且不需要 API 金鑰。請將 `app/Ai/Tools/CurrentWeatherTool.php` 的內容取代為下列程式碼：
 
 ```php
 <?php
@@ -206,9 +206,9 @@ class CurrentWeatherTool implements Tool
 }
 ```
 
-The first request resolves the city's coordinates, and the second fetches the current temperature and wind speed at those coordinates. If Open-Meteo can't find the city, the tool returns a plain message so the model can ask the user to check the spelling. The model reads `description` and the argument descriptions in `schema` to decide when to call the tool and what arguments to pass.
+第一個請求會解析城市的座標，第二個請求則擷取該座標目前的溫度與風速。如果 Open-Meteo 找不到該城市，工具會傳回一則純文字訊息，讓模型可以要求使用者確認拼字。模型會讀取 `description` 與 `schema` 中的引數描述，以決定何時呼叫工具以及要傳入哪些引數。
 
-Next, register the tool in `app/Ai/Agents/Assistant.php` by returning it from the `tools` method:
+接著，在 `app/Ai/Agents/Assistant.php` 中，從 `tools` 方法傳回該工具，將其註冊：
 
 ```php
 use App\Ai\Tools\CurrentWeatherTool;
@@ -226,7 +226,7 @@ public function tools(): iterable
 }
 ```
 
-The AI SDK passes each tool to the model under its class name, so you can refer to `CurrentWeatherTool` by name in your prompt. Update `resources/views/instructions/assistant.blade.php` to require the tool for every weather question:
+AI SDK 會以類別名稱將每個工具傳遞給模型，因此您可以在提示中依名稱參照 `CurrentWeatherTool`。請更新 `resources/views/instructions/assistant.blade.php`，要求每個天氣問題都使用該工具：
 
 ```blade
 You are a weather assistant for a team spread across many cities.
@@ -242,9 +242,9 @@ Today is {{ now()->toFormattedDateString() }}.
 ```
 
 <a name="registering-the-bot"></a>
-### Registering the Bot
+### 註冊機器人
 
-A [bot](/docs/{{version}}/converse#defining-bots) connects an agent to one or more chat platforms. You register bots in `routes/bot.php`, giving each bot a name, an agent class, and the connections it listens on. A new application registers `Assistant` as `assistant` without any platform connections. Replace `routes/bot.php` to name the bot `weather` and enable the `slack` connection:
+[機器人](/docs/{{version}}/converse#defining-bots)會將代理連線到一個或多個聊天平台。您會在 `routes/bot.php` 中註冊機器人，為每個機器人提供名稱、代理類別，以及它監聽的連線。新的應用程式會將 `Assistant` 註冊為 `assistant`，且不含任何平台連線。請取代 `routes/bot.php` 的內容，將機器人命名為 `weather` 並啟用 `slack` 連線：
 
 ```php
 <?php
@@ -256,15 +256,15 @@ Converse::agent('weather', Assistant::class)
     ->connection('slack');
 ```
 
-The bot's name becomes part of its webhook path, so this bot receives Slack events at `/converse/weather/slack`. Once connected, the bot replies to direct messages and channel mentions. After someone mentions the bot in a channel thread, Converse subscribes the bot to that thread so follow-up replies don't need another mention.
+機器人的名稱會成為其 Webhook 路徑的一部分，因此此機器人會在 `/converse/weather/slack` 接收 Slack 事件。連線後，機器人會回覆直接訊息與頻道提及。當有人在頻道討論串中提及機器人後，Converse 會將該機器人訂閱到該討論串，因此後續的回覆不需要再次提及。
 
-To verify your bot registration, run the `converse:list` Artisan command:
+若要驗證您的機器人註冊，請執行 `converse:list` Artisan 指令：
 
 ```shell
 php artisan converse:list
 ```
 
-The output lists `weather` as an `agent` bot listening on `slack` and `terminal`. Converse attaches the `terminal` connection to every bot automatically so you can chat with it from the command line:
+輸出會將 `weather` 列為監聽 `slack` 與 `terminal` 的 `agent` 類型機器人。Converse 會自動為每個機器人附加 `terminal` 連線，讓您可以從命令列與它聊天：
 
 ```text
 +---------+-------+-------------------------+-----------------+----------+-----------+
@@ -275,15 +275,15 @@ The output lists `weather` as an `agent` bot listening on `slack` and `terminal`
 ```
 
 <a name="chatting-with-the-agent"></a>
-### Chatting With the Agent
+### 與代理聊天
 
-Before connecting your agent to Slack, try it out locally in your terminal with `converse:chat`. Terminal chat runs synchronously in your shell, so it doesn't need a queue worker, a deployment, or a Slack App:
+在將代理連線到 Slack 之前，請先在您的終端機中使用 `converse:chat` 在本機試用。終端機聊天會在您的 shell 中同步執行，因此不需要佇列工作者、部署或 Slack App：
 
 ```shell
 php artisan converse:chat weather
 ```
 
-Ask a question about the weather. As the agent responds, the terminal prints each tool call and its output, followed by the agent's reply, token count, and elapsed time:
+提出一個與天氣有關的問題。當代理回應時，終端機會印出每個工具呼叫及其輸出，然後是代理的回覆、詞元數量與經過時間：
 
 ```text
  ┌ You ─────────────────────────────────────────────────────────┐
@@ -301,12 +301,12 @@ Ask a question about the weather. As the agent responds, the terminal prints eac
   498 tokens · 2.4s
 ```
 
-Type `exit` or press Escape to leave the chat.
+輸入 `exit` 或按 Escape 即可離開聊天。
 
 <a name="evaluating-the-agent"></a>
-### Evaluating the Agent
+### 評估代理
 
-Because an agent's wording varies from run to run, exact string assertions are brittle. Evals send real prompts to your agent and ask a model to grade whether each answer meets the criteria you describe. Agent Kit includes [Pest's](https://pestphp.com) evals plugin, which provides the `toSatisfy` expectation. Replace the example eval in `tests/Evals/AssistantTest.php` with a test for your weather agent:
+由於代理的用語每次執行都不同，精確字串斷言很脆弱。評估會將真實的提示傳送給您的代理，並要求模型針對每個回答是否符合您描述的條件進行評分。Agent Kit 包含 [Pest 的](https://pestphp.com)評估外掛，它提供 `toSatisfy` 預期。請將 `tests/Evals/AssistantTest.php` 中的範例評估取代為您天氣代理的測試：
 
 ```php
 <?php
@@ -320,61 +320,61 @@ it('reports the weather for a city', function () {
 });
 ```
 
-Because this eval prompts `Assistant` directly rather than through a Converse thread, the agent doesn't receive the [built-in tools Converse adds](/docs/{{version}}/converse#agent-tools) during chat, such as `ListMessages`.
+由於此評估會直接向 `Assistant` 下提示，而不是透過 Converse 討論串，因此在聊天期間，代理不會收到 [Converse 新增的內建工具](/docs/{{version}}/converse#agent-tools)，例如 `ListMessages`。
 
-Pest skips evals during normal test runs so your unit tests stay fast and free. Run your evals by passing `--evals` to the `test` Composer script:
+Pest 在一般測試執行期間會略過評估，讓您的單元測試保持快速且免費。將 `--evals` 傳遞給 `test` Composer 指令碼來執行您的評估：
 
 ```shell
 composer test -- --evals
 ```
 
 > [!WARNING]
-> Evals send live requests to your AI provider and grade each answer with OpenAI by default, so every run incurs API costs. To grade answers using a different provider, set `PEST_EVALS_LARAVEL_SCORING_PROVIDER` and `PEST_EVALS_LARAVEL_SCORING_MODEL` in `.env`.
+> 評估會將實際請求傳送給您的 AI 服務提供者，並預設使用 OpenAI 為每個回答評分，因此每次執行都會產生 API 費用。若要使用不同的服務提供者為回答評分，請在 `.env` 中設定 `PEST_EVALS_LARAVEL_SCORING_PROVIDER` 與 `PEST_EVALS_LARAVEL_SCORING_MODEL`。
 
 <a name="deploying-the-agent"></a>
-### Deploying the Agent
+### 部署代理
 
-Before you connect your bot to Slack, your application must be reachable at a public HTTPS URL so Slack can verify your webhook endpoint and deliver events. The fastest way to get your agent online is to deploy it to [Laravel Cloud](https://cloud.laravel.com), which gives each environment a free `laravel.cloud` domain with HTTPS and lets you attach a custom domain later.
+在將機器人連線到 Slack 之前，您的應用程式必須可透過公開的 HTTPS URL 連線，讓 Slack 可以驗證您的 Webhook 端點並傳遞事件。讓代理上線最快的方式是將它部署到 [Laravel Cloud](https://cloud.laravel.com)，它會為每個環境提供一個免費的 `laravel.cloud` 網域（含 HTTPS），並讓您之後附加自訂網域。
 
-Push your application to a Git repository on GitHub, GitLab, or Bitbucket, then create a Laravel Cloud application from that repository. In your environment's settings, attach a database, enable a queue worker, and add your `OPENAI_API_KEY` environment variable before deploying. Converse processes every incoming Slack event on your queue, so a queue worker must be running for the bot to reply.
+請將您的應用程式推送到 GitHub、GitLab 或 Bitbucket 上的 Git 儲存庫，然後從該儲存庫建立 Laravel Cloud 應用程式。在您環境的設定中，附加資料庫、啟用佇列工作者，並在部署前加入 `OPENAI_API_KEY` 環境變數。Converse 會在您的佇列上處理每個傳入的 Slack 事件，因此機器人必須有佇列工作者正在執行才能回覆。
 
-Once deployed, your bot's Slack webhook URL is your environment's domain followed by the bot's webhook path:
+部署後，您的機器人 Slack Webhook URL 是您環境的網域加上機器人的 Webhook 路徑：
 
 ```text
 https://weather-agent.laravel.cloud/converse/weather/slack
 ```
 
 > [!NOTE]
-> If you'd rather try your agent in Slack before deploying, run `composer run dev` to start a local development server and queue worker together. Expose that server with a tunnel such as [Expose](https://expose.dev), [ngrok](https://ngrok.com), or [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/), and enter the tunnel's HTTPS URL when `converse:setup` asks for your application's URL.
+> 如果您希望在部署前先在 Slack 中試用代理，請執行 `composer run dev` 同時啟動本機開發伺服器與佇列工作者。使用 [Expose](https://expose.dev)、[ngrok](https://ngrok.com) 或 [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/) 等通道公開該伺服器，並在 `converse:setup` 詢問您應用程式的 URL 時輸入該通道的 HTTPS URL。
 
 <a name="connecting-the-agent-to-slack"></a>
-### Connecting the Agent to Slack
+### 將代理連線到 Slack
 
-Converse connects your bot to a chat platform through the `converse:setup` Artisan command. Make sure your bot is already registered on the `slack` connection in `routes/bot.php`, because Converse responds with a `404` status code to webhooks for any connection a bot isn't registered on. Run the setup command for Slack:
+Converse 會透過 `converse:setup` Artisan 指令將您的機器人連線到聊天平台。請確認您的機器人已在 `routes/bot.php` 的 `slack` 連線上註冊，因為對於機器人未註冊的任何連線，Converse 會以 `404` 狀態碼回應其 Webhook。請執行 Slack 的設定指令：
 
 ```shell
 php artisan converse:setup slack
 ```
 
-The command walks you through creating the Slack App, writes its credentials to your local `.env` file, and points the Slack App at your bot's webhook URL. Copy the variables `converse:setup` wrote into your Laravel Cloud environment's variables and redeploy. Then run `php artisan converse:setup slack` again and enter your deployed URL. Re-run this command whenever your application's URL changes.
+此指令會逐步引導您建立 Slack App、將其憑證寫入您本機的 `.env` 檔案，並將 Slack App 指向您機器人的 Webhook URL。請將 `converse:setup` 寫入的變數複製到您的 Laravel Cloud 環境變數中並重新部署。然後再次執行 `php artisan converse:setup slack`，並輸入您已部署的 URL。每當應用程式的 URL 變更時，請重新執行此指令。
 
-Next, invite the bot to each channel it should read by sending `/invite @weather` in the channel. The bot receives direct messages without an invitation.
+接著，在機器人應讀取的每個頻道中傳送 `/invite @weather`，將機器人邀請到該頻道。機器人不需要邀請即可接收直接訊息。
 
-Now mention `@weather` in a channel you invited it to. While `CurrentWeatherTool` runs, Slack shows the status "Running CurrentWeatherTool...", and the bot then replies in the thread.
+現在，在您已邀請機器人的頻道中提及 `@weather`。當 `CurrentWeatherTool` 執行時，Slack 會顯示狀態「Running CurrentWeatherTool...」，然後機器人會在討論串中回覆。
 
-If your bot uses slash commands, add them on your Slack App's **Slash Commands** page, since `converse:setup` doesn't create them for you. Running `converse:setup slack` again updates your existing slash commands to point at the new URL too.
+如果您的機器人使用斜線指令，請在 Slack App 的 **Slash Commands** 頁面新增它們，因為 `converse:setup` 不會為您建立。再次執行 `converse:setup slack` 也會更新您既有的斜線指令，使其指向新 URL。
 
 > [!NOTE]
-> If the bot doesn't reply to a mention, check that your environment has a running queue worker and that `OPENAI_API_KEY` is set.
+> 如果機器人未回覆提及，請檢查您的環境是否有正在執行的佇列工作者，以及是否已設定 `OPENAI_API_KEY`。
 
 <a name="next-steps"></a>
-## Next Steps
+## 後續步驟
 
-Now that your weather agent is answering questions in Slack, you're ready to expand what it can do. To return structured output, require [human tool approval](/docs/{{version}}/ai-sdk#human-tool-approval), configure provider failover, or fake agents in your tests, check out the [AI SDK documentation](/docs/{{version}}/ai-sdk).
+現在您的天氣代理已在 Slack 中回答問題，您已準備好擴充它的功能。若要傳回結構化輸出、要求[人工工具核准](/docs/{{version}}/ai-sdk#human-tool-approval)、設定服務提供者容錯移轉，或在測試中模擬代理，請查看 [AI SDK 說明文件](/docs/{{version}}/ai-sdk)。
 
-To send interactive cards, handle slash commands, or react to messages in chat, check out the [Converse documentation](/docs/{{version}}/converse). Its [AI agents](/docs/{{version}}/converse#ai-agents) section explains [built-in agent tools](/docs/{{version}}/converse#agent-tools), [tool approvals](/docs/{{version}}/converse#tool-approvals), and [scheduled turns](/docs/{{version}}/converse#scheduled-turns).
+若要傳送互動式卡片、處理斜線指令，或對聊天中的訊息做出回應，請查看 [Converse 說明文件](/docs/{{version}}/converse)。其 [AI 代理](/docs/{{version}}/converse#ai-agents)章節說明了[內建的代理工具](/docs/{{version}}/converse#agent-tools)、[工具核准](/docs/{{version}}/converse#tool-approvals)與[排程輪次](/docs/{{version}}/converse#scheduled-turns)。
 
-You may also connect your bot to [Telegram](/docs/{{version}}/converse#telegram), [GitHub](/docs/{{version}}/converse#github), or [Microsoft Teams](/docs/{{version}}/converse#microsoft-teams). Add the connections in `routes/bot.php`:
+您也可以將機器人連線到 [Telegram](/docs/{{version}}/converse#telegram)、[GitHub](/docs/{{version}}/converse#github) 或 [Microsoft Teams](/docs/{{version}}/converse#microsoft-teams)。在 `routes/bot.php` 中加入這些連線：
 
 ```php
 use App\Ai\Agents\Assistant;
@@ -384,9 +384,9 @@ Converse::agent('weather', Assistant::class)
     ->connection('slack', 'telegram', 'github', 'teams');
 ```
 
-Then run `converse:setup` for each new connection, such as `php artisan converse:setup telegram`.
+接著為每個新連線執行 `converse:setup`，例如 `php artisan converse:setup telegram`。
 
-Agent Kit also ships with [Laravel MCP](/docs/{{version}}/mcp), and `config/mcp.php` already defines clients for GitHub, Linear, and Playwright. To give your agent the [tools from an MCP server](/docs/{{version}}/ai-sdk#mcp-tools), return them from its `tools` method in `app/Ai/Agents/Assistant.php`:
+Agent Kit 也隨附 [Laravel MCP](/docs/{{version}}/mcp)，且 `config/mcp.php` 已為 GitHub、Linear 與 Playwright 定義用戶端。若要讓代理取得 [MCP 伺服器的工具](/docs/{{version}}/ai-sdk#mcp-tools)，請在 `app/Ai/Agents/Assistant.php` 的 `tools` 方法中傳回它們：
 
 ```php
 use App\Ai\Tools\CurrentWeatherTool;
@@ -406,4 +406,4 @@ public function tools(): iterable
 }
 ```
 
-The `github` client authenticates with a GitHub personal access token, so set `MCP_GITHUB_TOKEN` in `.env` before returning its tools.
+`github` 用戶端會使用 GitHub 個人存取權杖進行驗證，因此請在傳回其工具之前，於 `.env` 中設定 `MCP_GITHUB_TOKEN`。

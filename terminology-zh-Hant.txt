@@ -161,3 +161,9 @@
 # opting out = 選擇不參與 / Storage Files = 儲存空間中的檔案 / dominant color = 主要色彩 / transformation = 轉換
 # dehydrating・dehydrated = 脫水（hydrate = 填入 の対義語）/ tuple = 元組 / repository = 儲存庫
 #
+# 翻訳中に確定した用語（第17波・2026-12-22）
+# cipher = 加密演算法 / secret token = 密鑰權杖 / Pull Request は英語のまま / fully-managed platform = 全代管平台
+# offset pagination = 偏移分頁 / hash fragment = 雜湊片段 / pagination link window = 分頁連結視窗
+# paginator = 分頁器 / eval = 評估 / Pest expectation = 預期
+# credentials = 認證資料（authentication）／憑證（converse・agent-kit の既訳。表記揺れ・見直し対象）
+#

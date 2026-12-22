@@ -1,55 +1,55 @@
-# HTTP Session
+# HTTP 工作階段
 
-- [Introduction](#introduction)
-    - [Configuration](#configuration)
-    - [Driver Prerequisites](#driver-prerequisites)
-- [Interacting With the Session](#interacting-with-the-session)
-    - [Retrieving Data](#retrieving-data)
-    - [Storing Data](#storing-data)
-    - [Flash Data](#flash-data)
-    - [Deleting Data](#deleting-data)
-    - [Regenerating the Session ID](#regenerating-the-session-id)
-- [Session Cache](#session-cache)
-- [Session Blocking](#session-blocking)
-- [Adding Custom Session Drivers](#adding-custom-session-drivers)
-    - [Implementing the Driver](#implementing-the-driver)
-    - [Registering the Driver](#registering-the-driver)
+- [簡介](#introduction)
+    - [設定](#configuration)
+    - [驅動程式先決條件](#driver-prerequisites)
+- [與工作階段互動](#interacting-with-the-session)
+    - [擷取資料](#retrieving-data)
+    - [儲存資料](#storing-data)
+    - [閃存資料](#flash-data)
+    - [刪除資料](#deleting-data)
+    - [重新產生工作階段 ID](#regenerating-the-session-id)
+- [工作階段快取](#session-cache)
+- [工作階段封鎖](#session-blocking)
+- [新增自訂工作階段驅動程式](#adding-custom-session-drivers)
+    - [實作驅動程式](#implementing-the-driver)
+    - [註冊驅動程式](#registering-the-driver)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Since HTTP driven applications are stateless, sessions provide a way to store information about the user across multiple requests. That user information is typically placed in a persistent store / backend that can be accessed from subsequent requests.
+由於 HTTP 驅動的應用程式是無狀態的，工作階段提供了一種方式，可在多個請求之間儲存關於使用者的資訊。該使用者資訊通常會放置在持久性存放區／後端中，以便後續的請求存取。
 
-Laravel ships with a variety of session backends that are accessed through an expressive, unified API. Support for popular backends such as [Memcached](https://memcached.org), [Redis](https://redis.io), and databases is included.
+Laravel 內建多種工作階段後端，可透過具表達力且統一的 API 存取。其中也包含了對 [Memcached](https://memcached.org)、[Redis](https://redis.io) 與資料庫等熱門後端的支援。
 
 <a name="configuration"></a>
-### Configuration
+### 設定
 
-Your application's session configuration file is stored at `config/session.php`. Be sure to review the options available to you in this file. By default, Laravel is configured to use the `database` session driver.
+您應用程式的工作階段設定檔儲存在 `config/session.php`。請務必檢視此檔案中可用的選項。預設情況下，Laravel 設定為使用 `database` 工作階段驅動程式。
 
-The session `driver` configuration option defines where session data will be stored for each request. Laravel includes a variety of drivers:
+工作階段 `driver` 設定選項定義了每個請求的工作階段資料將儲存在何處。Laravel 包含多種驅動程式：
 
 <div class="content-list" markdown="1">
 
-- `file` - sessions are stored in `storage/framework/sessions`.
-- `cookie` - sessions are stored in secure, encrypted cookies.
-- `database` - sessions are stored in a relational database.
-- `memcached` / `redis` - sessions are stored in one of these fast, cache-based stores.
-- `dynamodb` - sessions are stored in AWS DynamoDB.
-- `array` - sessions are stored in a PHP array and will not be persisted.
+- `file` - 工作階段儲存在 `storage/framework/sessions`。
+- `cookie` - 工作階段儲存在安全且加密的 Cookie 中。
+- `database` - 工作階段儲存在關聯式資料庫中。
+- `memcached` / `redis` - 工作階段儲存在這些快速、以快取為基礎的存放區之一。
+- `dynamodb` - 工作階段儲存在 AWS DynamoDB。
+- `array` - 工作階段儲存在 PHP 陣列中，且不會被持久化保存。
 
 </div>
 
 > [!NOTE]
-> The array driver is primarily used during [testing](/docs/{{version}}/testing) and prevents the data stored in the session from being persisted.
+> array 驅動程式主要用於[測試](/docs/{{version}}/testing)期間，並且會防止儲存在工作階段中的資料被持久化保存。
 
 <a name="driver-prerequisites"></a>
-### Driver Prerequisites
+### 驅動程式先決條件
 
 <a name="database"></a>
-#### Database
+#### 資料庫
 
-When using the `database` session driver, you will need to ensure that you have a database table to contain the session data. Typically, this is included in Laravel's default `0001_01_01_000000_create_users_table.php` [database migration](/docs/{{version}}/migrations); however, if for any reason you do not have a `sessions` table, you may use the `make:session-table` Artisan command to generate this migration:
+使用 `database` 工作階段驅動程式時，您需要確保有一個資料表可容納工作階段資料。通常，這已包含在 Laravel 預設的 `0001_01_01_000000_create_users_table.php` [資料庫遷移](/docs/{{version}}/migrations)中；然而，如果出於任何原因您沒有 `sessions` 資料表，您可以使用 `make:session-table` Artisan 指令來產生此遷移：
 
 ```shell
 php artisan make:session-table
@@ -60,18 +60,18 @@ php artisan migrate
 <a name="redis"></a>
 #### Redis
 
-Before using Redis sessions with Laravel, you will need to either install the PhpRedis PHP extension via PECL or install the `predis/predis` package via Composer. For more information on configuring Redis, consult Laravel's [Redis documentation](/docs/{{version}}/redis#configuration).
+在 Laravel 中使用 Redis 工作階段之前，您需要透過 PECL 安裝 PhpRedis PHP 擴充功能，或透過 Composer 安裝 `predis/predis` 套件。如需有關設定 Redis 的詳細資訊，請參閱 Laravel 的 [Redis 說明文件](/docs/{{version}}/redis#configuration)。
 
 > [!NOTE]
-> The `SESSION_CONNECTION` environment variable, or the `connection` option in the `session.php` configuration file, may be used to specify which Redis connection is used for session storage.
+> `SESSION_CONNECTION` 環境變數或 `session.php` 設定檔中的 `connection` 選項，可用來指定哪個 Redis 連線用於工作階段儲存。
 
 <a name="interacting-with-the-session"></a>
-## Interacting With the Session
+## 與工作階段互動
 
 <a name="retrieving-data"></a>
-### Retrieving Data
+### 擷取資料
 
-There are two primary ways of working with session data in Laravel: the global `session` helper and via a `Request` instance. First, let's look at accessing the session via a `Request` instance, which can be type-hinted on a route closure or controller method. Remember, controller method dependencies are automatically injected via the Laravel [service container](/docs/{{version}}/container):
+在 Laravel 中有兩種主要處理工作階段資料的方式：全域 `session` 輔助函式，以及透過 `Request` 執行個體。首先，讓我們看看如何透過 `Request` 執行個體存取工作階段，您可以在路由閉包或控制器方法上對其進行型別提示。請記住，控制器方法的相依性會透過 Laravel [服務容器](/docs/{{version}}/container)自動注入：
 
 ```php
 <?php
@@ -99,7 +99,7 @@ class UserController extends Controller
 }
 ```
 
-When you retrieve an item from the session, you may also pass a default value as the second argument to the `get` method. This default value will be returned if the specified key does not exist in the session. If you pass a closure as the default value to the `get` method and the requested key does not exist, the closure will be executed and its result returned:
+當您從工作階段擷取項目時，您也可以傳遞預設值作為 `get` 方法的第二個引數。如果指定的索引鍵不存在於工作階段中，就會傳回此預設值。如果您將閉包作為預設值傳遞給 `get` 方法，而請求的索引鍵不存在，則會執行該閉包並傳回其結果：
 
 ```php
 $value = $request->session()->get('key', 'default');
@@ -110,9 +110,9 @@ $value = $request->session()->get('key', function () {
 ```
 
 <a name="the-global-session-helper"></a>
-#### The Global Session Helper
+#### 全域 Session 輔助函式
 
-You may also use the global `session` PHP function to retrieve and store data in the session. When the `session` helper is called with a single, string argument, it will return the value of that session key. When the helper is called with an array of key / value pairs, those values will be stored in the session:
+您也可以使用全域 `session` PHP 函式來擷取及儲存工作階段中的資料。當 `session` 輔助函式以單一字串引數呼叫時，它會傳回該工作階段索引鍵的值。當輔助函式以索引鍵／值對的陣列呼叫時，那些值將會儲存在工作階段中：
 
 ```php
 Route::get('/home', function () {
@@ -128,21 +128,21 @@ Route::get('/home', function () {
 ```
 
 > [!NOTE]
-> There is little practical difference between using the session via an HTTP request instance versus using the global `session` helper. Both methods are [testable](/docs/{{version}}/testing) via the `assertSessionHas` method which is available in all of your test cases.
+> 透過 HTTP 請求執行個體使用工作階段，與使用全域 `session` 輔助函式之間，實際上幾乎沒有差別。這兩種方法都可透過 `assertSessionHas` 方法進行[測試](/docs/{{version}}/testing)，該方法可在您所有的測試案例中使用。
 
 <a name="retrieving-all-session-data"></a>
-#### Retrieving All Session Data
+#### 擷取所有工作階段資料
 
-If you would like to retrieve all the data in the session, you may use the `all` method:
+如果您想要擷取工作階段中的所有資料，您可以使用 `all` 方法：
 
 ```php
 $data = $request->session()->all();
 ```
 
 <a name="retrieving-a-portion-of-the-session-data"></a>
-#### Retrieving a Portion of the Session Data
+#### 擷取部分工作階段資料
 
-The `only` and `except` methods may be used to retrieve a subset of the session data:
+`only` 與 `except` 方法可用來擷取工作階段資料的子集：
 
 ```php
 $data = $request->session()->only(['username', 'email']);
@@ -151,9 +151,9 @@ $data = $request->session()->except(['username', 'email']);
 ```
 
 <a name="determining-if-an-item-exists-in-the-session"></a>
-#### Determining if an Item Exists in the Session
+#### 判斷項目是否存在於工作階段中
 
-To determine if an item is present in the session, you may use the `has` method. The `has` method returns `true` if the item is present and is not `null`:
+若要判斷項目是否存在於工作階段中，您可以使用 `has` 方法。如果該項目存在且不是 `null`，`has` 方法會傳回 `true`：
 
 ```php
 if ($request->session()->has('users')) {
@@ -161,7 +161,7 @@ if ($request->session()->has('users')) {
 }
 ```
 
-To determine if an item is present in the session, even if its value is `null`, you may use the `exists` method:
+若要判斷項目是否存在於工作階段中，即使其值為 `null`，您可以使用 `exists` 方法：
 
 ```php
 if ($request->session()->exists('users')) {
@@ -169,7 +169,7 @@ if ($request->session()->exists('users')) {
 }
 ```
 
-To determine if an item is not present in the session, you may use the `missing` method. The `missing` method returns `true` if the item is not present:
+若要判斷項目是否不存在於工作階段中，您可以使用 `missing` 方法。如果該項目不存在，`missing` 方法會傳回 `true`：
 
 ```php
 if ($request->session()->missing('users')) {
@@ -178,9 +178,9 @@ if ($request->session()->missing('users')) {
 ```
 
 <a name="storing-data"></a>
-### Storing Data
+### 儲存資料
 
-To store data in the session, you will typically use the request instance's `put` method or the global `session` helper:
+若要將資料儲存在工作階段中，您通常會使用請求執行個體的 `put` 方法或全域 `session` 輔助函式：
 
 ```php
 // Via a request instance...
@@ -191,27 +191,27 @@ session(['key' => 'value']);
 ```
 
 <a name="pushing-to-array-session-values"></a>
-#### Pushing to Array Session Values
+#### 推入陣列形式的工作階段值
 
-The `push` method may be used to push a new value onto a session value that is an array. For example, if the `user.teams` key contains an array of team names, you may push a new value onto the array like so:
+`push` 方法可用來將新值推入本身為陣列的工作階段值。例如，如果 `user.teams` 索引鍵包含團隊名稱的陣列，您可以像這樣將新值推入該陣列：
 
 ```php
 $request->session()->push('user.teams', 'developers');
 ```
 
 <a name="retrieving-deleting-an-item"></a>
-#### Retrieving and Deleting an Item
+#### 擷取並刪除項目
 
-The `pull` method will retrieve and delete an item from the session in a single statement:
+`pull` 方法會在單一陳述式中擷取並刪除工作階段中的項目：
 
 ```php
 $value = $request->session()->pull('key', 'default');
 ```
 
 <a name="incrementing-and-decrementing-session-values"></a>
-#### Incrementing and Decrementing Session Values
+#### 遞增與遞減工作階段值
 
-If your session data contains an integer you wish to increment or decrement, you may use the `increment` and `decrement` methods:
+如果您的工作階段資料包含您想要遞增或遞減的整數，您可以使用 `increment` 與 `decrement` 方法：
 
 ```php
 $request->session()->increment('count');
@@ -224,15 +224,15 @@ $request->session()->decrement('count', $decrementBy = 2);
 ```
 
 <a name="flash-data"></a>
-### Flash Data
+### 閃存資料
 
-Sometimes you may wish to store items in the session for the next request. You may do so using the `flash` method. Data stored in the session using this method will be available immediately and during the subsequent HTTP request. After the subsequent HTTP request, the flashed data will be deleted. Flash data is primarily useful for short-lived status messages:
+有時您會希望將項目儲存在工作階段中，供下一個請求使用。您可以使用 `flash` 方法來這麼做。以此方法儲存在工作階段中的資料會立即可用，並在後續的 HTTP 請求期間可用。在後續的 HTTP 請求之後，閃存的資料將會被刪除。閃存資料主要適用於短暫的狀態訊息：
 
 ```php
 $request->session()->flash('status', 'Task was successful!');
 ```
 
-If you need to persist your flash data for several requests, you may use the `reflash` method, which will keep all of the flash data for an additional request. If you only need to keep specific flash data, you may use the `keep` method:
+如果您需要讓閃存資料保留數個請求，您可以使用 `reflash` 方法，它會將所有閃存資料再保留一個額外的請求。如果您只需要保留特定的閃存資料，您可以使用 `keep` 方法：
 
 ```php
 $request->session()->reflash();
@@ -240,16 +240,16 @@ $request->session()->reflash();
 $request->session()->keep(['username', 'email']);
 ```
 
-To persist your flash data only for the current request, you may use the `now` method:
+若要使您的閃存資料僅保留於目前的請求，您可以使用 `now` 方法：
 
 ```php
 $request->session()->now('status', 'Task was successful!');
 ```
 
 <a name="deleting-data"></a>
-### Deleting Data
+### 刪除資料
 
-The `forget` method will remove a piece of data from the session. If you would like to remove all data from the session, you may use the `flush` method:
+`forget` 方法會從工作階段中移除一筆資料。如果您想要移除工作階段中的所有資料，您可以使用 `flush` 方法：
 
 ```php
 // Forget a single key...
@@ -262,30 +262,30 @@ $request->session()->flush();
 ```
 
 <a name="regenerating-the-session-id"></a>
-### Regenerating the Session ID
+### 重新產生工作階段 ID
 
-Regenerating the session ID is often done in order to prevent malicious users from exploiting a [session fixation](https://owasp.org/www-community/attacks/Session_fixation) attack on your application.
+重新產生工作階段 ID 通常是為了防止惡意使用者利用[工作階段固定攻擊](https://owasp.org/www-community/attacks/Session_fixation)攻擊您的應用程式。
 
-Laravel automatically regenerates the session ID during authentication if you are using one of the Laravel [application starter kits](/docs/{{version}}/starter-kits) or [Laravel Fortify](/docs/{{version}}/fortify); however, if you need to manually regenerate the session ID, you may use the `regenerate` method:
+如果您使用 Laravel [應用程式入門套件](/docs/{{version}}/starter-kits)之一或 [Laravel Fortify](/docs/{{version}}/fortify)，Laravel 會在身分驗證期間自動重新產生工作階段 ID；然而，如果您需要手動重新產生工作階段 ID，您可以使用 `regenerate` 方法：
 
 ```php
 $request->session()->regenerate();
 ```
 
-If you need to regenerate the session ID and remove all data from the session in a single statement, you may use the `invalidate` method:
+如果您需要在單一陳述式中重新產生工作階段 ID 並移除工作階段中的所有資料，您可以使用 `invalidate` 方法：
 
 ```php
 $request->session()->invalidate();
 ```
 
 <a name="session-cache"></a>
-## Session Cache
+## 工作階段快取
 
-Laravel's session cache provides a convenient way to cache data that is scoped to an individual user session. Unlike the global application cache, session cache data is automatically isolated per session and is cleaned up when the session expires or is destroyed. The session cache supports all the familiar [Laravel cache methods](/docs/{{version}}/cache) like `get`, `put`, `remember`, `forget`, and more, but scoped to the current session.
+Laravel 的工作階段快取提供了一種便利的方式，可快取範圍限定於個別使用者工作階段的資料。不同於全域應用程式快取，工作階段快取資料會自動依工作階段隔離，並在工作階段過期或被銷毀時清除。工作階段快取支援所有熟悉的 [Laravel 快取方法](/docs/{{version}}/cache)，例如 `get`、`put`、`remember`、`forget` 等，但範圍限定於目前的工作階段。
 
-The session cache is perfect for storing temporary, user-specific data that you want to persist across multiple requests within the same session, but don't need to store permanently. This includes things like form data, temporary calculations, API responses, or any other ephemeral data that should be tied to a specific user's session.
+工作階段快取非常適合用來儲存暫存且專屬於使用者的資料——您希望這些資料能在相同工作階段內的多個請求之間保留，但不需要永久儲存。這包括表單資料、暫存計算、API 回應，或任何其他應與特定使用者工作階段繫結的暫時性資料。
 
-You can access the session cache through the `cache` method on the session:
+您可以透過工作階段上的 `cache` 方法存取工作階段快取：
 
 ```php
 $discount = $request->session()->cache()->get('discount');
@@ -295,17 +295,17 @@ $request->session()->cache()->put(
 );
 ```
 
-For more information on Laravel's cache methods, consult the [cache documentation](/docs/{{version}}/cache).
+如需 Laravel 快取方法的詳細資訊，請參閱[快取說明文件](/docs/{{version}}/cache)。
 
 <a name="session-blocking"></a>
-## Session Blocking
+## 工作階段封鎖
 
 > [!WARNING]
-> To utilize session blocking, your application must be using a cache driver that supports [atomic locks](/docs/{{version}}/cache#atomic-locks). Currently, those cache drivers include the `memcached`, `dynamodb`, `redis`, `mongodb` (included in the official `mongodb/laravel-mongodb` package), `database`, `file`, and `array` drivers. In addition, you may not use the `cookie` session driver.
+> 若要使用工作階段封鎖，您的應用程式必須使用支援[原子鎖定](/docs/{{version}}/cache#atomic-locks)的快取驅動程式。目前，這些快取驅動程式包括 `memcached`、`dynamodb`、`redis`、`mongodb`（包含於官方 `mongodb/laravel-mongodb` 套件中）、`database`、`file` 與 `array` 驅動程式。此外，您不得使用 `cookie` 工作階段驅動程式。
 
-By default, Laravel allows requests using the same session to execute concurrently. So, for example, if you use a JavaScript HTTP library to make two HTTP requests to your application, they will both execute at the same time. For many applications, this is not a problem; however, session data loss can occur in a small subset of applications that make concurrent requests to two different application endpoints which both write data to the session.
+預設情況下，Laravel 允許使用相同工作階段的請求並行執行。因此，舉例來說，如果您使用 JavaScript HTTP 程式庫向應用程式發出兩個 HTTP 請求，它們將會同時執行。對許多應用程式而言，這不是問題；然而，在少數會同時向兩個不同的應用程式端點發出並行請求，且兩者都會寫入工作階段資料的應用程式中，可能會發生工作階段資料遺失的情況。
 
-To mitigate this, Laravel provides functionality that allows you to limit concurrent requests for a given session. To get started, you may simply chain the `block` method onto your route definition. In this example, an incoming request to the `/profile` endpoint would acquire a session lock. While this lock is being held, any incoming requests to the `/profile` or `/order` endpoints which share the same session ID will wait for the first request to finish executing before continuing their execution:
+為了減輕此問題，Laravel 提供了可讓您限制指定工作階段的並行請求的功能。若要開始使用，您只需在路由定義上串接 `block` 方法。在此範例中，傳入 `/profile` 端點的請求會取得工作階段鎖定。在持有此鎖定期間，任何共用相同工作階段 ID 且傳入 `/profile` 或 `/order` 端點的請求，都會等待第一個請求執行完成後，再繼續執行：
 
 ```php
 Route::post('/profile', function () {
@@ -317,11 +317,11 @@ Route::post('/order', function () {
 })->block($lockSeconds = 10, $waitSeconds = 10);
 ```
 
-The `block` method accepts two optional arguments. The first argument accepted by the `block` method is the maximum number of seconds the session lock should be held for before it is released. Of course, if the request finishes executing before this time the lock will be released earlier.
+`block` 方法接受兩個選用引數。`block` 方法接受的第一個引數是工作階段鎖定在釋放之前應持有的最大秒數。當然，如果請求在此時間之前執行完成，鎖定將會提早釋放。
 
-The second argument accepted by the `block` method is the number of seconds a request should wait while attempting to obtain a session lock. An `Illuminate\Contracts\Cache\LockTimeoutException` will be thrown if the request is unable to obtain a session lock within the given number of seconds.
+`block` 方法接受的第二個引數是請求在嘗試取得工作階段鎖定時應等待的秒數。如果請求無法在指定秒數內取得工作階段鎖定，將會擲出 `Illuminate\Contracts\Cache\LockTimeoutException`。
 
-If neither of these arguments is passed, the lock will be obtained for a maximum of 10 seconds and requests will wait a maximum of 10 seconds while attempting to obtain a lock:
+如果這兩個引數都未傳遞，鎖定將會取得最多 10 秒，而請求在嘗試取得鎖定時將最多等待 10 秒：
 
 ```php
 Route::post('/profile', function () {
@@ -330,12 +330,12 @@ Route::post('/profile', function () {
 ```
 
 <a name="adding-custom-session-drivers"></a>
-## Adding Custom Session Drivers
+## 新增自訂工作階段驅動程式
 
 <a name="implementing-the-driver"></a>
-### Implementing the Driver
+### 實作驅動程式
 
-If none of the existing session drivers fit your application's needs, Laravel makes it possible to write your own session handler. Your custom session driver should implement PHP's built-in `SessionHandlerInterface`. This interface contains just a few simple methods. A stubbed MongoDB implementation looks like the following:
+如果現有的工作階段驅動程式都不符合您應用程式的需求，Laravel 讓您可以自行撰寫工作階段處理常式。您的自訂工作階段驅動程式應實作 PHP 內建的 `SessionHandlerInterface`。此介面只包含幾個簡單的方法。一個存根化的 MongoDB 實作如下所示：
 
 ```php
 <?php
@@ -353,25 +353,25 @@ class MongoSessionHandler implements \SessionHandlerInterface
 }
 ```
 
-Since Laravel does not include a default directory to house your extensions. You are free to place them anywhere you like. In this example, we have created an `Extensions` directory to house the `MongoSessionHandler`.
+由於 Laravel 並未內建用來放置您擴充功能的預設目錄，您可以自由地將它們放在任何位置。在此範例中，我們建立了 `Extensions` 目錄來放置 `MongoSessionHandler`。
 
-Since the purpose of these methods is not readily understandable, here is an overview of the purpose of each method:
+由於這些方法的用途並不容易理解，以下是每個方法用途的概覽：
 
 <div class="content-list" markdown="1">
 
-- The `open` method would typically be used in file based session store systems. Since Laravel ships with a `file` session driver, you will rarely need to put anything in this method. You can simply leave this method empty.
-- The `close` method, like the `open` method, can also usually be disregarded. For most drivers, it is not needed.
-- The `read` method should return the string version of the session data associated with the given `$sessionId`. There is no need to do any serialization or other encoding when retrieving or storing session data in your driver, as Laravel will perform the serialization for you.
-- The `write` method should write the given `$data` string associated with the `$sessionId` to some persistent storage system, such as MongoDB or another storage system of your choice. Again, you should not perform any serialization - Laravel will have already handled that for you.
-- The `destroy` method should remove the data associated with the `$sessionId` from persistent storage.
-- The `gc` method should destroy all session data that is older than the given `$lifetime`, which is a number of seconds. For self-expiring systems like Memcached and Redis, this method may be left empty.
+- `open` 方法通常會用於以檔案為基礎的工作階段存放系統。由於 Laravel 內建 `file` 工作階段驅動程式，您很少需要在此方法中放入任何內容。您可以直接讓此方法保持空白。
+- `close` 方法與 `open` 方法一樣，通常也可以忽略。對大多數驅動程式而言，它並不需要。
+- `read` 方法應傳回與指定 `$sessionId` 相關聯的工作階段資料字串版本。在驅動程式中擷取或儲存工作階段資料時，不需要進行任何序列化或其他編碼，因為 Laravel 會為您執行序列化。
+- `write` 方法應將與 `$sessionId` 相關聯的指定 `$data` 字串寫入某個持久性儲存系統，例如 MongoDB 或您選擇的其他儲存系統。再次強調，您不應執行任何序列化——Laravel 已經為您處理好了。
+- `destroy` 方法應從持久性儲存中移除與 `$sessionId` 相關聯的資料。
+- `gc` 方法應銷毀所有比指定 `$lifetime`（以秒為單位的數字）更舊的工作階段資料。對於像 Memcached 與 Redis 這類自動過期的系統，此方法可以留空。
 
 </div>
 
 <a name="registering-the-driver"></a>
-### Registering the Driver
+### 註冊驅動程式
 
-Once your driver has been implemented, you are ready to register it with Laravel. To add additional drivers to Laravel's session backend, you may use the `extend` method provided by the `Session` [facade](/docs/{{version}}/facades). You should call the `extend` method from the `boot` method of a [service provider](/docs/{{version}}/providers). You may do this from the existing `App\Providers\AppServiceProvider` or create an entirely new provider:
+驅動程式實作完成後，您就可以將它註冊到 Laravel。若要將額外的驅動程式新增至 Laravel 的工作階段後端，您可以使用 `Session` [門面](/docs/{{version}}/facades)所提供的 `extend` 方法。您應在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中呼叫 `extend` 方法。您可以從現有的 `App\Providers\AppServiceProvider` 執行此操作，或建立全新的服務提供者：
 
 ```php
 <?php
@@ -406,4 +406,4 @@ class SessionServiceProvider extends ServiceProvider
 }
 ```
 
-Once the session driver has been registered, you may specify the `mongo` driver as your application's session driver using the `SESSION_DRIVER` environment variable or within the application's `config/session.php` configuration file.
+工作階段驅動程式註冊完成後，您可以使用 `SESSION_DRIVER` 環境變數，或在應用程式的 `config/session.php` 設定檔中，將 `mongo` 驅動程式指定為您應用程式的工作階段驅動程式。

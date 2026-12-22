@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 64/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 68/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -26,7 +26,7 @@
 | 2 | upgrade.md | 515 | 完了 |
 | 3 | contributions.md | 178 | 未訳 |
 | 4 | installation.md | 337 | 未訳 |
-| 5 | configuration.md | 416 | 未訳 |
+| 5 | configuration.md | 416 | 完了 |
 | 6 | ai.md | 109 | 未訳 |
 | 7 | structure.md | 177 | 未訳 |
 | 8 | frontend.md | 175 | 未訳 |
@@ -46,7 +46,7 @@
 | 22 | blade.md | 2109 | 完了 |
 | 23 | vite.md | 1180 | 完了 |
 | 24 | urls.md | 368 | 未訳 |
-| 25 | session.md | 409 | 未訳 |
+| 25 | session.md | 409 | 完了 |
 | 26 | validation.md | 3325 | 完了 |
 | 27 | errors.md | 497 | 完了 |
 | 28 | logging.md | 592 | 完了 |
@@ -80,7 +80,7 @@
 | 56 | passwords.md | 256 | 未訳 |
 | 57 | database.md | 635 | 完了 |
 | 58 | queries.md | 1776 | 完了 |
-| 59 | pagination.md | 416 | 未訳 |
+| 59 | pagination.md | 416 | 完了 |
 | 60 | migrations.md | 1664 | 完了 |
 | 61 | seeding.md | 156 | 未訳 |
 | 62 | redis.md | 519 | 完了 |
@@ -97,7 +97,7 @@
 | 73 | converse.md | 2995 | 完了 |
 | 74 | mcp.md | 2561 | 完了 |
 | 75 | boost.md | 497 | 完了 |
-| 76 | agent-kit.md | 409 | 未訳 |
+| 76 | agent-kit.md | 409 | 完了 |
 | 77 | testing.md | 280 | 未訳 |
 | 78 | http-tests.md | 2239 | 完了 |
 | 79 | console-tests.md | 225 | 未訳 |
