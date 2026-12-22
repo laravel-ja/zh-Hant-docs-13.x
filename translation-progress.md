@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 36/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 40/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -52,7 +52,7 @@
 | 28 | logging.md | 592 | 未訳 |
 | 29 | artisan.md | 1046 | 完了 |
 | 30 | broadcasting.md | 2149 | 完了 |
-| 31 | cache.md | 817 | 未訳 |
+| 31 | cache.md | 817 | 完了 |
 | 32 | collections.md | 4479 | 完了 |
 | 33 | concurrency.md | 112 | 未訳 |
 | 34 | context.md | 453 | 未訳 |
@@ -72,7 +72,7 @@
 | 48 | search.md | 317 | 未訳 |
 | 49 | strings.md | 4118 | 完了 |
 | 50 | scheduling.md | 670 | 未訳 |
-| 51 | authentication.md | 843 | 未訳 |
+| 51 | authentication.md | 843 | 完了 |
 | 52 | authorization.md | 869 | 完了 |
 | 53 | verification.md | 167 | 未訳 |
 | 54 | encryption.md | 81 | 未訳 |
@@ -111,7 +111,7 @@
 | 87 | folio.md | 341 | 未訳 |
 | 88 | head.md | 785 | 未訳 |
 | 89 | homestead.md | 854 | 完了 |
-| 90 | horizon.md | 821 | 未訳 |
+| 90 | horizon.md | 821 | 完了 |
 | 91 | mix.md | 23 | 未訳 |
 | 92 | octane.md | 711 | 未訳 |
 | 93 | passport.md | 1431 | 完了 |
@@ -119,7 +119,7 @@
 | 95 | pint.md | 292 | 未訳 |
 | 96 | precognition.md | 704 | 未訳 |
 | 97 | prompts.md | 1604 | 完了 |
-| 98 | pulse.md | 834 | 未訳 |
+| 98 | pulse.md | 834 | 完了 |
 | 99 | reverb.md | 346 | 未訳 |
 | 100 | sail.md | 582 | 未訳 |
 | 101 | sanctum.md | 524 | 未訳 |

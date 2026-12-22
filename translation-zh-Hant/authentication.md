@@ -1,127 +1,127 @@
-# Authentication
+# 身分驗證
 
-- [Introduction](#introduction)
-    - [Starter Kits](#starter-kits)
-    - [Database Considerations](#introduction-database-considerations)
-    - [Ecosystem Overview](#ecosystem-overview)
-- [Authentication Quickstart](#authentication-quickstart)
-    - [Install a Starter Kit](#install-a-starter-kit)
-    - [Retrieving the Authenticated User](#retrieving-the-authenticated-user)
-    - [Protecting Routes](#protecting-routes)
-    - [Login Throttling](#login-throttling)
-- [Manually Authenticating Users](#authenticating-users)
-    - [Remembering Users](#remembering-users)
-    - [Other Authentication Methods](#other-authentication-methods)
-- [HTTP Basic Authentication](#http-basic-authentication)
-    - [Stateless HTTP Basic Authentication](#stateless-http-basic-authentication)
-- [Logging Out](#logging-out)
-    - [Invalidating Sessions on Other Devices](#invalidating-sessions-on-other-devices)
-- [Password Confirmation](#password-confirmation)
-    - [Configuration](#password-confirmation-configuration)
-    - [Routing](#password-confirmation-routing)
-    - [Protecting Routes](#password-confirmation-protecting-routes)
-- [Adding Custom Guards](#adding-custom-guards)
-    - [Closure Request Guards](#closure-request-guards)
-- [Adding Custom User Providers](#adding-custom-user-providers)
-    - [The User Provider Contract](#the-user-provider-contract)
-    - [The Authenticatable Contract](#the-authenticatable-contract)
-- [Automatic Password Rehashing](#automatic-password-rehashing)
-- [Social Authentication](/docs/{{version}}/socialite)
-- [Events](#events)
+- [簡介](#introduction)
+    - [入門套件](#starter-kits)
+    - [資料庫考量](#introduction-database-considerations)
+    - [生態系統概覽](#ecosystem-overview)
+- [身分驗證快速入門](#authentication-quickstart)
+    - [安裝入門套件](#install-a-starter-kit)
+    - [取得已驗證的使用者](#retrieving-the-authenticated-user)
+    - [保護路由](#protecting-routes)
+    - [登入節流](#login-throttling)
+- [手動驗證使用者](#authenticating-users)
+    - [記住使用者](#remembering-users)
+    - [其他身分驗證方法](#other-authentication-methods)
+- [HTTP 基本驗證](#http-basic-authentication)
+    - [無狀態 HTTP 基本驗證](#stateless-http-basic-authentication)
+- [登出](#logging-out)
+    - [讓其他裝置上的工作階段失效](#invalidating-sessions-on-other-devices)
+- [密碼確認](#password-confirmation)
+    - [設定](#password-confirmation-configuration)
+    - [路由](#password-confirmation-routing)
+    - [保護路由](#password-confirmation-protecting-routes)
+- [新增自訂守衛](#adding-custom-guards)
+    - [閉包請求守衛](#closure-request-guards)
+- [新增自訂使用者服務提供者](#adding-custom-user-providers)
+    - [使用者服務提供者契約](#the-user-provider-contract)
+    - [Authenticatable 契約](#the-authenticatable-contract)
+- [自動重新雜湊密碼](#automatic-password-rehashing)
+- [社群身分驗證](/docs/{{version}}/socialite)
+- [事件](#events)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Many web applications provide a way for their users to authenticate with the application and "login". Implementing this feature in web applications can be a complex and potentially risky endeavor. For this reason, Laravel strives to give you the tools you need to implement authentication quickly, securely, and easily.
+許多網頁應用程式提供讓使用者向應用程式進行身分驗證並「登入」的方式。在網頁應用程式中實作此功能，可能是一項複雜且潛藏風險的工作。因此，Laravel 致力於提供您所需的工具，讓您能夠快速、安全且輕鬆地實作身分驗證。
 
-At its core, Laravel's authentication facilities are made up of "guards" and "providers". Guards define how users are authenticated for each request. For example, Laravel ships with a `session` guard which maintains state using session storage and cookies.
+從本質上來說，Laravel 的身分驗證機制是由「守衛」與「服務提供者」所組成。守衛定義了每個請求的使用者身分驗證方式。例如，Laravel 隨附一個 `session` 守衛，它會使用工作階段儲存與 Cookie 來維護狀態。
 
-Providers define how users are retrieved from your persistent storage. Laravel ships with support for retrieving users using [Eloquent](/docs/{{version}}/eloquent) and the database query builder. However, you are free to define additional providers as needed for your application.
+服務提供者定義如何從您的永久儲存空間取得使用者。Laravel 隨附支援使用 [Eloquent](/docs/{{version}}/eloquent) 與資料庫查詢建構器來取得使用者。不過，您可以視應用程式的需求自由定義其他服務提供者。
 
-Your application's authentication configuration file is located at `config/auth.php`. This file contains several well-documented options for tweaking the behavior of Laravel's authentication services.
+您應用程式的身分驗證設定檔位於 `config/auth.php`。此檔案包含數個說明詳盡的選項，可用於調整 Laravel 身分驗證服務的行為。
 
 > [!NOTE]
-> Guards and providers should not be confused with "roles" and "permissions". To learn more about authorizing user actions via permissions, please refer to the [authorization](/docs/{{version}}/authorization) documentation.
+> 請勿將守衛與服務提供者跟「角色」與「權限」混為一談。若要深入了解如何透過權限授權使用者動作，請參閱[授權](/docs/{{version}}/authorization)說明文件。
 
 <a name="starter-kits"></a>
-### Starter Kits
+### 入門套件
 
-Want to get started fast? Install a [Laravel application starter kit](/docs/{{version}}/starter-kits) in a fresh Laravel application. After migrating your database, navigate your browser to `/register` or any other URL that is assigned to your application. The starter kits will take care of scaffolding your entire authentication system!
+想要快速開始嗎？在全新的 Laravel 應用程式中安裝 [Laravel 應用程式入門套件](/docs/{{version}}/starter-kits)。遷移資料庫之後，請在瀏覽器中導覽至 `/register` 或指派給您應用程式的任何其他 URL。入門套件會負責為您的整個身分驗證系統搭建骨架！
 
-**Even if you choose not to use a starter kit in your final Laravel application, installing a [starter kit](/docs/{{version}}/starter-kits) can be a wonderful opportunity to learn how to implement all of Laravel's authentication functionality in an actual Laravel project.** Since the Laravel starter kits contain authentication controllers, routes, and views for you, you can examine the code within these files to learn how Laravel's authentication features may be implemented.
+**即使您選擇不在最終的 Laravel 應用程式中使用入門套件，安裝[入門套件](/docs/{{version}}/starter-kits)仍是絕佳的機會，可讓您學習如何在實際的 Laravel 專案中實作 Laravel 的所有身分驗證功能。** 由於 Laravel 入門套件已為您包含身分驗證控制器、路由與視圖，您可以檢視這些檔案中的程式碼，了解 Laravel 身分驗證功能的實作方式。
 
 <a name="introduction-database-considerations"></a>
-### Database Considerations
+### 資料庫考量
 
-By default, Laravel includes an `App\Models\User` [Eloquent model](/docs/{{version}}/eloquent) in your `app/Models` directory. This model may be used with the default Eloquent authentication driver.
+根據預設，Laravel 會在您的 `app/Models` 目錄中包含一個 `App\Models\User` [Eloquent 模型](/docs/{{version}}/eloquent)。此模型可與預設的 Eloquent 身分驗證驅動程式搭配使用。
 
-If your application is not using Eloquent, you may use the `database` authentication provider which uses the Laravel query builder. If your application is using MongoDB, check out MongoDB's official [Laravel user authentication documentation](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/user-authentication/).
+如果您的應用程式未使用 Eloquent，您可以使用 `database` 身分驗證服務提供者，它會使用 Laravel 查詢建構器。如果您的應用程式使用 MongoDB，請查看 MongoDB 官方的 [Laravel 使用者身分驗證說明文件](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/user-authentication/)。
 
-When building the database schema for the `App\Models\User` model, make sure the password column is at least 60 characters in length. Of course, the `users` table migration that is included in new Laravel applications already creates a column that exceeds this length.
+為 `App\Models\User` 模型建構資料庫結構描述時，請確保密碼欄位的長度至少為 60 個字元。當然，新 Laravel 應用程式隨附的 `users` 資料表遷移所建立的欄位長度已超過此限制。
 
-Also, you should verify that your `users` (or equivalent) table contains a nullable, string `remember_token` column of 100 characters. This column will be used to store a token for users that select the "remember me" option when logging into your application. Again, the default `users` table migration that is included in new Laravel applications already contains this column.
+此外，您應確認您的 `users`（或同等）資料表包含一個可空、長度為 100 個字元的字串 `remember_token` 欄位。此欄位用於為在登入應用程式時選取「記住我」選項的使用者儲存權杖。同樣地，新 Laravel 應用程式隨附的預設 `users` 資料表遷移已包含此欄位。
 
 <a name="ecosystem-overview"></a>
-### Ecosystem Overview
+### 生態系統概覽
 
-Laravel offers several packages related to authentication. Before continuing, we'll review the general authentication ecosystem in Laravel and discuss each package's intended purpose.
+Laravel 提供數個與身分驗證相關的套件。在繼續之前，我們會回顧 Laravel 中一般的身分驗證生態系統，並討論每個套件的預定用途。
 
-First, consider how authentication works. When using a web browser, a user will provide their username and password via a login form. If these credentials are correct, the application will store information about the authenticated user in the user's [session](/docs/{{version}}/session). A cookie issued to the browser contains the session ID so that subsequent requests to the application can associate the user with the correct session. After the session cookie is received, the application will retrieve the session data based on the session ID, note that the authentication information has been stored in the session, and will consider the user as "authenticated".
+首先，想想身分驗證如何運作。使用網頁瀏覽器時，使用者會透過登入表單提供其使用者名稱與密碼。如果這些認證資料正確，應用程式會將已驗證使用者的資訊儲存在使用者的[工作階段](/docs/{{version}}/session)中。發給瀏覽器的 Cookie 包含工作階段 ID，以便後續對應用程式的請求能將使用者與正確的工作階段建立關聯。收到工作階段 Cookie 之後，應用程式會依據工作階段 ID 取得工作階段資料，注意到身分驗證資訊已儲存在工作階段中，並將該使用者視為「已驗證」。
 
-When a remote service needs to authenticate to access an API, cookies are not typically used for authentication because there is no web browser. Instead, the remote service sends an API token to the API on each request. The application may validate the incoming token against a table of valid API tokens and "authenticate" the request as being performed by the user associated with that API token.
+當遠端服務需要進行身分驗證以存取 API 時，通常不會使用 Cookie 來驗證，因為沒有網頁瀏覽器。相反地，遠端服務會在每個請求中傳送 API 權杖給 API。應用程式可以將傳入的權杖與有效 API 權杖的資料表進行比對，並將請求「驗證」為與該 API 權杖相關聯的使用者所執行。
 
 <a name="laravels-built-in-browser-authentication-services"></a>
-#### Laravel's Built-in Browser Authentication Services
+#### Laravel 內建的瀏覽器身分驗證服務
 
-Laravel includes built-in authentication and session services which are typically accessed via the `Auth` and `Session` facades. These features provide cookie-based authentication for requests that are initiated from web browsers. They provide methods that allow you to verify a user's credentials and authenticate the user. In addition, these services will automatically store the proper authentication data in the user's session and issue the user's session cookie. A discussion of how to use these services is contained within this documentation.
+Laravel 包含內建的身分驗證與工作階段服務，通常透過 `Auth` 與 `Session` 門面來存取。這些功能會為從網頁瀏覽器發起的請求提供以 Cookie 為基礎的身分驗證。它們提供方法，讓您驗證使用者的認證資料並驗證該使用者。此外，這些服務會自動將適當的身分驗證資料儲存在使用者的工作階段中，並發行使用者的工作階段 Cookie。本說明文件包含如何使用這些服務的討論。
 
-**Application Starter Kits**
+**應用程式入門套件**
 
-As discussed in this documentation, you can interact with these authentication services manually to build your application's own authentication layer. However, to help you get started more quickly, we have released [free starter kits](/docs/{{version}}/starter-kits) that provide robust, modern scaffolding of the entire authentication layer.
+如本說明文件所述，您可以手動與這些身分驗證服務互動，以建構您應用程式自己的身分驗證層。不過，為了協助您更快開始，我們推出了[免費入門套件](/docs/{{version}}/starter-kits)，提供整個身分驗證層穩健而現代的骨架。
 
 <a name="laravels-api-authentication-services"></a>
-#### Laravel's API Authentication Services
+#### Laravel 的 API 身分驗證服務
 
-Laravel provides two optional packages to assist you in managing API tokens and authenticating requests made with API tokens: [Passport](/docs/{{version}}/passport) and [Sanctum](/docs/{{version}}/sanctum). Please note that these libraries and Laravel's built-in cookie based authentication libraries are not mutually exclusive. These libraries primarily focus on API token authentication while the built-in authentication services focus on cookie based browser authentication. Many applications will use both Laravel's built-in cookie based authentication services and one of Laravel's API authentication packages.
+Laravel 提供兩個選用套件，協助您管理 API 權杖並驗證使用 API 權杖發出的請求：[Passport](/docs/{{version}}/passport) 與 [Sanctum](/docs/{{version}}/sanctum)。請注意，這些程式庫與 Laravel 內建的以 Cookie 為基礎的身分驗證程式庫並不互斥。這些程式庫主要著重於 API 權杖身分驗證，而內建的身分驗證服務則著重於以 Cookie 為基礎的瀏覽器身分驗證。許多應用程式會同時使用 Laravel 內建的以 Cookie 為基礎的身分驗證服務，以及 Laravel 的其中一個 API 身分驗證套件。
 
 **Passport**
 
-Passport is an OAuth2 authentication provider, offering a variety of OAuth2 "grant types" which allow you to issue various types of tokens. In general, this is a robust and complex package for API authentication. However, most applications do not require the complex features offered by the OAuth2 spec, which can be confusing for both users and developers. In addition, developers have been historically confused about how to authenticate SPA applications or mobile applications using OAuth2 authentication providers like Passport.
+Passport 是 OAuth2 身分驗證服務提供者，提供各種 OAuth2「授予類型」，讓您能簽發各種類型的權杖。一般而言，這是一個穩健且複雜的 API 身分驗證套件。然而，大多數應用程式不需要 OAuth2 規格所提供的複雜功能，這些功能可能會讓使用者與開發人員感到困惑。此外，開發人員長久以來一直對如何使用像 Passport 這類 OAuth2 身分驗證服務提供者來驗證 SPA 應用程式或行動應用程式感到困惑。
 
 **Sanctum**
 
-In response to the complexity of OAuth2 and developer confusion, we set out to build a simpler, more streamlined authentication package that could handle both first-party web requests from a web browser and API requests via tokens. This goal was realized with the release of [Laravel Sanctum](/docs/{{version}}/sanctum), which should be considered the preferred and recommended authentication package for applications that will be offering a first-party web UI in addition to an API, or will be powered by a single-page application (SPA) that exists separately from the backend Laravel application, or applications that offer a mobile client.
+為了因應 OAuth2 的複雜性與開發人員的困惑，我們著手打造一個更簡單、更精簡的身分驗證套件，能夠同時處理來自網頁瀏覽器的第一方網頁請求，以及透過權杖發出的 API 請求。這個目標隨著 [Laravel Sanctum](/docs/{{version}}/sanctum) 的推出而實現。對於除了 API 之外還提供第一方網頁介面的應用程式、由與後端 Laravel 應用程式分開存在的單頁應用程式 (SPA) 所驅動的應用程式，或提供行動用戶端的應用程式，都應將 Sanctum 視為首選且推薦的身分驗證套件。
 
-Laravel Sanctum is a hybrid web / API authentication package that can manage your application's entire authentication process. This is possible because when Sanctum based applications receive a request, Sanctum will first determine if the request includes a session cookie that references an authenticated session. Sanctum accomplishes this by calling Laravel's built-in authentication services which we discussed earlier. If the request is not being authenticated via a session cookie, Sanctum will inspect the request for an API token. If an API token is present, Sanctum will authenticate the request using that token. To learn more about this process, please consult Sanctum's ["how it works"](/docs/{{version}}/sanctum#how-it-works) documentation.
+Laravel Sanctum 是混合式網頁 / API 身分驗證套件，可以管理您應用程式的整個身分驗證程序。之所以可行，是因為當以 Sanctum 為基礎的應用程式收到請求時，Sanctum 會先判斷請求是否包含參照已驗證工作階段的工作階段 Cookie。Sanctum 透過呼叫我們先前討論的 Laravel 內建身分驗證服務來完成此事。如果請求不是透過工作階段 Cookie 進行身分驗證，Sanctum 會檢查請求中是否有 API 權杖。如果存在 API 權杖，Sanctum 會使用該權杖驗證請求。若要深入了解此程序，請參閱 Sanctum 的[「運作方式」](/docs/{{version}}/sanctum#how-it-works)說明文件。
 
 <a name="summary-choosing-your-stack"></a>
-#### Summary and Choosing Your Stack
+#### 總結與選擇您的技術堆疊
 
-In summary, if your application will be accessed using a browser and you are building a monolithic Laravel application, your application will use Laravel's built-in authentication services.
+總而言之，如果您的應用程式將使用瀏覽器來存取，且您正在建構單體式 Laravel 應用程式，您的應用程式將會使用 Laravel 內建的身分驗證服務。
 
-Next, if your application offers an API that will be consumed by third parties, you will choose between [Passport](/docs/{{version}}/passport) or [Sanctum](/docs/{{version}}/sanctum) to provide API token authentication for your application. In general, Sanctum should be preferred when possible since it is a simple, complete solution for API authentication, SPA authentication, and mobile authentication, including support for "scopes" or "abilities".
+接下來，如果您的應用程式提供供第三方使用的 API，您將在 [Passport](/docs/{{version}}/passport) 或 [Sanctum](/docs/{{version}}/sanctum) 之間選擇，以為您的應用程式提供 API 權杖身分驗證。一般而言，應盡可能優先選用 Sanctum，因為它是 API 身分驗證、SPA 身分驗證與行動身分驗證的簡單且完整解決方案，包括支援「範圍」或「能力」。
 
-If you are building a single-page application (SPA) that will be powered by a Laravel backend, you should use [Laravel Sanctum](/docs/{{version}}/sanctum). When using Sanctum, you will either need to [manually implement your own backend authentication routes](#authenticating-users) or utilize [Laravel Fortify](/docs/{{version}}/fortify) as a headless authentication backend service that provides routes and controllers for features such as registration, password reset, email verification, and more.
+如果您正在建構由 Laravel 後端驅動的單頁應用程式 (SPA)，您應使用 [Laravel Sanctum](/docs/{{version}}/sanctum)。使用 Sanctum 時，您將需要[手動實作自己的後端身分驗證路由](#authenticating-users)，或使用 [Laravel Fortify](/docs/{{version}}/fortify) 作為無頭身分驗證後端服務，為註冊、密碼重設、電子郵件驗證等功能提供路由與控制器。
 
-Passport may be chosen when your application absolutely needs all of the features provided by the OAuth2 specification. Additionally, if you are building an [MCP server](/docs/{{version}}/mcp) that will be accessed by AI clients, you should use Passport, as MCP clients typically expect to [authenticate using OAuth](/docs/{{version}}/mcp#oauth).
+當您的應用程式絕對需要 OAuth2 規格提供的所有功能時，可以選擇 Passport。此外，如果您正在建構將由 AI 用戶端存取的 [MCP 伺服器](/docs/{{version}}/mcp)，您應使用 Passport，因為 MCP 用戶端通常預期[使用 OAuth 進行身分驗證](/docs/{{version}}/mcp#oauth)。
 
-And, if you would like to get started quickly, we are pleased to recommend [our application starter kits](/docs/{{version}}/starter-kits) as a quick way to start a new Laravel application that already uses our preferred authentication stack of Laravel's built-in authentication services.
+而且，如果您想要快速開始，我們樂意推薦[我們的應用程式入門套件](/docs/{{version}}/starter-kits)，作為快速啟動新 Laravel 應用程式的方式，該應用程式已經使用我們偏好的身分驗證技術堆疊，即 Laravel 內建的身分驗證服務。
 
 <a name="authentication-quickstart"></a>
-## Authentication Quickstart
+## 身分驗證快速入門
 
 > [!NOTE]
-> This portion of the documentation discusses authenticating users via the [Laravel application starter kits](/docs/{{version}}/starter-kits), which includes UI scaffolding to help you get started quickly. If you would like to integrate with Laravel's authentication systems directly, check out the documentation on [manually authenticating users](#authenticating-users).
+> 本部分說明文件討論如何透過 [Laravel 應用程式入門套件](/docs/{{version}}/starter-kits)驗證使用者，這些套件包含可協助您快速開始的 UI 骨架。如果您想直接與 Laravel 的身分驗證系統整合，請查看[手動驗證使用者](#authenticating-users)的說明文件。
 
 <a name="install-a-starter-kit"></a>
-### Install a Starter Kit
+### 安裝入門套件
 
-First, you should [install a Laravel application starter kit](/docs/{{version}}/starter-kits). Our starter kits offer beautifully designed starting points for incorporating authentication into your fresh Laravel application.
+首先，您應[安裝 Laravel 應用程式入門套件](/docs/{{version}}/starter-kits)。我們的入門套件提供設計精美的起點，可將身分驗證納入您全新的 Laravel 應用程式。
 
 <a name="retrieving-the-authenticated-user"></a>
-### Retrieving the Authenticated User
+### 取得已驗證的使用者
 
-After creating an application from a starter kit and allowing users to register and authenticate with your application, you will often need to interact with the currently authenticated user. While handling an incoming request, you may access the authenticated user via the `Auth` facade's `user` method:
+從入門套件建立應用程式並讓使用者註冊及通過應用程式的身分驗證之後，您經常需要與目前驗證的使用者互動。處理傳入的請求時，您可以透過 `Auth` 門面的 `user` 方法存取已驗證的使用者：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -133,7 +133,7 @@ $user = Auth::user();
 $id = Auth::id();
 ```
 
-Alternatively, once a user is authenticated, you may access the authenticated user via an `Illuminate\Http\Request` instance. Remember, type-hinted classes will automatically be injected into your controller methods. By type-hinting the `Illuminate\Http\Request` object, you may gain convenient access to the authenticated user from any controller method in your application via the request's `user` method:
+或者，使用者通過驗證之後，您可以透過 `Illuminate\Http\Request` 執行個體存取已驗證的使用者。請記住，有型別提示的類別會自動注入您的控制器方法中。透過對 `Illuminate\Http\Request` 物件進行型別提示，您可以從應用程式中的任何控制器方法，透過請求的 `user` 方法方便地存取已驗證的使用者：
 
 ```php
 <?php
@@ -160,9 +160,9 @@ class FlightController extends Controller
 ```
 
 <a name="determining-if-the-current-user-is-authenticated"></a>
-#### Determining if the Current User is Authenticated
+#### 判斷目前使用者是否已驗證
 
-To determine if the user making the incoming HTTP request is authenticated, you may use the `check` method on the `Auth` facade. This method will return `true` if the user is authenticated:
+若要判斷提出傳入 HTTP 請求的使用者是否已驗證，您可以使用 `Auth` 門面上的 `check` 方法。如果使用者已驗證，此方法會傳回 `true`：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -173,12 +173,12 @@ if (Auth::check()) {
 ```
 
 > [!NOTE]
-> Even though it is possible to determine if a user is authenticated using the `check` method, you will typically use a middleware to verify that the user is authenticated before allowing the user access to certain routes / controllers. To learn more about this, check out the documentation on [protecting routes](/docs/{{version}}/authentication#protecting-routes).
+> 雖然可以使用 `check` 方法判斷使用者是否已驗證，但您通常會使用中介層來確認使用者已驗證，再允許使用者存取特定路由 / 控制器。若要深入了解，請查看[保護路由](/docs/{{version}}/authentication#protecting-routes)的說明文件。
 
 <a name="protecting-routes"></a>
-### Protecting Routes
+### 保護路由
 
-[Route middleware](/docs/{{version}}/middleware) can be used to only allow authenticated users to access a given route. Laravel ships with an `auth` middleware, which is a [middleware alias](/docs/{{version}}/middleware#middleware-aliases) for the `Illuminate\Auth\Middleware\Authenticate` class. Since this middleware is already aliased internally by Laravel, all you need to do is attach the middleware to a route definition:
+[路由中介層](/docs/{{version}}/middleware)可用來僅允許已驗證的使用者存取指定路由。Laravel 隨附一個 `auth` 中介層，它是 `Illuminate\Auth\Middleware\Authenticate` 類別的[中介層別名](/docs/{{version}}/middleware#middleware-aliases)。由於此外中介層已由 Laravel 在內部設定別名，您只需要將該中介層附加到路由定義即可：
 
 ```php
 Route::get('/flights', function () {
@@ -187,9 +187,9 @@ Route::get('/flights', function () {
 ```
 
 <a name="redirecting-unauthenticated-users"></a>
-#### Redirecting Unauthenticated Users
+#### 重新導向未驗證的使用者
 
-When the `auth` middleware detects an unauthenticated user, it will redirect the user to the `login` [named route](/docs/{{version}}/routing#named-routes). You may modify this behavior using the `redirectGuestsTo` method within your application's `bootstrap/app.php` file:
+當 `auth` 中介層偵測到未驗證的使用者時，會將使用者重新導向至 `login` [具名路由](/docs/{{version}}/routing#named-routes)。您可以在應用程式的 `bootstrap/app.php` 檔案中使用 `redirectGuestsTo` 方法修改此行為：
 
 ```php
 use Illuminate\Http\Request;
@@ -203,9 +203,9 @@ use Illuminate\Http\Request;
 ```
 
 <a name="redirecting-authenticated-users"></a>
-#### Redirecting Authenticated Users
+#### 重新導向已驗證的使用者
 
-When the `guest` middleware detects an authenticated user, it will redirect the user to the `dashboard` or `home` named route. You may modify this behavior using the `redirectUsersTo` method within your application's `bootstrap/app.php` file:
+當 `guest` 中介層偵測到已驗證的使用者時，會將使用者重新導向至 `dashboard` 或 `home` 具名路由。您可以在應用程式的 `bootstrap/app.php` 檔案中使用 `redirectUsersTo` 方法修改此行為：
 
 ```php
 use Illuminate\Http\Request;
@@ -219,9 +219,9 @@ use Illuminate\Http\Request;
 ```
 
 <a name="specifying-a-guard"></a>
-#### Specifying a Guard
+#### 指定守衛
 
-When attaching the `auth` middleware to a route, you may also specify which "guard" should be used to authenticate the user. The guard specified should correspond to one of the keys in the `guards` array of your `auth.php` configuration file:
+將 `auth` 中介層附加到路由時，您也可以指定應使用哪個「守衛」來驗證使用者。指定的守衛應對應您 `auth.php` 設定檔中 `guards` 陣列的其中一個索引鍵：
 
 ```php
 Route::get('/flights', function () {
@@ -230,19 +230,19 @@ Route::get('/flights', function () {
 ```
 
 <a name="login-throttling"></a>
-### Login Throttling
+### 登入節流
 
-If you are using one of our [application starter kits](/docs/{{version}}/starter-kits), rate limiting will automatically be applied to login attempts. By default, the user will not be able to login for one minute if they fail to provide the correct credentials after several attempts. The throttling is unique to the user's username / email address and their IP address.
+如果您使用我們的其中一個[應用程式入門套件](/docs/{{version}}/starter-kits)，速率限制會自動套用至登入嘗試。根據預設，如果使用者在幾次嘗試後仍未能提供正確的認證資料，將無法登入一分鐘。此節流限制會針對使用者的使用者名稱 / 電子郵件地址及其 IP 位址個別套用。
 
 > [!NOTE]
-> If you would like to rate limit other routes in your application, check out the [rate limiting documentation](/docs/{{version}}/routing#rate-limiting).
+> 如果您想對應用程式中的其他路由進行速率限制，請查看[速率限制說明文件](/docs/{{version}}/routing#rate-limiting)。
 
 <a name="authenticating-users"></a>
-## Manually Authenticating Users
+## 手動驗證使用者
 
-You are not required to use the authentication scaffolding included with Laravel's [application starter kits](/docs/{{version}}/starter-kits). If you choose not to use this scaffolding, you will need to manage user authentication using the Laravel authentication classes directly. Don't worry, it's a cinch!
+您並非必須使用 Laravel [應用程式入門套件](/docs/{{version}}/starter-kits)所包含的身分驗證骨架。如果您選擇不使用此骨架，您將需要直接使用 Laravel 身分驗證類別來管理使用者身分驗證。別擔心，這非常簡單！
 
-We will access Laravel's authentication services via the `Auth` [facade](/docs/{{version}}/facades), so we'll need to make sure to import the `Auth` facade at the top of the class. Next, let's check out the `attempt` method. The `attempt` method is normally used to handle authentication attempts from your application's "login" form. If authentication is successful, you should regenerate the user's [session](/docs/{{version}}/session) to prevent [session fixation](https://en.wikipedia.org/wiki/Session_fixation):
+我們將透過 `Auth` [門面](/docs/{{version}}/facades)存取 Laravel 的身分驗證服務，因此我們需要確保在類別頂端匯入 `Auth` 門面。接下來，讓我們看看 `attempt` 方法。`attempt` 方法通常用於處理來自應用程式「登入」表單的身分驗證嘗試。如果身分驗證成功，您應重新產生使用者的[工作階段](/docs/{{version}}/session)，以防止[工作階段固定攻擊](https://en.wikipedia.org/wiki/Session_fixation)：
 
 ```php
 <?php
@@ -278,18 +278,18 @@ class LoginController extends Controller
 }
 ```
 
-The `attempt` method accepts an array of key / value pairs as its first argument. The values in the array will be used to find the user in your database table. So, in the example above, the user will be retrieved by the value of the `email` column. If the user is found, the hashed password stored in the database will be compared with the `password` value passed to the method via the array. You should not hash the incoming request's `password` value, since the framework will automatically hash the value before comparing it to the hashed password in the database. An authenticated session will be started for the user if the two hashed passwords match.
+`attempt` 方法接受鍵 / 值對的陣列作為其第一個引數。陣列中的值將用於在您的資料庫資料表中尋找使用者。因此，在上述範例中，系統會依 `email` 欄位的值來取得使用者。如果找到使用者，儲存在資料庫中的雜湊密碼將與透過陣列傳遞給方法的 `password` 值進行比較。您不應對傳入請求的 `password` 值進行雜湊，因為框架會在將該值與資料庫中的雜湊密碼比較之前自動進行雜湊。如果兩個雜湊密碼相符，將會為使用者啟動已驗證的工作階段。
 
-Remember, Laravel's authentication services will retrieve users from your database based on your authentication guard's "provider" configuration. In the default `config/auth.php` configuration file, the Eloquent user provider is specified and it is instructed to use the `App\Models\User` model when retrieving users. You may change these values within your configuration file based on the needs of your application.
+請記住，Laravel 的身分驗證服務會依據身分驗證守衛的「服務提供者」設定，從您的資料庫中取得使用者。在預設的 `config/auth.php` 設定檔中，已指定 Eloquent 使用者服務提供者，並指示在取得使用者時使用 `App\Models\User` 模型。您可以依據應用程式的需求，在設定檔中變更這些值。
 
-The `attempt` method will return `true` if authentication was successful. Otherwise, `false` will be returned.
+如果身分驗證成功，`attempt` 方法會傳回 `true`。否則，將傳回 `false`。
 
-The `intended` method provided by Laravel's redirector will redirect the user to the URL they were attempting to access before being intercepted by the authentication middleware. A fallback URI may be given to this method in case the intended destination is not available.
+Laravel 重新導向器提供的 `intended` 方法會將使用者重新導向至他們在被身分驗證中介層攔截之前嘗試存取的 URL。如果預定目的地無法使用，可以將備援 URI 傳遞給此方法。
 
 <a name="specifying-additional-conditions"></a>
-#### Specifying Additional Conditions
+#### 指定其他條件
 
-If you wish, you may also add extra query conditions to the authentication query in addition to the user's email and password. To accomplish this, we may simply add the query conditions to the array passed to the `attempt` method. For example, we may verify that the user is marked as "active":
+如果您願意，除了使用者的電子郵件與密碼之外，您也可以將額外的查詢條件新增至身分驗證查詢中。要做到這一點，我們只需將查詢條件新增至傳遞給 `attempt` 方法的陣列即可。例如，我們可以確認使用者被標記為「啟用中」：
 
 ```php
 if (Auth::attempt(['email' => $email, 'password' => $password, 'active' => 1])) {
@@ -297,7 +297,7 @@ if (Auth::attempt(['email' => $email, 'password' => $password, 'active' => 1])) 
 }
 ```
 
-For complex query conditions, you may provide a closure in your array of credentials. This closure will be invoked with the query instance, allowing you to customize the query based on your application's needs:
+對於複雜的查詢條件，您可以在認證資料陣列中提供閉包。此閉包會以查詢執行個體來呼叫，讓您可以依據應用程式的需求自訂查詢：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -312,9 +312,9 @@ if (Auth::attempt([
 ```
 
 > [!NOTE]
-> In these examples, `email` is not a required option, it is merely used as an example. You should use whatever column name corresponds to a "username" in your database table.
+> 在這些範例中，`email` 並非必要選項，僅用作範例。您應使用資料庫資料表中對應「使用者名稱」的欄位名稱。
 
-The `attemptWhen` method, which receives a closure as its second argument, may be used to perform more extensive inspection of the potential user before actually authenticating the user. The closure receives the potential user and should return `true` or `false` to indicate if the user may be authenticated:
+`attemptWhen` 方法接受閉包作為其第二個引數，可在實際驗證使用者之前，對可能的使用者執行更廣泛的檢查。該閉包會接收可能的使用者，並應傳回 `true` 或 `false`，以表示該使用者是否可通過驗證：
 
 ```php
 if (Auth::attemptWhen([
@@ -328,11 +328,11 @@ if (Auth::attemptWhen([
 ```
 
 <a name="accessing-specific-guard-instances"></a>
-#### Accessing Specific Guard Instances
+#### 存取特定守衛執行個體
 
-Via the `Auth` facade's `guard` method, you may specify which guard instance you would like to utilize when authenticating the user. This allows you to manage authentication for separate parts of your application using entirely separate authenticatable models or user tables.
+透過 `Auth` 門面的 `guard` 方法，您可以指定在驗證使用者時要使用哪個守衛執行個體。這可讓您使用完全獨立的可驗證模型或使用者資料表，為應用程式的不同部分管理身分驗證。
 
-The guard name passed to the `guard` method should correspond to one of the guards configured in your `auth.php` configuration file:
+傳遞給 `guard` 方法的守衛名稱應對應您 `auth.php` 設定檔中設定的其中一個守衛：
 
 ```php
 if (Auth::guard('admin')->attempt($credentials)) {
@@ -341,11 +341,11 @@ if (Auth::guard('admin')->attempt($credentials)) {
 ```
 
 <a name="remembering-users"></a>
-### Remembering Users
+### 記住使用者
 
-Many web applications provide a "remember me" checkbox on their login form. If you would like to provide "remember me" functionality in your application, you may pass a boolean value as the second argument to the `attempt` method.
+許多網頁應用程式會在登入表單上提供「記住我」核取方塊。如果您想在應用程式中提供「記住我」功能，可以將布林值作為第二個引數傳遞給 `attempt` 方法。
 
-When this value is `true`, Laravel will keep the user authenticated indefinitely or until they manually logout. Your `users` table must include the string `remember_token` column, which will be used to store the "remember me" token. The `users` table migration included with new Laravel applications already includes this column:
+當此值為 `true` 時，Laravel 會讓使用者無限期保持驗證狀態，直到使用者手動登出為止。您的 `users` 資料表必須包含字串 `remember_token` 欄位，用來儲存「記住我」權杖。新 Laravel 應用程式隨附的 `users` 資料表遷移已包含此欄位：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -355,7 +355,7 @@ if (Auth::attempt(['email' => $email, 'password' => $password], $remember)) {
 }
 ```
 
-If your application offers "remember me" functionality, you may use the `viaRemember` method to determine if the currently authenticated user was authenticated using the "remember me" cookie:
+如果您的應用程式提供「記住我」功能，您可以使用 `viaRemember` 方法來判斷目前驗證的使用者是否透過「記住我」Cookie 進行驗證：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -366,12 +366,12 @@ if (Auth::viaRemember()) {
 ```
 
 <a name="other-authentication-methods"></a>
-### Other Authentication Methods
+### 其他身分驗證方法
 
 <a name="authenticate-a-user-instance"></a>
-#### Authenticate a User Instance
+#### 驗證使用者執行個體
 
-If you need to set an existing user instance as the currently authenticated user, you may pass the user instance to the `Auth` facade's `login` method. The given user instance must be an implementation of the `Illuminate\Contracts\Auth\Authenticatable` [contract](/docs/{{version}}/contracts). The `App\Models\User` model included with Laravel already implements this interface. This method of authentication is useful when you already have a valid user instance, such as directly after a user registers with your application:
+如果您需要將現有的使用者執行個體設定為目前驗證的使用者，可以將使用者執行個體傳遞給 `Auth` 門面的 `login` 方法。指定的使用者執行個體必須是 `Illuminate\Contracts\Auth\Authenticatable` [契約](/docs/{{version}}/contracts)的實作。Laravel 隨附的 `App\Models\User` 模型已實作此介面。當您已經有有效的使用者執行個體時（例如使用者剛在您的應用程式中註冊完成之後），這種身分驗證方法很有用：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -379,37 +379,37 @@ use Illuminate\Support\Facades\Auth;
 Auth::login($user);
 ```
 
-You may pass a boolean value as the second argument to the `login` method. This value indicates if "remember me" functionality is desired for the authenticated session. Remember, this means that the session will be authenticated indefinitely or until the user manually logs out of the application:
+您可以將布林值作為第二個引數傳遞給 `login` 方法。此值表示已驗證的工作階段是否需要「記住我」功能。請記住，這表示工作階段將無限期保持驗證狀態，直到使用者手動登出應用程式為止：
 
 ```php
 Auth::login($user, $remember = true);
 ```
 
-If needed, you may specify an authentication guard before calling the `login` method:
+如有需要，您可以在呼叫 `login` 方法之前指定身分驗證守衛：
 
 ```php
 Auth::guard('admin')->login($user);
 ```
 
 <a name="authenticate-a-user-by-id"></a>
-#### Authenticate a User by ID
+#### 依 ID 驗證使用者
 
-To authenticate a user using their database record's primary key, you may use the `loginUsingId` method. This method accepts the primary key of the user you wish to authenticate:
+若要使用使用者的資料庫記錄主鍵來驗證使用者，您可以使用 `loginUsingId` 方法。此方法接受您要驗證的使用者主鍵：
 
 ```php
 Auth::loginUsingId(1);
 ```
 
-You may pass a boolean value to the `remember` argument of the `loginUsingId` method. This value indicates if "remember me" functionality is desired for the authenticated session. Remember, this means that the session will be authenticated indefinitely or until the user manually logs out of the application:
+您可以將布林值傳遞給 `loginUsingId` 方法的 `remember` 引數。此值表示已驗證的工作階段是否需要「記住我」功能。請記住，這表示工作階段將無限期保持驗證狀態，直到使用者手動登出應用程式為止：
 
 ```php
 Auth::loginUsingId(1, remember: true);
 ```
 
 <a name="authenticate-a-user-once"></a>
-#### Authenticate a User Once
+#### 驗證使用者一次
 
-You may use the `once` method to authenticate a user with the application for a single request. No sessions or cookies will be utilized when calling this method, and the `Login` event will not be dispatched:
+您可以使用 `once` 方法，以單一請求讓使用者通過應用程式的身分驗證。呼叫此方法時不會使用工作階段或 Cookie，且不會派送 `Login` 事件：
 
 ```php
 if (Auth::once($credentials)) {
@@ -418,9 +418,9 @@ if (Auth::once($credentials)) {
 ```
 
 <a name="http-basic-authentication"></a>
-## HTTP Basic Authentication
+## HTTP 基本驗證
 
-[HTTP Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) provides a quick way to authenticate users of your application without setting up a dedicated "login" page. To get started, attach the `auth.basic` [middleware](/docs/{{version}}/middleware) to a route. The `auth.basic` middleware is included with the Laravel framework, so you do not need to define it:
+[HTTP 基本驗證](https://en.wikipedia.org/wiki/Basic_access_authentication)提供一種快速的方法來驗證應用程式的使用者，而不需要設定專用的「登入」頁面。若要開始使用，請將 `auth.basic` [中介層](/docs/{{version}}/middleware)附加至路由。`auth.basic` 中介層已包含在 Laravel 框架中，因此您不需要定義它：
 
 ```php
 Route::get('/profile', function () {
@@ -428,12 +428,12 @@ Route::get('/profile', function () {
 })->middleware('auth.basic');
 ```
 
-Once the middleware has been attached to the route, you will automatically be prompted for credentials when accessing the route in your browser. By default, the `auth.basic` middleware will assume the `email` column on your `users` database table is the user's "username".
+將中介層附加至路由後，當您在瀏覽器中存取該路由時，系統會自動提示您輸入認證資料。根據預設，`auth.basic` 中介層會假設您 `users` 資料庫資料表上的 `email` 欄位就是使用者的「使用者名稱」。
 
 <a name="a-note-on-fastcgi"></a>
-#### A Note on FastCGI
+#### FastCGI 注意事項
 
-If you are using [PHP FastCGI](https://www.php.net/manual/en/install.fpm.php) and Apache to serve your Laravel application, HTTP Basic authentication may not work correctly. To correct these problems, the following lines may be added to your application's `.htaccess` file:
+如果您使用 [PHP FastCGI](https://www.php.net/manual/en/install.fpm.php) 與 Apache 來提供 Laravel 應用程式，HTTP 基本驗證可能無法正常運作。為修正這些問題，可以將下列程式碼行新增至應用程式的 `.htaccess` 檔案：
 
 ```apache
 RewriteCond %{HTTP:Authorization} ^(.+)$
@@ -441,9 +441,9 @@ RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 ```
 
 <a name="stateless-http-basic-authentication"></a>
-### Stateless HTTP Basic Authentication
+### 無狀態 HTTP 基本驗證
 
-You may also use HTTP Basic Authentication without setting a user identifier cookie in the session. This is primarily helpful if you choose to use HTTP Authentication to authenticate requests to your application's API. To accomplish this, [define a middleware](/docs/{{version}}/middleware) that calls the `onceBasic` method. If no response is returned by the `onceBasic` method, the request may be passed further into the application:
+您也可以使用 HTTP 基本驗證，而不在工作階段中設定使用者識別碼 Cookie。如果您選擇使用 HTTP 驗證來驗證對應用程式 API 的請求，這特別有幫助。若要達成此目的，請[定義一個中介層](/docs/{{version}}/middleware)，呼叫 `onceBasic` 方法。如果 `onceBasic` 方法未傳回回應，則可以將請求繼續傳遞至應用程式內部：
 
 ```php
 <?php
@@ -470,7 +470,7 @@ class AuthenticateOnceWithBasicAuth
 }
 ```
 
-Next, attach the middleware to a route:
+接下來，將中介層附加至路由：
 
 ```php
 Route::get('/api/user', function () {
@@ -479,11 +479,11 @@ Route::get('/api/user', function () {
 ```
 
 <a name="logging-out"></a>
-## Logging Out
+## 登出
 
-To manually log users out of your application, you may use the `logout` method provided by the `Auth` facade. This will remove the authentication information from the user's session so that subsequent requests are not authenticated.
+若要手動將使用者登出應用程式，您可以使用 `Auth` 門面提供的 `logout` 方法。這會從使用者的工作階段中移除身分驗證資訊，使後續的請求不再通過驗證。
 
-In addition to calling the `logout` method, it is recommended that you invalidate the user's session and regenerate their [CSRF token](/docs/{{version}}/csrf). After logging the user out, you would typically redirect the user to the root of your application:
+除了呼叫 `logout` 方法之外，建議您讓使用者的工作階段失效，並重新產生其 [CSRF 權杖](/docs/{{version}}/csrf)。將使用者登出後，您通常會將使用者重新導向至應用程式的根目錄：
 
 ```php
 use Illuminate\Http\Request;
@@ -506,11 +506,11 @@ public function logout(Request $request): RedirectResponse
 ```
 
 <a name="invalidating-sessions-on-other-devices"></a>
-### Invalidating Sessions on Other Devices
+### 讓其他裝置上的工作階段失效
 
-Laravel also provides a mechanism for invalidating and "logging out" a user's sessions that are active on other devices without invalidating the session on their current device. This feature is typically utilized when a user is changing or updating their password and you would like to invalidate sessions on other devices while keeping the current device authenticated.
+Laravel 也提供一種機制，可讓使用者在其他裝置上作用中的工作階段失效並「登出」，而不會使其目前裝置上的工作階段失效。此功能通常用於當使用者變更或更新密碼，而您希望讓其他裝置上的工作階段失效，同時讓目前裝置保持已驗證狀態時。
 
-Before getting started, you should make sure that the `Illuminate\Session\Middleware\AuthenticateSession` middleware is included on the routes that should receive session authentication. Typically, you should place this middleware on a route group definition so that it can be applied to the majority of your application's routes. By default, the `AuthenticateSession` middleware may be attached to a route using the `auth.session` [middleware alias](/docs/{{version}}/middleware#middleware-aliases):
+在開始之前，您應確保 `Illuminate\Session\Middleware\AuthenticateSession` 中介層包含在應接收工作階段身分驗證的路由上。通常，您應將此中介層放在路由群組定義上，以便套用至應用程式的大部分路由。根據預設，可以使用 `auth.session` [中介層別名](/docs/{{version}}/middleware#middleware-aliases)將 `AuthenticateSession` 中介層附加至路由：
 
 ```php
 Route::middleware(['auth', 'auth.session'])->group(function () {
@@ -520,7 +520,7 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
 });
 ```
 
-Then, you may use the `logoutOtherDevices` method provided by the `Auth` facade. This method requires the user to confirm their current password, which your application should accept through an input form:
+接著，您可以使用 `Auth` 門面提供的 `logoutOtherDevices` 方法。此方法要求使用者確認其目前密碼，您的應用程式應透過輸入表單接受此密碼：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -528,28 +528,28 @@ use Illuminate\Support\Facades\Auth;
 Auth::logoutOtherDevices($currentPassword);
 ```
 
-When the `logoutOtherDevices` method is invoked, the user's other sessions will be invalidated entirely, meaning they will be "logged out" of all guards they were previously authenticated by.
+當呼叫 `logoutOtherDevices` 方法時，使用者其他的工作階段將完全失效，這表示他們將從先前通過驗證的所有守衛中「登出」。
 
 <a name="password-confirmation"></a>
-## Password Confirmation
+## 密碼確認
 
-While building your application, you may occasionally have actions that should require the user to confirm their password before the action is performed or before the user is redirected to a sensitive area of the application. Laravel includes built-in middleware to make this process a breeze. Implementing this feature will require you to define two routes: one route to display a view asking the user to confirm their password and another route to confirm that the password is valid and redirect the user to their intended destination.
+在建構應用程式時，您偶爾會有需要使用者先確認密碼才能執行的動作，或在使用者被重新導向至應用程式的敏感區域之前需要確認密碼。Laravel 包含內建的中介層，讓此程序變得輕而易舉。實作此功能將需要您定義兩個路由：一個路由用於顯示要求使用者確認密碼的視圖，另一個路由用於確認密碼是否有效並將使用者重新導向至其預定目的地。
 
 > [!NOTE]
-> The following documentation discusses how to integrate with Laravel's password confirmation features directly; however, if you would like to get started more quickly, the [Laravel application starter kits](/docs/{{version}}/starter-kits) include support for this feature!
+> 下列說明文件討論如何直接與 Laravel 的密碼確認功能整合；不過，如果您想要更快速開始，[Laravel 應用程式入門套件](/docs/{{version}}/starter-kits)已包含對此功能的支援！
 
 <a name="password-confirmation-configuration"></a>
-### Configuration
+### 設定
 
-After confirming their password, a user will not be asked to confirm their password again for three hours. However, you may configure the length of time before the user is re-prompted for their password by changing the value of the `password_timeout` configuration value within your application's `config/auth.php` configuration file.
+使用者確認密碼後，三小時內不會再被要求確認密碼。不過，您可以透過變更應用程式 `config/auth.php` 設定檔中的 `password_timeout` 設定值，來設定再次提示使用者輸入密碼之前的時間長度。
 
 <a name="password-confirmation-routing"></a>
-### Routing
+### 路由
 
 <a name="the-password-confirmation-form"></a>
-#### The Password Confirmation Form
+#### 密碼確認表單
 
-First, we will define a route to display a view that requests the user to confirm their password:
+首先，我們將定義一個路由來顯示要求使用者確認密碼的視圖：
 
 ```php
 Route::get('/confirm-password', function () {
@@ -557,12 +557,12 @@ Route::get('/confirm-password', function () {
 })->middleware('auth')->name('password.confirm');
 ```
 
-As you might expect, the view that is returned by this route should have a form containing a `password` field. In addition, feel free to include text within the view that explains that the user is entering a protected area of the application and must confirm their password.
+如您所預期，此路由傳回的視圖應包含一個具有 `password` 欄位的表單。此外，歡迎您在視圖中加入文字，說明使用者正在進入應用程式的受保護區域，且必須確認其密碼。
 
 <a name="confirming-the-password"></a>
-#### Confirming the Password
+#### 確認密碼
 
-Next, we will define a route that will handle the form request from the "confirm password" view. This route will be responsible for validating the password and redirecting the user to their intended destination:
+接下來，我們將定義一個路由，用於處理來自「確認密碼」視圖的表單請求。此路由將負責驗證密碼，並將使用者重新導向至其預定目的地：
 
 ```php
 use Illuminate\Http\Request;
@@ -581,12 +581,12 @@ Route::post('/confirm-password', function (Request $request) {
 })->middleware(['auth', 'throttle:6,1']);
 ```
 
-Before moving on, let's examine this route in more detail. First, the request's `password` field is determined to actually match the authenticated user's password. If the password is valid, we need to inform Laravel's session that the user has confirmed their password. The `passwordConfirmed` method will set a timestamp in the user's session that Laravel can use to determine when the user last confirmed their password. Finally, we can redirect the user to their intended destination.
+在繼續之前，讓我們更詳細地檢視此路由。首先，會判斷請求的 `password` 欄位是否確實符合已驗證使用者的密碼。如果密碼有效，我們需要通知 Laravel 的工作階段該使用者已確認其密碼。`passwordConfirmed` 方法會在使用者的工作階段中設定時間戳記，Laravel 可用此時間戳記判斷使用者上次確認密碼的時間。最後，我們可以將使用者重新導向至其預定目的地。
 
 <a name="password-confirmation-protecting-routes"></a>
-### Protecting Routes
+### 保護路由
 
-You should ensure that any route that performs an action which requires recent password confirmation is assigned the `password.confirm` middleware. This middleware is included with the default installation of Laravel and will automatically store the user's intended destination in the session so that the user may be redirected to that location after confirming their password. After storing the user's intended destination in the session, the middleware will redirect the user to the `password.confirm` [named route](/docs/{{version}}/routing#named-routes):
+您應確保任何執行需要近期密碼確認之動作的路由，都被指派 `password.confirm` 中介層。此中介層已包含在 Laravel 的預設安裝中，並會自動將使用者的預定目的地儲存在工作階段中，以便使用者在確認密碼後被重新導向至該位置。將使用者的預定目的地儲存在工作階段後，此中介層會將使用者重新導向至 `password.confirm` [具名路由](/docs/{{version}}/routing#named-routes)：
 
 ```php
 Route::get('/settings', function () {
@@ -599,9 +599,9 @@ Route::post('/settings', function () {
 ```
 
 <a name="adding-custom-guards"></a>
-## Adding Custom Guards
+## 新增自訂守衛
 
-You may define your own authentication guards using the `extend` method on the `Auth` facade. You should place your call to the `extend` method within a [service provider](/docs/{{version}}/providers). Since Laravel already ships with an `AppServiceProvider`, we can place the code in that provider:
+您可以使用 `Auth` 門面上的 `extend` 方法定義自己的身分驗證守衛。您應將對 `extend` 方法的呼叫放在[服務提供者](/docs/{{version}}/providers)中。由於 Laravel 已隨附 `AppServiceProvider`，我們可以將程式碼放在該服務提供者中：
 
 ```php
 <?php
@@ -631,7 +631,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-As you can see in the example above, the callback passed to the `extend` method should return an implementation of `Illuminate\Contracts\Auth\Guard`. This interface contains a few methods you will need to implement to define a custom guard. Once your custom guard has been defined, you may reference the guard in the `guards` configuration of your `auth.php` configuration file:
+如您在上方範例中所見，傳遞給 `extend` 方法的回呼應傳回 `Illuminate\Contracts\Auth\Guard` 的實作。此介面包含幾個您需要實作以定義自訂守衛的方法。定義自訂守衛後，您可以在 `auth.php` 設定檔的 `guards` 設定中參照該守衛：
 
 ```php
 'guards' => [
@@ -643,11 +643,11 @@ As you can see in the example above, the callback passed to the `extend` method 
 ```
 
 <a name="closure-request-guards"></a>
-### Closure Request Guards
+### 閉包請求守衛
 
-The simplest way to implement a custom, HTTP request based authentication system is by using the `Auth::viaRequest` method. This method allows you to quickly define your authentication process using a single closure.
+實作自訂、以 HTTP 請求為基礎的身分驗證系統最簡單的方式，是使用 `Auth::viaRequest` 方法。此方法可讓您使用單一閉包快速定義身分驗證程序。
 
-To get started, call the `Auth::viaRequest` method within the `boot` method of your application's `AppServiceProvider`. The `viaRequest` method accepts an authentication driver name as its first argument. This name can be any string that describes your custom guard. The second argument passed to the method should be a closure that receives the incoming HTTP request and returns a user instance or, if authentication fails, `null`:
+若要開始使用，請在應用程式 `AppServiceProvider` 的 `boot` 方法中呼叫 `Auth::viaRequest` 方法。`viaRequest` 方法接受身分驗證驅動程式名稱作為其第一個引數。此名稱可以是任何描述您自訂守衛的字串。傳遞給方法的第二個引數應為閉包，該閉包會接收傳入的 HTTP 請求並傳回使用者執行個體，或者，如果身分驗證失敗，則傳回 `null`：
 
 ```php
 use App\Models\User;
@@ -665,7 +665,7 @@ public function boot(): void
 }
 ```
 
-Once your custom authentication driver has been defined, you may configure it as a driver within the `guards` configuration of your `auth.php` configuration file:
+定義自訂身分驗證驅動程式後，您可以在 `auth.php` 設定檔的 `guards` 設定中將其設定為驅動程式：
 
 ```php
 'guards' => [
@@ -675,7 +675,7 @@ Once your custom authentication driver has been defined, you may configure it as
 ],
 ```
 
-Finally, you may reference the guard when assigning the authentication middleware to a route:
+最後，您可以將身分驗證中介層指派給路由時參照該守衛：
 
 ```php
 Route::middleware('auth:api')->group(function () {
@@ -684,9 +684,9 @@ Route::middleware('auth:api')->group(function () {
 ```
 
 <a name="adding-custom-user-providers"></a>
-## Adding Custom User Providers
+## 新增自訂使用者服務提供者
 
-If you are not using a traditional relational database to store your users, you will need to extend Laravel with your own authentication user provider. We will use the `provider` method on the `Auth` facade to define a custom user provider. The user provider resolver should return an implementation of `Illuminate\Contracts\Auth\UserProvider`:
+如果您不使用傳統的關聯式資料庫來儲存使用者，您將需要使用自己的身分驗證使用者服務提供者來擴充 Laravel。我們將使用 `Auth` 門面上的 `provider` 方法來定義自訂使用者服務提供者。使用者服務提供者解析器應傳回 `Illuminate\Contracts\Auth\UserProvider` 的實作：
 
 ```php
 <?php
@@ -716,7 +716,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-After you have registered the provider using the `provider` method, you may switch to the new user provider in your `auth.php` configuration file. First, define a `provider` that uses your new driver:
+使用 `provider` 方法註冊服務提供者之後，您可以在 `auth.php` 設定檔中切換至新的使用者服務提供者。首先，定義一個使用新驅動程式的 `provider`：
 
 ```php
 'providers' => [
@@ -726,7 +726,7 @@ After you have registered the provider using the `provider` method, you may swit
 ],
 ```
 
-Finally, you may reference this provider in your `guards` configuration:
+最後，您可以在 `guards` 設定中參照此服務提供者：
 
 ```php
 'guards' => [
@@ -738,11 +738,11 @@ Finally, you may reference this provider in your `guards` configuration:
 ```
 
 <a name="the-user-provider-contract"></a>
-### The User Provider Contract
+### 使用者服務提供者契約
 
-`Illuminate\Contracts\Auth\UserProvider` implementations are responsible for fetching an `Illuminate\Contracts\Auth\Authenticatable` implementation out of a persistent storage system, such as MySQL, MongoDB, etc. These two interfaces allow the Laravel authentication mechanisms to continue functioning regardless of how the user data is stored or what type of class is used to represent the authenticated user:
+`Illuminate\Contracts\Auth\UserProvider` 的實作負責從持續性儲存系統（例如 MySQL、MongoDB 等）中取出 `Illuminate\Contracts\Auth\Authenticatable` 的實作。這兩個介面讓 Laravel 身分驗證機制能夠繼續運作，而不論使用者資料的儲存方式，或使用哪種類別來代表已驗證的使用者：
 
-Let's take a look at the `Illuminate\Contracts\Auth\UserProvider` contract:
+讓我們來看看 `Illuminate\Contracts\Auth\UserProvider` 契約：
 
 ```php
 <?php
@@ -760,22 +760,22 @@ interface UserProvider
 }
 ```
 
-The `retrieveById` function typically receives a key representing the user, such as an auto-incrementing ID from a MySQL database. The `Authenticatable` implementation matching the ID should be retrieved and returned by the method.
+`retrieveById` 函式通常會接收代表使用者的索引鍵，例如 MySQL 資料庫中的自動遞增 ID。符合該 ID 的 `Authenticatable` 實作應由此方法取得並傳回。
 
-The `retrieveByToken` function retrieves a user by their unique `$identifier` and "remember me" `$token`, typically stored in a database column like `remember_token`. As with the previous method, the `Authenticatable` implementation with a matching token value should be returned by this method.
+`retrieveByToken` 函式會透過使用者唯一的 `$identifier` 與「記住我」`$token` 來取得使用者，這些資料通常儲存在像 `remember_token` 這樣的資料庫欄位中。與前一個方法相同，具有相符權杖值的 `Authenticatable` 實作應由此方法傳回。
 
-The `updateRememberToken` method updates the `$user` instance's `remember_token` with the new `$token`. A fresh token is assigned to users on a successful "remember me" authentication attempt or when the user is logging out.
+`updateRememberToken` 方法會以新的 `$token` 更新 `$user` 執行個體的 `remember_token`。當使用者透過「記住我」成功驗證，或使用者登出時，會為使用者指派新的權杖。
 
-The `retrieveByCredentials` method receives the array of credentials passed to the `Auth::attempt` method when attempting to authenticate with an application. The method should then "query" the underlying persistent storage for the user matching those credentials. Typically, this method will run a query with a "where" condition that searches for a user record with a "username" matching the value of `$credentials['username']`. The method should return an implementation of `Authenticatable`. **This method should not attempt to do any password validation or authentication.**
+`retrieveByCredentials` 方法會接收在嘗試向應用程式進行身分驗證時，傳遞給 `Auth::attempt` 方法的認證資料陣列。此方法接著應「查詢」基礎的持續性儲存空間，找出符合這些認證資料的使用者。通常，此方法會執行帶有「where」條件的查詢，搜尋「使用者名稱」符合 `$credentials['username']` 值的使用者記錄。此方法應傳回 `Authenticatable` 的實作。**此方法不應嘗試進行任何密碼驗證或身分驗證。**
 
-The `validateCredentials` method should compare the given `$user` with the `$credentials` to authenticate the user. For example, this method will typically use the `Hash::check` method to compare the value of `$user->getAuthPassword()` to the value of `$credentials['password']`. This method should return `true` or `false` indicating whether the password is valid.
+`validateCredentials` 方法應將指定的 `$user` 與 `$credentials` 進行比較，以驗證使用者。例如，此方法通常會使用 `Hash::check` 方法，將 `$user->getAuthPassword()` 的值與 `$credentials['password']` 的值進行比較。此方法應傳回 `true` 或 `false`，以指出密碼是否有效。
 
-The `rehashPasswordIfRequired` method should rehash the given `$user`'s password if required and supported. For example, this method will typically use the `Hash::needsRehash` method to determine if the `$credentials['password']` value needs to be rehashed. If the password needs to be rehashed, the method should use the `Hash::make` method to rehash the password and update the user's record in the underlying persistent storage.
+如有需要且受支援，`rehashPasswordIfRequired` 方法應重新雜湊指定 `$user` 的密碼。例如，此方法通常會使用 `Hash::needsRehash` 方法，判斷 `$credentials['password']` 值是否需要重新雜湊。如果密碼需要重新雜湊，此方法應使用 `Hash::make` 方法重新雜湊密碼，並更新基礎持續性儲存空間中的使用者記錄。
 
 <a name="the-authenticatable-contract"></a>
-### The Authenticatable Contract
+### Authenticatable 契約
 
-Now that we have explored each of the methods on the `UserProvider`, let's take a look at the `Authenticatable` contract. Remember, user providers should return implementations of this interface from the `retrieveById`, `retrieveByToken`, and `retrieveByCredentials` methods:
+既然我們已經探討了 `UserProvider` 上的每個方法，讓我們來看看 `Authenticatable` 契約。請記住，使用者服務提供者應從 `retrieveById`、`retrieveByToken` 與 `retrieveByCredentials` 方法傳回此介面的實作：
 
 ```php
 <?php
@@ -794,37 +794,37 @@ interface Authenticatable
 }
 ```
 
-This interface is simple. The `getAuthIdentifierName` method should return the name of the "primary key" column for the user and the `getAuthIdentifier` method should return the "primary key" of the user. When using a MySQL back-end, this would likely be the auto-incrementing primary key assigned to the user record. The `getAuthPasswordName` method should return the name of the user's password column. The `getAuthPassword` method should return the user's hashed password.
+此介面很簡單。`getAuthIdentifierName` 方法應傳回使用者「主鍵」欄位的名稱，而 `getAuthIdentifier` 方法應傳回使用者的「主鍵」。使用 MySQL 後端時，這很可能是指派給使用者記錄的自動遞增主鍵。`getAuthPasswordName` 方法應傳回使用者密碼欄位的名稱。`getAuthPassword` 方法應傳回使用者的雜湊密碼。
 
-This interface allows the authentication system to work with any "user" class, regardless of what ORM or storage abstraction layer you are using. By default, Laravel includes an `App\Models\User` class in the `app/Models` directory which implements this interface.
+此介面讓身分驗證系統能與任何「使用者」類別搭配運作，而不論您使用的是哪種 ORM 或儲存抽象層。根據預設，Laravel 在 `app/Models` 目錄中包含一個實作此介面的 `App\Models\User` 類別。
 
 <a name="automatic-password-rehashing"></a>
-## Automatic Password Rehashing
+## 自動重新雜湊密碼
 
-Laravel's default password hashing algorithm is bcrypt. The "work factor" for bcrypt hashes can be adjusted via your application's `config/hashing.php` configuration file or the `BCRYPT_ROUNDS` environment variable.
+Laravel 預設的密碼雜湊演算法是 bcrypt。bcrypt 雜湊的「工作因子」可以透過應用程式的 `config/hashing.php` 設定檔或 `BCRYPT_ROUNDS` 環境變數來調整。
 
-Typically, the bcrypt work factor should be increased over time as CPU / GPU processing power increases. If you increase the bcrypt work factor for your application, Laravel will gracefully and automatically rehash user passwords as users authenticate with your application via Laravel's starter kits or when you [manually authenticate users](#authenticating-users) via the `attempt` method.
+通常，隨著 CPU / GPU 處理能力提升，bcrypt 工作因子應隨時間增加。如果您提高應用程式的 bcrypt 工作因子，當使用者透過 Laravel 入門套件進行應用程式身分驗證，或您透過 `attempt` 方法[手動驗證使用者](#authenticating-users)時，Laravel 會平順地自動重新雜湊使用者密碼。
 
-Typically, automatic password rehashing should not disrupt your application; however, you may disable this behavior by publishing the `hashing` configuration file:
+通常，自動重新雜湊密碼不應干擾您的應用程式；不過，您可以透過發佈 `hashing` 設定檔來停用此行為：
 
 ```shell
 php artisan config:publish hashing
 ```
 
-Once the configuration file has been published, you may set the `rehash_on_login` configuration value to `false`:
+設定檔發佈後，您可以將 `rehash_on_login` 設定值設為 `false`：
 
 ```php
 'rehash_on_login' => false,
 ```
 
 <a name="events"></a>
-## Events
+## 事件
 
-Laravel dispatches a variety of [events](/docs/{{version}}/events) during the authentication process. You may [define listeners](/docs/{{version}}/events) for any of the following events:
+Laravel 會在身分驗證程序中派送各種[事件](/docs/{{version}}/events)。您可以為下列任何事件[定義監聽器](/docs/{{version}}/events)：
 
 <div class="overflow-auto">
 
-| Event Name                                     |
+| 事件名稱                                       |
 | ---------------------------------------------- |
 | `Illuminate\Auth\Events\Registered`            |
 | `Illuminate\Auth\Events\Attempting`            |

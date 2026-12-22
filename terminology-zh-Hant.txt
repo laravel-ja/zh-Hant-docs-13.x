@@ -105,3 +105,11 @@
 # gate = 閘道 / ability = 能力 / post = 文章 / helper = 輔助函式 / inline authorization = 內嵌授權 / policy = 原則
 # Vagrant box は英語のまま / Vagrant provider = 提供者 / profiling = 效能剖析
 #
+# 翻訳中に確定した用語（第10波・2026-12-22）
+# credentials = 認證資料 / named route = 具名路由 / work factor = 工作因子 / scaffolding = 骨架
+# recorder = 記錄器 / ingest = 匯入 / entry = 項目 / threshold = 臨界值 / bucket = 儲存桶
+# highlighting = 醒目提示 / resolving users = 解析使用者 / throughput = 輸送量 / silenced = 靜音
+# Supervisor は英語のまま / balancing = 平衡 / nonce は英語のまま
+# memoization = 快取記憶化 / stale-while-revalidate = 先提供過期資料再重新驗證
+# partition key = 分割索引鍵 / warm は英語のまま
+#

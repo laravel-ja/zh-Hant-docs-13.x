@@ -1,73 +1,73 @@
 # Laravel Pulse
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Configuration](#configuration)
-- [Dashboard](#dashboard)
-    - [Authorization](#dashboard-authorization)
-    - [Customization](#dashboard-customization)
-    - [Resolving Users](#dashboard-resolving-users)
-    - [Cards](#dashboard-cards)
-- [Capturing Entries](#capturing-entries)
-    - [Recorders](#recorders)
-    - [Filtering](#filtering)
-- [Performance](#performance)
-    - [Using a Different Database](#using-a-different-database)
-    - [Redis Ingest](#ingest)
-    - [Sampling](#sampling)
-    - [Trimming](#trimming)
-    - [Handling Pulse Exceptions](#pulse-exceptions)
-- [Custom Cards](#custom-cards)
-    - [Card Components](#custom-card-components)
-    - [Styling](#custom-card-styling)
-    - [Data Capture and Aggregation](#custom-card-data)
+- [簡介](#introduction)
+- [安裝](#installation)
+    - [設定](#configuration)
+- [儀表板](#dashboard)
+    - [授權](#dashboard-authorization)
+    - [自訂](#dashboard-customization)
+    - [解析使用者](#dashboard-resolving-users)
+    - [卡片](#dashboard-cards)
+- [擷取項目](#capturing-entries)
+    - [記錄器](#recorders)
+    - [篩選](#filtering)
+- [效能](#performance)
+    - [使用不同的資料庫](#using-a-different-database)
+    - [Redis 匯入](#ingest)
+    - [取樣](#sampling)
+    - [修剪](#trimming)
+    - [處理 Pulse 例外](#pulse-exceptions)
+- [自訂卡片](#custom-cards)
+    - [卡片元件](#custom-card-components)
+    - [樣式](#custom-card-styling)
+    - [資料擷取與彙總](#custom-card-data)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-[Laravel Pulse](https://github.com/laravel/pulse) delivers at-a-glance insights into your application's performance and usage. With Pulse, you can track down bottlenecks like slow jobs and endpoints, find your most active users, and more.
+[Laravel Pulse](https://github.com/laravel/pulse) 讓您一眼看清應用程式的效能與使用情況。透過 Pulse，您可以追查緩慢的任務與端點等瓶頸、找出最活躍的使用者，以及更多功能。
 
-For in-depth debugging of individual events, check out [Laravel Telescope](/docs/{{version}}/telescope).
+如需深入除錯個別事件，請參閱 [Laravel Telescope](/docs/{{version}}/telescope)。
 
 <a name="installation"></a>
-## Installation
+## 安裝
 
 > [!WARNING]
-> Pulse's first-party storage implementation currently requires a MySQL, MariaDB, or PostgreSQL database. If you are using a different database engine, you will need a separate MySQL, MariaDB, or PostgreSQL database for your Pulse data.
+> Pulse 的第一方儲存實作目前需要 MySQL、MariaDB 或 PostgreSQL 資料庫。如果您使用不同的資料庫引擎，您將需要一個獨立的 MySQL、MariaDB 或 PostgreSQL 資料庫來存放 Pulse 資料。
 
-You may install Pulse using the Composer package manager:
+您可以使用 Composer 套件管理員安裝 Pulse：
 
 ```shell
 composer require laravel/pulse
 ```
 
-Next, you should publish the Pulse configuration and migration files using the `vendor:publish` Artisan command:
+接著，您應該使用 `vendor:publish` Artisan 指令發佈 Pulse 的設定檔與遷移檔案：
 
 ```shell
 php artisan vendor:publish --provider="Laravel\Pulse\PulseServiceProvider"
 ```
 
-Finally, you should run the `migrate` command in order to create the tables needed to store Pulse's data:
+最後，您應該執行 `migrate` 指令，以建立儲存 Pulse 資料所需的資料表：
 
 ```shell
 php artisan migrate
 ```
 
-Once Pulse's database migrations have been run, you may access the Pulse dashboard via the `/pulse` route.
+Pulse 的資料庫遷移執行完畢後，您便可以透過 `/pulse` 路由存取 Pulse 儀表板。
 
 > [!NOTE]
-> If you do not want to store Pulse data in your application's primary database, you may [specify a dedicated database connection](#using-a-different-database).
+> 如果您不想將 Pulse 資料儲存在應用程式的主要資料庫中，您可以[指定專用的資料庫連線](#using-a-different-database)。
 
 <a name="configuration"></a>
-### Configuration
+### 設定
 
-Many of Pulse's configuration options can be controlled using environment variables. To see the available options, register new recorders, or configure advanced options, you may publish the `config/pulse.php` configuration file:
+Pulse 的許多設定選項都可以透過環境變數控制。若要查看可用選項、註冊新的記錄器或設定進階選項，您可以發佈 `config/pulse.php` 設定檔：
 
 ```shell
 php artisan vendor:publish --tag=pulse-config
 ```
 
-If your cache configuration defines a `serializable_classes` array, you will need to add these classes to that array to support the default Pulse cards:
+如果您的快取設定定義了 `serializable_classes` 陣列，您將需要將這些類別加入該陣列，以支援預設的 Pulse 卡片：
 
 ```php
 'serializable_classes' => [
@@ -79,12 +79,12 @@ If your cache configuration defines a `serializable_classes` array, you will nee
 ```
 
 <a name="dashboard"></a>
-## Dashboard
+## 儀表板
 
 <a name="dashboard-authorization"></a>
-### Authorization
+### 授權
 
-The Pulse dashboard may be accessed via the `/pulse` route. By default, you will only be able to access this dashboard in the `local` environment, so you will need to configure authorization for your production environments by customizing the `'viewPulse'` authorization gate. You can accomplish this within your application's `app/Providers/AppServiceProvider.php` file:
+Pulse 儀表板可以透過 `/pulse` 路由存取。預設情況下，您只能在 `local` 環境中存取此儀表板，因此您需要透過自訂 `'viewPulse'` 授權閘道來為您的正式環境設定授權。您可以在應用程式的 `app/Providers/AppServiceProvider.php` 檔案中完成這件事：
 
 ```php
 use App\Models\User;
@@ -104,17 +104,17 @@ public function boot(): void
 ```
 
 <a name="dashboard-customization"></a>
-### Customization
+### 自訂
 
-The Pulse dashboard cards and layout may be configured by publishing the dashboard view. The dashboard view will be published to `resources/views/vendor/pulse/dashboard.blade.php`:
+Pulse 儀表板的卡片與版面配置可以透過發佈儀表板視圖來設定。儀表板視圖將會發佈到 `resources/views/vendor/pulse/dashboard.blade.php`：
 
 ```shell
 php artisan vendor:publish --tag=pulse-dashboard
 ```
 
-The dashboard is powered by [Livewire](https://livewire.laravel.com/), and allows you to customize the cards and layout without needing to rebuild any JavaScript assets.
+儀表板由 [Livewire](https://livewire.laravel.com/) 驅動，可讓您自訂卡片與版面配置，而不需要重新建置任何 JavaScript 資源。
 
-Within this file, the `<x-pulse>` component is responsible for rendering the dashboard and provides a grid layout for the cards. If you would like the dashboard to span the full width of the screen, you may provide the `full-width` prop to the component:
+在此檔案中，`<x-pulse>` 元件負責渲染儀表板，並為卡片提供格線版面配置。如果您希望儀表板橫跨整個畫面寬度，您可以為該元件提供 `full-width` prop：
 
 ```blade
 <x-pulse full-width>
@@ -122,7 +122,7 @@ Within this file, the `<x-pulse>` component is responsible for rendering the das
 </x-pulse>
 ```
 
-By default, the `<x-pulse>` component will create a 12 column grid, but you may customize this using the `cols` prop:
+預設情況下，`<x-pulse>` 元件會建立 12 欄的格線，但您可以使用 `cols` prop 來自訂：
 
 ```blade
 <x-pulse cols="16">
@@ -130,26 +130,26 @@ By default, the `<x-pulse>` component will create a 12 column grid, but you may 
 </x-pulse>
 ```
 
-Each card accepts a `cols` and `rows` prop to control the space and positioning:
+每張卡片接受 `cols` 與 `rows` prop 來控制空間與位置：
 
 ```blade
 <livewire:pulse.usage cols="4" rows="2" />
 ```
 
-Most cards also accept an `expand` prop to show the full card instead of scrolling:
+大多數卡片也接受 `expand` prop，以顯示完整卡片而不需捲動：
 
 ```blade
 <livewire:pulse.slow-queries expand />
 ```
 
 <a name="dashboard-resolving-users"></a>
-### Resolving Users
+### 解析使用者
 
-For cards that display information about your users, such as the Application Usage card, Pulse will only record the user's ID. When rendering the dashboard, Pulse will resolve the `name` and `email` fields from your default `Authenticatable` model and display avatars using the Gravatar web service.
+對於顯示使用者資訊的卡片（例如「應用程式使用情況」卡片），Pulse 只會記錄使用者的 ID。在渲染儀表板時，Pulse 會從您預設的 `Authenticatable` 模型解析 `name` 與 `email` 欄位，並使用 Gravatar 網路服務顯示頭像。
 
-You may customize the fields and avatar by invoking the `Pulse::user` method within your application's `App\Providers\AppServiceProvider` class.
+您可以在應用程式的 `App\Providers\AppServiceProvider` 類別中呼叫 `Pulse::user` 方法來自訂欄位與頭像。
 
-The `user` method accepts a closure which will receive the `Authenticatable` model to be displayed and should return an array containing `name`, `extra`, and `avatar` information for the user:
+`user` 方法接受一個閉包，該閉包會收到要顯示的 `Authenticatable` 模型，並應傳回一個陣列，其中包含使用者的 `name`、`extra` 與 `avatar` 資訊：
 
 ```php
 use Laravel\Pulse\Facades\Pulse;
@@ -170,28 +170,28 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> You may completely customize how the authenticated user is captured and retrieved by implementing the `Laravel\Pulse\Contracts\ResolvesUsers` contract and binding it in Laravel's [service container](/docs/{{version}}/container#binding-a-singleton).
+> 您可以完全自訂已驗證使用者的擷取與取得方式，方法是實作 `Laravel\Pulse\Contracts\ResolvesUsers` 契約，並將其繫結於 Laravel 的[服務容器](/docs/{{version}}/container#binding-a-singleton)中。
 
 <a name="dashboard-cards"></a>
-### Cards
+### 卡片
 
 <a name="servers-card"></a>
-#### Servers
+#### 伺服器
 
-The `<livewire:pulse.servers />` card displays system resource usage for all servers running the `pulse:check` command. Please refer to the documentation regarding the [servers recorder](#servers-recorder) for more information on system resource reporting.
+`<livewire:pulse.servers />` 卡片會顯示所有執行 `pulse:check` 指令的伺服器的系統資源使用量。如需系統資源回報的詳細資訊，請參閱[伺服器記錄器](#servers-recorder)的說明文件。
 
-If you replace a server in your infrastructure, you may wish to stop displaying the inactive server in the Pulse dashboard after a given duration. You may accomplish this using the `ignore-after` prop, which accepts the number of seconds after which inactive servers should be removed from the Pulse dashboard. Alternatively, you may provide a relative time formatted string, such as `1 hour` or `3 days and 1 hour`:
+如果您在基礎架構中替換了伺服器，您可能希望在經過一段時間後，停止在 Pulse 儀表板中顯示已停用的伺服器。您可以使用 `ignore-after` prop 達成這個目的，它接受一個秒數，表示多少秒後應將停用的伺服器從 Pulse 儀表板中移除。或者，您也可以提供相對時間格式的字串，例如 `1 hour` 或 `3 days and 1 hour`：
 
 ```blade
 <livewire:pulse.servers ignore-after="3 hours" />
 ```
 
 <a name="application-usage-card"></a>
-#### Application Usage
+#### 應用程式使用情況
 
-The `<livewire:pulse.usage />` card displays the top 10 users making requests to your application, dispatching jobs, and experiencing slow requests.
+`<livewire:pulse.usage />` 卡片會顯示向您的應用程式發出請求、派送任務以及遇到緩慢請求的前 10 名使用者。
 
-If you wish to view all usage metrics on screen at the same time, you may include the card multiple times and specify the `type` attribute:
+如果您希望同時在畫面上檢視所有使用量指標，您可以多次加入此卡片並指定 `type` 屬性：
 
 ```blade
 <livewire:pulse.usage type="requests" />
@@ -199,94 +199,94 @@ If you wish to view all usage metrics on screen at the same time, you may includ
 <livewire:pulse.usage type="jobs" />
 ```
 
-To learn how to customize how Pulse retrieves and displays user information, consult our documentation on [resolving users](#dashboard-resolving-users).
+若要了解如何自訂 Pulse 擷取與顯示使用者資訊的方式，請參閱我們關於[解析使用者](#dashboard-resolving-users)的說明文件。
 
 > [!NOTE]
-> If your application receives a lot of requests or dispatches a lot of jobs, you may wish to enable [sampling](#sampling). See the [user requests recorder](#user-requests-recorder), [user jobs recorder](#user-jobs-recorder), and [slow jobs recorder](#slow-jobs-recorder) documentation for more information.
+> 如果您的應用程式收到大量請求或派送大量任務，您可能希望啟用[取樣](#sampling)。如需詳細資訊，請參閱[使用者請求記錄器](#user-requests-recorder)、[使用者任務記錄器](#user-jobs-recorder)與[緩慢任務記錄器](#slow-jobs-recorder)的說明文件。
 
 <a name="exceptions-card"></a>
-#### Exceptions
+#### 例外
 
-The `<livewire:pulse.exceptions />` card shows the frequency and recency of exceptions occurring in your application. By default, exceptions are grouped based on the exception class and location where it occurred. See the [exceptions recorder](#exceptions-recorder) documentation for more information.
+`<livewire:pulse.exceptions />` 卡片會顯示應用程式中發生例外的頻率與最近發生時間。預設情況下，例外會依例外類別與發生位置分組。如需詳細資訊，請參閱[例外記錄器](#exceptions-recorder)的說明文件。
 
 <a name="queues-card"></a>
-#### Queues
+#### 佇列
 
-The `<livewire:pulse.queues />` card shows the throughput of the queues in your application, including the number of jobs queued, processing, processed, released, and failed. See the [queues recorder](#queues-recorder) documentation for more information.
+`<livewire:pulse.queues />` 卡片會顯示應用程式中佇列的輸送量，包括已排入佇列、處理中、已處理、已釋出與失敗的任務數量。如需詳細資訊，請參閱[佇列記錄器](#queues-recorder)的說明文件。
 
 <a name="slow-requests-card"></a>
-#### Slow Requests
+#### 緩慢請求
 
-The `<livewire:pulse.slow-requests />` card shows incoming requests to your application that exceed the configured threshold, which is 1,000ms by default. See the [slow requests recorder](#slow-requests-recorder) documentation for more information.
+`<livewire:pulse.slow-requests />` 卡片會顯示傳入應用程式且超過設定臨界值的請求，預設臨界值為 1,000ms。如需詳細資訊，請參閱[緩慢請求記錄器](#slow-requests-recorder)的說明文件。
 
 <a name="slow-jobs-card"></a>
-#### Slow Jobs
+#### 緩慢任務
 
-The `<livewire:pulse.slow-jobs />` card shows the queued jobs in your application that exceed the configured threshold, which is 1,000ms by default. See the [slow jobs recorder](#slow-jobs-recorder) documentation for more information.
+`<livewire:pulse.slow-jobs />` 卡片會顯示應用程式中已排入佇列且超過設定臨界值的任務，預設臨界值為 1,000ms。如需詳細資訊，請參閱[緩慢任務記錄器](#slow-jobs-recorder)的說明文件。
 
 <a name="slow-queries-card"></a>
-#### Slow Queries
+#### 緩慢查詢
 
-The `<livewire:pulse.slow-queries />` card shows the database queries in your application that exceed the configured threshold, which is 1,000ms by default.
+`<livewire:pulse.slow-queries />` 卡片會顯示應用程式中超過設定臨界值的資料庫查詢，預設臨界值為 1,000ms。
 
-By default, slow queries are grouped based on the SQL query (without bindings) and the location where it occurred, but you may choose to not capture the location if you wish to group solely on the SQL query.
+預設情況下，緩慢查詢會依 SQL 查詢（不含繫結參數）與發生位置分組，但如果您希望僅依 SQL 查詢分組，您可以選擇不擷取位置。
 
-If you encounter rendering performance issues due to extremely large SQL queries receiving syntax highlighting, you may disable highlighting by adding the `without-highlighting` prop:
+如果您因為極大型的 SQL 查詢進行語法醒目提示而遇到渲染效能問題，您可以加入 `without-highlighting` prop 來停用醒目提示：
 
 ```blade
 <livewire:pulse.slow-queries without-highlighting />
 ```
 
-See the [slow queries recorder](#slow-queries-recorder) documentation for more information.
+如需詳細資訊，請參閱[緩慢查詢記錄器](#slow-queries-recorder)的說明文件。
 
 <a name="slow-outgoing-requests-card"></a>
-#### Slow Outgoing Requests
+#### 緩慢傳出請求
 
-The `<livewire:pulse.slow-outgoing-requests />` card shows outgoing requests made using Laravel's [HTTP client](/docs/{{version}}/http-client) that exceed the configured threshold, which is 1,000ms by default.
+`<livewire:pulse.slow-outgoing-requests />` 卡片會顯示使用 Laravel [HTTP 用戶端](/docs/{{version}}/http-client)發出且超過設定臨界值的傳出請求，預設臨界值為 1,000ms。
 
-By default, entries will be grouped by the full URL. However, you may wish to normalize or group similar outgoing requests using regular expressions. See the [slow outgoing requests recorder](#slow-outgoing-requests-recorder) documentation for more information.
+預設情況下，項目會依完整 URL 分組。不過，您可能希望使用正規表示式來正規化或分組類似的傳出請求。如需詳細資訊，請參閱[緩慢傳出請求記錄器](#slow-outgoing-requests-recorder)的說明文件。
 
 <a name="cache-card"></a>
-#### Cache
+#### 快取
 
-The `<livewire:pulse.cache />` card shows the cache hit and miss statistics for your application, both globally and for individual keys.
+`<livewire:pulse.cache />` 卡片會顯示應用程式的快取命中與未命中統計資料，包含全域與個別鍵。
 
-By default, entries will be grouped by key. However, you may wish to normalize or group similar keys using regular expressions. See the [cache interactions recorder](#cache-interactions-recorder) documentation for more information.
+預設情況下，項目會依鍵分組。不過，您可能希望使用正規表示式來正規化或分組類似的鍵。如需詳細資訊，請參閱[快取互動記錄器](#cache-interactions-recorder)的說明文件。
 
 <a name="capturing-entries"></a>
-## Capturing Entries
+## 擷取項目
 
-Most Pulse recorders will automatically capture entries based on framework events dispatched by Laravel. However, the [servers recorder](#servers-recorder) and some third-party cards must poll for information regularly. To use these cards, you must run the `pulse:check` daemon on all of your individual application servers:
+大多數 Pulse 記錄器會根據 Laravel 派送的框架事件自動擷取項目。然而，[伺服器記錄器](#servers-recorder)與部分第三方卡片必須定期輪詢資訊。若要使用這些卡片，您必須在每一個應用程式伺服器上執行 `pulse:check` 常駐程式：
 
 ```shell
 php artisan pulse:check
 ```
 
 > [!NOTE]
-> To keep the `pulse:check` process running permanently in the background, you should use a process monitor such as Supervisor to ensure that the command does not stop running.
+> 若要讓 `pulse:check` 處理程序永久在背景中執行，您應該使用像是 Supervisor 的處理程序監控工具，以確保該指令不會停止執行。
 
-As the `pulse:check` command is a long-lived process, it will not see changes to your codebase without being restarted. You should gracefully restart the command by calling the `pulse:restart` command during your application's deployment process:
+由於 `pulse:check` 指令是長時間執行的處理程序，若未重新啟動，它將不會看到您程式碼庫的變更。您應該在應用程式的部署過程中呼叫 `pulse:restart` 指令來優雅地重新啟動它：
 
 ```shell
 php artisan pulse:restart
 ```
 
 > [!NOTE]
-> Pulse uses the [cache](/docs/{{version}}/cache) to store restart signals, so you should verify that a cache driver is properly configured for your application before using this feature.
+> Pulse 使用[快取](/docs/{{version}}/cache)來儲存重新啟動訊號，因此在使用此功能之前，您應該確認應用程式已正確設定快取驅動程式。
 
 <a name="recorders"></a>
-### Recorders
+### 記錄器
 
-Recorders are responsible for capturing entries from your application to be recorded in the Pulse database. Recorders are registered and configured in the `recorders` section of the [Pulse configuration file](#configuration).
+記錄器負責從您的應用程式擷取項目，以便記錄到 Pulse 資料庫中。記錄器會在 [Pulse 設定檔](#configuration)的 `recorders` 區段中註冊與設定。
 
 <a name="cache-interactions-recorder"></a>
-#### Cache Interactions
+#### 快取互動
 
-The `CacheInteractions` recorder captures information about the [cache](/docs/{{version}}/cache) hits and misses occurring in your application for display on the [Cache](#cache-card) card.
+`CacheInteractions` 記錄器會擷取應用程式中發生的[快取](/docs/{{version}}/cache)命中與未命中資訊，以便顯示在[快取](#cache-card)卡片上。
 
-You may optionally adjust the [sample rate](#sampling) and ignored key patterns.
+您可以選擇性地調整[取樣率](#sampling)與忽略的鍵模式。
 
-You may also configure key grouping so that similar keys are grouped as a single entry. For example, you may wish to remove unique IDs from keys caching the same type of information. Groups are configured using a regular expression to "find and replace" parts of the key. An example is included in the configuration file:
+您也可以設定鍵分組，讓類似的鍵分組為單一項目。例如，您可能希望從快取相同類型資訊的鍵中移除唯一 ID。分組是使用正規表示式來「尋找並取代」鍵的部分內容。設定檔中包含了一個範例：
 
 ```php
 Recorders\CacheInteractions::class => [
@@ -297,30 +297,30 @@ Recorders\CacheInteractions::class => [
 ],
 ```
 
-The first pattern that matches will be used. If no patterns match, then the key will be captured as-is.
+將會使用第一個符合的模式。如果沒有模式符合，則鍵會依原樣擷取。
 
 <a name="exceptions-recorder"></a>
-#### Exceptions
+#### 例外
 
-The `Exceptions` recorder captures information about reportable exceptions occurring in your application for display on the [Exceptions](#exceptions-card) card.
+`Exceptions` 記錄器會擷取應用程式中可回報例外的資訊，以便顯示在[例外](#exceptions-card)卡片上。
 
-You may optionally adjust the [sample rate](#sampling) and ignored exception patterns. You may also configure whether to capture the location that the exception originated from. The captured location will be displayed on the Pulse dashboard which can help to track down the exception origin; however, if the same exception occurs in multiple locations then it will appear multiple times for each unique location.
+您可以選擇性地調整[取樣率](#sampling)與忽略的例外模式。您也可以設定是否擷取例外發生的位置。擷取的位置會顯示在 Pulse 儀表板上，有助於追查例外的來源；然而，如果相同的例外在多個位置發生，它將會依每個唯一位置出現多次。
 
 <a name="queues-recorder"></a>
-#### Queues
+#### 佇列
 
-The `Queues` recorder captures information about your application's queues for display on the [Queues](#queues-card).
+`Queues` 記錄器會擷取應用程式佇列的資訊，以便顯示在[佇列](#queues-card)。
 
-You may optionally adjust the [sample rate](#sampling) and ignored jobs patterns.
+您可以選擇性地調整[取樣率](#sampling)與忽略的任務模式。
 
 <a name="slow-jobs-recorder"></a>
-#### Slow Jobs
+#### 緩慢任務
 
-The `SlowJobs` recorder captures information about slow jobs occurring in your application for display on the [Slow Jobs](#slow-jobs-recorder) card.
+`SlowJobs` 記錄器會擷取應用程式中緩慢任務的資訊，以便顯示在[緩慢任務](#slow-jobs-recorder)卡片上。
 
-You may optionally adjust the slow job threshold, [sample rate](#sampling), and ignored job patterns.
+您可以選擇性地調整緩慢任務臨界值、[取樣率](#sampling)與忽略的任務模式。
 
-You may have some jobs that you expect to take longer than others. In those cases, you may configure per-job thresholds:
+您可能有某些任務預期會比其他任務花費更久。在這些情況下，您可以設定每個任務的臨界值：
 
 ```php
 Recorders\SlowJobs::class => [
@@ -332,16 +332,16 @@ Recorders\SlowJobs::class => [
 ],
 ```
 
-If no regular expression patterns match the job's classname, then the `'default'` value will be used.
+如果沒有正規表示式模式符合任務的類別名稱，則會使用 `'default'` 值。
 
 <a name="slow-outgoing-requests-recorder"></a>
-#### Slow Outgoing Requests
+#### 緩慢傳出請求
 
-The `SlowOutgoingRequests` recorder captures information about outgoing HTTP requests made using Laravel's [HTTP client](/docs/{{version}}/http-client) that exceed the configured threshold for display on the [Slow Outgoing Requests](#slow-outgoing-requests-card) card.
+`SlowOutgoingRequests` 記錄器會擷取使用 Laravel [HTTP 用戶端](/docs/{{version}}/http-client)發出且超過設定臨界值的傳出 HTTP 請求資訊，以便顯示在[緩慢傳出請求](#slow-outgoing-requests-card)卡片上。
 
-You may optionally adjust the slow outgoing request threshold, [sample rate](#sampling), and ignored URL patterns.
+您可以選擇性地調整緩慢傳出請求臨界值、[取樣率](#sampling)與忽略的 URL 模式。
 
-You may have some outgoing requests that you expect to take longer than others. In those cases, you may configure per-request thresholds:
+您可能有某些傳出請求預期會比其他請求花費更久。在這些情況下，您可以設定每個請求的臨界值：
 
 ```php
 Recorders\SlowOutgoingRequests::class => [
@@ -353,9 +353,9 @@ Recorders\SlowOutgoingRequests::class => [
 ],
 ```
 
-If no regular expression patterns match the request's URL, then the `'default'` value will be used.
+如果沒有正規表示式模式符合請求的 URL，則會使用 `'default'` 值。
 
-You may also configure URL grouping so that similar URLs are grouped as a single entry. For example, you may wish to remove unique IDs from URL paths or group by domain only. Groups are configured using a regular expression to "find and replace" parts of the URL. Some examples are included in the configuration file:
+您也可以設定 URL 分組，讓類似的 URL 分組為單一項目。例如，您可能希望從 URL 路徑中移除唯一 ID，或僅依網域分組。分組是使用正規表示式來「尋找並取代」URL 的部分內容。設定檔中包含了一些範例：
 
 ```php
 Recorders\SlowOutgoingRequests::class => [
@@ -368,16 +368,16 @@ Recorders\SlowOutgoingRequests::class => [
 ],
 ```
 
-The first pattern that matches will be used. If no patterns match, then the URL will be captured as-is.
+將會使用第一個符合的模式。如果沒有模式符合，則 URL 會依原樣擷取。
 
 <a name="slow-queries-recorder"></a>
-#### Slow Queries
+#### 緩慢查詢
 
-The `SlowQueries` recorder captures any database queries in your application that exceed the configured threshold for display on the [Slow Queries](#slow-queries-card) card.
+`SlowQueries` 記錄器會擷取應用程式中超過設定臨界值的任何資料庫查詢，以便顯示在[緩慢查詢](#slow-queries-card)卡片上。
 
-You may optionally adjust the slow query threshold, [sample rate](#sampling), and ignored query patterns. You may also configure whether to capture the query location. The captured location will be displayed on the Pulse dashboard which can help to track down the query origin; however, if the same query is made in multiple locations then it will appear multiple times for each unique location.
+您可以選擇性地調整緩慢查詢臨界值、[取樣率](#sampling)與忽略的查詢模式。您也可以設定是否擷取查詢的位置。擷取的位置會顯示在 Pulse 儀表板上，有助於追查查詢的來源；然而，如果相同的查詢在多個位置執行，它將會依每個唯一位置出現多次。
 
-You may have some queries that you expect to take longer than others. In those cases, you may configure per-query thresholds:
+您可能有某些查詢預期會比其他查詢花費更久。在這些情況下，您可以設定每個查詢的臨界值：
 
 ```php
 Recorders\SlowQueries::class => [
@@ -389,16 +389,16 @@ Recorders\SlowQueries::class => [
 ],
 ```
 
-If no regular expression patterns match the query's SQL, then the `'default'` value will be used.
+如果沒有正規表示式模式符合查詢的 SQL，則會使用 `'default'` 值。
 
 <a name="slow-requests-recorder"></a>
-#### Slow Requests
+#### 緩慢請求
 
-The `Requests` recorder captures information about requests made to your application for display on the [Slow Requests](#slow-requests-card) and [Application Usage](#application-usage-card) cards.
+`Requests` 記錄器會擷取對您的應用程式發出請求的資訊，以便顯示在[緩慢請求](#slow-requests-card)與[應用程式使用情況](#application-usage-card)卡片上。
 
-You may optionally adjust the slow route threshold, [sample rate](#sampling), and ignored paths.
+您可以選擇性地調整緩慢路由臨界值、[取樣率](#sampling)與忽略的路徑。
 
-You may have some requests that you expect to take longer than others. In those cases, you may configure per-request thresholds:
+您可能有某些請求預期會比其他請求花費更久。在這些情況下，您可以設定每個請求的臨界值：
 
 ```php
 Recorders\SlowRequests::class => [
@@ -410,39 +410,39 @@ Recorders\SlowRequests::class => [
 ],
 ```
 
-If no regular expression patterns match the request's URL, then the `'default'` value will be used.
+如果沒有正規表示式模式符合請求的 URL，則會使用 `'default'` 值。
 
 <a name="servers-recorder"></a>
-#### Servers
+#### 伺服器
 
-The `Servers` recorder captures CPU, memory, and storage usage of the servers that power your application for display on the [Servers](#servers-card) card. This recorder requires the [pulse:check command](#capturing-entries) to be running on each of the servers you wish to monitor.
+`Servers` 記錄器會擷取為您的應用程式提供動力之伺服器的 CPU、記憶體與儲存空間使用量，以便顯示在[伺服器](#servers-card)卡片上。此記錄器需要在您希望監控的每一部伺服器上執行 [pulse:check 指令](#capturing-entries)。
 
-Each reporting server must have a unique name. By default, Pulse will use the value returned by PHP's `gethostname` function. If you wish to customize this, you may set the `PULSE_SERVER_NAME` environment variable:
+每部回報的伺服器都必須有唯一的名稱。預設情況下，Pulse 會使用 PHP 的 `gethostname` 函式所傳回的值。如果您希望自訂此名稱，您可以設定 `PULSE_SERVER_NAME` 環境變數：
 
 ```env
 PULSE_SERVER_NAME=load-balancer
 ```
 
-The Pulse configuration file also allows you to customize the directories that are monitored.
+Pulse 設定檔也允許您自訂所監控的目錄。
 
 <a name="user-jobs-recorder"></a>
-#### User Jobs
+#### 使用者任務
 
-The `UserJobs` recorder captures information about the users dispatching jobs in your application for display on the [Application Usage](#application-usage-card) card.
+`UserJobs` 記錄器會擷取應用程式中派送任務的使用者資訊，以便顯示在[應用程式使用情況](#application-usage-card)卡片上。
 
-You may optionally adjust the [sample rate](#sampling) and ignored job patterns.
+您可以選擇性地調整[取樣率](#sampling)與忽略的任務模式。
 
 <a name="user-requests-recorder"></a>
-#### User Requests
+#### 使用者請求
 
-The `UserRequests` recorder captures information about the users making requests to your application for display on the [Application Usage](#application-usage-card) card.
+`UserRequests` 記錄器會擷取向您的應用程式發出請求的使用者資訊，以便顯示在[應用程式使用情況](#application-usage-card)卡片上。
 
-You may optionally adjust the [sample rate](#sampling) and ignored URL patterns.
+您可以選擇性地調整[取樣率](#sampling)與忽略的 URL 模式。
 
 <a name="filtering"></a>
-### Filtering
+### 篩選
 
-As we have seen, many [recorders](#recorders) offer the ability to, via configuration, "ignore" incoming entries based on their value, such as a request's URL. But, sometimes it may be useful to filter out records based on other factors, such as the currently authenticated user. To filter out these records, you may pass a closure to Pulse's `filter` method. Typically, the `filter` method should be invoked within the `boot` method of your application's `AppServiceProvider`:
+如我們所見，許多[記錄器](#recorders)提供透過設定，依傳入項目的值（例如請求的 URL）來「忽略」項目的能力。但有時候，依其他因素（例如目前驗證的使用者）來篩選記錄可能會很有用。若要篩選掉這些記錄，您可以傳遞一個閉包給 Pulse 的 `filter` 方法。通常，`filter` 方法應該在應用程式 `AppServiceProvider` 的 `boot` 方法中呼叫：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -464,80 +464,80 @@ public function boot(): void
 ```
 
 <a name="performance"></a>
-## Performance
+## 效能
 
-Pulse has been designed to drop into an existing application without requiring any additional infrastructure. However, for high-traffic applications, there are several ways of removing any impact Pulse may have on your application's performance.
+Pulse 的設計目標是能直接放入現有的應用程式，而不需要任何額外的基礎架構。然而，對於高流量的應用程式，有幾種方法可以消除 Pulse 可能對應用程式效能造成的任何影響。
 
 <a name="using-a-different-database"></a>
-### Using a Different Database
+### 使用不同的資料庫
 
-For high-traffic applications, you may prefer to use a dedicated database connection for Pulse to avoid impacting your application database.
+對於高流量的應用程式，您可能偏好使用專用的資料庫連線給 Pulse，以避免影響您的應用程式資料庫。
 
-You may customize the [database connection](/docs/{{version}}/database#configuration) used by Pulse by setting the `PULSE_DB_CONNECTION` environment variable.
+您可以透過設定 `PULSE_DB_CONNECTION` 環境變數，來自訂 Pulse 所使用的[資料庫連線](/docs/{{version}}/database#configuration)。
 
 ```env
 PULSE_DB_CONNECTION=pulse
 ```
 
 <a name="ingest"></a>
-### Redis Ingest
+### Redis 匯入
 
 > [!WARNING]
-> The Redis Ingest requires Redis 6.2 or greater and `phpredis` or `predis` as the application's configured Redis client driver.
+> Redis 匯入需要 Redis 6.2 或更新版本，以及 `phpredis` 或 `predis` 作為應用程式設定的 Redis 用戶端驅動程式。
 
-By default, Pulse will store entries directly to the [configured database connection](#using-a-different-database) after the HTTP response has been sent to the client or a job has been processed; however, you may use Pulse's Redis ingest driver to send entries to a Redis stream instead. This can be enabled by configuring the `PULSE_INGEST_DRIVER` environment variable:
+預設情況下，Pulse 會在 HTTP 回應已傳送給用戶端或任務已處理完畢後，將項目直接儲存到[設定的資料庫連線](#using-a-different-database)；然而，您可以使用 Pulse 的 Redis 匯入驅動程式，改為將項目傳送到 Redis 串流。這可以透過設定 `PULSE_INGEST_DRIVER` 環境變數來啟用：
 
 ```ini
 PULSE_INGEST_DRIVER=redis
 ```
 
-Pulse will use your default [Redis connection](/docs/{{version}}/redis#configuration) by default, but you may customize this via the `PULSE_REDIS_CONNECTION` environment variable:
+Pulse 預設會使用您的預設 [Redis 連線](/docs/{{version}}/redis#configuration)，但您可以透過 `PULSE_REDIS_CONNECTION` 環境變數加以自訂：
 
 ```ini
 PULSE_REDIS_CONNECTION=pulse
 ```
 
 > [!WARNING]
-> When using the Redis ingest driver, your Pulse installation should always use a different Redis connection than your Redis powered queue, if applicable.
+> 使用 Redis 匯入驅動程式時，如果您的應用程式有使用 Redis 佇列，您的 Pulse 安裝應該一律使用與該佇列不同的 Redis 連線。
 
-When using the Redis ingest, you will need to run the `pulse:work` command to monitor the stream and move entries from Redis into Pulse's database tables.
+使用 Redis 匯入時，您將需要執行 `pulse:work` 指令來監控串流，並將項目從 Redis 搬移到 Pulse 的資料庫資料表中。
 
 ```shell
 php artisan pulse:work
 ```
 
 > [!NOTE]
-> To keep the `pulse:work` process running permanently in the background, you should use a process monitor such as Supervisor to ensure that the Pulse worker does not stop running.
+> 若要讓 `pulse:work` 處理程序永久在背景中執行，您應該使用像是 Supervisor 的處理程序監控工具，以確保 Pulse 工作者不會停止執行。
 
-As the `pulse:work` command is a long-lived process, it will not see changes to your codebase without being restarted. You should gracefully restart the command by calling the `pulse:restart` command during your application's deployment process:
+由於 `pulse:work` 指令是長時間執行的處理程序，若未重新啟動，它將不會看到您程式碼庫的變更。您應該在應用程式的部署過程中呼叫 `pulse:restart` 指令來優雅地重新啟動它：
 
 ```shell
 php artisan pulse:restart
 ```
 
 > [!NOTE]
-> Pulse uses the [cache](/docs/{{version}}/cache) to store restart signals, so you should verify that a cache driver is properly configured for your application before using this feature.
+> Pulse 使用[快取](/docs/{{version}}/cache)來儲存重新啟動訊號，因此在使用此功能之前，您應該確認應用程式已正確設定快取驅動程式。
 
 <a name="sampling"></a>
-### Sampling
+### 取樣
 
-By default, Pulse will capture every relevant event that occurs in your application. For high-traffic applications, this can result in needing to aggregate millions of database rows in the dashboard, especially for longer time periods.
+預設情況下，Pulse 會擷取應用程式中發生的每一個相關事件。對於高流量的應用程式，這可能會導致需要在儀表板中彙總數百萬筆資料庫資料列，尤其是較長的時間範圍。
 
-You may instead choose to enable "sampling" on certain Pulse data recorders. For example, setting the sample rate to `0.1` on the [User Requests](#user-requests-recorder) recorder will mean that you only record approximately 10% of the requests to your application. In the dashboard, the values will be scaled up and prefixed with a `~` to indicate that they are an approximation.
+您可以改為選擇在特定的 Pulse 資料記錄器上啟用「取樣」。例如，將[使用者請求](#user-requests-recorder)記錄器的取樣率設為 `0.1`，表示您只會記錄應用程式約 10% 的請求。在儀表板中，數值將會按比例放大並加上 `~` 前綴，以表示它們是近似值。
 
-In general, the more entries you have for a particular metric, the lower you can safely set the sample rate without sacrificing too much accuracy.
+一般而言，特定指標的項目越多，您就可以在不犧牲太多準確性的情況下，將取樣率設得越低。
 
 <a name="trimming"></a>
-### Trimming
+### 修剪
 
-Pulse will automatically trim its stored entries once they are outside of the dashboard window. Trimming occurs when ingesting data using a lottery system which may be customized in the Pulse [configuration file](#configuration).
+Pulse 會在儲存的項目超出儀表板範圍後自動修剪它們。修剪是在匯入資料時使用樂透系統進行，該系統可以在 Pulse [設定檔](#configuration)中自訂。
 
 <a name="pulse-exceptions"></a>
-### Handling Pulse Exceptions
+### 處理 Pulse 例外
 
-If an exception occurs while capturing Pulse data, such as being unable to connect to the storage database, Pulse will silently fail to avoid impacting your application.
+如果在擷取 Pulse 資料時發生例外，例如無法連線到儲存資料庫，Pulse 會默默地失敗，以避免影響您的應用程式。
 
-If you wish to customize how these exceptions are handled, you may provide a closure to the `handleExceptionsUsing` method:
+如果您希望自訂這些例外的處理方式，您可以傳遞一個閉包給 `handleExceptionsUsing` 方法：
 
 ```php
 use Laravel\Pulse\Facades\Pulse;
@@ -552,14 +552,14 @@ Pulse::handleExceptionsUsing(function ($e) {
 ```
 
 <a name="custom-cards"></a>
-## Custom Cards
+## 自訂卡片
 
-Pulse allows you to build custom cards to display data relevant to your application's specific needs. Pulse uses [Livewire](https://livewire.laravel.com), so you may want to [review its documentation](https://livewire.laravel.com/docs) before building your first custom card.
+Pulse 可讓您建立自訂卡片，以顯示與您應用程式特定需求相關的資料。Pulse 使用 [Livewire](https://livewire.laravel.com)，因此您可能想在建立第一張自訂卡片之前[先閱讀其說明文件](https://livewire.laravel.com/docs)。
 
 <a name="custom-card-components"></a>
-### Card Components
+### 卡片元件
 
-Creating a custom card in Laravel Pulse starts with extending the base `Card` Livewire component and defining a corresponding view:
+在 Laravel Pulse 中建立自訂卡片，首先是延伸基礎的 `Card` Livewire 元件並定義對應的視圖：
 
 ```php
 namespace App\Livewire\Pulse;
@@ -577,9 +577,9 @@ class TopSellers extends Card
 }
 ```
 
-When using Livewire's [lazy loading](https://livewire.laravel.com/docs/lazy) feature, The `Card` component will automatically provide a placeholder that respects the `cols` and `rows` attributes passed to your component.
+使用 Livewire 的[延遲載入](https://livewire.laravel.com/docs/lazy)功能時，`Card` 元件會自動提供一個預留位置，並遵循傳遞給您元件的 `cols` 與 `rows` 屬性。
 
-When writing your Pulse card's corresponding view, you may leverage Pulse's Blade components for a consistent look and feel:
+在撰寫 Pulse 卡片對應的視圖時，您可以運用 Pulse 的 Blade 元件來獲得一致的外觀與感受：
 
 ```blade
 <x-pulse::card :cols="$cols" :rows="$rows" :class="$class" wire:poll.5s="">
@@ -595,9 +595,9 @@ When writing your Pulse card's corresponding view, you may leverage Pulse's Blad
 </x-pulse::card>
 ```
 
-The `$cols`, `$rows`, `$class`, and `$expand` variables should be passed to their respective Blade components so the card layout may be customized from the dashboard view. You may also wish to include the `wire:poll.5s=""` attribute in your view to have the card automatically update.
+應該將 `$cols`、`$rows`、`$class` 與 `$expand` 變數傳遞給各自對應的 Blade 元件，以便從儀表板視圖自訂卡片版面配置。您也可能希望在視圖中加入 `wire:poll.5s=""` 屬性，讓卡片自動更新。
 
-Once you have defined your Livewire component and template, the card may be included in your [dashboard view](#dashboard-customization):
+一旦您定義好 Livewire 元件與範本，該卡片就可以被加入您的[儀表板視圖](#dashboard-customization)：
 
 ```blade
 <x-pulse>
@@ -608,17 +608,17 @@ Once you have defined your Livewire component and template, the card may be incl
 ```
 
 > [!NOTE]
-> If your card is included in a package, you will need to register the component with Livewire using the `Livewire::component` method.
+> 如果您的卡片包含在套件中，您將需要使用 `Livewire::component` 方法向 Livewire 註冊該元件。
 
 <a name="custom-card-styling"></a>
-### Styling
+### 樣式
 
-If your card requires additional styling beyond the classes and components included with Pulse, there are a few options for including custom CSS for your cards.
+如果您的卡片需要 Pulse 內含的類別與元件之外的額外樣式，有幾種選項可以為您的卡片加入自訂 CSS。
 
 <a name="custom-card-styling-vite"></a>
-#### Laravel Vite Integration
+#### Laravel Vite 整合
 
-If your custom card lives within your application's code base and you are using Laravel's [Vite integration](/docs/{{version}}/vite), you may update your `vite.config.js` file to include a dedicated CSS entry point for your card:
+如果您的自訂卡片位於應用程式的程式碼庫中，且您使用 Laravel 的 [Vite 整合](/docs/{{version}}/vite)，您可以更新 `vite.config.js` 檔案，為您的卡片加入專用的 CSS 進入點：
 
 ```js
 laravel({
@@ -629,7 +629,7 @@ laravel({
 }),
 ```
 
-You may then use the `@vite` Blade directive in your [dashboard view](#dashboard-customization), specifying the CSS entrypoint for your card:
+接著，您可以在[儀表板視圖](#dashboard-customization)中使用 `@vite` Blade 指令，指定您卡片的 CSS 進入點：
 
 ```blade
 <x-pulse>
@@ -640,9 +640,9 @@ You may then use the `@vite` Blade directive in your [dashboard view](#dashboard
 ```
 
 <a name="custom-card-styling-css"></a>
-#### CSS Files
+#### CSS 檔案
 
-For other use cases, including Pulse cards contained within a package, you may instruct Pulse to load additional stylesheets by defining a `css` method on your Livewire component that returns the file path to your CSS file:
+對於其他使用情況，包括包含在套件中的 Pulse 卡片，您可以指示 Pulse 載入額外的樣式表，方法是在您的 Livewire 元件上定義 `css` 方法，傳回您的 CSS 檔案路徑：
 
 ```php
 class TopSellers extends Card
@@ -656,12 +656,12 @@ class TopSellers extends Card
 }
 ```
 
-When this card is included on the dashboard, Pulse will automatically include the contents of this file within a `<style>` tag so it does not need to be published to the `public` directory.
+當此卡片被加入儀表板時，Pulse 會自動將此檔案的內容包含在 `<style>` 標籤中，因此不需要發佈到 `public` 目錄。
 
 <a name="custom-card-styling-tailwind"></a>
 #### Tailwind CSS
 
-When using Tailwind CSS, you should create a dedicated CSS entrypoint. The following example excludes Tailwind's [Preflight](https://tailwindcss.com/docs/preflight) base styles which are already included by Pulse, and scopes Tailwind using a CSS selector to avoid conflicts with Pulse's Tailwind classes:
+使用 Tailwind CSS 時，您應該建立專用的 CSS 進入點。下列範例排除了 Pulse 已包含的 Tailwind [Preflight](https://tailwindcss.com/docs/preflight) 基礎樣式，並使用 CSS 選擇器來限定 Tailwind 的範圍，以避免與 Pulse 的 Tailwind 類別衝突：
 
 ```css
 @import "tailwindcss/theme.css";
@@ -678,7 +678,7 @@ When using Tailwind CSS, you should create a dedicated CSS entrypoint. The follo
 }
 ```
 
-You will also need to include an `id` or `class` attribute in your card's view that matches the CSS selector in your entrypoint:
+您還需要在卡片的視圖中加入 `id` 或 `class` 屬性，使其符合您在進入點中的 CSS 選擇器：
 
 ```blade
 <x-pulse::card id="top-sellers" :cols="$cols" :rows="$rows" class="$class">
@@ -687,14 +687,14 @@ You will also need to include an `id` or `class` attribute in your card's view t
 ```
 
 <a name="custom-card-data"></a>
-### Data Capture and Aggregation
+### 資料擷取與彙總
 
-Custom cards may fetch and display data from anywhere; however, you may wish to leverage Pulse's powerful and efficient data recording and aggregation system.
+自訂卡片可以從任何地方擷取與顯示資料；不過，您可能希望運用 Pulse 強大且高效率的資料記錄與彙總系統。
 
 <a name="custom-card-data-capture"></a>
-#### Capturing Entries
+#### 擷取項目
 
-Pulse allows you to record "entries" using the `Pulse::record` method:
+Pulse 可讓您使用 `Pulse::record` 方法記錄「項目」：
 
 ```php
 use Laravel\Pulse\Facades\Pulse;
@@ -704,9 +704,9 @@ Pulse::record('user_sale', $user->id, $sale->amount)
     ->count();
 ```
 
-The first argument provided to the `record` method is the `type` for the entry you are recording, while the second argument is the `key` that determines how the aggregated data should be grouped. For most aggregation methods you will also need to specify a `value` to be aggregated. In the example above, the value being aggregated is `$sale->amount`. You may then invoke one or more aggregation methods (such as `sum`) so that Pulse may capture pre-aggregated values into "buckets" for efficient retrieval later.
+提供給 `record` 方法的第一個引數是您所記錄項目的 `type`，而第二個引數是 `key`，用來決定彙總資料應該如何分組。對於大多數彙總方法，您還需要指定要彙總的 `value`。在上面的範例中，被彙總的值是 `$sale->amount`。接著您可以呼叫一個或多個彙總方法（例如 `sum`），讓 Pulse 將預先彙總的值擷取到「儲存桶」中，以便日後有效率地擷取。
 
-The available aggregation methods are:
+可用的彙總方法有：
 
 * `avg`
 * `count`
@@ -715,12 +715,12 @@ The available aggregation methods are:
 * `sum`
 
 > [!NOTE]
-> When building a card package that captures the currently authenticated user ID, you should use the `Pulse::resolveAuthenticatedUserId()` method, which respects any [user resolver customizations](#dashboard-resolving-users) made to the application.
+> 在建立會擷取目前已驗證使用者 ID 的卡片套件時，您應該使用 `Pulse::resolveAuthenticatedUserId()` 方法，它會尊重對應用程式所做的任何[使用者解析器自訂](#dashboard-resolving-users)。
 
 <a name="custom-card-data-retrieval"></a>
-#### Retrieving Aggregate Data
+#### 擷取彙總資料
 
-When extending Pulse's `Card` Livewire component, you may use the `aggregate` method to retrieve aggregated data for the period being viewed in the dashboard:
+當您延伸 Pulse 的 `Card` Livewire 元件時，您可以使用 `aggregate` 方法來擷取儀表板目前檢視期間的彙總資料：
 
 ```php
 class TopSellers extends Card
@@ -734,7 +734,7 @@ class TopSellers extends Card
 }
 ```
 
-The `aggregate` method returns a collection of PHP `stdClass` objects. Each object will contain the `key` property captured earlier, along with keys for each of the requested aggregates:
+`aggregate` 方法會傳回一個 PHP `stdClass` 物件的集合。每個物件會包含先前擷取的 `key` 屬性，以及每個所請求彙總的鍵：
 
 ```blade
 @foreach ($topSellers as $seller)
@@ -744,18 +744,18 @@ The `aggregate` method returns a collection of PHP `stdClass` objects. Each obje
 @endforeach
 ```
 
-Pulse will primarily retrieve data from the pre-aggregated buckets; therefore, the specified aggregates must have been captured up-front using the `Pulse::record` method. The oldest bucket will typically fall partially outside the period, so Pulse will aggregate the oldest entries to fill the gap and give an accurate value for the entire period, without needing to aggregate the entire period on each poll request.
+Pulse 主要會從預先彙總的儲存桶擷取資料；因此，指定的彙總必須事先使用 `Pulse::record` 方法擷取過。最舊的儲存桶通常會有一部分落在期間之外，因此 Pulse 會彙總最舊的項目來填補缺口，為整個期間提供準確的值，而不需要在每次輪詢請求時彙總整個期間。
 
-You may also retrieve a total value for a given type by using the `aggregateTotal` method. For example, the following method would retrieve the total of all user sales instead of grouping them by user.
+您也可以使用 `aggregateTotal` 方法擷取特定類型的總計值。例如，下列方法會擷取所有使用者銷售額的總計，而不是依使用者分組。
 
 ```php
 $total = $this->aggregateTotal('user_sale', 'sum');
 ```
 
 <a name="custom-card-displaying-users"></a>
-#### Displaying Users
+#### 顯示使用者
 
-When working with aggregates that record a user ID as the key, you may resolve the keys to user records using the `Pulse::resolveUsers` method:
+當處理以使用者 ID 作為鍵記錄的彙總時，您可以使用 `Pulse::resolveUsers` 方法將鍵解析為使用者記錄：
 
 ```php
 $aggregates = $this->aggregate('user_sale', ['sum', 'count']);
@@ -771,18 +771,18 @@ return view('livewire.pulse.top-sellers', [
 ]);
 ```
 
-The `find` method returns an object containing `name`, `extra`, and `avatar` keys, which you may optionally pass directly to the `<x-pulse::user-card>` Blade component:
+`find` 方法會傳回一個包含 `name`、`extra` 與 `avatar` 鍵的物件，您可以選擇性地將其直接傳遞給 `<x-pulse::user-card>` Blade 元件：
 
 ```blade
 <x-pulse::user-card :user="{{ $seller->user }}" :stats="{{ $seller->sum }}" />
 ```
 
 <a name="custom-recorders"></a>
-#### Custom Recorders
+#### 自訂記錄器
 
-Package authors may wish to provide recorder classes to allow users to configure the capturing of data.
+套件作者可能會希望提供記錄器類別，讓使用者可以設定資料的擷取。
 
-Recorders are registered in the `recorders` section of the application's `config/pulse.php` configuration file:
+記錄器會註冊在應用程式 `config/pulse.php` 設定檔的 `recorders` 區段中：
 
 ```php
 [
@@ -797,7 +797,7 @@ Recorders are registered in the `recorders` section of the application's `config
 ]
 ```
 
-Recorders may listen to events by specifying a `$listen` property. Pulse will automatically register the listeners and call the recorders `record` method:
+記錄器可以藉由指定 `$listen` 屬性來監聽事件。Pulse 會自動註冊監聽器，並呼叫記錄器的 `record` 方法：
 
 ```php
 <?php
