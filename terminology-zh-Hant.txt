@@ -195,3 +195,10 @@
 # orchestration system = 協調系統 / process monitor = 處理程序監視器 / gracefully reloading = 優雅重新載入
 # bootstrap = 啟動
 #
+# 翻訳中に確定した用語（第23波・2026-12-22）
+# Versioning Scheme = 版本編號方案 / Release Notes = 發佈說明 / quality-of-life improvements = 使用體驗改善
+# first-party packages = 第一方套件 / bug fixes = 錯誤修正 / code of conduct = 行為準則
+# backward compatible = 向後相容 / channels（リリース等）= 管道（logging の「通道」とは別文脈）/ mass opening = 大量開立
+# seeds = 種子資料 / Mail objects = 郵件物件 / full-stack = 全端 / data hydration = 資料填入
+# dialog window = 對話方塊視窗
+#

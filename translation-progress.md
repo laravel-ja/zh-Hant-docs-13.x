@@ -18,18 +18,18 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 88/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 92/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
-| 1 | releases.md | 185 | 未訳 |
+| 1 | releases.md | 185 | 完了 |
 | 2 | upgrade.md | 515 | 完了 |
-| 3 | contributions.md | 178 | 未訳 |
+| 3 | contributions.md | 178 | 完了 |
 | 4 | installation.md | 337 | 完了 |
 | 5 | configuration.md | 416 | 完了 |
 | 6 | ai.md | 109 | 未訳 |
-| 7 | structure.md | 177 | 未訳 |
-| 8 | frontend.md | 175 | 未訳 |
+| 7 | structure.md | 177 | 完了 |
+| 8 | frontend.md | 175 | 完了 |
 | 9 | starter-kits.md | 607 | 完了 |
 | 10 | deployment.md | 255 | 完了 |
 | 11 | lifecycle.md | 74 | 未訳 |
