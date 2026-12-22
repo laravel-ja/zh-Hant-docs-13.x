@@ -25,3 +25,14 @@
 # prompt caching = 提示快取 / policy = 原則 / context = 情境 / locale = 地區設定 / log = 日誌
 # dot notation = 點記法 / scheme = 配置 / trait は英語のまま。Timebox・Sleep はクラス名なので英語のまま。
 #
+# 翻訳中に確定した用語（第2波・2026-12-22）
+# debounce = 去抖（去抖動も可） / throttle = 節流 / prune = 修剪 / backoff = 退避 / failover = 容錯移轉
+# payload = 酬載 / job chain = 任務鏈 / chaining = 串接 / attempt = 嘗試 / dispatch = 派送
+# worker = 工作者 / connection = 連線 / bulk = 大量派送 / trait は英語のまま
+# error bag = 錯誤袋 / flash = 閃存 / schema = 結構描述 / extension = 副檔名 / directive = 指令
+# regular expression = 正規表示式 / handler = 處理常式 / thread = 討論串 / turn = 輪次
+# ephemeral message = 暫時性訊息 / typing indicator = 輸入中指示 / capability = 支援功能
+# LLM token = 詞元 / auth token = 權杖 / secret = 密鑰 / handle は英語のまま
+# screenshot = 螢幕擷取畫面 / modal = 強制回應視窗 / truncation = 清空 / assertion = 斷言
+# desired capabilities = 所需能力 / mouseover = 滑鼠移入
+#

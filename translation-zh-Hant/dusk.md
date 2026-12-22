@@ -1,90 +1,90 @@
 # Laravel Dusk
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Managing ChromeDriver Installations](#managing-chromedriver-installations)
-    - [Using Other Browsers](#using-other-browsers)
-- [Getting Started](#getting-started)
-    - [Generating Tests](#generating-tests)
-    - [Resetting the Database After Each Test](#resetting-the-database-after-each-test)
-    - [Running Tests](#running-tests)
-    - [Environment Handling](#environment-handling)
-- [Browser Basics](#browser-basics)
-    - [Creating Browsers](#creating-browsers)
-    - [Navigation](#navigation)
-    - [Resizing Browser Windows](#resizing-browser-windows)
-    - [Browser Macros](#browser-macros)
-    - [Authentication](#authentication)
-    - [Cookies](#cookies)
-    - [Executing JavaScript](#executing-javascript)
-    - [Taking a Screenshot](#taking-a-screenshot)
-    - [Storing Console Output to Disk](#storing-console-output-to-disk)
-    - [Storing Page Source to Disk](#storing-page-source-to-disk)
-- [Interacting With Elements](#interacting-with-elements)
-    - [Dusk Selectors](#dusk-selectors)
-    - [Text, Values, and Attributes](#text-values-and-attributes)
-    - [Interacting With Forms](#interacting-with-forms)
-    - [Attaching Files](#attaching-files)
-    - [Pressing Buttons](#pressing-buttons)
-    - [Clicking Links](#clicking-links)
-    - [Using the Keyboard](#using-the-keyboard)
-    - [Using the Mouse](#using-the-mouse)
-    - [JavaScript Dialogs](#javascript-dialogs)
-    - [Interacting With Inline Frames](#interacting-with-iframes)
-    - [Scoping Selectors](#scoping-selectors)
-    - [Waiting for Elements](#waiting-for-elements)
-    - [Scrolling an Element Into View](#scrolling-an-element-into-view)
-- [Available Assertions](#available-assertions)
-- [Pages](#pages)
-    - [Generating Pages](#generating-pages)
-    - [Configuring Pages](#configuring-pages)
-    - [Navigating to Pages](#navigating-to-pages)
-    - [Shorthand Selectors](#shorthand-selectors)
-    - [Page Methods](#page-methods)
-- [Components](#components)
-    - [Generating Components](#generating-components)
-    - [Using Components](#using-components)
-- [Continuous Integration](#continuous-integration)
+- [簡介](#introduction)
+- [安裝](#installation)
+    - [管理 ChromeDriver 安裝](#managing-chromedriver-installations)
+    - [使用其他瀏覽器](#using-other-browsers)
+- [入門](#getting-started)
+    - [產生測試](#generating-tests)
+    - [在每個測試後重設資料庫](#resetting-the-database-after-each-test)
+    - [執行測試](#running-tests)
+    - [環境處理](#environment-handling)
+- [瀏覽器基礎](#browser-basics)
+    - [建立瀏覽器](#creating-browsers)
+    - [導覽](#navigation)
+    - [調整瀏覽器視窗大小](#resizing-browser-windows)
+    - [瀏覽器巨集](#browser-macros)
+    - [身分驗證](#authentication)
+    - [Cookie](#cookies)
+    - [執行 JavaScript](#executing-javascript)
+    - [拍攝螢幕擷取畫面](#taking-a-screenshot)
+    - [將主控台輸出儲存到磁碟](#storing-console-output-to-disk)
+    - [將頁面原始碼儲存到磁碟](#storing-page-source-to-disk)
+- [與元素互動](#interacting-with-elements)
+    - [Dusk 選擇器](#dusk-selectors)
+    - [文字、值與屬性](#text-values-and-attributes)
+    - [與表單互動](#interacting-with-forms)
+    - [附加檔案](#attaching-files)
+    - [按下按鈕](#pressing-buttons)
+    - [點擊連結](#clicking-links)
+    - [使用鍵盤](#using-the-keyboard)
+    - [使用滑鼠](#using-the-mouse)
+    - [JavaScript 對話方塊](#javascript-dialogs)
+    - [與內嵌框架互動](#interacting-with-iframes)
+    - [限定選擇器範圍](#scoping-selectors)
+    - [等待元素](#waiting-for-elements)
+    - [將元素捲動至可見範圍](#scrolling-an-element-into-view)
+- [可用的斷言](#available-assertions)
+- [頁面](#pages)
+    - [產生頁面](#generating-pages)
+    - [設定頁面](#configuring-pages)
+    - [導覽至頁面](#navigating-to-pages)
+    - [簡寫選擇器](#shorthand-selectors)
+    - [頁面方法](#page-methods)
+- [元件](#components)
+    - [產生元件](#generating-components)
+    - [使用元件](#using-components)
+- [持續整合](#continuous-integration)
     - [Heroku CI](#running-tests-on-heroku-ci)
     - [Travis CI](#running-tests-on-travis-ci)
     - [GitHub Actions](#running-tests-on-github-actions)
     - [Chipper CI](#running-tests-on-chipper-ci)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
 > [!WARNING]
-> [Pest 4](https://pestphp.com/) now includes automated browser testing which offers significant performance and usability improvements compared to Laravel Dusk. For new projects, we recommend using Pest for browser testing.
+> [Pest 4](https://pestphp.com/) 現在包含自動化瀏覽器測試，相較於 Laravel Dusk，提供顯著的效能與易用性改進。對於新專案，我們建議使用 Pest 進行瀏覽器測試。
 
-[Laravel Dusk](https://github.com/laravel/dusk) provides an expressive, easy-to-use browser automation and testing API. By default, Dusk does not require you to install JDK or Selenium on your local computer. Instead, Dusk uses a standalone [ChromeDriver](https://sites.google.com/chromium.org/driver) installation. However, you are free to utilize any other Selenium compatible driver you wish.
+[Laravel Dusk](https://github.com/laravel/dusk) 提供具表達力且易於使用的瀏覽器自動化與測試 API。預設情況下，Dusk 不需要您在個人電腦上安裝 JDK 或 Selenium。取而代之的是，Dusk 使用獨立的 [ChromeDriver](https://sites.google.com/chromium.org/driver) 安裝。不過，您也可以自由使用任何其他與 Selenium 相容的驅動程式。
 
 <a name="installation"></a>
-## Installation
+## 安裝
 
-To get started, you should install [Google Chrome](https://www.google.com/chrome) and add the `laravel/dusk` Composer dependency to your project:
+若要開始使用，您應該安裝 [Google Chrome](https://www.google.com/chrome)，並將 `laravel/dusk` Composer 相依套件加入您的專案：
 
 ```shell
 composer require laravel/dusk --dev
 ```
 
 > [!WARNING]
-> If you are manually registering Dusk's service provider, you should **never** register it in your production environment, as doing so could lead to arbitrary users being able to authenticate with your application.
+> 如果您是手動註冊 Dusk 的服務提供者，您**絕對不該**在正式環境中註冊它，因為這麼做可能導致任意使用者能夠向您的應用程式進行身分驗證。
 
-After installing the Dusk package, execute the `dusk:install` Artisan command. The `dusk:install` command will create a `tests/Browser` directory, an example Dusk test, and install the Chrome Driver binary for your operating system:
+安裝 Dusk 套件後，請執行 `dusk:install` Artisan 指令。`dusk:install` 指令會建立 `tests/Browser` 目錄、一個範例 Dusk 測試，並為您的作業系統安裝 Chrome Driver 二進位檔：
 
 ```shell
 php artisan dusk:install
 ```
 
-Next, set the `APP_URL` environment variable in your application's `.env` file. This value should match the URL you use to access your application in a browser.
+接著，在應用程式的 `.env` 檔案中設定 `APP_URL` 環境變數。此值應與您在瀏覽器中存取應用程式時使用的 URL 相符。
 
 > [!NOTE]
-> If you are using [Laravel Sail](/docs/{{version}}/sail) to manage your local development environment, please also consult the Sail documentation on [configuring and running Dusk tests](/docs/{{version}}/sail#laravel-dusk).
+> 如果您使用 [Laravel Sail](/docs/{{version}}/sail) 來管理本機開發環境，請同時參閱 Sail 說明文件中關於[設定與執行 Dusk 測試](/docs/{{version}}/sail#laravel-dusk)的內容。
 
 <a name="managing-chromedriver-installations"></a>
-### Managing ChromeDriver Installations
+### 管理 ChromeDriver 安裝
 
-If you would like to install a different version of ChromeDriver than what is installed by Laravel Dusk via the `dusk:install` command, you may use the `dusk:chrome-driver` command:
+如果您想安裝與 Laravel Dusk 透過 `dusk:install` 指令所安裝版本不同的 ChromeDriver，您可以使用 `dusk:chrome-driver` 指令：
 
 ```shell
 # Install the latest version of ChromeDriver for your OS...
@@ -101,14 +101,14 @@ php artisan dusk:chrome-driver --detect
 ```
 
 > [!WARNING]
-> Dusk requires the `chromedriver` binaries to be executable. If you're having problems running Dusk, you should ensure the binaries are executable using the following command: `chmod -R 0755 vendor/laravel/dusk/bin/`.
+> Dusk 需要 `chromedriver` 二進位檔具有可執行權限。如果您在執行 Dusk 時遇到問題，您應該使用下列指令確保這些二進位檔可執行：`chmod -R 0755 vendor/laravel/dusk/bin/`。
 
 <a name="using-other-browsers"></a>
-### Using Other Browsers
+### 使用其他瀏覽器
 
-By default, Dusk uses Google Chrome and a standalone [ChromeDriver](https://sites.google.com/chromium.org/driver) installation to run your browser tests. However, you may start your own Selenium server and run your tests against any browser you wish.
+預設情況下，Dusk 使用 Google Chrome 與獨立的 [ChromeDriver](https://sites.google.com/chromium.org/driver) 安裝來執行您的瀏覽器測試。不過，您可以啟動自己的 Selenium 伺服器，並針對您想要的任何瀏覽器執行測試。
 
-To get started, open your `tests/DuskTestCase.php` file, which is the base Dusk test case for your application. Within this file, you can remove the call to the `startChromeDriver` method. This will stop Dusk from automatically starting the ChromeDriver:
+若要開始使用，請開啟您的 `tests/DuskTestCase.php` 檔案，這是應用程式的 Dusk 基礎測試案例。在此檔案中，您可以移除對 `startChromeDriver` 方法的呼叫。這會阻止 Dusk 自動啟動 ChromeDriver：
 
 ```php
 /**
@@ -122,7 +122,7 @@ public static function prepare(): void
 }
 ```
 
-Next, you may modify the `driver` method to connect to the URL and port of your choice. In addition, you may modify the "desired capabilities" that should be passed to the WebDriver:
+接著，您可以修改 `driver` 方法，以連線至您選擇的 URL 與連接埠。此外，您也可以修改應傳遞給 WebDriver 的「所需能力」：
 
 ```php
 use Facebook\WebDriver\Remote\RemoteWebDriver;
@@ -139,26 +139,26 @@ protected function driver(): RemoteWebDriver
 ```
 
 <a name="getting-started"></a>
-## Getting Started
+## 入門
 
 <a name="generating-tests"></a>
-### Generating Tests
+### 產生測試
 
-To generate a Dusk test, use the `dusk:make` Artisan command. The generated test will be placed in the `tests/Browser` directory:
+若要產生 Dusk 測試，請使用 `dusk:make` Artisan 指令。產生的測試會放在 `tests/Browser` 目錄中：
 
 ```shell
 php artisan dusk:make LoginTest
 ```
 
 <a name="resetting-the-database-after-each-test"></a>
-### Resetting the Database After Each Test
+### 在每個測試後重設資料庫
 
-Most of the tests you write will interact with pages that retrieve data from your application's database; however, your Dusk tests should never use the `RefreshDatabase` trait. The `RefreshDatabase` trait leverages database transactions which will not be applicable or available across HTTP requests. Instead, you have two options: the `DatabaseMigrations` trait and the `DatabaseTruncation` trait.
+您撰寫的大多數測試會與從應用程式資料庫擷取資料的頁面互動；然而，您的 Dusk 測試絕對不應使用 `RefreshDatabase` trait。`RefreshDatabase` trait 利用資料庫交易，而這些交易無法跨越 HTTP 請求使用或套用。取而代之的是，您有兩個選項：`DatabaseMigrations` trait 與 `DatabaseTruncation` trait。
 
 <a name="reset-migrations"></a>
-#### Using Database Migrations
+#### 使用資料庫遷移
 
-The `DatabaseMigrations` trait will run your database migrations before each test. However, dropping and re-creating your database tables for each test is typically slower than truncating the tables:
+`DatabaseMigrations` trait 會在每個測試之前執行您的資料庫遷移。然而，為每個測試卸除並重新建立資料庫資料表通常比清空資料表更慢：
 
 ```php tab=Pest
 <?php
@@ -188,12 +188,12 @@ class ExampleTest extends DuskTestCase
 ```
 
 > [!WARNING]
-> SQLite in-memory databases may not be used when executing Dusk tests. Since the browser executes within its own process, it will not be able to access the in-memory databases of other processes.
+> 執行 Dusk 測試時，可能無法使用 SQLite 記憶體資料庫。由於瀏覽器在其自己的處理程序中執行，它將無法存取其他處理程序的記憶體資料庫。
 
 <a name="reset-truncation"></a>
-#### Using Database Truncation
+#### 使用資料庫清空
 
-The `DatabaseTruncation` trait will migrate your database on the first test in order to ensure your database tables have been properly created. However, on subsequent tests, the database's tables will simply be truncated - providing a speed boost over re-running all of your database migrations:
+`DatabaseTruncation` trait 會在第一個測試時遷移您的資料庫，以確保資料庫資料表已正確建立。然而，在後續測試中，資料庫的資料表只會被清空 - 相較於重新執行所有資料庫遷移，能提供速度上的提升：
 
 ```php tab=Pest
 <?php
@@ -223,10 +223,10 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-By default, this trait will truncate all tables except the `migrations` table. If you would like to customize the tables that should be truncated, you may define a `$tablesToTruncate` property on your test class:
+預設情況下，此 trait 會清空除了 `migrations` 資料表以外的所有資料表。如果您想自訂應清空的資料表，您可以在測試類別上定義 `$tablesToTruncate` 屬性：
 
 > [!NOTE]
-> If you are using Pest, you should define properties or methods on the base `DuskTestCase` class or on any class your test file extends.
+> 如果您使用 Pest，您應該在基礎 `DuskTestCase` 類別或測試檔案所繼承的任何類別上定義屬性與方法。
 
 ```php
 /**
@@ -237,7 +237,7 @@ By default, this trait will truncate all tables except the `migrations` table. I
 protected $tablesToTruncate = ['users'];
 ```
 
-Alternatively, you may define an `$exceptTables` property on your test class to specify which tables should be excluded from truncation:
+或者，您可以在測試類別上定義 `$exceptTables` 屬性，以指定哪些資料表應排除在清空之外：
 
 ```php
 /**
@@ -248,7 +248,7 @@ Alternatively, you may define an `$exceptTables` property on your test class to 
 protected $exceptTables = ['users'];
 ```
 
-To specify the database connections that should have their tables truncated, you may define a `$connectionsToTruncate` property on your test class:
+若要指定應清空其資料表的資料庫連線，您可以在測試類別上定義 `$connectionsToTruncate` 屬性：
 
 ```php
 /**
@@ -259,7 +259,7 @@ To specify the database connections that should have their tables truncated, you
 protected $connectionsToTruncate = ['mysql'];
 ```
 
-If you would like to execute code before or after database truncation is performed, you may define `beforeTruncatingDatabase` or `afterTruncatingDatabase` methods on your test class:
+如果您想在執行資料庫清空之前或之後執行程式碼，您可以在測試類別上定義 `beforeTruncatingDatabase` 或 `afterTruncatingDatabase` 方法：
 
 ```php
 /**
@@ -280,33 +280,33 @@ protected function afterTruncatingDatabase(): void
 ```
 
 <a name="running-tests"></a>
-### Running Tests
+### 執行測試
 
-To run your browser tests, execute the `dusk` Artisan command:
+若要執行瀏覽器測試，請執行 `dusk` Artisan 指令：
 
 ```shell
 php artisan dusk
 ```
 
-If you had test failures the last time you ran the `dusk` command, you may save time by re-running the failing tests first using the `dusk:fails` command:
+如果上次執行 `dusk` 指令時有測試失敗，您可以先使用 `dusk:fails` 指令重新執行失敗的測試，以節省時間：
 
 ```shell
 php artisan dusk:fails
 ```
 
-The `dusk` command accepts any argument that is normally accepted by the Pest / PHPUnit test runner, such as allowing you to only run the tests for a given [group](https://docs.phpunit.de/en/10.5/annotations.html#group):
+`dusk` 指令接受 Pest / PHPUnit 測試執行器通常接受的任何引數，例如讓您只執行特定 [群組](https://docs.phpunit.de/en/10.5/annotations.html#group) 的測試：
 
 ```shell
 php artisan dusk --group=foo
 ```
 
 > [!NOTE]
-> If you are using [Laravel Sail](/docs/{{version}}/sail) to manage your local development environment, please consult the Sail documentation on [configuring and running Dusk tests](/docs/{{version}}/sail#laravel-dusk).
+> 如果您使用 [Laravel Sail](/docs/{{version}}/sail) 來管理本機開發環境，請參閱 Sail 說明文件中關於[設定與執行 Dusk 測試](/docs/{{version}}/sail#laravel-dusk)的內容。
 
 <a name="manually-starting-chromedriver"></a>
-#### Manually Starting ChromeDriver
+#### 手動啟動 ChromeDriver
 
-By default, Dusk will automatically attempt to start ChromeDriver. If this does not work for your particular system, you may manually start ChromeDriver before running the `dusk` command. If you choose to start ChromeDriver manually, you should comment out the following line of your `tests/DuskTestCase.php` file:
+預設情況下，Dusk 會自動嘗試啟動 ChromeDriver。如果這在您的特定系統上無法運作，您可以在執行 `dusk` 指令之前手動啟動 ChromeDriver。如果您選擇手動啟動 ChromeDriver，您應該將 `tests/DuskTestCase.php` 檔案中的下列一行註解掉：
 
 ```php
 /**
@@ -320,7 +320,7 @@ public static function prepare(): void
 }
 ```
 
-In addition, if you start ChromeDriver on a port other than 9515, you should modify the `driver` method of the same class to reflect the correct port:
+此外，如果您在 9515 以外的連接埠啟動 ChromeDriver，您應該修改同一類別的 `driver` 方法，以反映正確的連接埠：
 
 ```php
 use Facebook\WebDriver\Remote\RemoteWebDriver;
@@ -337,19 +337,19 @@ protected function driver(): RemoteWebDriver
 ```
 
 <a name="environment-handling"></a>
-### Environment Handling
+### 環境處理
 
-To force Dusk to use its own environment file when running tests, create a `.env.dusk.{environment}` file in the root of your project. For example, if you will be initiating the `dusk` command from your `local` environment, you should create a `.env.dusk.local` file.
+若要強制 Dusk 在執行測試時使用其自己的環境檔案，請在專案根目錄建立 `.env.dusk.{environment}` 檔案。例如，如果您會從 `local` 環境啟動 `dusk` 指令，您應該建立 `.env.dusk.local` 檔案。
 
-When running tests, Dusk will back-up your `.env` file and rename your Dusk environment to `.env`. Once the tests have completed, your `.env` file will be restored.
+執行測試時，Dusk 會備份您的 `.env` 檔案，並將您的 Dusk 環境重新命名為 `.env`。測試完成後，您的 `.env` 檔案將會還原。
 
 <a name="browser-basics"></a>
-## Browser Basics
+## 瀏覽器基礎
 
 <a name="creating-browsers"></a>
-### Creating Browsers
+### 建立瀏覽器
 
-To get started, let's write a test that verifies we can log into our application. After generating a test, we can modify it to navigate to the login page, enter some credentials, and click the "Login" button. To create a browser instance, you may call the `browse` method from within your Dusk test:
+若要開始使用，讓我們撰寫一個測試，驗證我們可以登入應用程式。產生測試後，我們可以修改它，導覽至登入頁面、輸入一些認證資料，並點擊「Login」按鈕。若要建立瀏覽器執行個體，您可以在 Dusk 測試中呼叫 `browse` 方法：
 
 ```php tab=Pest
 <?php
@@ -408,12 +408,12 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-As you can see in the example above, the `browse` method accepts a closure. A browser instance will automatically be passed to this closure by Dusk and is the main object used to interact with and make assertions against your application.
+如您在上面的範例中所見，`browse` 方法接受一個閉包。Dusk 會自動將瀏覽器執行個體傳遞給此閉包，而它是用於與應用程式互動及對其進行斷言的主要物件。
 
 <a name="creating-multiple-browsers"></a>
-#### Creating Multiple Browsers
+#### 建立多個瀏覽器
 
-Sometimes you may need multiple browsers in order to properly carry out a test. For example, multiple browsers may be needed to test a chat screen that interacts with websockets. To create multiple browsers, simply add more browser arguments to the signature of the closure given to the `browse` method:
+有時您可能需要多個瀏覽器才能正確地執行測試。例如，可能需要多個瀏覽器來測試與 WebSocket 互動的聊天畫面。若要建立多個瀏覽器，只要在傳遞給 `browse` 方法的閉包簽章中加入更多瀏覽器引數即可：
 
 ```php
 $this->browse(function (Browser $first, Browser $second) {
@@ -433,21 +433,21 @@ $this->browse(function (Browser $first, Browser $second) {
 ```
 
 <a name="navigation"></a>
-### Navigation
+### 導覽
 
-The `visit` method may be used to navigate to a given URI within your application:
+`visit` 方法可用於導覽至應用程式中的指定 URI：
 
 ```php
 $browser->visit('/login');
 ```
 
-You may use the `visitRoute` method to navigate to a [named route](/docs/{{version}}/routing#named-routes):
+您可以使用 `visitRoute` 方法導覽至[具名路由](/docs/{{version}}/routing#named-routes)：
 
 ```php
 $browser->visitRoute($routeName, $parameters);
 ```
 
-You may navigate "back" and "forward" using the `back` and `forward` methods:
+您可以使用 `back` 與 `forward` 方法導覽「上一頁」與「下一頁」：
 
 ```php
 $browser->back();
@@ -455,49 +455,49 @@ $browser->back();
 $browser->forward();
 ```
 
-You may use the `refresh` method to refresh the page:
+您可以使用 `refresh` 方法重新整理頁面：
 
 ```php
 $browser->refresh();
 ```
 
 <a name="resizing-browser-windows"></a>
-### Resizing Browser Windows
+### 調整瀏覽器視窗大小
 
-You may use the `resize` method to adjust the size of the browser window:
+您可以使用 `resize` 方法調整瀏覽器視窗的大小：
 
 ```php
 $browser->resize(1920, 1080);
 ```
 
-The `maximize` method may be used to maximize the browser window:
+`maximize` 方法可用於將瀏覽器視窗最大化：
 
 ```php
 $browser->maximize();
 ```
 
-The `fitContent` method will resize the browser window to match the size of its content:
+`fitContent` 方法會調整瀏覽器視窗大小，以符合其內容的大小：
 
 ```php
 $browser->fitContent();
 ```
 
-When a test fails, Dusk will automatically resize the browser to fit the content prior to taking a screenshot. You may disable this feature by calling the `disableFitOnFailure` method within your test:
+當測試失敗時，Dusk 會在擷取螢幕擷取畫面之前自動調整瀏覽器大小以符合內容。您可以在測試中呼叫 `disableFitOnFailure` 方法來停用此功能：
 
 ```php
 $browser->disableFitOnFailure();
 ```
 
-You may use the `move` method to move the browser window to a different position on your screen:
+您可以使用 `move` 方法將瀏覽器視窗移動到螢幕上的不同位置：
 
 ```php
 $browser->move($x = 100, $y = 100);
 ```
 
 <a name="browser-macros"></a>
-### Browser Macros
+### 瀏覽器巨集
 
-If you would like to define a custom browser method that you can re-use in a variety of your tests, you may use the `macro` method on the `Browser` class. Typically, you should call this method from a [service provider's](/docs/{{version}}/providers) `boot` method:
+如果您想定義一個可在各種測試中重複使用的自訂瀏覽器方法，您可以使用 `Browser` 類別上的 `macro` 方法。通常，您應該從[服務提供者](/docs/{{version}}/providers)的 `boot` 方法呼叫此方法：
 
 ```php
 <?php
@@ -523,7 +523,7 @@ class DuskServiceProvider extends ServiceProvider
 }
 ```
 
-The `macro` function accepts a name as its first argument, and a closure as its second. The macro's closure will be executed when calling the macro as a method on a `Browser` instance:
+`macro` 函式接受名稱作為第一個引數，並接受閉包作為第二個引數。當將巨集作為 `Browser` 執行個體上的方法呼叫時，巨集的閉包將會執行：
 
 ```php
 $this->browse(function (Browser $browser) use ($user) {
@@ -534,9 +534,9 @@ $this->browse(function (Browser $browser) use ($user) {
 ```
 
 <a name="authentication"></a>
-### Authentication
+### 身分驗證
 
-Often, you will be testing pages that require authentication. You can use Dusk's `loginAs` method in order to avoid interacting with your application's login screen during every test. The `loginAs` method accepts a primary key associated with your authenticatable model or an authenticatable model instance:
+您經常會測試需要身分驗證的頁面。您可以使用 Dusk 的 `loginAs` 方法，以避免在每個測試期間與應用程式的登入畫面互動。`loginAs` 方法接受與您的可驗證模型相關聯的主鍵，或一個可驗證的模型執行個體：
 
 ```php
 use App\Models\User;
@@ -549,12 +549,12 @@ $this->browse(function (Browser $browser) {
 ```
 
 > [!WARNING]
-> After using the `loginAs` method, the user session will be maintained for all tests within the file.
+> 使用 `loginAs` 方法之後，使用者工作階段將會在檔案內的所有測試中維持。
 
 <a name="cookies"></a>
-### Cookies
+### Cookie
 
-You may use the `cookie` method to get or set an encrypted cookie's value. By default, all of the cookies created by Laravel are encrypted:
+您可以使用 `cookie` 方法取得或設定加密 Cookie 的值。預設情況下，Laravel 建立的所有 Cookie 都會加密：
 
 ```php
 $browser->cookie('name');
@@ -562,7 +562,7 @@ $browser->cookie('name');
 $browser->cookie('name', 'Taylor');
 ```
 
-You may use the `plainCookie` method to get or set an unencrypted cookie's value:
+您可以使用 `plainCookie` 方法取得或設定未加密 Cookie 的值：
 
 ```php
 $browser->plainCookie('name');
@@ -570,16 +570,16 @@ $browser->plainCookie('name');
 $browser->plainCookie('name', 'Taylor');
 ```
 
-You may use the `deleteCookie` method to delete the given cookie:
+您可以使用 `deleteCookie` 方法刪除指定的 Cookie：
 
 ```php
 $browser->deleteCookie('name');
 ```
 
 <a name="executing-javascript"></a>
-### Executing JavaScript
+### 執行 JavaScript
 
-You may use the `script` method to execute arbitrary JavaScript statements within the browser:
+您可以使用 `script` 方法在瀏覽器內執行任意 JavaScript 陳述式：
 
 ```php
 $browser->script('document.documentElement.scrollTop = 0');
@@ -593,51 +593,51 @@ $output = $browser->script('return window.location.pathname');
 ```
 
 <a name="taking-a-screenshot"></a>
-### Taking a Screenshot
+### 拍攝螢幕擷取畫面
 
-You may use the `screenshot` method to take a screenshot and store it with the given filename. All screenshots will be stored within the `tests/Browser/screenshots` directory:
+您可以使用 `screenshot` 方法擷取螢幕擷取畫面，並以指定的檔名儲存。所有螢幕擷取畫面都會儲存在 `tests/Browser/screenshots` 目錄中：
 
 ```php
 $browser->screenshot('filename');
 ```
 
-The `responsiveScreenshots` method may be used to take a series of screenshots at various breakpoints:
+`responsiveScreenshots` 方法可用於在各種中斷點擷取一系列螢幕擷取畫面：
 
 ```php
 $browser->responsiveScreenshots('filename');
 ```
 
-The `screenshotElement` method may be used to take a screenshot of a specific element on the page:
+`screenshotElement` 方法可用於擷取頁面上特定元素的螢幕擷取畫面：
 
 ```php
 $browser->screenshotElement('#selector', 'filename');
 ```
 
 <a name="storing-console-output-to-disk"></a>
-### Storing Console Output to Disk
+### 將主控台輸出儲存到磁碟
 
-You may use the `storeConsoleLog` method to write the current browser's console output to disk with the given filename. Console output will be stored within the `tests/Browser/console` directory:
+您可以使用 `storeConsoleLog` 方法，以指定的檔名將目前瀏覽器的主控台輸出寫入磁碟。主控台輸出會儲存在 `tests/Browser/console` 目錄中：
 
 ```php
 $browser->storeConsoleLog('filename');
 ```
 
 <a name="storing-page-source-to-disk"></a>
-### Storing Page Source to Disk
+### 將頁面原始碼儲存到磁碟
 
-You may use the `storeSource` method to write the current page's source to disk with the given filename. The page source will be stored within the `tests/Browser/source` directory:
+您可以使用 `storeSource` 方法，以指定的檔名將目前頁面的原始碼寫入磁碟。頁面原始碼會儲存在 `tests/Browser/source` 目錄中：
 
 ```php
 $browser->storeSource('filename');
 ```
 
 <a name="interacting-with-elements"></a>
-## Interacting With Elements
+## 與元素互動
 
 <a name="dusk-selectors"></a>
-### Dusk Selectors
+### Dusk 選擇器
 
-Choosing good CSS selectors for interacting with elements is one of the hardest parts of writing Dusk tests. Over time, frontend changes can cause CSS selectors like the following to break your tests:
+選擇良好的 CSS 選擇器來與元素互動，是撰寫 Dusk 測試最困難的部分之一。隨著時間推移，前端變更可能導致像下列這樣的 CSS 選擇器使您的測試失敗：
 
 ```html
 // HTML...
@@ -651,7 +651,7 @@ Choosing good CSS selectors for interacting with elements is one of the hardest 
 $browser->click('.login-page .container div > button');
 ```
 
-Dusk selectors allow you to focus on writing effective tests rather than remembering CSS selectors. To define a selector, add a `dusk` attribute to your HTML element. Then, when interacting with a Dusk browser, prefix the selector with `@` to manipulate the attached element within your test:
+Dusk 選擇器讓您可以專注於撰寫有效的測試，而不必記住 CSS 選擇器。若要定義選擇器，請在 HTML 元素上加入 `dusk` 屬性。接著，在與 Dusk 瀏覽器互動時，在選擇器前面加上 `@`，即可在測試中操作附加的元素：
 
 ```html
 // HTML...
@@ -665,7 +665,7 @@ Dusk selectors allow you to focus on writing effective tests rather than remembe
 $browser->click('@login-button');
 ```
 
-If desired, you may customize the HTML attribute that the Dusk selector utilizes via the `selectorHtmlAttribute` method. Typically, this method should be called from the `boot` method of your application's `AppServiceProvider`:
+如有需要，您可以透過 `selectorHtmlAttribute` 方法自訂 Dusk 選擇器所使用的 HTML 屬性。通常，您應該從應用程式的 `AppServiceProvider` 的 `boot` 方法呼叫此方法：
 
 ```php
 use Laravel\Dusk\Dusk;
@@ -674,12 +674,12 @@ Dusk::selectorHtmlAttribute('data-dusk');
 ```
 
 <a name="text-values-and-attributes"></a>
-### Text, Values, and Attributes
+### 文字、值與屬性
 
 <a name="retrieving-setting-values"></a>
-#### Retrieving and Setting Values
+#### 擷取與設定值
 
-Dusk provides several methods for interacting with the current value, display text, and attributes of elements on the page. For example, to get the "value" of an element that matches a given CSS or Dusk selector, use the `value` method:
+Dusk 提供數個方法來與頁面上元素的目前值、顯示文字與屬性互動。例如，若要取得符合指定 CSS 或 Dusk 選擇器的元素之「值」，請使用 `value` 方法：
 
 ```php
 // Retrieve the value...
@@ -689,58 +689,58 @@ $value = $browser->value('selector');
 $browser->value('selector', 'value');
 ```
 
-You may use the `inputValue` method to get the "value" of an input element that has a given field name:
+您可以使用 `inputValue` 方法取得具有指定欄位名稱的輸入元素之「值」：
 
 ```php
 $value = $browser->inputValue('field');
 ```
 
 <a name="retrieving-text"></a>
-#### Retrieving Text
+#### 擷取文字
 
-The `text` method may be used to retrieve the display text of an element that matches the given selector:
+`text` 方法可用於擷取符合指定選擇器的元素之顯示文字：
 
 ```php
 $text = $browser->text('selector');
 ```
 
 <a name="retrieving-attributes"></a>
-#### Retrieving Attributes
+#### 擷取屬性
 
-Finally, the `attribute` method may be used to retrieve the value of an attribute of an element matching the given selector:
+最後，`attribute` 方法可用於擷取符合指定選擇器的元素之屬性值：
 
 ```php
 $attribute = $browser->attribute('selector', 'value');
 ```
 
 <a name="interacting-with-forms"></a>
-### Interacting With Forms
+### 與表單互動
 
 <a name="typing-values"></a>
-#### Typing Values
+#### 輸入值
 
-Dusk provides a variety of methods for interacting with forms and input elements. First, let's take a look at an example of typing text into an input field:
+Dusk 提供各種方法來與表單及輸入元素互動。首先，讓我們看一個在輸入欄位中輸入文字的範例：
 
 ```php
 $browser->type('email', 'taylor@laravel.com');
 ```
 
-Note that, although the method accepts one if necessary, we are not required to pass a CSS selector into the `type` method. If a CSS selector is not provided, Dusk will search for an `input` or `textarea` field with the given `name` attribute.
+請注意，雖然此方法在必要時可以接受一個 CSS 選擇器，但我們並非一定要將 CSS 選擇器傳遞給 `type` 方法。如果未提供 CSS 選擇器，Dusk 會搜尋具有指定 `name` 屬性的 `input` 或 `textarea` 欄位。
 
-To append text to a field without clearing its content, you may use the `append` method:
+若要將文字附加至欄位而不清除其內容，您可以使用 `append` 方法：
 
 ```php
 $browser->type('tags', 'foo')
     ->append('tags', ', bar, baz');
 ```
 
-You may clear the value of an input using the `clear` method:
+您可以使用 `clear` 方法清除輸入的值：
 
 ```php
 $browser->clear('email');
 ```
 
-You can instruct Dusk to type slowly using the `typeSlowly` method. By default, Dusk will pause for 100 milliseconds between key presses. To customize the amount of time between key presses, you may pass the appropriate number of milliseconds as the third argument to the method:
+您可以使用 `typeSlowly` 方法指示 Dusk 緩慢輸入。預設情況下，Dusk 會在按鍵之間暫停 100 毫秒。若要自訂按鍵之間的時間長度，您可以將適當的毫秒數作為第三個引數傳遞給該方法：
 
 ```php
 $browser->typeSlowly('mobile', '+1 (202) 555-5555');
@@ -748,7 +748,7 @@ $browser->typeSlowly('mobile', '+1 (202) 555-5555');
 $browser->typeSlowly('mobile', '+1 (202) 555-5555', 300);
 ```
 
-You may use the `appendSlowly` method to append text slowly:
+您可以使用 `appendSlowly` 方法緩慢附加文字：
 
 ```php
 $browser->type('tags', 'foo')
@@ -756,72 +756,72 @@ $browser->type('tags', 'foo')
 ```
 
 <a name="dropdowns"></a>
-#### Dropdowns
+#### 下拉式選單
 
-To select a value available on a `select` element, you may use the `select` method. Like the `type` method, the `select` method does not require a full CSS selector. When passing a value to the `select` method, you should pass the underlying option value instead of the display text:
+若要選取 `select` 元素上可用的值，您可以使用 `select` 方法。與 `type` 方法一樣，`select` 方法不需要完整的 CSS 選擇器。將值傳遞給 `select` 方法時，您應該傳遞選項的基礎值，而不是顯示文字：
 
 ```php
 $browser->select('size', 'Large');
 ```
 
-You may select a random option by omitting the second argument:
+您可以省略第二個引數來隨機選取一個選項：
 
 ```php
 $browser->select('size');
 ```
 
-By providing an array as the second argument to the `select` method, you can instruct the method to select multiple options:
+藉由提供陣列作為 `select` 方法的第二個引數，您可以指示該方法選取多個選項：
 
 ```php
 $browser->select('categories', ['Art', 'Music']);
 ```
 
 <a name="checkboxes"></a>
-#### Checkboxes
+#### 核取方塊
 
-To "check" a checkbox input, you may use the `check` method. Like many other input related methods, a full CSS selector is not required. If a CSS selector match can't be found, Dusk will search for a checkbox with a matching `name` attribute:
+若要「勾選」核取方塊輸入，您可以使用 `check` 方法。與許多其他輸入相關方法一樣，不需要完整的 CSS 選擇器。如果找不到符合的 CSS 選擇器，Dusk 會搜尋具有相符 `name` 屬性的核取方塊：
 
 ```php
 $browser->check('terms');
 ```
 
-The `uncheck` method may be used to "uncheck" a checkbox input:
+`uncheck` 方法可用於「取消勾選」核取方塊輸入：
 
 ```php
 $browser->uncheck('terms');
 ```
 
 <a name="radio-buttons"></a>
-#### Radio Buttons
+#### 單選按鈕
 
-To "select" a `radio` input option, you may use the `radio` method. Like many other input related methods, a full CSS selector is not required. If a CSS selector match can't be found, Dusk will search for a `radio` input with matching `name` and `value` attributes:
+若要「選取」`radio` 輸入選項，您可以使用 `radio` 方法。與許多其他輸入相關方法一樣，不需要完整的 CSS 選擇器。如果找不到符合的 CSS 選擇器，Dusk 會搜尋具有相符 `name` 與 `value` 屬性的 `radio` 輸入：
 
 ```php
 $browser->radio('size', 'large');
 ```
 
 <a name="attaching-files"></a>
-### Attaching Files
+### 附加檔案
 
-The `attach` method may be used to attach a file to a `file` input element. Like many other input related methods, a full CSS selector is not required. If a CSS selector match can't be found, Dusk will search for a `file` input with a matching `name` attribute:
+`attach` 方法可用於將檔案附加至 `file` 輸入元素。與許多其他輸入相關方法一樣，不需要完整的 CSS 選擇器。如果找不到符合的 CSS 選擇器，Dusk 會搜尋具有相符 `name` 屬性的 `file` 輸入：
 
 ```php
 $browser->attach('photo', __DIR__.'/photos/mountains.png');
 ```
 
 > [!WARNING]
-> The attach function requires the `Zip` PHP extension to be installed and enabled on your server.
+> attach 函式需要您的伺服器上已安裝並啟用 `Zip` PHP 擴充功能。
 
 <a name="pressing-buttons"></a>
-### Pressing Buttons
+### 按下按鈕
 
-The `press` method may be used to click a button element on the page. The argument given to the `press` method may be either the display text of the button or a CSS / Dusk selector:
+`press` 方法可用於點擊頁面上的按鈕元素。傳遞給 `press` 方法的引數可以是按鈕的顯示文字，或 CSS / Dusk 選擇器：
 
 ```php
 $browser->press('Login');
 ```
 
-When submitting forms, many applications disable the form's submission button after it is pressed and then re-enable the button when the form submission's HTTP request is complete. To press a button and wait for the button to be re-enabled, you may use the `pressAndWaitFor` method:
+提交表單時，許多應用程式會在按下表單的提交按鈕後將其停用，然後在表單提交的 HTTP 請求完成時重新啟用該按鈕。若要按下按鈕並等待按鈕重新啟用，您可以使用 `pressAndWaitFor` 方法：
 
 ```php
 // Press the button and wait a maximum of 5 seconds for it to be enabled...
@@ -832,15 +832,15 @@ $browser->pressAndWaitFor('Save', 1);
 ```
 
 <a name="clicking-links"></a>
-### Clicking Links
+### 點擊連結
 
-To click a link, you may use the `clickLink` method on the browser instance. The `clickLink` method will click the link that has the given display text:
+若要點擊連結，您可以在瀏覽器執行個體上使用 `clickLink` 方法。`clickLink` 方法會點擊具有指定顯示文字的連結：
 
 ```php
 $browser->clickLink($linkText);
 ```
 
-You may use the `seeLink` method to determine if a link with the given display text is visible on the page:
+您可以使用 `seeLink` 方法判斷頁面上是否顯示具有指定顯示文字的連結：
 
 ```php
 if ($browser->seeLink($linkText)) {
@@ -849,30 +849,30 @@ if ($browser->seeLink($linkText)) {
 ```
 
 > [!WARNING]
-> These methods interact with jQuery. If jQuery is not available on the page, Dusk will automatically inject it into the page so it is available for the test's duration.
+> 這些方法會與 jQuery 互動。如果頁面上沒有 jQuery，Dusk 會自動將其注入頁面，使其在測試期間可用。
 
 <a name="using-the-keyboard"></a>
-### Using the Keyboard
+### 使用鍵盤
 
-The `keys` method allows you to provide more complex input sequences to a given element than normally allowed by the `type` method. For example, you may instruct Dusk to hold modifier keys while entering values. In this example, the `shift` key will be held while `taylor` is entered into the element matching the given selector. After `taylor` is typed, `swift` will be typed without any modifier keys:
+`keys` 方法可讓您向指定元素提供比 `type` 方法一般允許的更複雜輸入序列。例如，您可以指示 Dusk 在輸入值時按住修飾鍵。在此範例中，當 `taylor` 輸入至符合指定選擇器的元素時，將會按住 `shift` 鍵。輸入 `taylor` 之後，會在未按任何修飾鍵的情況下輸入 `swift`：
 
 ```php
 $browser->keys('selector', ['{shift}', 'taylor'], 'swift');
 ```
 
-Another valuable use case for the `keys` method is sending a "keyboard shortcut" combination to the primary CSS selector for your application:
+`keys` 方法的另一個寶貴用途是將「鍵盤快速鍵」組合傳送給應用程式的主要 CSS 選擇器：
 
 ```php
 $browser->keys('.app', ['{command}', 'j']);
 ```
 
 > [!NOTE]
-> All modifier keys such as `{command}` are wrapped in `{}` characters, and match the constants defined in the `Facebook\WebDriver\WebDriverKeys` class, which can be [found on GitHub](https://github.com/php-webdriver/php-webdriver/blob/master/lib/WebDriverKeys.php).
+> 所有修飾鍵（例如 `{command}`）都會以 `{}` 字元包覆，並符合 `Facebook\WebDriver\WebDriverKeys` 類別中定義的常數，這些常數可以[在 GitHub 上找到](https://github.com/php-webdriver/php-webdriver/blob/master/lib/WebDriverKeys.php)。
 
 <a name="fluent-keyboard-interactions"></a>
-#### Fluent Keyboard Interactions
+#### 流暢鍵盤互動
 
-Dusk also provides a `withKeyboard` method, allowing you to fluently perform complex keyboard interactions via the `Laravel\Dusk\Keyboard` class. The `Keyboard` class provides `press`, `release`, `type`, and `pause` methods:
+Dusk 也提供 `withKeyboard` 方法，讓您可以透過 `Laravel\Dusk\Keyboard` 類別流暢地執行複雜的鍵盤互動。`Keyboard` 類別提供 `press`、`release`、`type` 與 `pause` 方法：
 
 ```php
 use Laravel\Dusk\Keyboard;
@@ -886,9 +886,9 @@ $browser->withKeyboard(function (Keyboard $keyboard) {
 ```
 
 <a name="keyboard-macros"></a>
-#### Keyboard Macros
+#### 鍵盤巨集
 
-If you would like to define custom keyboard interactions that you can easily re-use throughout your test suite, you may use the `macro` method provided by the `Keyboard` class. Typically, you should call this method from a [service provider's](/docs/{{version}}/providers) `boot` method:
+如果您想定義可在整個測試套件中輕鬆重複使用的自訂鍵盤互動，您可以使用 `Keyboard` 類別提供的 `macro` 方法。通常，您應該從[服務提供者](/docs/{{version}}/providers)的 `boot` 方法呼叫此方法：
 
 ```php
 <?php
@@ -926,7 +926,7 @@ class DuskServiceProvider extends ServiceProvider
 }
 ```
 
-The `macro` function accepts a name as its first argument and a closure as its second. The macro's closure will be executed when calling the macro as a method on a `Keyboard` instance:
+`macro` 函式接受名稱作為第一個引數，並接受閉包作為第二個引數。當將巨集作為 `Keyboard` 執行個體上的方法呼叫時，巨集的閉包將會執行：
 
 ```php
 $browser->click('@textarea')
@@ -936,30 +936,30 @@ $browser->click('@textarea')
 ```
 
 <a name="using-the-mouse"></a>
-### Using the Mouse
+### 使用滑鼠
 
 <a name="clicking-on-elements"></a>
-#### Clicking on Elements
+#### 點擊元素
 
-The `click` method may be used to click on an element matching the given CSS or Dusk selector:
+`click` 方法可用於點擊符合指定 CSS 或 Dusk 選擇器的元素：
 
 ```php
 $browser->click('.selector');
 ```
 
-The `clickAtXPath` method may be used to click on an element matching the given XPath expression:
+`clickAtXPath` 方法可用於點擊符合指定 XPath 運算式的元素：
 
 ```php
 $browser->clickAtXPath('//div[@class = "selector"]');
 ```
 
-The `clickAtPoint` method may be used to click on the topmost element at a given pair of coordinates relative to the viewable area of the browser:
+`clickAtPoint` 方法可用於點擊相對於瀏覽器可見區域的指定座標組合處最上層的元素：
 
 ```php
 $browser->clickAtPoint($x = 0, $y = 0);
 ```
 
-The `doubleClick` method may be used to simulate the double click of a mouse:
+`doubleClick` 方法可用於模擬滑鼠雙擊：
 
 ```php
 $browser->doubleClick();
@@ -967,7 +967,7 @@ $browser->doubleClick();
 $browser->doubleClick('.selector');
 ```
 
-The `rightClick` method may be used to simulate the right click of a mouse:
+`rightClick` 方法可用於模擬滑鼠右擊：
 
 ```php
 $browser->rightClick();
@@ -975,7 +975,7 @@ $browser->rightClick();
 $browser->rightClick('.selector');
 ```
 
-The `clickAndHold` method may be used to simulate a mouse button being clicked and held down. A subsequent call to the `releaseMouse` method will undo this behavior and release the mouse button:
+`clickAndHold` 方法可用於模擬按住滑鼠按鍵。隨後呼叫 `releaseMouse` 方法將會復原此行為並放開滑鼠按鍵：
 
 ```php
 $browser->clickAndHold('.selector');
@@ -985,7 +985,7 @@ $browser->clickAndHold()
     ->releaseMouse();
 ```
 
-The `controlClick` method may be used to simulate the `ctrl+click` event within the browser:
+`controlClick` 方法可用於在瀏覽器內模擬 `ctrl+click` 事件：
 
 ```php
 $browser->controlClick();
@@ -993,7 +993,7 @@ $browser->controlClick();
 $browser->controlClick('.selector');
 ```
 
-The `clickWhenVisible` or `clickWhenEnabled` method may be used to wait for an element to be ready before clicking it exactly once:
+`clickWhenVisible` 或 `clickWhenEnabled` 方法可用於等待元素準備就緒，然後只點擊它一次：
 
 ```php
 $browser->clickWhenVisible('@save-button');
@@ -1001,24 +1001,24 @@ $browser->clickWhenEnabled('@submit-button');
 ```
 
 <a name="mouseover"></a>
-#### Mouseover
+#### 滑鼠移入
 
-The `mouseover` method may be used when you need to move the mouse over an element matching the given CSS or Dusk selector:
+當您需要將滑鼠移至符合指定 CSS 或 Dusk 選擇器的元素上方時，可以使用 `mouseover` 方法：
 
 ```php
 $browser->mouseover('.selector');
 ```
 
 <a name="drag-drop"></a>
-#### Drag and Drop
+#### 拖放
 
-The `drag` method may be used to drag an element matching the given selector to another element:
+`drag` 方法可用於將符合指定選擇器的元素拖曳至另一個元素：
 
 ```php
 $browser->drag('.from-selector', '.to-selector');
 ```
 
-Or, you may drag an element in a single direction:
+或者，您可以將元素拖曳至單一方向：
 
 ```php
 $browser->dragLeft('.selector', $pixels = 10);
@@ -1027,49 +1027,49 @@ $browser->dragUp('.selector', $pixels = 10);
 $browser->dragDown('.selector', $pixels = 10);
 ```
 
-Finally, you may drag an element by a given offset:
+最後，您可以依指定的位移量拖曳元素：
 
 ```php
 $browser->dragOffset('.selector', $x = 10, $y = 10);
 ```
 
 <a name="javascript-dialogs"></a>
-### JavaScript Dialogs
+### JavaScript 對話方塊
 
-Dusk provides various methods to interact with JavaScript Dialogs. For example, you may use the `waitForDialog` method to wait for a JavaScript dialog to appear. This method accepts an optional argument indicating how many seconds to wait for the dialog to appear:
+Dusk 提供各種方法來與 JavaScript 對話方塊互動。例如，您可以使用 `waitForDialog` 方法等待 JavaScript 對話方塊出現。此方法接受一個選擇性引數，指出要等待對話方塊出現的秒數：
 
 ```php
 $browser->waitForDialog($seconds = null);
 ```
 
-The `assertDialogOpened` method may be used to assert that a dialog has been displayed and contains the given message:
+`assertDialogOpened` 方法可用於斷言對話方塊已顯示並包含指定的訊息：
 
 ```php
 $browser->assertDialogOpened('Dialog message');
 ```
 
-If the JavaScript dialog contains a prompt, you may use the `typeInDialog` method to type a value into the prompt:
+如果 JavaScript 對話方塊包含提示輸入，您可以使用 `typeInDialog` 方法在提示中輸入值：
 
 ```php
 $browser->typeInDialog('Hello World');
 ```
 
-To close an open JavaScript dialog by clicking the "OK" button, you may invoke the `acceptDialog` method:
+若要透過點擊「OK」按鈕關閉開啟的 JavaScript 對話方塊，您可以叫用 `acceptDialog` 方法：
 
 ```php
 $browser->acceptDialog();
 ```
 
-To close an open JavaScript dialog by clicking the "Cancel" button, you may invoke the `dismissDialog` method:
+若要透過點擊「Cancel」按鈕關閉開啟的 JavaScript 對話方塊，您可以叫用 `dismissDialog` 方法：
 
 ```php
 $browser->dismissDialog();
 ```
 
 <a name="interacting-with-iframes"></a>
-### Interacting With Inline Frames
+### 與內嵌框架互動
 
-If you need to interact with elements within an iframe, you may use the `withinFrame` method. All element interactions that take place within the closure provided to the `withinFrame` method will be scoped to the context of the specified iframe:
+如果您需要與 iframe 內的元素互動，您可以使用 `withinFrame` 方法。在提供給 `withinFrame` 方法的閉包內進行的所有元素互動，都將限定在指定 iframe 的情境範圍內：
 
 ```php
 $browser->withinFrame('#credit-card-details', function ($browser) {
@@ -1081,9 +1081,9 @@ $browser->withinFrame('#credit-card-details', function ($browser) {
 ```
 
 <a name="scoping-selectors"></a>
-### Scoping Selectors
+### 限定選擇器範圍
 
-Sometimes you may wish to perform several operations while scoping all of the operations within a given selector. For example, you may wish to assert that some text exists only within a table and then click a button within that table. You may use the `with` method to accomplish this. All operations performed within the closure given to the `with` method will be scoped to the original selector:
+有時您可能希望在指定選擇器的範圍內執行數個操作。例如，您可能希望斷言某些文字只存在於資料表中，然後點擊該資料表內的按鈕。您可以使用 `with` 方法來完成此操作。在提供給 `with` 方法的閉包內執行的所有操作，都會限定在原始選擇器的範圍內：
 
 ```php
 $browser->with('.table', function (Browser $table) {
@@ -1092,7 +1092,7 @@ $browser->with('.table', function (Browser $table) {
 });
 ```
 
-You may occasionally need to execute assertions outside of the current scope. You may use the `elsewhere` and `elsewhereWhenAvailable` methods to accomplish this:
+您偶爾可能需要在目前範圍之外執行斷言。您可以使用 `elsewhere` 與 `elsewhereWhenAvailable` 方法來完成此操作：
 
 ```php
 $browser->with('.table', function (Browser $table) {
@@ -1111,35 +1111,35 @@ $browser->with('.table', function (Browser $table) {
 ```
 
 <a name="waiting-for-elements"></a>
-### Waiting for Elements
+### 等待元素
 
-When testing applications that use JavaScript extensively, it often becomes necessary to "wait" for certain elements or data to be available before proceeding with a test. Dusk makes this a cinch. Using a variety of methods, you may wait for elements to become visible on the page or even wait until a given JavaScript expression evaluates to `true`.
+測試大量使用 JavaScript 的應用程式時，通常必須「等待」特定元素或資料可用後，才能繼續測試。Dusk 讓這件事變得輕而易舉。使用各種方法，您可以等待元素在頁面上變為可見，甚至可以等到指定的 JavaScript 運算式評估為 `true`。
 
 <a name="waiting"></a>
-#### Waiting
+#### 等待
 
-If you just need to pause the test for a given number of milliseconds, use the `pause` method:
+如果您只需要將測試暫停指定的毫秒數，請使用 `pause` 方法：
 
 ```php
 $browser->pause(1000);
 ```
 
-If you need to pause the test only if a given condition is `true`, use the `pauseIf` method:
+如果您需要在指定條件為 `true` 時才暫停測試，請使用 `pauseIf` 方法：
 
 ```php
 $browser->pauseIf(App::environment('production'), 1000);
 ```
 
-Likewise, if you need to pause the test unless a given condition is `true`, you may use the `pauseUnless` method:
+同樣地，如果您需要在指定條件不為 `true` 時暫停測試，您可以使用 `pauseUnless` 方法：
 
 ```php
 $browser->pauseUnless(App::environment('testing'), 1000);
 ```
 
 <a name="waiting-for-selectors"></a>
-#### Waiting for Selectors
+#### 等待選擇器
 
-The `waitFor` method may be used to pause the execution of the test until the element matching the given CSS or Dusk selector is displayed on the page. By default, this will pause the test for a maximum of five seconds before throwing an exception. If necessary, you may pass a custom timeout threshold as the second argument to the method:
+`waitFor` 方法可用於暫停測試的執行，直到符合指定 CSS 或 Dusk 選擇器的元素顯示在頁面上。預設情況下，這會最多將測試暫停五秒，然後擲出例外。如有需要，您可以將自訂的逾時臨界值作為第二個引數傳遞給該方法：
 
 ```php
 // Wait a maximum of five seconds for the selector...
@@ -1149,7 +1149,7 @@ $browser->waitFor('.selector');
 $browser->waitFor('.selector', 1);
 ```
 
-You may also wait until the element matching the given selector contains the given text:
+您也可以等待直到符合指定選擇器的元素包含指定的文字：
 
 ```php
 // Wait a maximum of five seconds for the selector to contain the given text...
@@ -1159,7 +1159,7 @@ $browser->waitForTextIn('.selector', 'Hello World');
 $browser->waitForTextIn('.selector', 'Hello World', 1);
 ```
 
-You may also wait until the element matching the given selector is missing from the page:
+您也可以等待直到符合指定選擇器的元素從頁面上消失：
 
 ```php
 // Wait a maximum of five seconds until the selector is missing...
@@ -1169,7 +1169,7 @@ $browser->waitUntilMissing('.selector');
 $browser->waitUntilMissing('.selector', 1);
 ```
 
-Or, you may wait until the element matching the given selector is enabled or disabled:
+或者，您可以等待直到符合指定選擇器的元素變為啟用或停用：
 
 ```php
 // Wait a maximum of five seconds until the selector is enabled...
@@ -1186,9 +1186,9 @@ $browser->waitUntilDisabled('.selector', 1);
 ```
 
 <a name="scoping-selectors-when-available"></a>
-#### Scoping Selectors When Available
+#### 在可用時限定選擇器範圍
 
-Occasionally, you may wish to wait for an element to appear that matches a given selector and then interact with the element. For example, you may wish to wait until a modal window is available and then press the "OK" button within the modal. The `whenAvailable` method may be used to accomplish this. All element operations performed within the given closure will be scoped to the original selector:
+您偶爾可能希望等待符合指定選擇器的元素出現，然後與該元素互動。例如，您可能希望等到強制回應視窗可用，然後按下強制回應視窗內的「OK」按鈕。您可以使用 `whenAvailable` 方法來完成此操作。在指定閉包內執行的所有元素操作都會限定在原始選擇器的範圍內：
 
 ```php
 $browser->whenAvailable('.modal', function (Browser $modal) {
@@ -1198,9 +1198,9 @@ $browser->whenAvailable('.modal', function (Browser $modal) {
 ```
 
 <a name="waiting-for-text"></a>
-#### Waiting for Text
+#### 等待文字
 
-The `waitForText` method may be used to wait until the given text is displayed on the page:
+`waitForText` 方法可用於等待直到指定文字顯示在頁面上：
 
 ```php
 // Wait a maximum of five seconds for the text...
@@ -1210,7 +1210,7 @@ $browser->waitForText('Hello World');
 $browser->waitForText('Hello World', 1);
 ```
 
-You may use the `waitUntilMissingText` method to wait until the displayed text has been removed from the page:
+您可以使用 `waitUntilMissingText` 方法等待直到顯示的文字已從頁面上移除：
 
 ```php
 // Wait a maximum of five seconds for the text to be removed...
@@ -1221,9 +1221,9 @@ $browser->waitUntilMissingText('Hello World', 1);
 ```
 
 <a name="waiting-for-links"></a>
-#### Waiting for Links
+#### 等待連結
 
-The `waitForLink` method may be used to wait until the given link text is displayed on the page:
+`waitForLink` 方法可用於等待直到指定的連結文字顯示在頁面上：
 
 ```php
 // Wait a maximum of five seconds for the link...
@@ -1234,9 +1234,9 @@ $browser->waitForLink('Create', 1);
 ```
 
 <a name="waiting-for-inputs"></a>
-#### Waiting for Inputs
+#### 等待輸入
 
-The `waitForInput` method may be used to wait until the given input field is visible on the page:
+`waitForInput` 方法可用於等待直到指定的輸入欄位在頁面上變為可見：
 
 ```php
 // Wait a maximum of five seconds for the input...
@@ -1247,30 +1247,30 @@ $browser->waitForInput($field, 1);
 ```
 
 <a name="waiting-on-the-page-location"></a>
-#### Waiting on the Page Location
+#### 等待頁面位置
 
-When making a path assertion such as `$browser->assertPathIs('/home')`, the assertion can fail if `window.location.pathname` is being updated asynchronously. You may use the `waitForLocation` method to wait for the location to be a given value:
+進行路徑斷言（例如 `$browser->assertPathIs('/home')`）時，如果 `window.location.pathname` 正以非同步方式更新，斷言可能會失敗。您可以使用 `waitForLocation` 方法等待位置變成指定的值：
 
 ```php
 $browser->waitForLocation('/secret');
 ```
 
-The `waitForLocation` method can also be used to wait for the current window location to be a fully qualified URL:
+`waitForLocation` 方法也可以用於等待目前視窗位置成為完整限定的 URL：
 
 ```php
 $browser->waitForLocation('https://example.com/path');
 ```
 
-You may also wait for a [named route's](/docs/{{version}}/routing#named-routes) location:
+您也可以等待[具名路由](/docs/{{version}}/routing#named-routes)的位置：
 
 ```php
 $browser->waitForRoute($routeName, $parameters);
 ```
 
 <a name="waiting-for-page-reloads"></a>
-#### Waiting for Page Reloads
+#### 等待頁面重新載入
 
-If you need to wait for a page to reload after performing an action, use the `waitForReload` method:
+如果您需要在執行動作後等待頁面重新載入，請使用 `waitForReload` 方法：
 
 ```php
 use Laravel\Dusk\Browser;
@@ -1281,7 +1281,7 @@ $browser->waitForReload(function (Browser $browser) {
 ->assertSee('Success!');
 ```
 
-Since the need to wait for the page to reload typically occurs after clicking a button, you may use the `clickAndWaitForReload` method for convenience:
+由於等待頁面重新載入的需求通常發生在點擊按鈕之後，您可以使用 `clickAndWaitForReload` 方法以方便操作：
 
 ```php
 $browser->clickAndWaitForReload('.selector')
@@ -1289,9 +1289,9 @@ $browser->clickAndWaitForReload('.selector')
 ```
 
 <a name="waiting-on-javascript-expressions"></a>
-#### Waiting on JavaScript Expressions
+#### 等待 JavaScript 運算式
 
-Sometimes you may wish to pause the execution of a test until a given JavaScript expression evaluates to `true`. You may easily accomplish this using the `waitUntil` method. When passing an expression to this method, you do not need to include the `return` keyword or an ending semi-colon:
+有時您可能希望暫停測試的執行，直到指定的 JavaScript 運算式評估為 `true`。您可以使用 `waitUntil` 方法輕鬆完成此操作。將運算式傳遞給此方法時，您不需要包含 `return` 關鍵字或結尾的分號：
 
 ```php
 // Wait a maximum of five seconds for the expression to be true...
@@ -1302,9 +1302,9 @@ $browser->waitUntil('App.data.servers.length > 0', 1);
 ```
 
 <a name="waiting-on-vue-expressions"></a>
-#### Waiting on Vue Expressions
+#### 等待 Vue 運算式
 
-The `waitUntilVue` and `waitUntilVueIsNot` methods may be used to wait until a [Vue component](https://vuejs.org) attribute has a given value:
+`waitUntilVue` 與 `waitUntilVueIsNot` 方法可用於等待直到 [Vue 元件](https://vuejs.org)屬性具有指定的值：
 
 ```php
 // Wait until the component attribute contains the given value...
@@ -1315,15 +1315,15 @@ $browser->waitUntilVueIsNot('user.name', null, '@user');
 ```
 
 <a name="waiting-for-javascript-events"></a>
-#### Waiting for JavaScript Events
+#### 等待 JavaScript 事件
 
-The `waitForEvent` method can be used to pause the execution of a test until a JavaScript event occurs:
+`waitForEvent` 方法可用於暫停測試的執行，直到 JavaScript 事件發生：
 
 ```php
 $browser->waitForEvent('load');
 ```
 
-The event listener is attached to the current scope, which is the `body` element by default. When using a scoped selector, the event listener will be attached to the matching element:
+事件監聽器會附加到目前範圍，預設為 `body` 元素。使用限定範圍的選擇器時，事件監聽器會附加到符合的元素：
 
 ```php
 $browser->with('iframe', function (Browser $iframe) {
@@ -1332,13 +1332,13 @@ $browser->with('iframe', function (Browser $iframe) {
 });
 ```
 
-You may also provide a selector as the second argument to the `waitForEvent` method to attach the event listener to a specific element:
+您也可以提供選擇器作為 `waitForEvent` 方法的第二個引數，以將事件監聽器附加到特定元素：
 
 ```php
 $browser->waitForEvent('load', '.selector');
 ```
 
-You may also wait for events on the `document` and `window` objects:
+您也可以等待 `document` 與 `window` 物件上的事件：
 
 ```php
 // Wait until the document is scrolled...
@@ -1349,9 +1349,9 @@ $browser->waitForEvent('resize', 'window', 5);
 ```
 
 <a name="waiting-with-a-callback"></a>
-#### Waiting With a Callback
+#### 使用回呼等待
 
-Many of the "wait" methods in Dusk rely on the underlying `waitUsing` method. You may use this method directly to wait for a given closure to return `true`. The `waitUsing` method accepts the maximum number of seconds to wait, the interval at which the closure should be evaluated, the closure, and an optional failure message:
+Dusk 中許多「等待」方法都依賴底層的 `waitUsing` 方法。您可以直接使用此方法來等待指定閉包傳回 `true`。`waitUsing` 方法接受等待的最大秒數、應評估閉包的間隔、閉包，以及選擇性的失敗訊息：
 
 ```php
 $browser->waitUsing(10, 1, function () use ($something) {
@@ -1360,9 +1360,9 @@ $browser->waitUsing(10, 1, function () use ($something) {
 ```
 
 <a name="scrolling-an-element-into-view"></a>
-### Scrolling an Element Into View
+### 將元素捲動至可見範圍
 
-Sometimes you may not be able to click on an element because it is outside of the viewable area of the browser. The `scrollIntoView` method will scroll the browser window until the element at the given selector is within the view:
+有時您可能因為元素位於瀏覽器可見區域之外而無法點擊它。`scrollIntoView` 方法會捲動瀏覽器視窗，直到指定選擇器的元素位於可見範圍內：
 
 ```php
 $browser->scrollIntoView('.selector')
@@ -1370,9 +1370,9 @@ $browser->scrollIntoView('.selector')
 ```
 
 <a name="available-assertions"></a>
-## Available Assertions
+## 可用的斷言
 
-Dusk provides a variety of assertions that you may make against your application. All of the available assertions are documented in the list below:
+Dusk 提供各種您可以對應用程式進行的斷言。所有可用的斷言都記錄在下列清單中：
 
 <style>
     .collection-method-list > p {
@@ -1474,7 +1474,7 @@ Dusk provides a variety of assertions that you may make against your application
 <a name="assert-title"></a>
 #### assertTitle
 
-Assert that the page title matches the given text:
+斷言頁面標題符合指定的文字：
 
 ```php
 $browser->assertTitle($title);
@@ -1483,7 +1483,7 @@ $browser->assertTitle($title);
 <a name="assert-title-contains"></a>
 #### assertTitleContains
 
-Assert that the page title contains the given text:
+斷言頁面標題包含指定的文字：
 
 ```php
 $browser->assertTitleContains($title);
@@ -1492,7 +1492,7 @@ $browser->assertTitleContains($title);
 <a name="assert-url-is"></a>
 #### assertUrlIs
 
-Assert that the current URL (without the query string) matches the given string:
+斷言目前的 URL（不含查詢字串）符合指定的字串：
 
 ```php
 $browser->assertUrlIs($url);
@@ -1501,7 +1501,7 @@ $browser->assertUrlIs($url);
 <a name="assert-scheme-is"></a>
 #### assertSchemeIs
 
-Assert that the current URL scheme matches the given scheme:
+斷言目前的 URL 配置符合指定的配置：
 
 ```php
 $browser->assertSchemeIs($scheme);
@@ -1510,7 +1510,7 @@ $browser->assertSchemeIs($scheme);
 <a name="assert-scheme-is-not"></a>
 #### assertSchemeIsNot
 
-Assert that the current URL scheme does not match the given scheme:
+斷言目前的 URL 配置不符合指定的配置：
 
 ```php
 $browser->assertSchemeIsNot($scheme);
@@ -1519,7 +1519,7 @@ $browser->assertSchemeIsNot($scheme);
 <a name="assert-host-is"></a>
 #### assertHostIs
 
-Assert that the current URL host matches the given host:
+斷言目前的 URL 主機符合指定的主機：
 
 ```php
 $browser->assertHostIs($host);
@@ -1528,7 +1528,7 @@ $browser->assertHostIs($host);
 <a name="assert-host-is-not"></a>
 #### assertHostIsNot
 
-Assert that the current URL host does not match the given host:
+斷言目前的 URL 主機不符合指定的主機：
 
 ```php
 $browser->assertHostIsNot($host);
@@ -1537,7 +1537,7 @@ $browser->assertHostIsNot($host);
 <a name="assert-port-is"></a>
 #### assertPortIs
 
-Assert that the current URL port matches the given port:
+斷言目前的 URL 連接埠符合指定的連接埠：
 
 ```php
 $browser->assertPortIs($port);
@@ -1546,7 +1546,7 @@ $browser->assertPortIs($port);
 <a name="assert-port-is-not"></a>
 #### assertPortIsNot
 
-Assert that the current URL port does not match the given port:
+斷言目前的 URL 連接埠不符合指定的連接埠：
 
 ```php
 $browser->assertPortIsNot($port);
@@ -1555,7 +1555,7 @@ $browser->assertPortIsNot($port);
 <a name="assert-path-begins-with"></a>
 #### assertPathBeginsWith
 
-Assert that the current URL path begins with the given path:
+斷言目前的 URL 路徑以指定的路徑開頭：
 
 ```php
 $browser->assertPathBeginsWith('/home');
@@ -1564,7 +1564,7 @@ $browser->assertPathBeginsWith('/home');
 <a name="assert-path-ends-with"></a>
 #### assertPathEndsWith
 
-Assert that the current URL path ends with the given path:
+斷言目前的 URL 路徑以指定的路徑結尾：
 
 ```php
 $browser->assertPathEndsWith('/home');
@@ -1573,7 +1573,7 @@ $browser->assertPathEndsWith('/home');
 <a name="assert-path-contains"></a>
 #### assertPathContains
 
-Assert that the current URL path contains the given path:
+斷言目前的 URL 路徑包含指定的路徑：
 
 ```php
 $browser->assertPathContains('/home');
@@ -1582,7 +1582,7 @@ $browser->assertPathContains('/home');
 <a name="assert-path-is"></a>
 #### assertPathIs
 
-Assert that the current path matches the given path:
+斷言目前的路徑符合指定的路徑：
 
 ```php
 $browser->assertPathIs('/home');
@@ -1591,7 +1591,7 @@ $browser->assertPathIs('/home');
 <a name="assert-path-is-not"></a>
 #### assertPathIsNot
 
-Assert that the current path does not match the given path:
+斷言目前的路徑不符合指定的路徑：
 
 ```php
 $browser->assertPathIsNot('/home');
@@ -1600,7 +1600,7 @@ $browser->assertPathIsNot('/home');
 <a name="assert-route-is"></a>
 #### assertRouteIs
 
-Assert that the current URL matches the given [named route's](/docs/{{version}}/routing#named-routes) URL:
+斷言目前的 URL 符合指定[具名路由](/docs/{{version}}/routing#named-routes)的 URL：
 
 ```php
 $browser->assertRouteIs($name, $parameters);
@@ -1609,13 +1609,13 @@ $browser->assertRouteIs($name, $parameters);
 <a name="assert-query-string-has"></a>
 #### assertQueryStringHas
 
-Assert that the given query string parameter is present:
+斷言指定的查詢字串參數存在：
 
 ```php
 $browser->assertQueryStringHas($name);
 ```
 
-Assert that the given query string parameter is present and has a given value:
+斷言指定的查詢字串參數存在且具有指定的值：
 
 ```php
 $browser->assertQueryStringHas($name, $value);
@@ -1624,7 +1624,7 @@ $browser->assertQueryStringHas($name, $value);
 <a name="assert-query-string-missing"></a>
 #### assertQueryStringMissing
 
-Assert that the given query string parameter is missing:
+斷言指定的查詢字串參數不存在：
 
 ```php
 $browser->assertQueryStringMissing($name);
@@ -1633,7 +1633,7 @@ $browser->assertQueryStringMissing($name);
 <a name="assert-fragment-is"></a>
 #### assertFragmentIs
 
-Assert that the URL's current hash fragment matches the given fragment:
+斷言 URL 目前的雜湊片段符合指定的片段：
 
 ```php
 $browser->assertFragmentIs('anchor');
@@ -1642,7 +1642,7 @@ $browser->assertFragmentIs('anchor');
 <a name="assert-fragment-begins-with"></a>
 #### assertFragmentBeginsWith
 
-Assert that the URL's current hash fragment begins with the given fragment:
+斷言 URL 目前的雜湊片段以指定的片段開頭：
 
 ```php
 $browser->assertFragmentBeginsWith('anchor');
@@ -1651,7 +1651,7 @@ $browser->assertFragmentBeginsWith('anchor');
 <a name="assert-fragment-is-not"></a>
 #### assertFragmentIsNot
 
-Assert that the URL's current hash fragment does not match the given fragment:
+斷言 URL 目前的雜湊片段不符合指定的片段：
 
 ```php
 $browser->assertFragmentIsNot('anchor');
@@ -1660,7 +1660,7 @@ $browser->assertFragmentIsNot('anchor');
 <a name="assert-has-cookie"></a>
 #### assertHasCookie
 
-Assert that the given encrypted cookie is present:
+斷言指定的加密 Cookie 存在：
 
 ```php
 $browser->assertHasCookie($name);
@@ -1669,7 +1669,7 @@ $browser->assertHasCookie($name);
 <a name="assert-has-plain-cookie"></a>
 #### assertHasPlainCookie
 
-Assert that the given unencrypted cookie is present:
+斷言指定的未加密 Cookie 存在：
 
 ```php
 $browser->assertHasPlainCookie($name);
@@ -1678,7 +1678,7 @@ $browser->assertHasPlainCookie($name);
 <a name="assert-cookie-missing"></a>
 #### assertCookieMissing
 
-Assert that the given encrypted cookie is not present:
+斷言指定的加密 Cookie 不存在：
 
 ```php
 $browser->assertCookieMissing($name);
@@ -1687,7 +1687,7 @@ $browser->assertCookieMissing($name);
 <a name="assert-plain-cookie-missing"></a>
 #### assertPlainCookieMissing
 
-Assert that the given unencrypted cookie is not present:
+斷言指定的未加密 Cookie 不存在：
 
 ```php
 $browser->assertPlainCookieMissing($name);
@@ -1696,7 +1696,7 @@ $browser->assertPlainCookieMissing($name);
 <a name="assert-cookie-value"></a>
 #### assertCookieValue
 
-Assert that an encrypted cookie has a given value:
+斷言加密 Cookie 具有指定的值：
 
 ```php
 $browser->assertCookieValue($name, $value);
@@ -1705,7 +1705,7 @@ $browser->assertCookieValue($name, $value);
 <a name="assert-plain-cookie-value"></a>
 #### assertPlainCookieValue
 
-Assert that an unencrypted cookie has a given value:
+斷言未加密 Cookie 具有指定的值：
 
 ```php
 $browser->assertPlainCookieValue($name, $value);
@@ -1714,7 +1714,7 @@ $browser->assertPlainCookieValue($name, $value);
 <a name="assert-see"></a>
 #### assertSee
 
-Assert that the given text is present on the page:
+斷言指定的文字存在於頁面上：
 
 ```php
 $browser->assertSee($text);
@@ -1723,7 +1723,7 @@ $browser->assertSee($text);
 <a name="assert-dont-see"></a>
 #### assertDontSee
 
-Assert that the given text is not present on the page:
+斷言指定的文字不存在於頁面上：
 
 ```php
 $browser->assertDontSee($text);
@@ -1732,7 +1732,7 @@ $browser->assertDontSee($text);
 <a name="assert-see-in"></a>
 #### assertSeeIn
 
-Assert that the given text is present within the selector:
+斷言指定的文字存在於選擇器內：
 
 ```php
 $browser->assertSeeIn($selector, $text);
@@ -1741,7 +1741,7 @@ $browser->assertSeeIn($selector, $text);
 <a name="assert-dont-see-in"></a>
 #### assertDontSeeIn
 
-Assert that the given text is not present within the selector:
+斷言指定的文字不存在於選擇器內：
 
 ```php
 $browser->assertDontSeeIn($selector, $text);
@@ -1750,7 +1750,7 @@ $browser->assertDontSeeIn($selector, $text);
 <a name="assert-see-anything-in"></a>
 #### assertSeeAnythingIn
 
-Assert that any text is present within the selector:
+斷言選擇器內有任何文字存在：
 
 ```php
 $browser->assertSeeAnythingIn($selector);
@@ -1759,7 +1759,7 @@ $browser->assertSeeAnythingIn($selector);
 <a name="assert-see-nothing-in"></a>
 #### assertSeeNothingIn
 
-Assert that no text is present within the selector:
+斷言選擇器內沒有任何文字存在：
 
 ```php
 $browser->assertSeeNothingIn($selector);
@@ -1768,7 +1768,7 @@ $browser->assertSeeNothingIn($selector);
 <a name="assert-count"></a>
 #### assertCount
 
-Assert that elements matching the given selector appear the specified number of times:
+斷言符合指定選擇器的元素出現指定的次數：
 
 ```php
 $browser->assertCount($selector, $count);
@@ -1777,7 +1777,7 @@ $browser->assertCount($selector, $count);
 <a name="assert-script"></a>
 #### assertScript
 
-Assert that the given JavaScript expression evaluates to the given value:
+斷言指定的 JavaScript 運算式評估為指定的值：
 
 ```php
 $browser->assertScript('window.isLoaded')
@@ -1787,7 +1787,7 @@ $browser->assertScript('window.isLoaded')
 <a name="assert-source-has"></a>
 #### assertSourceHas
 
-Assert that the given source code is present on the page:
+斷言指定的原始碼存在於頁面上：
 
 ```php
 $browser->assertSourceHas($code);
@@ -1796,7 +1796,7 @@ $browser->assertSourceHas($code);
 <a name="assert-source-missing"></a>
 #### assertSourceMissing
 
-Assert that the given source code is not present on the page:
+斷言指定的原始碼不存在於頁面上：
 
 ```php
 $browser->assertSourceMissing($code);
@@ -1805,7 +1805,7 @@ $browser->assertSourceMissing($code);
 <a name="assert-see-link"></a>
 #### assertSeeLink
 
-Assert that the given link is present on the page:
+斷言指定的連結存在於頁面上：
 
 ```php
 $browser->assertSeeLink($linkText);
@@ -1814,7 +1814,7 @@ $browser->assertSeeLink($linkText);
 <a name="assert-dont-see-link"></a>
 #### assertDontSeeLink
 
-Assert that the given link is not present on the page:
+斷言指定的連結不存在於頁面上：
 
 ```php
 $browser->assertDontSeeLink($linkText);
@@ -1823,7 +1823,7 @@ $browser->assertDontSeeLink($linkText);
 <a name="assert-input-value"></a>
 #### assertInputValue
 
-Assert that the given input field has the given value:
+斷言指定的輸入欄位具有指定的值：
 
 ```php
 $browser->assertInputValue($field, $value);
@@ -1832,7 +1832,7 @@ $browser->assertInputValue($field, $value);
 <a name="assert-input-value-is-not"></a>
 #### assertInputValueIsNot
 
-Assert that the given input field does not have the given value:
+斷言指定的輸入欄位不具有指定的值：
 
 ```php
 $browser->assertInputValueIsNot($field, $value);
@@ -1841,7 +1841,7 @@ $browser->assertInputValueIsNot($field, $value);
 <a name="assert-checked"></a>
 #### assertChecked
 
-Assert that the given checkbox is checked:
+斷言指定的核取方塊已勾選：
 
 ```php
 $browser->assertChecked($field);
@@ -1850,7 +1850,7 @@ $browser->assertChecked($field);
 <a name="assert-not-checked"></a>
 #### assertNotChecked
 
-Assert that the given checkbox is not checked:
+斷言指定的核取方塊未勾選：
 
 ```php
 $browser->assertNotChecked($field);
@@ -1859,7 +1859,7 @@ $browser->assertNotChecked($field);
 <a name="assert-indeterminate"></a>
 #### assertIndeterminate
 
-Assert that the given checkbox is in an indeterminate state:
+斷言指定的核取方塊處於不確定的狀態：
 
 ```php
 $browser->assertIndeterminate($field);
@@ -1868,7 +1868,7 @@ $browser->assertIndeterminate($field);
 <a name="assert-radio-selected"></a>
 #### assertRadioSelected
 
-Assert that the given radio field is selected:
+斷言指定的單選按鈕欄位已選取：
 
 ```php
 $browser->assertRadioSelected($field, $value);
@@ -1877,7 +1877,7 @@ $browser->assertRadioSelected($field, $value);
 <a name="assert-radio-not-selected"></a>
 #### assertRadioNotSelected
 
-Assert that the given radio field is not selected:
+斷言指定的單選按鈕欄位未選取：
 
 ```php
 $browser->assertRadioNotSelected($field, $value);
@@ -1886,7 +1886,7 @@ $browser->assertRadioNotSelected($field, $value);
 <a name="assert-selected"></a>
 #### assertSelected
 
-Assert that the given dropdown has the given value selected:
+斷言指定的下拉式選單已選取指定的值：
 
 ```php
 $browser->assertSelected($field, $value);
@@ -1895,7 +1895,7 @@ $browser->assertSelected($field, $value);
 <a name="assert-not-selected"></a>
 #### assertNotSelected
 
-Assert that the given dropdown does not have the given value selected:
+斷言指定的下拉式選單未選取指定的值：
 
 ```php
 $browser->assertNotSelected($field, $value);
@@ -1904,7 +1904,7 @@ $browser->assertNotSelected($field, $value);
 <a name="assert-select-has-options"></a>
 #### assertSelectHasOptions
 
-Assert that the given array of values are available to be selected:
+斷言指定的值陣列可供選取：
 
 ```php
 $browser->assertSelectHasOptions($field, $values);
@@ -1913,7 +1913,7 @@ $browser->assertSelectHasOptions($field, $values);
 <a name="assert-select-missing-options"></a>
 #### assertSelectMissingOptions
 
-Assert that the given array of values are not available to be selected:
+斷言指定的值陣列不可供選取：
 
 ```php
 $browser->assertSelectMissingOptions($field, $values);
@@ -1922,7 +1922,7 @@ $browser->assertSelectMissingOptions($field, $values);
 <a name="assert-select-has-option"></a>
 #### assertSelectHasOption
 
-Assert that the given value is available to be selected on the given field:
+斷言指定的值在指定欄位上可供選取：
 
 ```php
 $browser->assertSelectHasOption($field, $value);
@@ -1931,7 +1931,7 @@ $browser->assertSelectHasOption($field, $value);
 <a name="assert-select-missing-option"></a>
 #### assertSelectMissingOption
 
-Assert that the given value is not available to be selected:
+斷言指定的值不可供選取：
 
 ```php
 $browser->assertSelectMissingOption($field, $value);
@@ -1940,7 +1940,7 @@ $browser->assertSelectMissingOption($field, $value);
 <a name="assert-value"></a>
 #### assertValue
 
-Assert that the element matching the given selector has the given value:
+斷言符合指定選擇器的元素具有指定的值：
 
 ```php
 $browser->assertValue($selector, $value);
@@ -1949,7 +1949,7 @@ $browser->assertValue($selector, $value);
 <a name="assert-value-is-not"></a>
 #### assertValueIsNot
 
-Assert that the element matching the given selector does not have the given value:
+斷言符合指定選擇器的元素不具有指定的值：
 
 ```php
 $browser->assertValueIsNot($selector, $value);
@@ -1958,7 +1958,7 @@ $browser->assertValueIsNot($selector, $value);
 <a name="assert-attribute"></a>
 #### assertAttribute
 
-Assert that the element matching the given selector has the given value in the provided attribute:
+斷言符合指定選擇器的元素在所提供屬性中具有指定的值：
 
 ```php
 $browser->assertAttribute($selector, $attribute, $value);
@@ -1967,7 +1967,7 @@ $browser->assertAttribute($selector, $attribute, $value);
 <a name="assert-attribute-missing"></a>
 #### assertAttributeMissing
 
-Assert that the element matching the given selector is missing the provided attribute:
+斷言符合指定選擇器的元素缺少所提供的屬性：
 
 ```php
 $browser->assertAttributeMissing($selector, $attribute);
@@ -1976,7 +1976,7 @@ $browser->assertAttributeMissing($selector, $attribute);
 <a name="assert-attribute-contains"></a>
 #### assertAttributeContains
 
-Assert that the element matching the given selector contains the given value in the provided attribute:
+斷言符合指定選擇器的元素在所提供屬性中包含指定的值：
 
 ```php
 $browser->assertAttributeContains($selector, $attribute, $value);
@@ -1985,7 +1985,7 @@ $browser->assertAttributeContains($selector, $attribute, $value);
 <a name="assert-attribute-doesnt-contain"></a>
 #### assertAttributeDoesntContain
 
-Assert that the element matching the given selector does not contain the given value in the provided attribute:
+斷言符合指定選擇器的元素在所提供屬性中不包含指定的值：
 
 ```php
 $browser->assertAttributeDoesntContain($selector, $attribute, $value);
@@ -1994,13 +1994,13 @@ $browser->assertAttributeDoesntContain($selector, $attribute, $value);
 <a name="assert-aria-attribute"></a>
 #### assertAriaAttribute
 
-Assert that the element matching the given selector has the given value in the provided aria attribute:
+斷言符合指定選擇器的元素在所提供 aria 屬性中具有指定的值：
 
 ```php
 $browser->assertAriaAttribute($selector, $attribute, $value);
 ```
 
-For example, given the markup `<button aria-label="Add"></button>`, you may assert against the `aria-label` attribute like so:
+例如，給定標記 `<button aria-label="Add"></button>`，您可以像這樣對 `aria-label` 屬性進行斷言：
 
 ```php
 $browser->assertAriaAttribute('button', 'label', 'Add');
@@ -2009,13 +2009,13 @@ $browser->assertAriaAttribute('button', 'label', 'Add');
 <a name="assert-data-attribute"></a>
 #### assertDataAttribute
 
-Assert that the element matching the given selector has the given value in the provided data attribute:
+斷言符合指定選擇器的元素在所提供 data 屬性中具有指定的值：
 
 ```php
 $browser->assertDataAttribute($selector, $attribute, $value);
 ```
 
-For example, given the markup `<tr id="row-1" data-content="attendees"></tr>`, you may assert against the `data-content` attribute like so:
+例如，給定標記 `<tr id="row-1" data-content="attendees"></tr>`，您可以像這樣對 `data-content` 屬性進行斷言：
 
 ```php
 $browser->assertDataAttribute('#row-1', 'content', 'attendees');
@@ -2024,7 +2024,7 @@ $browser->assertDataAttribute('#row-1', 'content', 'attendees');
 <a name="assert-visible"></a>
 #### assertVisible
 
-Assert that the element matching the given selector is visible:
+斷言符合指定選擇器的元素是可見的：
 
 ```php
 $browser->assertVisible($selector);
@@ -2033,7 +2033,7 @@ $browser->assertVisible($selector);
 <a name="assert-present"></a>
 #### assertPresent
 
-Assert that the element matching the given selector is present in the source:
+斷言符合指定選擇器的元素存在於原始碼中：
 
 ```php
 $browser->assertPresent($selector);
@@ -2042,7 +2042,7 @@ $browser->assertPresent($selector);
 <a name="assert-not-present"></a>
 #### assertNotPresent
 
-Assert that the element matching the given selector is not present in the source:
+斷言符合指定選擇器的元素不存在於原始碼中：
 
 ```php
 $browser->assertNotPresent($selector);
@@ -2051,7 +2051,7 @@ $browser->assertNotPresent($selector);
 <a name="assert-missing"></a>
 #### assertMissing
 
-Assert that the element matching the given selector is not visible:
+斷言符合指定選擇器的元素不可見：
 
 ```php
 $browser->assertMissing($selector);
@@ -2060,7 +2060,7 @@ $browser->assertMissing($selector);
 <a name="assert-input-present"></a>
 #### assertInputPresent
 
-Assert that an input with the given name is present:
+斷言具有指定名稱的輸入存在：
 
 ```php
 $browser->assertInputPresent($name);
@@ -2069,7 +2069,7 @@ $browser->assertInputPresent($name);
 <a name="assert-input-missing"></a>
 #### assertInputMissing
 
-Assert that an input with the given name is not present in the source:
+斷言具有指定名稱的輸入不存在於原始碼中：
 
 ```php
 $browser->assertInputMissing($name);
@@ -2078,7 +2078,7 @@ $browser->assertInputMissing($name);
 <a name="assert-dialog-opened"></a>
 #### assertDialogOpened
 
-Assert that a JavaScript dialog with the given message has been opened:
+斷言具有指定訊息的 JavaScript 對話方塊已開啟：
 
 ```php
 $browser->assertDialogOpened($message);
@@ -2087,7 +2087,7 @@ $browser->assertDialogOpened($message);
 <a name="assert-enabled"></a>
 #### assertEnabled
 
-Assert that the given field is enabled:
+斷言指定的欄位已啟用：
 
 ```php
 $browser->assertEnabled($field);
@@ -2096,7 +2096,7 @@ $browser->assertEnabled($field);
 <a name="assert-disabled"></a>
 #### assertDisabled
 
-Assert that the given field is disabled:
+斷言指定的欄位已停用：
 
 ```php
 $browser->assertDisabled($field);
@@ -2105,7 +2105,7 @@ $browser->assertDisabled($field);
 <a name="assert-button-enabled"></a>
 #### assertButtonEnabled
 
-Assert that the given button is enabled:
+斷言指定的按鈕已啟用：
 
 ```php
 $browser->assertButtonEnabled($button);
@@ -2114,7 +2114,7 @@ $browser->assertButtonEnabled($button);
 <a name="assert-button-disabled"></a>
 #### assertButtonDisabled
 
-Assert that the given button is disabled:
+斷言指定的按鈕已停用：
 
 ```php
 $browser->assertButtonDisabled($button);
@@ -2123,7 +2123,7 @@ $browser->assertButtonDisabled($button);
 <a name="assert-focused"></a>
 #### assertFocused
 
-Assert that the given field is focused:
+斷言指定的欄位已取得焦點：
 
 ```php
 $browser->assertFocused($field);
@@ -2132,7 +2132,7 @@ $browser->assertFocused($field);
 <a name="assert-not-focused"></a>
 #### assertNotFocused
 
-Assert that the given field is not focused:
+斷言指定的欄位未取得焦點：
 
 ```php
 $browser->assertNotFocused($field);
@@ -2141,7 +2141,7 @@ $browser->assertNotFocused($field);
 <a name="assert-authenticated"></a>
 #### assertAuthenticated
 
-Assert that the user is authenticated:
+斷言使用者已通過身分驗證：
 
 ```php
 $browser->assertAuthenticated();
@@ -2150,7 +2150,7 @@ $browser->assertAuthenticated();
 <a name="assert-guest"></a>
 #### assertGuest
 
-Assert that the user is not authenticated:
+斷言使用者未通過身分驗證：
 
 ```php
 $browser->assertGuest();
@@ -2159,7 +2159,7 @@ $browser->assertGuest();
 <a name="assert-authenticated-as"></a>
 #### assertAuthenticatedAs
 
-Assert that the user is authenticated as the given user:
+斷言使用者已以指定使用者的身分通過身分驗證：
 
 ```php
 $browser->assertAuthenticatedAs($user);
@@ -2168,7 +2168,7 @@ $browser->assertAuthenticatedAs($user);
 <a name="assert-vue"></a>
 #### assertVue
 
-Dusk even allows you to make assertions on the state of [Vue component](https://vuejs.org) data. For example, imagine your application contains the following Vue component:
+Dusk 甚至允許您對 [Vue 元件](https://vuejs.org)資料的狀態進行斷言。例如，假設您的應用程式包含下列 Vue 元件：
 
     // HTML...
 
@@ -2188,7 +2188,7 @@ Dusk even allows you to make assertions on the state of [Vue component](https://
         }
     });
 
-You may assert on the state of the Vue component like so:
+您可以像這樣對 Vue 元件的狀態進行斷言：
 
 ```php tab=Pest
 test('vue', function () {
@@ -2215,7 +2215,7 @@ public function test_vue(): void
 <a name="assert-vue-is-not"></a>
 #### assertVueIsNot
 
-Assert that a given Vue component data property does not match the given value:
+斷言指定的 Vue 元件資料屬性不符合指定的值：
 
 ```php
 $browser->assertVueIsNot($property, $value, $componentSelector = null);
@@ -2224,7 +2224,7 @@ $browser->assertVueIsNot($property, $value, $componentSelector = null);
 <a name="assert-vue-contains"></a>
 #### assertVueContains
 
-Assert that a given Vue component data property is an array and contains the given value:
+斷言指定的 Vue 元件資料屬性是陣列且包含指定的值：
 
 ```php
 $browser->assertVueContains($property, $value, $componentSelector = null);
@@ -2233,35 +2233,35 @@ $browser->assertVueContains($property, $value, $componentSelector = null);
 <a name="assert-vue-doesnt-contain"></a>
 #### assertVueDoesntContain
 
-Assert that a given Vue component data property is an array and does not contain the given value:
+斷言指定的 Vue 元件資料屬性是陣列且不包含指定的值：
 
 ```php
 $browser->assertVueDoesntContain($property, $value, $componentSelector = null);
 ```
 
 <a name="pages"></a>
-## Pages
+## 頁面
 
-Sometimes, tests require several complicated actions to be performed in sequence. This can make your tests harder to read and understand. Dusk Pages allow you to define expressive actions that may then be performed on a given page via a single method. Pages also allow you to define short-cuts to common selectors for your application or for a single page.
+有時，測試需要依序執行數個複雜的動作。這可能會使您的測試更難閱讀與理解。Dusk 頁面讓您可以定義具表達力的動作，之後便能透過單一方法在指定頁面上執行。頁面也讓您可以為應用程式或單一頁面定義常用選擇器的捷徑。
 
 <a name="generating-pages"></a>
-### Generating Pages
+### 產生頁面
 
-To generate a page object, execute the `dusk:page` Artisan command. All page objects will be placed in your application's `tests/Browser/Pages` directory:
+若要產生頁面物件，請執行 `dusk:page` Artisan 指令。所有頁面物件都會放在應用程式的 `tests/Browser/Pages` 目錄中：
 
 ```shell
 php artisan dusk:page Login
 ```
 
 <a name="configuring-pages"></a>
-### Configuring Pages
+### 設定頁面
 
-By default, pages have three methods: `url`, `assert`, and `elements`. We will discuss the `url` and `assert` methods now. The `elements` method will be [discussed in more detail below](#shorthand-selectors).
+預設情況下，頁面有三個方法：`url`、`assert` 與 `elements`。我們現在會討論 `url` 與 `assert` 方法。`elements` 方法將會[在下方更詳細地討論](#shorthand-selectors)。
 
 <a name="the-url-method"></a>
-#### The `url` Method
+#### `url` 方法
 
-The `url` method should return the path of the URL that represents the page. Dusk will use this URL when navigating to the page in the browser:
+`url` 方法應傳回代表該頁面的 URL 路徑。Dusk 在瀏覽器中導覽至該頁面時會使用此 URL：
 
 ```php
 /**
@@ -2274,9 +2274,9 @@ public function url(): string
 ```
 
 <a name="the-assert-method"></a>
-#### The `assert` Method
+#### `assert` 方法
 
-The `assert` method may make any assertions necessary to verify that the browser is actually on the given page. It is not actually necessary to place anything within this method; however, you are free to make these assertions if you wish. These assertions will be run automatically when navigating to the page:
+`assert` 方法可以進行任何必要的斷言，以驗證瀏覽器確實位於指定頁面上。實際上不需要在此方法內放置任何內容；不過，如果您願意，可以自由進行這些斷言。當導覽至該頁面時，這些斷言將會自動執行：
 
 ```php
 /**
@@ -2289,9 +2289,9 @@ public function assert(Browser $browser): void
 ```
 
 <a name="navigating-to-pages"></a>
-### Navigating to Pages
+### 導覽至頁面
 
-Once a page has been defined, you may navigate to it using the `visit` method:
+定義頁面之後，您可以使用 `visit` 方法導覽至該頁面：
 
 ```php
 use Tests\Browser\Pages\Login;
@@ -2299,7 +2299,7 @@ use Tests\Browser\Pages\Login;
 $browser->visit(new Login);
 ```
 
-Sometimes you may already be on a given page and need to "load" the page's selectors and methods into the current test context. This is common when pressing a button and being redirected to a given page without explicitly navigating to it. In this situation, you may use the `on` method to load the page:
+有時您可能已經位於指定頁面上，並需要將該頁面的選擇器與方法「載入」目前的測試情境中。當按下按鈕並重新導向至某個頁面而未明確導覽至該頁面時，這種情況很常見。在這種情況下，您可以使用 `on` 方法來載入該頁面：
 
 ```php
 use Tests\Browser\Pages\CreatePlaylist;
@@ -2311,9 +2311,9 @@ $browser->visit('/dashboard')
 ```
 
 <a name="shorthand-selectors"></a>
-### Shorthand Selectors
+### 簡寫選擇器
 
-The `elements` method within page classes allows you to define quick, easy-to-remember shortcuts for any CSS selector on your page. For example, let's define a shortcut for the "email" input field of the application's login page:
+頁面類別中的 `elements` 方法讓您可以為頁面上的任何 CSS 選擇器定義快速且容易記住的捷徑。例如，讓我們為應用程式登入頁面的「email」輸入欄位定義一個捷徑：
 
 ```php
 /**
@@ -2329,16 +2329,16 @@ public function elements(): array
 }
 ```
 
-Once the shortcut has been defined, you may use the shorthand selector anywhere you would typically use a full CSS selector:
+定義捷徑之後，您可以在通常會使用完整 CSS 選擇器的任何地方使用簡寫選擇器：
 
 ```php
 $browser->type('@email', 'taylor@laravel.com');
 ```
 
 <a name="global-shorthand-selectors"></a>
-#### Global Shorthand Selectors
+#### 全域簡寫選擇器
 
-After installing Dusk, a base `Page` class will be placed in your `tests/Browser/Pages` directory. This class contains a `siteElements` method which may be used to define global shorthand selectors that should be available on every page throughout your application:
+安裝 Dusk 之後，基礎 `Page` 類別會放在您的 `tests/Browser/Pages` 目錄中。此類別包含 `siteElements` 方法，可用於定義應在整個應用程式的每個頁面上都可使用的全域簡寫選擇器：
 
 ```php
 /**
@@ -2355,9 +2355,9 @@ public static function siteElements(): array
 ```
 
 <a name="page-methods"></a>
-### Page Methods
+### 頁面方法
 
-In addition to the default methods defined on pages, you may define additional methods which may be used throughout your tests. For example, let's imagine we are building a music management application. A common action for one page of the application might be to create a playlist. Instead of re-writing the logic to create a playlist in each test, you may define a `createPlaylist` method on a page class:
+除了頁面上定義的預設方法之外，您還可以定義額外的方法，供整個測試使用。例如，假設我們正在建立一個音樂管理應用程式。應用程式其中一個頁面的常見動作可能是建立播放清單。您不必在每個測試中重新撰寫建立播放清單的邏輯，而是可以在頁面類別上定義 `createPlaylist` 方法：
 
 ```php
 <?php
@@ -2383,7 +2383,7 @@ class Dashboard extends Page
 }
 ```
 
-Once the method has been defined, you may use it within any test that utilizes the page. The browser instance will automatically be passed as the first argument to custom page methods:
+定義方法之後，您可以在任何使用該頁面的測試中使用它。瀏覽器執行個體會自動作為第一個引數傳遞給自訂頁面方法：
 
 ```php
 use Tests\Browser\Pages\Dashboard;
@@ -2394,20 +2394,20 @@ $browser->visit(new Dashboard)
 ```
 
 <a name="components"></a>
-## Components
+## 元件
 
-Components are similar to Dusk's "page objects", but are intended for pieces of UI and functionality that are re-used throughout your application, such as a navigation bar or notification window. As such, components are not bound to specific URLs.
+元件與 Dusk 的「頁面物件」類似，但適用於在整個應用程式中重複使用的 UI 與功能片段，例如導覽列或通知視窗。因此，元件不會繫結至特定的 URL。
 
 <a name="generating-components"></a>
-### Generating Components
+### 產生元件
 
-To generate a component, execute the `dusk:component` Artisan command. New components are placed in the `tests/Browser/Components` directory:
+若要產生元件，請執行 `dusk:component` Artisan 指令。新元件會放在 `tests/Browser/Components` 目錄中：
 
 ```shell
 php artisan dusk:component DatePicker
 ```
 
-As shown above, a "date picker" is an example of a component that might exist throughout your application on a variety of pages. It can become cumbersome to manually write the browser automation logic to select a date in dozens of tests throughout your test suite. Instead, we can define a Dusk component to represent the date picker, allowing us to encapsulate that logic within the component:
+如上所示，「日期選擇器」是一個可能在整個應用程式的各種頁面上存在的元件範例。在整個測試套件的數十個測試中手動撰寫選取日期的瀏覽器自動化邏輯，可能會變得相當繁瑣。取而代之的是，我們可以定義一個代表日期選擇器的 Dusk 元件，讓我們能將該邏輯封裝在元件內：
 
 ```php
 <?php
@@ -2470,9 +2470,9 @@ class DatePicker extends BaseComponent
 ```
 
 <a name="using-components"></a>
-### Using Components
+### 使用元件
 
-Once the component has been defined, we can easily select a date within the date picker from any test. And, if the logic necessary to select a date changes, we only need to update the component:
+定義元件之後，我們可以在任何測試中輕鬆地在日期選擇器中選取日期。而且，如果選取日期所需的邏輯有所變更，我們只需要更新該元件：
 
 ```php tab=Pest
 <?php
@@ -2521,7 +2521,7 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-The `component` method may be used to retrieve a browser instance scoped to the given component:
+`component` 方法可用於擷取限定於指定元件的瀏覽器執行個體：
 
 ```php
 $datePicker = $browser->component(new DatePickerComponent);
@@ -2532,15 +2532,15 @@ $datePicker->assertSee('January');
 ```
 
 <a name="continuous-integration"></a>
-## Continuous Integration
+## 持續整合
 
 > [!WARNING]
-> Most Dusk continuous integration configurations expect your Laravel application to be served using the built-in PHP development server on port 8000. Therefore, before continuing, you should ensure that your continuous integration environment has an `APP_URL` environment variable value of `http://127.0.0.1:8000`.
+> 大多數 Dusk 持續整合配置預期您的 Laravel 應用程式是使用連接埠 8000 上的內建 PHP 開發伺服器來提供服務。因此，在繼續之前，您應該確保您的持續整合環境具有值為 `http://127.0.0.1:8000` 的 `APP_URL` 環境變數。
 
 <a name="running-tests-on-heroku-ci"></a>
 ### Heroku CI
 
-To run Dusk tests on [Heroku CI](https://www.heroku.com/continuous-integration), add the following Google Chrome buildpack and scripts to your Heroku `app.json` file:
+若要在 [Heroku CI](https://www.heroku.com/continuous-integration) 上執行 Dusk 測試，請將下列 Google Chrome buildpack 與指令碼加入您的 Heroku `app.json` 檔案：
 
 ```json
 {
@@ -2562,7 +2562,7 @@ To run Dusk tests on [Heroku CI](https://www.heroku.com/continuous-integration),
 <a name="running-tests-on-travis-ci"></a>
 ### Travis CI
 
-To run your Dusk tests on [Travis CI](https://travis-ci.org), use the following `.travis.yml` configuration. Since Travis CI is not a graphical environment, we will need to take some extra steps in order to launch a Chrome browser. In addition, we will use `php artisan serve` to launch PHP's built-in web server:
+若要在 [Travis CI](https://travis-ci.org) 上執行您的 Dusk 測試，請使用下列 `.travis.yml` 配置。由於 Travis CI 不是圖形化環境，我們需要採取一些額外步驟才能啟動 Chrome 瀏覽器。此外，我們將使用 `php artisan serve` 來啟動 PHP 的內建網頁伺服器：
 
 ```yaml
 language: php
@@ -2590,7 +2590,7 @@ script:
 <a name="running-tests-on-github-actions"></a>
 ### GitHub Actions
 
-If you are using [GitHub Actions](https://github.com/features/actions) to run your Dusk tests, you may use the following configuration file as a starting point. Like TravisCI, we will use the `php artisan serve` command to launch PHP's built-in web server:
+如果您使用 [GitHub Actions](https://github.com/features/actions) 來執行您的 Dusk 測試，您可以使用下列配置檔案作為起點。與 TravisCI 一樣，我們將使用 `php artisan serve` 指令來啟動 PHP 的內建網頁伺服器：
 
 ```yaml
 name: CI
@@ -2641,7 +2641,7 @@ jobs:
 <a name="running-tests-on-chipper-ci"></a>
 ### Chipper CI
 
-If you are using [Chipper CI](https://chipperci.com) to run your Dusk tests, you may use the following configuration file as a starting point. We will use PHP's built-in server to run Laravel so we can listen for requests:
+如果您使用 [Chipper CI](https://chipperci.com) 來執行您的 Dusk 測試，您可以使用下列配置檔案作為起點。我們將使用 PHP 的內建伺服器來執行 Laravel，以便我們可以監聽請求：
 
 ```yaml
 # file .chipperci.yml
@@ -2684,4 +2684,4 @@ pipeline:
       php artisan dusk --env=ci
 ```
 
-To learn more about running Dusk tests on Chipper CI, including how to use databases, consult the [official Chipper CI documentation](https://chipperci.com/docs/testing/laravel-dusk-new/).
+若要深入了解在 Chipper CI 上執行 Dusk 測試（包括如何使用資料庫），請參閱 [Chipper CI 官方說明文件](https://chipperci.com/docs/testing/laravel-dusk-new/)。

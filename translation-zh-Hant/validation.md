@@ -1,59 +1,59 @@
-# Validation
+# 驗證
 
-- [Introduction](#introduction)
-- [Validation Quickstart](#validation-quickstart)
-    - [Defining the Routes](#quick-defining-the-routes)
-    - [Creating the Controller](#quick-creating-the-controller)
-    - [Writing the Validation Logic](#quick-writing-the-validation-logic)
-    - [Displaying the Validation Errors](#quick-displaying-the-validation-errors)
-    - [Repopulating Forms](#repopulating-forms)
-    - [A Note on Optional Fields](#a-note-on-optional-fields)
-    - [Validation Error Response Format](#validation-error-response-format)
-- [Form Request Validation](#form-request-validation)
-    - [Creating Form Requests](#creating-form-requests)
-    - [Authorizing Form Requests](#authorizing-form-requests)
-    - [Customizing the Error Messages](#customizing-the-error-messages)
-    - [Preparing Input for Validation](#preparing-input-for-validation)
-- [Manually Creating Validators](#manually-creating-validators)
-    - [Automatic Redirection](#automatic-redirection)
-    - [Named Error Bags](#named-error-bags)
-    - [Customizing the Error Messages](#manual-customizing-the-error-messages)
-    - [Performing Additional Validation](#performing-additional-validation)
-- [Working With Validated Input](#working-with-validated-input)
-- [Working With Error Messages](#working-with-error-messages)
-    - [Specifying Custom Messages in Language Files](#specifying-custom-messages-in-language-files)
-    - [Specifying Attributes in Language Files](#specifying-attribute-in-language-files)
-    - [Specifying Values in Language Files](#specifying-values-in-language-files)
-- [Available Validation Rules](#available-validation-rules)
-    - [Rule Builders](#rule-builders)
-- [Conditionally Adding Rules](#conditionally-adding-rules)
-- [Validating Arrays](#validating-arrays)
-    - [Validating Nested Array Input](#validating-nested-array-input)
-    - [Error Message Indexes and Positions](#error-message-indexes-and-positions)
-- [Validating Files](#validating-files)
-- [Validating Passwords](#validating-passwords)
-- [Deriving Rules From JSON Schemas](#deriving-rules-from-json-schemas)
-- [Custom Validation Rules](#custom-validation-rules)
-    - [Using Rule Objects](#using-rule-objects)
-    - [Using Closures](#using-closures)
-    - [Implicit Rules](#implicit-rules)
+- [簡介](#introduction)
+- [驗證快速入門](#validation-quickstart)
+    - [定義路由](#quick-defining-the-routes)
+    - [建立控制器](#quick-creating-the-controller)
+    - [撰寫驗證邏輯](#quick-writing-the-validation-logic)
+    - [顯示驗證錯誤](#quick-displaying-the-validation-errors)
+    - [重新填入表單](#repopulating-forms)
+    - [關於選填欄位的說明](#a-note-on-optional-fields)
+    - [驗證錯誤回應格式](#validation-error-response-format)
+- [表單請求驗證](#form-request-validation)
+    - [建立表單請求](#creating-form-requests)
+    - [授權表單請求](#authorizing-form-requests)
+    - [自訂錯誤訊息](#customizing-the-error-messages)
+    - [準備驗證用的輸入](#preparing-input-for-validation)
+- [手動建立驗證器](#manually-creating-validators)
+    - [自動重新導向](#automatic-redirection)
+    - [具名錯誤袋](#named-error-bags)
+    - [自訂錯誤訊息](#manual-customizing-the-error-messages)
+    - [執行額外驗證](#performing-additional-validation)
+- [處理已驗證的輸入](#working-with-validated-input)
+- [處理錯誤訊息](#working-with-error-messages)
+    - [在語言檔案中指定自訂訊息](#specifying-custom-messages-in-language-files)
+    - [在語言檔案中指定屬性](#specifying-attribute-in-language-files)
+    - [在語言檔案中指定值](#specifying-values-in-language-files)
+- [可用的驗證規則](#available-validation-rules)
+    - [規則建構器](#rule-builders)
+- [有條件地新增規則](#conditionally-adding-rules)
+- [驗證陣列](#validating-arrays)
+    - [驗證巢狀陣列輸入](#validating-nested-array-input)
+    - [錯誤訊息索引與位置](#error-message-indexes-and-positions)
+- [驗證檔案](#validating-files)
+- [驗證密碼](#validating-passwords)
+- [從 JSON Schema 推導規則](#deriving-rules-from-json-schemas)
+- [自訂驗證規則](#custom-validation-rules)
+    - [使用規則物件](#using-rule-objects)
+    - [使用閉包](#using-closures)
+    - [隱式規則](#implicit-rules)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Laravel provides several different approaches to validate your application's incoming data. It is most common to use the `validate` method available on all incoming HTTP requests. However, we will discuss other approaches to validation as well.
+Laravel 提供了幾種不同的方法來驗證應用程式傳入的資料。最常見的做法是使用所有傳入 HTTP 請求都可用的 `validate` 方法。不過，我們也會討論其他驗證方法。
 
-Laravel includes a wide variety of convenient validation rules that you may apply to data, even providing the ability to validate if values are unique in a given database table. We'll cover each of these validation rules in detail so that you are familiar with all of Laravel's validation features.
+Laravel 內建了各種便利的驗證規則，您可以套用在資料上，甚至還提供驗證某個值在指定資料表內是否唯一的功能。我們會詳細介紹每條驗證規則，讓您熟悉 Laravel 的所有驗證功能。
 
 <a name="validation-quickstart"></a>
-## Validation Quickstart
+## 驗證快速入門
 
-To learn about Laravel's powerful validation features, let's look at a complete example of validating a form and displaying the error messages back to the user. By reading this high-level overview, you'll be able to gain a good general understanding of how to validate incoming request data using Laravel:
+為了了解 Laravel 強大的驗證功能，讓我們看一個完整的範例：驗證表單並將錯誤訊息顯示回給使用者。透過閱讀這個高階概覽，您將能對如何使用 Laravel 驗證傳入的請求資料有良好的整體認識：
 
 <a name="quick-defining-the-routes"></a>
-### Defining the Routes
+### 定義路由
 
-First, let's assume we have the following routes defined in our `routes/web.php` file:
+首先，假設我們在 `routes/web.php` 檔案中定義了以下路由：
 
 ```php
 use App\Http\Controllers\PostController;
@@ -62,12 +62,12 @@ Route::get('/post/create', [PostController::class, 'create']);
 Route::post('/post', [PostController::class, 'store']);
 ```
 
-The `GET` route will display a form for the user to create a new blog post, while the `POST` route will store the new blog post in the database.
+`GET` 路由會顯示表單供使用者建立新的部落格文章，而 `POST` 路由會將新的部落格文章儲存到資料庫。
 
 <a name="quick-creating-the-controller"></a>
-### Creating the Controller
+### 建立控制器
 
-Next, let's take a look at a simple controller that handles incoming requests to these routes. We'll leave the `store` method empty for now:
+接下來，讓我們看看處理這些路由傳入請求的簡單控制器。我們暫時先將 `store` 方法留空：
 
 ```php
 <?php
@@ -103,13 +103,13 @@ class PostController extends Controller
 ```
 
 <a name="quick-writing-the-validation-logic"></a>
-### Writing the Validation Logic
+### 撰寫驗證邏輯
 
-Now we are ready to fill in our `store` method with the logic to validate the new blog post. To do this, we will use the `validate` method provided by the `Illuminate\Http\Request` object. If the validation rules pass, your code will keep executing normally; however, if validation fails, an `Illuminate\Validation\ValidationException` exception will be thrown and the proper error response will automatically be sent back to the user.
+現在我們準備好在 `store` 方法中填寫驗證新部落格文章的邏輯。為此，我們將使用 `Illuminate\Http\Request` 物件提供的 `validate` 方法。如果驗證規則通過，您的程式碼會繼續正常執行；但是，如果驗證失敗，就會擲出 `Illuminate\Validation\ValidationException` 例外，並且自動將適當的錯誤回應傳送回給使用者。
 
-If validation fails during a traditional HTTP request, a redirect response to the previous URL will be generated. If the incoming request is an XHR request, a [JSON response containing the validation error messages](#validation-error-response-format) will be returned.
+如果在傳統 HTTP 請求期間驗證失敗，將會產生重新導向至先前 URL 的回應。如果傳入的請求是 XHR 請求，則會傳回[包含驗證錯誤訊息的 JSON 回應](#validation-error-response-format)。
 
-To get a better understanding of the `validate` method, let's jump back into the `store` method:
+為了更了解 `validate` 方法，讓我們回到 `store` 方法：
 
 ```php
 /**
@@ -128,9 +128,9 @@ public function store(Request $request): RedirectResponse
 }
 ```
 
-As you can see, the validation rules are passed into the `validate` method. Don't worry - all available validation rules are [documented](#available-validation-rules). Again, if the validation fails, the proper response will automatically be generated. If the validation passes, our controller will continue executing normally.
+如您所見，驗證規則會傳入 `validate` 方法。別擔心——所有可用的驗證規則都有[說明文件](#available-validation-rules)。再次提醒，如果驗證失敗，會自動產生適當的回應。如果驗證通過，我們的控制器會繼續正常執行。
 
-In addition, you may use the `validateWithBag` method to validate a request and store any error messages within a [named error bag](#named-error-bags):
+此外，您可以使用 `validateWithBag` 方法來驗證請求，並將任何錯誤訊息存放在[具名的錯誤袋](#named-error-bags)中：
 
 ```php
 $validated = $request->validateWithBag('post', [
@@ -140,9 +140,9 @@ $validated = $request->validateWithBag('post', [
 ```
 
 <a name="stopping-on-first-validation-failure"></a>
-#### Stopping on First Validation Failure
+#### 在首次驗證失敗時停止
 
-Sometimes you may wish to stop running validation rules on an attribute after the first validation failure. To do so, assign the `bail` rule to the attribute:
+有時您可能希望在屬性發生第一次驗證失敗後，就停止對該屬性執行驗證規則。要做到這一點，請為該屬性指派 `bail` 規則：
 
 ```php
 $request->validate([
@@ -151,12 +151,12 @@ $request->validate([
 ]);
 ```
 
-In this example, if the `unique` rule on the `title` attribute fails, the `max` rule will not be checked. Rules will be validated in the order they are assigned.
+在此範例中，如果 `title` 屬性的 `unique` 規則失敗，就不會檢查 `max` 規則。規則會依指派的順序進行驗證。
 
 <a name="a-note-on-nested-attributes"></a>
-#### A Note on Nested Attributes
+#### 關於巢狀屬性的說明
 
-If the incoming HTTP request contains "nested" field data, you may specify these fields in your validation rules using "dot" syntax:
+如果傳入的 HTTP 請求包含「巢狀」欄位資料，您可以使用「點」語法在驗證規則中指定這些欄位：
 
 ```php
 $request->validate([
@@ -166,7 +166,7 @@ $request->validate([
 ]);
 ```
 
-On the other hand, if your field name contains a literal period, you can explicitly prevent this from being interpreted as "dot" syntax by escaping the period with a backslash:
+另一方面，如果您的欄位名稱包含字面上的句點，您可以透過在句點前加上反斜線來跳脫，明確避免它被解讀為「點」語法：
 
 ```php
 $request->validate([
@@ -176,13 +176,13 @@ $request->validate([
 ```
 
 <a name="quick-displaying-the-validation-errors"></a>
-### Displaying the Validation Errors
+### 顯示驗證錯誤
 
-So, what if the incoming request fields do not pass the given validation rules? As mentioned previously, Laravel will automatically redirect the user back to their previous location. In addition, all of the validation errors and [request input](/docs/{{version}}/requests#retrieving-old-input) will automatically be [flashed to the session](/docs/{{version}}/session#flash-data).
+那麼，如果傳入的請求欄位沒有通過指定的驗證規則會怎樣？如先前所述，Laravel 會自動將使用者重新導向回他們先前的位置。此外，所有驗證錯誤與[請求輸入](/docs/{{version}}/requests#retrieving-old-input)都會自動[閃存到工作階段](/docs/{{version}}/session#flash-data)。
 
-An `$errors` variable is shared with all of your application's views by the `Illuminate\View\Middleware\ShareErrorsFromSession` middleware, which is provided by the `web` middleware group. When this middleware is applied an `$errors` variable will always be available in your views, allowing you to conveniently assume the `$errors` variable is always defined and can be safely used. The `$errors` variable will be an instance of `Illuminate\Support\MessageBag`. For more information on working with this object, [check out its documentation](#working-with-error-messages).
+`$errors` 變數會由 `web` 中介層群組提供的 `Illuminate\View\Middleware\ShareErrorsFromSession` 中介層分享給應用程式的所有視圖。套用此中介層後，您的視圖中一律可以使用 `$errors` 變數，讓您可以方便地假設 `$errors` 變數始終存在並能安全使用。`$errors` 變數會是 `Illuminate\Support\MessageBag` 的實例。如需更多關於操作此物件的資訊，[請查看其說明文件](#working-with-error-messages)。
 
-So, in our example, the user will be redirected to our controller's `create` method when validation fails, allowing us to display the error messages in the view:
+因此，在我們的範例中，驗證失敗時使用者會被重新導向到控制器的 `create` 方法，讓我們能在視圖中顯示錯誤訊息：
 
 ```blade
 <!-- /resources/views/post/create.blade.php -->
@@ -203,26 +203,26 @@ So, in our example, the user will be redirected to our controller's `create` met
 ```
 
 <a name="quick-customizing-the-error-messages"></a>
-#### Customizing the Error Messages
+#### 自訂錯誤訊息
 
-Laravel's built-in validation rules each have an error message that is located in your application's `lang/en/validation.php` file. If your application does not have a `lang` directory, you may instruct Laravel to create it using the `lang:publish` Artisan command.
+Laravel 內建的每條驗證規則都有其錯誤訊息，位於應用程式的 `lang/en/validation.php` 檔案中。如果您的應用程式沒有 `lang` 目錄，您可以指示 Laravel 使用 `lang:publish` Artisan 指令來建立它。
 
-Within the `lang/en/validation.php` file, you will find a translation entry for each validation rule. You are free to change or modify these messages based on the needs of your application.
+在 `lang/en/validation.php` 檔案中，您會找到每條驗證規則的翻譯項目。您可以根據應用程式的需求自由變更或修改這些訊息。
 
-In addition, you may copy this file to another language directory to translate the messages for your application's language. To learn more about Laravel localization, check out the complete [localization documentation](/docs/{{version}}/localization).
+此外，您可以將此檔案複製到其他語言目錄，以翻譯應用程式語言的訊息。如需深入了解 Laravel 的本地化，請查看完整的[本地化說明文件](/docs/{{version}}/localization)。
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> 根據預設，Laravel 應用程式骨架不包含 `lang` 目錄。如果您想自訂 Laravel 的語言檔案，可以透過 `lang:publish` Artisan 指令發佈它們。
 
 <a name="quick-xhr-requests-and-validation"></a>
-#### XHR Requests and Validation
+#### XHR 請求與驗證
 
-In this example, we used a traditional form to send data to the application. However, many applications receive XHR requests from a JavaScript powered frontend. When using the `validate` method during an XHR request, Laravel will not generate a redirect response. Instead, Laravel generates a [JSON response containing all of the validation errors](#validation-error-response-format). This JSON response will be sent with a 422 HTTP status code.
+在此範例中，我們使用傳統表單將資料傳送到應用程式。然而，許多應用程式會從由 JavaScript 驅動的前端接收 XHR 請求。在 XHR 請求期間使用 `validate` 方法時，Laravel 不會產生重新導向回應。取而代之的是，Laravel 會產生[包含所有驗證錯誤的 JSON 回應](#validation-error-response-format)。此 JSON 回應會以 422 HTTP 狀態碼傳送。
 
 <a name="the-at-error-directive"></a>
-#### The `@error` Directive
+#### `@error` 指令
 
-You may use the `@error` [Blade](/docs/{{version}}/blade) directive to quickly determine if validation error messages exist for a given attribute. Within an `@error` directive, you may echo the `$message` variable to display the error message:
+您可以使用 `@error` [Blade](/docs/{{version}}/blade) 指令，快速判斷指定的屬性是否存在驗證錯誤訊息。在 `@error` 指令內，您可以輸出 `$message` 變數來顯示錯誤訊息：
 
 ```blade
 <!-- /resources/views/post/create.blade.php -->
@@ -241,33 +241,33 @@ You may use the `@error` [Blade](/docs/{{version}}/blade) directive to quickly d
 @enderror
 ```
 
-If you are using [named error bags](#named-error-bags), you may pass the name of the error bag as the second argument to the `@error` directive:
+如果您使用[具名的錯誤袋](#named-error-bags)，可以將錯誤袋的名稱作為第二個引數傳入 `@error` 指令：
 
 ```blade
 <input ... class="@error('title', 'post') is-invalid @enderror">
 ```
 
 <a name="repopulating-forms"></a>
-### Repopulating Forms
+### 重新填入表單
 
-When Laravel generates a redirect response due to a validation error, the framework will automatically [flash all of the request's input to the session](/docs/{{version}}/session#flash-data). This is done so that you may conveniently access the input during the next request and repopulate the form that the user attempted to submit.
+當 Laravel 因驗證錯誤而產生重新導向回應時，框架會自動[將請求的所有輸入閃存到工作階段](/docs/{{version}}/session#flash-data)。這麼做是為了讓您能在下一個請求中方便地存取輸入，並重新填入使用者嘗試提交的表單。
 
-To retrieve flashed input from the previous request, invoke the `old` method on an instance of `Illuminate\Http\Request`. The `old` method will pull the previously flashed input data from the [session](/docs/{{version}}/session):
+若要擷取先前請求閃存的輸入，請在 `Illuminate\Http\Request` 實例上呼叫 `old` 方法。`old` 方法會從[工作階段](/docs/{{version}}/session)取出先前閃存的輸入資料：
 
 ```php
 $title = $request->old('title');
 ```
 
-Laravel also provides a global `old` helper. If you are displaying old input within a [Blade template](/docs/{{version}}/blade), it is more convenient to use the `old` helper to repopulate the form. If no old input exists for the given field, `null` will be returned:
+Laravel 也提供了全域的 `old` 輔助函式。如果您在 [Blade 範本](/docs/{{version}}/blade)中顯示舊輸入，使用 `old` 輔助函式來重新填入表單會更方便。如果指定欄位沒有舊輸入，則會傳回 `null`：
 
 ```blade
 <input type="text" name="title" value="{{ old('title') }}">
 ```
 
 <a name="a-note-on-optional-fields"></a>
-### A Note on Optional Fields
+### 關於選填欄位的說明
 
-By default, Laravel includes the `TrimStrings` and `ConvertEmptyStringsToNull` middleware in your application's global middleware stack. Because of this, you will often need to mark your "optional" request fields as `nullable` if you do not want the validator to consider `null` values as invalid. For example:
+根據預設，Laravel 會將 `TrimStrings` 與 `ConvertEmptyStringsToNull` 中介層包含在應用程式的全域中介層堆疊中。因此，如果您不希望驗證器將 `null` 值視為無效，通常需要將「選填」請求欄位標記為 `nullable`。例如：
 
 ```php
 $request->validate([
@@ -277,14 +277,14 @@ $request->validate([
 ]);
 ```
 
-In this example, we are specifying that the `publish_at` field may be either `null` or a valid date representation. If the `nullable` modifier is not added to the rule definition, the validator would consider `null` an invalid date.
+在此範例中，我們指定 `publish_at` 欄位可以是 `null` 或有效的日期表示法。如果規則定義中未加入 `nullable` 修飾詞，驗證器會將 `null` 視為無效的日期。
 
 <a name="validation-error-response-format"></a>
-### Validation Error Response Format
+### 驗證錯誤回應格式
 
-When your application throws a `Illuminate\Validation\ValidationException` exception and the incoming HTTP request is expecting a JSON response, Laravel will automatically format the error messages for you and return a `422 Unprocessable Entity` HTTP response.
+當您的應用程式擲出 `Illuminate\Validation\ValidationException` 例外，且傳入的 HTTP 請求預期要有 JSON 回應時，Laravel 會自動為您格式化錯誤訊息，並傳回 `422 Unprocessable Entity` HTTP 回應。
 
-Below, you can review an example of the JSON response format for validation errors. Note that nested error keys are flattened into "dot" notation format:
+以下您可以查看驗證錯誤的 JSON 回應格式範例。請注意，巢狀的錯誤鍵會扁平化為「點」記法格式：
 
 ```json
 {
@@ -308,20 +308,20 @@ Below, you can review an example of the JSON response format for validation erro
 ```
 
 <a name="form-request-validation"></a>
-## Form Request Validation
+## 表單請求驗證
 
 <a name="creating-form-requests"></a>
-### Creating Form Requests
+### 建立表單請求
 
-For more complex validation scenarios, you may wish to create a "form request". Form requests are custom request classes that encapsulate their own validation and authorization logic. To create a form request class, you may use the `make:request` Artisan CLI command:
+對於更複雜的驗證情境，您可能希望建立「表單請求」。表單請求是自訂的請求類別，封裝了自己的驗證與授權邏輯。若要建立表單請求類別，您可以使用 `make:request` Artisan CLI 指令：
 
 ```shell
 php artisan make:request StorePostRequest
 ```
 
-The generated form request class will be placed in the `app/Http/Requests` directory. If this directory does not exist, it will be created when you run the `make:request` command. Each form request generated by Laravel has two methods: `authorize` and `rules`.
+產生的表單請求類別會放在 `app/Http/Requests` 目錄中。如果此目錄不存在，執行 `make:request` 指令時會自動建立它。Laravel 產生的每個表單請求都有兩個方法：`authorize` 與 `rules`。
 
-As you might have guessed, the `authorize` method is responsible for determining if the currently authenticated user can perform the action represented by the request, while the `rules` method returns the validation rules that should apply to the request's data:
+如您可能猜到的，`authorize` 方法負責判斷目前經驗證的使用者是否可以執行該請求所代表的動作，而 `rules` 方法則傳回應該套用至請求資料的驗證規則：
 
 ```php
 /**
@@ -339,9 +339,9 @@ public function rules(): array
 ```
 
 > [!NOTE]
-> You may type-hint any dependencies you require within the `rules` method's signature. They will automatically be resolved via the Laravel [service container](/docs/{{version}}/container).
+> 您可以在 `rules` 方法的簽章中透過型別提示指定所需的任何相依性。它們會透過 Laravel [服務容器](/docs/{{version}}/container)自動解析。
 
-So, how are the validation rules evaluated? All you need to do is type-hint the request on your controller method. The incoming form request is validated before the controller method is called, meaning you do not need to clutter your controller with any validation logic:
+那麼，驗證規則是如何被評估的？您只需要在控制器方法上為請求加入型別提示即可。傳入的表單請求會先經過驗證，之後才會呼叫控制器方法，這表示您不需要在控制器中塞滿任何驗證邏輯：
 
 ```php
 /**
@@ -364,17 +364,17 @@ public function store(StorePostRequest $request): RedirectResponse
 }
 ```
 
-If validation fails, a redirect response will be generated to send the user back to their previous location. The errors will also be flashed to the session so they are available for display. If the request was an XHR request, an HTTP response with a 422 status code will be returned to the user including a [JSON representation of the validation errors](#validation-error-response-format).
+如果驗證失敗，會產生重新導向回應，將使用者送回先前的位置。錯誤也會閃存到工作階段，以便顯示。如果請求是 XHR 請求，則會傳回 HTTP 狀態碼 422 的回應給使用者，其中包含[驗證錯誤的 JSON 表示](#validation-error-response-format)。
 
 > [!NOTE]
-> Need to add real-time form request validation to your Inertia powered Laravel frontend? Check out [Laravel Precognition](/docs/{{version}}/precognition).
+> 需要在您的 Inertia 驅動 Laravel 前端中加入即時表單請求驗證嗎？請查看 [Laravel Precognition](/docs/{{version}}/precognition)。
 
 <a name="performing-additional-validation-on-form-requests"></a>
-#### Performing Additional Validation
+#### 執行額外驗證
 
-Sometimes you need to perform additional validation after your initial validation is complete. You can accomplish this using the form request's `after` method.
+有時您需要在初始驗證完成後執行額外驗證。您可以使用表單請求的 `after` 方法來達成。
 
-The `after` method should return an array of callables or closures which will be invoked after validation is complete. The given callables will receive an `Illuminate\Validation\Validator` instance, allowing you to raise additional error messages if necessary:
+`after` 方法應該傳回一組可呼叫物件或閉包，並會在驗證完成後被叫用。提供的可呼叫物件會接收 `Illuminate\Validation\Validator` 實例，讓您能在必要時提出額外的錯誤訊息：
 
 ```php
 use Illuminate\Validation\Validator;
@@ -397,7 +397,7 @@ public function after(): array
 }
 ```
 
-As noted, the array returned by the `after` method may also contain invokable classes. The `__invoke` method of these classes will receive an `Illuminate\Validation\Validator` instance:
+如前所述，`after` 方法傳回的陣列也可以包含可叫用的類別。這些類別的 `__invoke` 方法會接收 `Illuminate\Validation\Validator` 實例：
 
 ```php
 use App\Validation\ValidateShippingTime;
@@ -420,9 +420,9 @@ public function after(): array
 ```
 
 <a name="request-stopping-on-first-validation-rule-failure"></a>
-#### Stopping on the First Validation Failure
+#### 在首次驗證失敗時停止
 
-By adding the `StopOnFirstFailure` attribute to your request class, you may inform the validator that it should stop validating all attributes once a single validation failure has occurred:
+透過在請求類別中加入 `StopOnFirstFailure` 屬性，您可以告知驗證器在發生單一驗證失敗後，停止驗證所有屬性：
 
 ```php
 <?php
@@ -440,9 +440,9 @@ class StorePostRequest extends FormRequest
 ```
 
 <a name="request-failing-on-unknown-fields"></a>
-#### Failing on Unknown Fields
+#### 在未知欄位上失敗
 
-By adding the `FailOnUnknownFields` attribute to your request class, you may instruct Laravel to reject any incoming fields that are not defined by your request's validation rules:
+透過在請求類別中加入 `FailOnUnknownFields` 屬性，您可以指示 Laravel 拒絕任何未由請求驗證規則定義的傳入欄位：
 
 ```php
 <?php
@@ -465,7 +465,7 @@ class StorePostRequest extends FormRequest
 }
 ```
 
-You may also enable this behavior globally for all form requests from your `AppServiceProvider`:
+您也可以從 `AppServiceProvider` 為所有表單請求全域啟用此行為：
 
 ```php
 use Illuminate\Foundation\Http\FormRequest;
@@ -479,7 +479,7 @@ public function boot(): void
 }
 ```
 
-If needed, you may disable this behavior for a specific request by passing `false` to the attribute:
+如有需要，您可以將 `false` 傳入屬性，為特定請求停用此行為：
 
 ```php
 #[FailOnUnknownFields(false)]
@@ -489,12 +489,12 @@ class PublicWebhookRequest extends FormRequest
 }
 ```
 
-Rejecting unknown fields can provide additional protection against mass-assignment style issues by preventing unexpected input keys from flowing deeper into your application. However, you should still configure your model's `$fillable` / `$guarded` properties and only persist trusted, validated input.
+拒絕未知欄位可以提供額外的保護，防範大量指派風格的問題，避免非預期的輸入鍵流向應用程式更深處。不過，您仍應設定模型的 `$fillable` / `$guarded` 屬性，並只保存受信任且經過驗證的輸入。
 
 <a name="customizing-the-redirect-location"></a>
-#### Customizing the Redirect Location
+#### 自訂重新導向位置
 
-When form request validation fails, a redirect response will be generated to send the user back to their previous location. However, you are free to customize this behavior. To do so, you may use the `RedirectTo` attribute on your form request:
+當表單請求驗證失敗時，會產生重新導向回應，將使用者送回先前的位置。不過，您可以自由自訂此行為。為此，您可以在表單請求上使用 `RedirectTo` 屬性：
 
 ```php
 <?php
@@ -511,7 +511,7 @@ class StorePostRequest extends FormRequest
 }
 ```
 
-Or, if you would like to redirect users to a named route, you may use the `RedirectToRoute` attribute instead:
+或者，如果您想將使用者重新導向至具名路由，則可以使用 `RedirectToRoute` 屬性：
 
 ```php
 <?php
@@ -529,9 +529,9 @@ class StorePostRequest extends FormRequest
 ```
 
 <a name="customizing-the-error-bag"></a>
-#### Customizing the Error Bag
+#### 自訂錯誤袋
 
-When form request validation fails, the errors are flashed to the `default` error bag. If you need to store the errors in a different [named error bag](#named-error-bags), you may use the `ErrorBag` attribute on your form request:
+當表單請求驗證失敗時，錯誤會閃存到 `default` 錯誤袋。如果您需要將錯誤存放在不同的[具名錯誤袋](#named-error-bags)中，可以在表單請求上使用 `ErrorBag` 屬性：
 
 ```php
 <?php
@@ -549,9 +549,9 @@ class LoginRequest extends FormRequest
 ```
 
 <a name="authorizing-form-requests"></a>
-### Authorizing Form Requests
+### 授權表單請求
 
-The form request class also contains an `authorize` method. Within this method, you may determine if the authenticated user actually has the authority to update a given resource. For example, you may determine if a user actually owns a blog comment they are attempting to update. Most likely, you will interact with your [authorization gates and policies](/docs/{{version}}/authorization) within this method:
+表單請求類別也包含 `authorize` 方法。在此方法中，您可以判斷經驗證的使用者是否確實有權更新指定的資源。例如，您可以判斷使用者是否確實擁有他們嘗試更新的部落格留言。大多數情況下，您會在此方法中與您的[授權閘道與原則](/docs/{{version}}/authorization)互動：
 
 ```php
 use App\Models\Comment;
@@ -567,21 +567,21 @@ public function authorize(): bool
 }
 ```
 
-Since all form requests extend the base Laravel request class, we may use the `user` method to access the currently authenticated user. Also, note the call to the `route` method in the example above. This method grants you access to the URI parameters defined on the route being called, such as the `{comment}` parameter in the example below:
+由於所有表單請求都繼承 Laravel 的基底請求類別，我們可以使用 `user` 方法來存取目前經驗證的使用者。另外，請注意上方範例中對 `route` 方法的呼叫。此方法讓您可以存取正在呼叫的路由上定義的 URI 參數，例如下方範例中的 `{comment}` 參數：
 
 ```php
 Route::post('/comment/{comment}');
 ```
 
-Therefore, if your application is taking advantage of [route model binding](/docs/{{version}}/routing#route-model-binding), your code may be made even more succinct by accessing the resolved model as a property of the request:
+因此，如果您的應用程式利用了[路由模型繫結](/docs/{{version}}/routing#route-model-binding)，則可以透過將解析後的模型作為請求的屬性來存取，使程式碼更加精簡：
 
 ```php
 return $this->user()->can('update', $this->comment);
 ```
 
-If the `authorize` method returns `false`, an HTTP response with a 403 status code will automatically be returned and your controller method will not execute.
+如果 `authorize` 方法傳回 `false`，會自動傳回 HTTP 狀態碼 403 的回應，且您的控制器方法不會執行。
 
-If you plan to handle authorization logic for the request in another part of your application, you may remove the `authorize` method completely, or simply return `true`:
+如果您打算在應用程式的其他部分處理此請求的授權邏輯，可以完全移除 `authorize` 方法，或直接傳回 `true`：
 
 ```php
 /**
@@ -594,12 +594,12 @@ public function authorize(): bool
 ```
 
 > [!NOTE]
-> You may type-hint any dependencies you need within the `authorize` method's signature. They will automatically be resolved via the Laravel [service container](/docs/{{version}}/container).
+> 您可以在 `authorize` 方法的簽章中透過型別提示指定所需的任何相依性。它們會透過 Laravel [服務容器](/docs/{{version}}/container)自動解析。
 
 <a name="customizing-the-error-messages"></a>
-### Customizing the Error Messages
+### 自訂錯誤訊息
 
-You may customize the error messages used by the form request by overriding the `messages` method. This method should return an array of attribute / rule pairs and their corresponding error messages:
+您可以透過覆寫 `messages` 方法來自訂表單請求所使用的錯誤訊息。此方法應該傳回一組屬性 / 規則配對及其對應錯誤訊息的陣列：
 
 ```php
 /**
@@ -617,9 +617,9 @@ public function messages(): array
 ```
 
 <a name="customizing-the-validation-attributes"></a>
-#### Customizing the Validation Attributes
+#### 自訂驗證屬性名稱
 
-Many of Laravel's built-in validation rule error messages contain an `:attribute` placeholder. If you would like the `:attribute` placeholder of your validation message to be replaced with a custom attribute name, you may specify the custom names by overriding the `attributes` method. This method should return an array of attribute / name pairs:
+許多 Laravel 內建的驗證規則錯誤訊息都包含 `:attribute` 預留位置。如果您想將驗證訊息中的 `:attribute` 預留位置替換為自訂的屬性名稱，可以透過覆寫 `attributes` 方法來指定自訂名稱。此方法應該傳回一組屬性 / 名稱配對的陣列：
 
 ```php
 /**
@@ -636,9 +636,9 @@ public function attributes(): array
 ```
 
 <a name="preparing-input-for-validation"></a>
-### Preparing Input for Validation
+### 準備驗證用的輸入
 
-If you need to prepare or sanitize any data from the request before you apply your validation rules, you may use the `prepareForValidation` method:
+如果您需要在套用驗證規則之前準備或清理請求中的任何資料，可以使用 `prepareForValidation` 方法：
 
 ```php
 use Illuminate\Support\Str;
@@ -654,7 +654,7 @@ protected function prepareForValidation(): void
 }
 ```
 
-Likewise, if you need to normalize any request data after validation is complete, you may use the `passedValidation` method:
+同樣地，如果您需要在驗證完成後正規化任何請求資料，可以使用 `passedValidation` 方法：
 
 ```php
 /**
@@ -667,9 +667,9 @@ protected function passedValidation(): void
 ```
 
 <a name="manually-creating-validators"></a>
-## Manually Creating Validators
+## 手動建立驗證器
 
-If you do not want to use the `validate` method on the request, you may create a validator instance manually using the `Validator` [facade](/docs/{{version}}/facades). The `make` method on the facade generates a new validator instance:
+如果您不想使用請求上的 `validate` 方法，可以使用 `Validator` [門面](/docs/{{version}}/facades)手動建立驗證器實例。門面上的 `make` 方法會產生新的驗證器實例：
 
 ```php
 <?php
@@ -712,13 +712,13 @@ class PostController extends Controller
 }
 ```
 
-The first argument passed to the `make` method is the data under validation. The second argument is an array of the validation rules that should be applied to the data.
+傳遞給 `make` 方法的第一個引數是要驗證的資料。第二個引數是應該套用至資料的驗證規則陣列。
 
-After determining whether the request validation failed, you may use the `withErrors` method to flash the error messages to the session. When using this method, the `$errors` variable will automatically be shared with your views after redirection, allowing you to easily display them back to the user. The `withErrors` method accepts a validator, a `MessageBag`, or a PHP `array`.
+在判斷請求驗證是否失敗後，您可以使用 `withErrors` 方法將錯誤訊息閃存到工作階段。使用此方法時，重新導向後 `$errors` 變數會自動與您的視圖分享，讓您可以輕鬆地將錯誤顯示回給使用者。`withErrors` 方法接受驗證器、`MessageBag` 或 PHP `array`。
 
-#### Stopping on First Validation Failure
+#### 在首次驗證失敗時停止
 
-The `stopOnFirstFailure` method will inform the validator that it should stop validating all attributes once a single validation failure has occurred:
+`stopOnFirstFailure` 方法會告知驗證器在發生單一驗證失敗後，停止驗證所有屬性：
 
 ```php
 if ($validator->stopOnFirstFailure()->fails()) {
@@ -727,9 +727,9 @@ if ($validator->stopOnFirstFailure()->fails()) {
 ```
 
 <a name="automatic-redirection"></a>
-### Automatic Redirection
+### 自動重新導向
 
-If you would like to create a validator instance manually but still take advantage of the automatic redirection offered by the HTTP request's `validate` method, you may call the `validate` method on an existing validator instance. If validation fails, the user will automatically be redirected or, in the case of an XHR request, a [JSON response will be returned](#validation-error-response-format):
+如果您想手動建立驗證器實例，但仍想利用 HTTP 請求的 `validate` 方法所提供的自動重新導向，可以在現有的驗證器實例上呼叫 `validate` 方法。如果驗證失敗，使用者會自動被重新導向，或者在 XHR 請求的情況下，會[傳回 JSON 回應](#validation-error-response-format)：
 
 ```php
 Validator::make($request->all(), [
@@ -738,7 +738,7 @@ Validator::make($request->all(), [
 ])->validate();
 ```
 
-You may use the `validateWithBag` method to store the error messages in a [named error bag](#named-error-bags) if validation fails:
+如果驗證失敗，您可以使用 `validateWithBag` 方法將錯誤訊息存放在[具名錯誤袋](#named-error-bags)中：
 
 ```php
 Validator::make($request->all(), [
@@ -748,24 +748,24 @@ Validator::make($request->all(), [
 ```
 
 <a name="named-error-bags"></a>
-### Named Error Bags
+### 具名錯誤袋
 
-If you have multiple forms on a single page, you may wish to name the `MessageBag` containing the validation errors, allowing you to retrieve the error messages for a specific form. To achieve this, pass a name as the second argument to `withErrors`:
+如果單一頁面中有多個表單，您可能希望為包含驗證錯誤的 `MessageBag` 命名，讓您可以擷取特定表單的錯誤訊息。為此，請將名稱作為第二個引數傳入 `withErrors`：
 
 ```php
 return redirect('/register')->withErrors($validator, 'login');
 ```
 
-You may then access the named `MessageBag` instance from the `$errors` variable:
+然後您就可以從 `$errors` 變數存取具名的 `MessageBag` 實例：
 
 ```blade
 {{ $errors->login->first('email') }}
 ```
 
 <a name="manual-customizing-the-error-messages"></a>
-### Customizing the Error Messages
+### 自訂錯誤訊息
 
-If needed, you may provide custom error messages that a validator instance should use instead of the default error messages provided by Laravel. There are several ways to specify custom messages. First, you may pass the custom messages as the third argument to the `Validator::make` method:
+如有需要，您可以提供驗證器實例應該使用的自訂錯誤訊息，取代 Laravel 提供的預設錯誤訊息。指定自訂訊息有幾種方式。首先，您可以將自訂訊息作為第三個引數傳入 `Validator::make` 方法：
 
 ```php
 $validator = Validator::make($input, $rules, $messages = [
@@ -773,7 +773,7 @@ $validator = Validator::make($input, $rules, $messages = [
 ]);
 ```
 
-In this example, the `:attribute` placeholder will be replaced by the actual name of the field under validation. You may also utilize other placeholders in validation messages. For example:
+在此範例中，`:attribute` 預留位置會被替換為要驗證欄位的實際名稱。您也可以在驗證訊息中使用其他預留位置。例如：
 
 ```php
 $messages = [
@@ -785,9 +785,9 @@ $messages = [
 ```
 
 <a name="specifying-a-custom-message-for-a-given-attribute"></a>
-#### Specifying a Custom Message for a Given Attribute
+#### 為指定屬性指定自訂訊息
 
-Sometimes you may wish to specify a custom error message only for a specific attribute. You may do so using "dot" notation. Specify the attribute's name first, followed by the rule:
+有時您可能只想為特定屬性指定自訂錯誤訊息。您可以使用「點」記法來做到。先指定屬性的名稱，接著指定規則：
 
 ```php
 $messages = [
@@ -796,9 +796,9 @@ $messages = [
 ```
 
 <a name="specifying-custom-attribute-values"></a>
-#### Specifying Custom Attribute Values
+#### 指定自訂屬性值
 
-Many of Laravel's built-in error messages include an `:attribute` placeholder that is replaced with the name of the field or attribute under validation. To customize the values used to replace these placeholders for specific fields, you may pass an array of custom attributes as the fourth argument to the `Validator::make` method:
+許多 Laravel 內建的錯誤訊息都包含 `:attribute` 預留位置，會替換為要驗證的欄位或屬性名稱。若要自訂用於替換特定欄位這些預留位置的值，您可以將自訂屬性的陣列作為第四個引數傳入 `Validator::make` 方法：
 
 ```php
 $validator = Validator::make($input, $rules, $messages, [
@@ -807,9 +807,9 @@ $validator = Validator::make($input, $rules, $messages, [
 ```
 
 <a name="performing-additional-validation"></a>
-### Performing Additional Validation
+### 執行額外驗證
 
-Sometimes you need to perform additional validation after your initial validation is complete. You can accomplish this using the validator's `after` method. The `after` method accepts a closure or an array of callables which will be invoked after validation is complete. The given callables will receive an `Illuminate\Validation\Validator` instance, allowing you to raise additional error messages if necessary:
+有時您需要在初始驗證完成後執行額外驗證。您可以使用驗證器的 `after` 方法來達成。`after` 方法接受閉包或一組可呼叫物件，並會在驗證完成後被叫用。提供的可呼叫物件會接收 `Illuminate\Validation\Validator` 實例，讓您能在必要時提出額外的錯誤訊息：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -829,7 +829,7 @@ if ($validator->fails()) {
 }
 ```
 
-As noted, the `after` method also accepts an array of callables, which is particularly convenient if your "after validation" logic is encapsulated in invokable classes, which will receive an `Illuminate\Validation\Validator` instance via their `__invoke` method:
+如前所述，`after` 方法也接受一組可呼叫物件，如果您的「驗證後」邏輯被封裝在可叫用的類別中，這會特別方便；這些類別會透過其 `__invoke` 方法接收 `Illuminate\Validation\Validator` 實例：
 
 ```php
 use App\Validation\ValidateShippingTime;
@@ -845,9 +845,9 @@ $validator->after([
 ```
 
 <a name="working-with-validated-input"></a>
-## Working With Validated Input
+## 處理已驗證的輸入
 
-After validating incoming request data using a form request or a manually created validator instance, you may wish to retrieve the incoming request data that actually underwent validation. This can be accomplished in several ways. First, you may call the `validated` method on a form request or validator instance. This method returns an array of the data that was validated:
+使用表單請求或手動建立的驗證器實例驗證傳入的請求資料後，您可能希望擷取實際經過驗證的傳入請求資料。這可以透過幾種方式達成。首先，您可以在表單請求或驗證器實例上呼叫 `validated` 方法。此方法會傳回經過驗證的資料陣列：
 
 ```php
 $validated = $request->validated();
@@ -855,7 +855,7 @@ $validated = $request->validated();
 $validated = $validator->validated();
 ```
 
-Alternatively, you may call the `safe` method on a form request or validator instance. This method returns an instance of `Illuminate\Support\ValidatedInput`. This object exposes `only`, `except`, and `all` methods to retrieve a subset of the validated data or the entire array of validated data:
+或者，您可以在表單請求或驗證器實例上呼叫 `safe` 方法。此方法會傳回 `Illuminate\Support\ValidatedInput` 的實例。此物件提供 `only`、`except` 與 `all` 方法，用來擷取已驗證資料的子集或整個已驗證資料陣列：
 
 ```php
 $validated = $request->safe()->only(['name', 'email']);
@@ -865,7 +865,7 @@ $validated = $request->safe()->except(['name', 'email']);
 $validated = $request->safe()->all();
 ```
 
-In addition, the `Illuminate\Support\ValidatedInput` instance may be iterated over and accessed like an array:
+此外，`Illuminate\Support\ValidatedInput` 實例可以迭代，也可以像陣列一樣存取：
 
 ```php
 // Validated data may be iterated...
@@ -879,27 +879,27 @@ $validated = $request->safe();
 $email = $validated['email'];
 ```
 
-If you would like to add additional fields to the validated data, you may call the `merge` method:
+如果您想將額外欄位加入已驗證的資料，可以呼叫 `merge` 方法：
 
 ```php
 $validated = $request->safe()->merge(['name' => 'Taylor Otwell']);
 ```
 
-If you would like to retrieve the validated data as a [collection](/docs/{{version}}/collections) instance, you may call the `collect` method:
+如果您想將已驗證的資料擷取為[集合](/docs/{{version}}/collections)實例，可以呼叫 `collect` 方法：
 
 ```php
 $collection = $request->safe()->collect();
 ```
 
 <a name="working-with-error-messages"></a>
-## Working With Error Messages
+## 處理錯誤訊息
 
-After calling the `errors` method on a `Validator` instance, you will receive an `Illuminate\Support\MessageBag` instance, which has a variety of convenient methods for working with error messages. The `$errors` variable that is automatically made available to all views is also an instance of the `MessageBag` class.
+在 `Validator` 實例上呼叫 `errors` 方法後，您會收到 `Illuminate\Support\MessageBag` 實例，它提供了各種便利的方法來處理錯誤訊息。自動提供給所有視圖的 `$errors` 變數也是 `MessageBag` 類別的實例。
 
 <a name="retrieving-the-first-error-message-for-a-field"></a>
-#### Retrieving the First Error Message for a Field
+#### 擷取欄位的第一則錯誤訊息
 
-To retrieve the first error message for a given field, use the `first` method:
+若要擷取指定欄位的第一則錯誤訊息，請使用 `first` 方法：
 
 ```php
 $errors = $validator->errors();
@@ -908,9 +908,9 @@ echo $errors->first('email');
 ```
 
 <a name="retrieving-all-error-messages-for-a-field"></a>
-#### Retrieving All Error Messages for a Field
+#### 擷取欄位的所有錯誤訊息
 
-If you need to retrieve an array of all the messages for a given field, use the `get` method:
+如果您需要擷取指定欄位的所有訊息陣列，請使用 `get` 方法：
 
 ```php
 foreach ($errors->get('email') as $message) {
@@ -918,7 +918,7 @@ foreach ($errors->get('email') as $message) {
 }
 ```
 
-If you are validating an array form field, you may retrieve all of the messages for each of the array elements using the `*` character:
+如果您正在驗證陣列表單欄位，您可以使用 `*` 字元來擷取陣列每個元素的所有訊息：
 
 ```php
 foreach ($errors->get('attachments.*') as $message) {
@@ -927,9 +927,9 @@ foreach ($errors->get('attachments.*') as $message) {
 ```
 
 <a name="retrieving-all-error-messages-for-all-fields"></a>
-#### Retrieving All Error Messages for All Fields
+#### 擷取所有欄位的所有錯誤訊息
 
-To retrieve an array of all messages for all fields, use the `all` method:
+若要擷取所有欄位的所有訊息陣列，請使用 `all` 方法：
 
 ```php
 foreach ($errors->all() as $message) {
@@ -938,9 +938,9 @@ foreach ($errors->all() as $message) {
 ```
 
 <a name="determining-if-messages-exist-for-a-field"></a>
-#### Determining if Messages Exist for a Field
+#### 判斷欄位是否有訊息
 
-The `has` method may be used to determine if any error messages exist for a given field:
+`has` 方法可用來判斷指定欄位是否存在任何錯誤訊息：
 
 ```php
 if ($errors->has('email')) {
@@ -949,21 +949,21 @@ if ($errors->has('email')) {
 ```
 
 <a name="specifying-custom-messages-in-language-files"></a>
-### Specifying Custom Messages in Language Files
+### 在語言檔案中指定自訂訊息
 
-Laravel's built-in validation rules each have an error message that is located in your application's `lang/en/validation.php` file. If your application does not have a `lang` directory, you may instruct Laravel to create it using the `lang:publish` Artisan command.
+Laravel 內建的每條驗證規則都有其錯誤訊息，位於應用程式的 `lang/en/validation.php` 檔案中。如果您的應用程式沒有 `lang` 目錄，您可以指示 Laravel 使用 `lang:publish` Artisan 指令來建立它。
 
-Within the `lang/en/validation.php` file, you will find a translation entry for each validation rule. You are free to change or modify these messages based on the needs of your application.
+在 `lang/en/validation.php` 檔案中，您會找到每條驗證規則的翻譯項目。您可以根據應用程式的需求自由變更或修改這些訊息。
 
-In addition, you may copy this file to another language directory to translate the messages for your application's language. To learn more about Laravel localization, check out the complete [localization documentation](/docs/{{version}}/localization).
+此外，您可以將此檔案複製到其他語言目錄，以翻譯應用程式語言的訊息。如需深入了解 Laravel 的本地化，請查看完整的[本地化說明文件](/docs/{{version}}/localization)。
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> 根據預設，Laravel 應用程式骨架不包含 `lang` 目錄。如果您想自訂 Laravel 的語言檔案，可以透過 `lang:publish` Artisan 指令發佈它們。
 
 <a name="custom-messages-for-specific-attributes"></a>
-#### Custom Messages for Specific Attributes
+#### 特定屬性的自訂訊息
 
-You may customize the error messages used for specified attribute and rule combinations within your application's validation language files. To do so, add your message customizations to the `custom` array of your application's `lang/xx/validation.php` language file:
+您可以在應用程式的驗證語言檔案中，為指定的屬性與規則組合自訂錯誤訊息。為此，請將訊息自訂內容加入到應用程式的 `lang/xx/validation.php` 語言檔案的 `custom` 陣列中：
 
 ```php
 'custom' => [
@@ -975,9 +975,9 @@ You may customize the error messages used for specified attribute and rule combi
 ```
 
 <a name="specifying-attribute-in-language-files"></a>
-### Specifying Attributes in Language Files
+### 在語言檔案中指定屬性
 
-Many of Laravel's built-in error messages include an `:attribute` placeholder that is replaced with the name of the field or attribute under validation. If you would like the `:attribute` portion of your validation message to be replaced with a custom value, you may specify the custom attribute name in the `attributes` array of your `lang/xx/validation.php` language file:
+許多 Laravel 內建的錯誤訊息都包含 `:attribute` 預留位置，會替換為要驗證的欄位或屬性名稱。如果您想將驗證訊息中的 `:attribute` 部分替換為自訂值，您可以在 `lang/xx/validation.php` 語言檔案的 `attributes` 陣列中指定自訂屬性名稱：
 
 ```php
 'attributes' => [
@@ -986,12 +986,12 @@ Many of Laravel's built-in error messages include an `:attribute` placeholder th
 ```
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> 根據預設，Laravel 應用程式骨架不包含 `lang` 目錄。如果您想自訂 Laravel 的語言檔案，可以透過 `lang:publish` Artisan 指令發佈它們。
 
 <a name="specifying-values-in-language-files"></a>
-### Specifying Values in Language Files
+### 在語言檔案中指定值
 
-Some of Laravel's built-in validation rule error messages contain a `:value` placeholder that is replaced with the current value of the request attribute. However, you may occasionally need the `:value` portion of your validation message to be replaced with a custom representation of the value. For example, consider the following rule that specifies that a credit card number is required if the `payment_type` has a value of `cc`:
+Laravel 內建的某些驗證規則錯誤訊息包含 `:value` 預留位置，會替換為請求屬性的目前值。不過，您偶爾可能需要將驗證訊息中的 `:value` 部分替換為自訂的值表示法。例如，請看以下規則：當 `payment_type` 的值為 `cc` 時，要求信用卡號為必填：
 
 ```php
 Validator::make($request->all(), [
@@ -999,13 +999,13 @@ Validator::make($request->all(), [
 ]);
 ```
 
-If this validation rule fails, it will produce the following error message:
+如果此驗證規則失敗，會產生以下錯誤訊息：
 
 ```text
 The credit card number field is required when payment type is cc.
 ```
 
-Instead of displaying `cc` as the payment type value, you may specify a more user-friendly value representation in your `lang/xx/validation.php` language file by defining a `values` array:
+您的 `lang/xx/validation.php` 語言檔案可以定義 `values` 陣列，在表示付款類型值時，不要直接顯示 `cc`，而是指定更友善的值表示法：
 
 ```php
 'values' => [
@@ -1016,18 +1016,18 @@ Instead of displaying `cc` as the payment type value, you may specify a more use
 ```
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> 根據預設，Laravel 應用程式骨架不包含 `lang` 目錄。如果您想自訂 Laravel 的語言檔案，可以透過 `lang:publish` Artisan 指令發佈它們。
 
-After defining this value, the validation rule will produce the following error message:
+定義此值後，驗證規則會產生以下錯誤訊息：
 
 ```text
 The credit card number field is required when payment type is credit card.
 ```
 
 <a name="available-validation-rules"></a>
-## Available Validation Rules
+## 可用的驗證規則
 
-Below is a list of all available validation rules and their function:
+以下列出所有可用的驗證規則及其功能：
 
 <style>
     .collection-method-list > p {
@@ -1042,7 +1042,7 @@ Below is a list of all available validation rules and their function:
     }
 </style>
 
-#### Booleans
+#### 布林值
 
 <div class="collection-method-list" markdown="1">
 
@@ -1054,7 +1054,7 @@ Below is a list of all available validation rules and their function:
 
 </div>
 
-#### Strings
+#### 字串
 
 <div class="collection-method-list" markdown="1">
 
@@ -1093,7 +1093,7 @@ Below is a list of all available validation rules and their function:
 
 </div>
 
-#### Numbers
+#### 數字
 
 <div class="collection-method-list" markdown="1">
 
@@ -1118,7 +1118,7 @@ Below is a list of all available validation rules and their function:
 
 </div>
 
-#### Arrays
+#### 陣列
 
 <div class="collection-method-list" markdown="1">
 
@@ -1137,7 +1137,7 @@ Below is a list of all available validation rules and their function:
 
 </div>
 
-#### Dates
+#### 日期
 
 <div class="collection-method-list" markdown="1">
 
@@ -1153,7 +1153,7 @@ Below is a list of all available validation rules and their function:
 
 </div>
 
-#### Files
+#### 檔案
 
 <div class="collection-method-list" markdown="1">
 
@@ -1171,7 +1171,7 @@ Below is a list of all available validation rules and their function:
 
 </div>
 
-#### Database
+#### 資料庫
 
 <div class="collection-method-list" markdown="1">
 
@@ -1180,7 +1180,7 @@ Below is a list of all available validation rules and their function:
 
 </div>
 
-#### Utilities
+#### 工具
 
 <div class="collection-method-list" markdown="1">
 
@@ -1224,9 +1224,9 @@ Below is a list of all available validation rules and their function:
 </div>
 
 <a name="rule-builders"></a>
-### Rule Builders
+### 規則建構器
 
-In addition to strings, many validation rules may be defined using methods on the `Illuminate\Validation\Rule` class. These methods offer IDE autocompletion and may be combined with string rules:
+除了字串之外，許多驗證規則可以使用 `Illuminate\Validation\Rule` 類別上的方法來定義。這些方法提供 IDE 自動完成功能，並且可以與字串規則合併使用：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1237,7 +1237,7 @@ use Illuminate\Validation\Rule;
 'website' => [Rule::nullable(), Rule::activeUrl()],
 ```
 
-Method names use camel case, such as `Rule::hexColor()`, `Rule::macAddress()`, and `Rule::requiredArrayKeys(['name', 'email'])`. Rules that depend on other fields accept the field names or comparison values as arguments:
+方法名稱使用駝峰式命名，例如 `Rule::hexColor()`、`Rule::macAddress()` 與 `Rule::requiredArrayKeys(['name', 'email'])`。依賴其他欄位的規則會接受欄位名稱或比較值作為引數：
 
 ```php
 'terms' => [Rule::acceptedIf('account_type', ['personal', 'business'])],
@@ -1246,9 +1246,9 @@ Method names use camel case, such as `Rule::hexColor()`, `Rule::macAddress()`, a
 'settings' => [Rule::presentIf('account_type', 'business')],
 ```
 
-The `acceptedIf`, `declinedIf`, `missingIf`, `missingUnless`, `presentIf`, and `presentUnless` methods accept a comparison value or an array of comparison values. Methods such as `requiredWith`, `requiredWithAll`, `requiredWithout`, `requiredWithoutAll`, `missingWith`, `missingWithAll`, `presentWith`, `presentWithAll`, and `prohibits` accept an array of field names or multiple field name arguments.
+`acceptedIf`、`declinedIf`、`missingIf`、`missingUnless`、`presentIf` 與 `presentUnless` 方法接受比較值或比較值陣列。`requiredWith`、`requiredWithAll`、`requiredWithout`、`requiredWithoutAll`、`missingWith`、`missingWithAll`、`presentWith`、`presentWithAll` 與 `prohibits` 等方法接受欄位名稱陣列或多個欄位名稱引數。
 
-Regular expressions may also be defined using the `regex` and `notRegex` methods:
+正規表示式也可以使用 `regex` 與 `notRegex` 方法來定義：
 
 ```php
 'username' => [Rule::required(), Rule::regex('/^[a-z]+$/i')],
@@ -1258,19 +1258,19 @@ Regular expressions may also be defined using the `regex` and `notRegex` methods
 <a name="rule-accepted"></a>
 #### accepted
 
-The field under validation must be `"yes"`, `"on"`, `1`, `"1"`, `true`, or `"true"`. This is useful for validating "Terms of Service" acceptance or similar fields.
+要驗證的欄位必須是 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`。這對於驗證「服務條款」的接受或類似欄位很有用。
 
 <a name="rule-accepted-if"></a>
 #### accepted_if:anotherfield,value,...
 
-The field under validation must be `"yes"`, `"on"`, `1`, `"1"`, `true`, or `"true"` if another field under validation is equal to a specified value. This is useful for validating "Terms of Service" acceptance or similar fields.
+如果另一個要驗證的欄位等於指定的值，則要驗證的欄位必須是 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`。這對於驗證「服務條款」的接受或類似欄位很有用。
 
 <a name="rule-active-url"></a>
 #### active_url
 
-The field under validation must have a valid A or AAAA record according to the `dns_get_record` PHP function. The hostname of the provided URL is extracted using the `parse_url` PHP function before being passed to `dns_get_record`.
+根據 PHP 的 `dns_get_record` 函式，要驗證的欄位必須具有有效的 A 或 AAAA 記錄。提供的 URL 的主機名稱會先使用 `parse_url` PHP 函式擷取，再傳遞給 `dns_get_record`。
 
-When testing validation rules that perform DNS lookups, such as `active_url` and `email:dns`, you may use the `Validator::fakeDnsLookups` method. This fakes DNS lookups while preserving the rules' other validation behavior:
+在測試會執行 DNS 查詢的驗證規則（例如 `active_url` 與 `email:dns`）時，您可以使用 `Validator::fakeDnsLookups` 方法。這會偽造 DNS 查詢，同時保留規則的其他驗證行為：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1281,19 +1281,19 @@ Validator::fakeDnsLookups();
 <a name="rule-after"></a>
 #### after:_date_
 
-The field under validation must be a value after a given date. The dates will be passed into the `strtotime` PHP function in order to be converted to a valid `DateTime` instance:
+要驗證的欄位必須是給定日期之後的值。日期會傳入 PHP 的 `strtotime` 函式，以轉換為有效的 `DateTime` 實例：
 
 ```php
 'start_date' => ['required', 'date', 'after:tomorrow']
 ```
 
-Instead of passing a date string to be evaluated by `strtotime`, you may specify another field to compare against the date:
+除了傳遞由 `strtotime` 評估的日期字串之外，您也可以指定另一個欄位來與日期進行比較：
 
 ```php
 'finish_date' => ['required', 'date', 'after:start_date']
 ```
 
-For convenience, date-based rules may be constructed using the fluent `date` rule builder:
+為了方便，以日期為基礎的規則可以使用流暢的 `date` 規則建構器來建構：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1304,7 +1304,7 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-The `afterToday` and `todayOrAfter` methods may be used to fluently express the date and must be after today, or today or after, respectively:
+`afterToday` 與 `todayOrAfter` 方法可用來以流暢方式表達日期必須在今日之後，或今日或之後：
 
 ```php
 'start_date' => [
@@ -1316,9 +1316,9 @@ The `afterToday` and `todayOrAfter` methods may be used to fluently express the 
 <a name="rule-after-or-equal"></a>
 #### after\_or\_equal:_date_
 
-The field under validation must be a value after or equal to the given date. For more information, see the [after](#rule-after) rule.
+要驗證的欄位必須是給定日期之後或相等的值。如需更多資訊，請參閱 [after](#rule-after) 規則。
 
-For convenience, date-based rules may be constructed using the fluent `date` rule builder:
+為了方便，以日期為基礎的規則可以使用流暢的 `date` 規則建構器來建構：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1332,7 +1332,7 @@ use Illuminate\Validation\Rule;
 <a name="rule-anyof"></a>
 #### anyOf
 
-The `Rule::anyOf` validation rule allows you to specify that the field under validation must satisfy any of the given validation rulesets. For example, the following rule will validate that the `username` field is either an email address or an alpha-numeric string (including dashes) that is at least 6 characters long:
+`Rule::anyOf` 驗證規則可讓您指定要驗證的欄位必須滿足任一組給定的驗證規則集。例如，以下規則會驗證 `username` 欄位必須是電子郵件地址，或是至少 6 個字元的英數字字串（包含連字號）：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1349,9 +1349,9 @@ use Illuminate\Validation\Rule;
 <a name="rule-alpha"></a>
 #### alpha
 
-The field under validation must be entirely Unicode alphabetic characters contained in [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=) and [\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=).
+要驗證的欄位必須完全由 [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=) 與 [\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=) 中包含的 Unicode 字母字元組成。
 
-To restrict this validation rule to characters in the ASCII range (`a-z` and `A-Z`), you may provide the `ascii` option to the validation rule:
+若要將此驗證規則限制為 ASCII 範圍（`a-z` 與 `A-Z`）內的字元，您可以為驗證規則提供 `ascii` 選項：
 
 ```php
 'username' => ['alpha:ascii'],
@@ -1360,9 +1360,9 @@ To restrict this validation rule to characters in the ASCII range (`a-z` and `A-
 <a name="rule-alpha-dash"></a>
 #### alpha_dash
 
-The field under validation must be entirely Unicode alpha-numeric characters contained in [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=), [\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=), [\p{N}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AN%3A%5D&g=&i=), as well as ASCII dashes (`-`) and ASCII underscores (`_`).
+要驗證的欄位必須完全由 [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=)、[\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=)、[\p{N}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AN%3A%5D&g=&i=) 中包含的 Unicode 英數字字元組成，以及 ASCII 連字號（`-`）與 ASCII 底線（`_`）。
 
-To restrict this validation rule to characters in the ASCII range (`a-z`, `A-Z`, and `0-9`), you may provide the `ascii` option to the validation rule:
+若要將此驗證規則限制為 ASCII 範圍（`a-z`、`A-Z` 與 `0-9`）內的字元，您可以為驗證規則提供 `ascii` 選項：
 
 ```php
 'username' => ['alpha_dash:ascii'],
@@ -1371,9 +1371,9 @@ To restrict this validation rule to characters in the ASCII range (`a-z`, `A-Z`,
 <a name="rule-alpha-num"></a>
 #### alpha_num
 
-The field under validation must be entirely Unicode alpha-numeric characters contained in [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=), [\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=), and [\p{N}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AN%3A%5D&g=&i=).
+要驗證的欄位必須完全由 [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=)、[\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=) 與 [\p{N}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AN%3A%5D&g=&i=) 中包含的 Unicode 英數字字元組成。
 
-To restrict this validation rule to characters in the ASCII range (`a-z`, `A-Z`, and `0-9`), you may provide the `ascii` option to the validation rule:
+若要將此驗證規則限制為 ASCII 範圍（`a-z`、`A-Z` 與 `0-9`）內的字元，您可以為驗證規則提供 `ascii` 選項：
 
 ```php
 'username' => ['alpha_num:ascii'],
@@ -1382,9 +1382,9 @@ To restrict this validation rule to characters in the ASCII range (`a-z`, `A-Z`,
 <a name="rule-array"></a>
 #### array
 
-The field under validation must be a PHP `array`.
+要驗證的欄位必須是 PHP `array`。
 
-When additional values are provided to the `array` rule, each key in the input array must be present within the list of values provided to the rule. In the following example, the `admin` key in the input array is invalid since it is not contained in the list of values provided to the `array` rule:
+當為 `array` 規則提供額外的值時，輸入陣列中的每個鍵都必須存在於提供給規則的值清單中。在以下範例中，輸入陣列中的 `admin` 鍵無效，因為它不在提供給 `array` 規則的值清單中：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1402,18 +1402,18 @@ Validator::make($input, [
 ]);
 ```
 
-In general, you should always specify the array keys that are allowed to be present within your array.
+一般而言，您應該一律指定允許出現在陣列中的陣列鍵。
 
 <a name="rule-array-keys"></a>
 #### array_keys:_foo_,_bar_,...
 
-The field under validation must be a PHP `array` whose keys are all included in the given list. At least one key must be provided:
+要驗證的欄位必須是 PHP `array`，且其所有鍵都包含在給定的清單中。至少必須提供一個鍵：
 
 ```php
 'user' => ['array_keys:name,username'],
 ```
 
-For convenience, you may use the `Rule::arrayKeys` method:
+為了方便，您可以使用 `Rule::arrayKeys` 方法：
 
 ```php
 'user' => [Rule::arrayKeys('name', 'username')],
@@ -1422,14 +1422,14 @@ For convenience, you may use the `Rule::arrayKeys` method:
 <a name="rule-ascii"></a>
 #### ascii
 
-The field under validation must be entirely 7-bit ASCII characters.
+要驗證的欄位必須完全由 7 位元 ASCII 字元組成。
 
 <a name="rule-bail"></a>
 #### bail
 
-Stop running validation rules for the field after the first validation failure.
+在首次驗證失敗後，停止對該欄位執行驗證規則。
 
-While the `bail` rule will only stop validating a specific field when it encounters a validation failure, the `stopOnFirstFailure` method will inform the validator that it should stop validating all attributes once a single validation failure has occurred:
+雖然 `bail` 規則只會在特定欄位遇到驗證失敗時停止驗證該欄位，但 `stopOnFirstFailure` 方法會告知驗證器在發生單一驗證失敗後，停止驗證所有屬性：
 
 ```php
 if ($validator->stopOnFirstFailure()->fails()) {
@@ -1440,9 +1440,9 @@ if ($validator->stopOnFirstFailure()->fails()) {
 <a name="rule-before"></a>
 #### before:_date_
 
-The field under validation must be a value preceding the given date. The dates will be passed into the PHP `strtotime` function in order to be converted into a valid `DateTime` instance. In addition, like the [after](#rule-after) rule, the name of another field under validation may be supplied as the value of `date`.
+要驗證的欄位必須是給定日期之前的值。日期會傳入 PHP 的 `strtotime` 函式，以轉換為有效的 `DateTime` 實例。此外，與 [after](#rule-after) 規則相同，也可以提供另一個要驗證的欄位名稱作為 `date` 的值。
 
-For convenience, date-based rules may also be constructed using the fluent `date` rule builder:
+為了方便，以日期為基礎的規則也可以使用流暢的 `date` 規則建構器來建構：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1453,7 +1453,7 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-The `beforeToday` and `todayOrBefore` methods may be used to fluently express the date and must be before today, or today or before, respectively:
+`beforeToday` 與 `todayOrBefore` 方法可用來以流暢方式表達日期必須在今日之前，或今日或之前：
 
 ```php
 'start_date' => [
@@ -1465,9 +1465,9 @@ The `beforeToday` and `todayOrBefore` methods may be used to fluently express th
 <a name="rule-before-or-equal"></a>
 #### before\_or\_equal:_date_
 
-The field under validation must be a value preceding or equal to the given date. The dates will be passed into the PHP `strtotime` function in order to be converted into a valid `DateTime` instance. In addition, like the [after](#rule-after) rule, the name of another field under validation may be supplied as the value of `date`.
+要驗證的欄位必須是給定日期之前或相等的值。日期會傳入 PHP 的 `strtotime` 函式，以轉換為有效的 `DateTime` 實例。此外，與 [after](#rule-after) 規則相同，也可以提供另一個要驗證的欄位名稱作為 `date` 的值。
 
-For convenience, date-based rules may also be constructed using the fluent `date` rule builder:
+為了方便，以日期為基礎的規則也可以使用流暢的 `date` 規則建構器來建構：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1481,20 +1481,20 @@ use Illuminate\Validation\Rule;
 <a name="rule-between"></a>
 #### between:_min_,_max_
 
-The field under validation must have a size between the given _min_ and _max_ (inclusive). Strings, numerics, arrays, and files are evaluated in the same fashion as the [size](#rule-size) rule.
+要驗證的欄位大小必須介於給定的 _min_ 與 _max_ 之間（包含邊界）。字串、數值、陣列與檔案會以與 [size](#rule-size) 規則相同的方式進行評估。
 
 <a name="rule-boolean"></a>
 #### boolean
 
-The field under validation must be able to be cast as a boolean. Accepted input are `true`, `false`, `1`, `0`, `"1"`, and `"0"`.
+要驗證的欄位必須能夠轉型為布林值。可接受的輸入為 `true`、`false`、`1`、`0`、`"1"` 與 `"0"`。
 
-You may use the `strict` parameter to only consider the field valid if its value is `true` or `false`:
+您可以使用 `strict` 參數，只在欄位的值為 `true` 或 `false` 時才視為有效：
 
 ```php
 'foo' => ['boolean:strict']
 ```
 
-Alternatively, you may use the `Rule::boolean` method, passing `true` to enable strict validation:
+或者，您可以使用 `Rule::boolean` 方法，並傳入 `true` 以啟用嚴格驗證：
 
 ```php
 'foo' => [Rule::boolean(true)],
@@ -1503,11 +1503,11 @@ Alternatively, you may use the `Rule::boolean` method, passing `true` to enable 
 <a name="rule-confirmed"></a>
 #### confirmed
 
-The field under validation must have a matching field of `{field}_confirmation`. For example, if the field under validation is `password`, a matching `password_confirmation` field must be present in the input.
+要驗證的欄位必須有相符的 `{field}_confirmation` 欄位。例如，如果要驗證的欄位是 `password`，輸入中必須存在相符的 `password_confirmation` 欄位。
 
-You may also pass a custom confirmation field name. For example, `confirmed:repeat_username` will expect the field `repeat_username` to match the field under validation.
+您也可以傳入自訂的確認欄位名稱。例如，`confirmed:repeat_username` 會要求 `repeat_username` 欄位與要驗證的欄位相符。
 
-You may also use the `Rule::confirmed` method, specifying a custom confirmation field via the `customField` method:
+您也可以使用 `Rule::confirmed` 方法，透過 `customField` 方法指定自訂的確認欄位：
 
 ```php
 'username' => [Rule::confirmed()->customField('repeat_username')],
@@ -1516,7 +1516,7 @@ You may also use the `Rule::confirmed` method, specifying a custom confirmation 
 <a name="rule-contains"></a>
 #### contains:_foo_,_bar_,...
 
-The field under validation must be an array that contains all of the given parameter values. Since this rule often requires you to `implode` an array, the `Rule::contains` method may be used to fluently construct the rule:
+要驗證的欄位必須是包含所有給定參數值的陣列。由於此規則通常需要您對陣列執行 `implode`，可以使用 `Rule::contains` 方法以流暢方式建構規則：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1534,7 +1534,7 @@ Validator::make($data, [
 <a name="rule-doesnt-contain"></a>
 #### doesnt_contain:_foo_,_bar_,...
 
-The field under validation must be an array that does not contain any of the given parameter values. Since this rule often requires you to `implode` an array, the `Rule::doesntContain` method may be used to fluently construct the rule:
+要驗證的欄位必須是不包含任何給定參數值的陣列。由於此規則通常需要您對陣列執行 `implode`，可以使用 `Rule::doesntContain` 方法以流暢方式建構規則：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1552,13 +1552,13 @@ Validator::make($data, [
 <a name="rule-current-password"></a>
 #### current_password
 
-The field under validation must match the authenticated user's password. You may specify an [authentication guard](/docs/{{version}}/authentication) using the rule's first parameter:
+要驗證的欄位必須與經驗證使用者的密碼相符。您可以使用規則的第一個參數來指定[身分驗證守衛](/docs/{{version}}/authentication)：
 
 ```php
 'password' => ['current_password:api']
 ```
 
-Alternatively, you may use the `Rule::currentPassword` method and specify the authentication guard via the `guard` method:
+或者，您可以使用 `Rule::currentPassword` 方法，並透過 `guard` 方法指定身分驗證守衛：
 
 ```php
 'password' => [Rule::currentPassword()->guard('api')],
@@ -1567,14 +1567,14 @@ Alternatively, you may use the `Rule::currentPassword` method and specify the au
 <a name="rule-date"></a>
 #### date
 
-The field under validation must be a valid, non-relative date according to the `strtotime` PHP function.
+根據 `strtotime` PHP 函式，要驗證的欄位必須是有效且非相對的日期。
 
 <a name="rule-date-equals"></a>
 #### date_equals:_date_
 
-The field under validation must be equal to the given date. The dates will be passed into the PHP `strtotime` function in order to be converted into a valid `DateTime` instance.
+要驗證的欄位必須等於給定的日期。日期會傳入 PHP 的 `strtotime` 函式，以轉換為有效的 `DateTime` 實例。
 
-For convenience, date-based rules may be constructed using the fluent `date` rule builder:
+為了方便，以日期為基礎的規則可以使用流暢的 `date` 規則建構器來建構：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1582,14 +1582,14 @@ use Illuminate\Validation\Rule;
 'start_date' => [Rule::date()->equals('2026-01-01')],
 ```
 
-The `equals` method accepts a date string, a `DateTimeInterface` instance, or the name of another field to compare against.
+`equals` 方法接受日期字串、`DateTimeInterface` 實例，或另一個要比較的欄位名稱。
 
 <a name="rule-date-format"></a>
 #### date_format:_format_,...
 
-The field under validation must match one of the given _formats_. You should use **either** `date` or `date_format` when validating a field, not both. This validation rule supports all formats supported by PHP's [DateTime](https://www.php.net/manual/en/class.datetime.php) class.
+要驗證的欄位必須符合其中一個給定的 _format_。驗證欄位時，您應該**擇一**使用 `date` 或 `date_format`，而不是兩者同時使用。此驗證規則支援 PHP 的 [DateTime](https://www.php.net/manual/en/class.datetime.php) 類別所支援的所有格式。
 
-For convenience, date-based rules may be constructed using the fluent `date` rule builder:
+為了方便，以日期為基礎的規則可以使用流暢的 `date` 規則建構器來建構：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1603,7 +1603,7 @@ use Illuminate\Validation\Rule;
 <a name="rule-decimal"></a>
 #### decimal:_min_,_max_
 
-The field under validation must be numeric and must contain the specified number of decimal places:
+要驗證的欄位必須是數值，且必須包含指定的小數位數：
 
 ```php
 // Must have exactly two decimal places (9.99)...
@@ -1616,52 +1616,52 @@ The field under validation must be numeric and must contain the specified number
 <a name="rule-declined"></a>
 #### declined
 
-The field under validation must be `"no"`, `"off"`, `0`, `"0"`, `false`, or `"false"`.
+要驗證的欄位必須是 `"no"`、`"off"`、`0`、`"0"`、`false` 或 `"false"`。
 
 <a name="rule-declined-if"></a>
 #### declined_if:anotherfield,value,...
 
-The field under validation must be `"no"`, `"off"`, `0`, `"0"`, `false`, or `"false"` if another field under validation is equal to a specified value.
+如果另一個要驗證的欄位等於指定的值，則要驗證的欄位必須是 `"no"`、`"off"`、`0`、`"0"`、`false` 或 `"false"`。
 
 <a name="rule-different"></a>
 #### different:_field_
 
-The field under validation must have a different value than _field_.
+要驗證的欄位必須與 _field_ 的值不同。
 
 <a name="rule-digits"></a>
 #### digits:_value_
 
-The integer under validation must have an exact length of _value_.
+要驗證的整數必須具有恰好 _value_ 的長度。
 
 <a name="rule-digits-between"></a>
 #### digits_between:_min_,_max_
 
-The integer under validation must have a length between the given _min_ and _max_.
+要驗證的整數長度必須介於給定的 _min_ 與 _max_ 之間。
 
 <a name="rule-dimensions"></a>
 #### dimensions
 
-The file under validation must be an image meeting the dimension constraints as specified by the rule's parameters:
+要驗證的檔案必須是符合規則參數所指定尺寸限制的圖片：
 
 ```php
 'avatar' => ['dimensions:min_width=100,min_height=200']
 ```
 
-Available constraints are: _min\_width_, _max\_width_, _min\_height_, _max\_height_, _width_, _height_, _ratio_, _min\_ratio_, _max\_ratio_.
+可用的限制為：_min\_width_、_max\_width_、_min\_height_、_max\_height_、_width_、_height_、_ratio_、_min\_ratio_、_max\_ratio_。
 
-A _ratio_ constraint should be represented as width divided by height. This can be specified either by a fraction like `3/2` or a float like `1.5`:
+_ratio_ 限制應表示為寬度除以高度。這可以指定為像 `3/2` 這樣的分數，或像 `1.5` 這樣的浮點數：
 
 ```php
 'avatar' => ['dimensions:ratio=3/2']
 ```
 
-The _min\_ratio_ and _max\_ratio_ constraints may be used to define a range of acceptable aspect ratios:
+_min\_ratio_ 與 _max\_ratio_ 限制可用來定義可接受長寬比的範圍：
 
 ```php
 'avatar' => ['dimensions:min_ratio=1/2,max_ratio=3/2']
 ```
 
-Since this rule requires several arguments, it is often more convenient to use the `Rule::dimensions` method to fluently construct the rule:
+由於此規則需要多個引數，使用 `Rule::dimensions` 方法以流暢方式建構規則通常更方便：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1678,7 +1678,7 @@ Validator::make($data, [
 ]);
 ```
 
-You may also use the `minRatio`, `maxRatio`, and `ratioBetween` methods to fluently define ratio constraints:
+您也可以使用 `minRatio`、`maxRatio` 與 `ratioBetween` 方法以流暢方式定義比例限制：
 
 ```php
 Rule::dimensions()->ratioBetween(min: 1 / 2, max: 3 / 2);
@@ -1687,25 +1687,25 @@ Rule::dimensions()->ratioBetween(min: 1 / 2, max: 3 / 2);
 <a name="rule-distinct"></a>
 #### distinct
 
-When validating arrays, the field under validation must not have any duplicate values:
+驗證陣列時，要驗證的欄位不得有任何重複值：
 
 ```php
 'foo.*.id' => ['distinct']
 ```
 
-Distinct uses loose variable comparisons by default. To use strict comparisons, you may add the `strict` parameter to your validation rule definition:
+distinct 規則預設使用寬鬆的變數比較。若要使用嚴格比較，您可以將 `strict` 參數加入驗證規則定義中：
 
 ```php
 'foo.*.id' => ['distinct:strict']
 ```
 
-You may add `ignore_case` to the validation rule's arguments to make the rule ignore capitalization differences:
+您可以將 `ignore_case` 加入驗證規則的引數中，讓規則忽略大小寫差異：
 
 ```php
 'foo.*.id' => ['distinct:ignore_case']
 ```
 
-Alternatively, you may use the `Rule::distinct` method, chaining the `strict` and `ignoreCase` methods as needed:
+或者，您可以使用 `Rule::distinct` 方法，並視需要串連 `strict` 與 `ignoreCase` 方法：
 
 ```php
 'foo.*.id' => [Rule::distinct()->strict()->ignoreCase()],
@@ -1714,36 +1714,36 @@ Alternatively, you may use the `Rule::distinct` method, chaining the `strict` an
 <a name="rule-doesnt-start-with"></a>
 #### doesnt_start_with:_foo_,_bar_,...
 
-The field under validation must not start with one of the given values.
+要驗證的欄位不得以其中一個給定的值開頭。
 
 <a name="rule-doesnt-end-with"></a>
 #### doesnt_end_with:_foo_,_bar_,...
 
-The field under validation must not end with one of the given values.
+要驗證的欄位不得以其中一個給定的值結尾。
 
 <a name="rule-email"></a>
 #### email
 
-The field under validation must be formatted as an email address. This validation rule utilizes the [egulias/email-validator](https://github.com/egulias/EmailValidator) package for validating the email address. By default, the `RFCValidation` validator is applied, but you can apply other validation styles as well:
+要驗證的欄位必須格式化為電子郵件地址。此驗證規則使用 [egulias/email-validator](https://github.com/egulias/EmailValidator) 套件來驗證電子郵件地址。根據預設，會套用 `RFCValidation` 驗證器，但您也可以套用其他驗證樣式：
 
 ```php
 'email' => ['email:rfc,dns']
 ```
 
-The example above will apply the `RFCValidation` and `DNSCheckValidation` validations. Here's a full list of validation styles you can apply:
+上述範例會套用 `RFCValidation` 與 `DNSCheckValidation` 驗證。以下是您可以套用的完整驗證樣式清單：
 
 <div class="content-list" markdown="1">
 
-- `rfc`: `RFCValidation` - Validate the email address according to [supported RFCs](https://github.com/egulias/EmailValidator?tab=readme-ov-file#supported-rfcs).
-- `strict`: `NoRFCWarningsValidation` - Validate the email according to [supported RFCs](https://github.com/egulias/EmailValidator?tab=readme-ov-file#supported-rfcs), failing when warnings are found (e.g. trailing periods and multiple consecutive periods).
-- `dns`: `DNSCheckValidation` - Ensure the email address's domain has a valid MX record.
-- `spoof`: `SpoofCheckValidation` - Ensure the email address does not contain homograph or deceptive Unicode characters.
-- `filter`: `FilterEmailValidation` - Ensure the email address is valid according to PHP's `filter_var` function.
-- `filter_unicode`: `FilterEmailValidation::unicode()` - Ensure the email address is valid according to PHP's `filter_var` function, allowing some Unicode characters.
+- `rfc`: `RFCValidation` - 根據[支援的 RFC](https://github.com/egulias/EmailValidator?tab=readme-ov-file#supported-rfcs)驗證電子郵件地址。
+- `strict`: `NoRFCWarningsValidation` - 根據[支援的 RFC](https://github.com/egulias/EmailValidator?tab=readme-ov-file#supported-rfcs)驗證電子郵件，並在發現警告時視為失敗（例如結尾句點與多個連續句點）。
+- `dns`: `DNSCheckValidation` - 確保電子郵件地址的網域具有有效的 MX 記錄。
+- `spoof`: `SpoofCheckValidation` - 確保電子郵件地址不包含同形異義字或欺騙性的 Unicode 字元。
+- `filter`: `FilterEmailValidation` - 確保電子郵件地址根據 PHP 的 `filter_var` 函式有效。
+- `filter_unicode`: `FilterEmailValidation::unicode()` - 確保電子郵件地址根據 PHP 的 `filter_var` 函式有效，並允許部分 Unicode 字元。
 
 </div>
 
-For convenience, email validation rules may be built using the fluent rule builder:
+為了方便，可以使用流暢的規則建構器來建構電子郵件驗證規則：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1759,9 +1759,9 @@ $request->validate([
 ]);
 ```
 
-The `dns` validator performs a real DNS lookup to confirm the address's domain has a valid MX record. It does not determine whether an individual mailbox exists.
+`dns` 驗證器會執行實際的 DNS 查詢，以確認地址的網域具有有效的 MX 記錄。它不會判斷個別信箱是否存在。
 
-Since your tests should not rely on live DNS lookups, you may use the `Validator::fakeDnsLookups` method to [fake DNS lookups](#rule-active-url) while any other requested validations, such as `rfc`, continue to run:
+由於您的測試不應依賴實際的 DNS 查詢，您可以使用 `Validator::fakeDnsLookups` 方法來[偽造 DNS 查詢](#rule-active-url)，同時讓其他要求的驗證（例如 `rfc`）繼續執行：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1769,19 +1769,19 @@ use Illuminate\Support\Facades\Validator;
 Validator::fakeDnsLookups();
 ```
 
-This allows your application to keep using its existing validation rules while testing:
+這可讓您的應用程式在測試時繼續使用現有的驗證規則：
 
 ```php
 'email' => ['required', 'email:rfc,dns'],
 ```
 
 > [!WARNING]
-> The `dns` and `spoof` validators require the PHP `intl` extension.
+> `dns` 與 `spoof` 驗證器需要 PHP 的 `intl` 擴充功能。
 
 <a name="rule-encoding"></a>
 #### encoding:*encoding_type*
 
-The field under validation must match the specified character encoding. This rule uses PHP's `mb_check_encoding` function to verify the encoding of the given file or string value. For convenience, the `encoding` rule may be constructed using Laravel's fluent file rule builder:
+要驗證的欄位必須符合指定的字元編碼。此規則使用 PHP 的 `mb_check_encoding` 函式來驗證指定檔案或字串值的編碼。為了方便，可以使用 Laravel 的流暢檔案規則建構器來建構 `encoding` 規則：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1799,12 +1799,12 @@ Validator::validate($input, [
 <a name="rule-ends-with"></a>
 #### ends_with:_foo_,_bar_,...
 
-The field under validation must end with one of the given values.
+要驗證的欄位必須以其中一個給定的值結尾。
 
 <a name="rule-enum"></a>
 #### enum
 
-The `Enum` rule is a class-based rule that validates whether the field under validation contains a valid enum value. The `Enum` rule accepts the name of the enum as its only constructor argument. When validating primitive values, a backed Enum should be provided to the `Enum` rule:
+`Enum` 規則是以類別為基礎的規則，用來驗證要驗證的欄位是否包含有效的 enum 值。`Enum` 規則接受 enum 的名稱作為其唯一的建構函式引數。驗證原始值時，應為 `Enum` 規則提供 backed Enum：
 
 ```php
 use App\Enums\ServerStatus;
@@ -1815,7 +1815,7 @@ $request->validate([
 ]);
 ```
 
-The `Enum` rule's `only` and `except` methods may be used to limit which enum cases should be considered valid:
+`Enum` 規則的 `only` 與 `except` 方法可用來限制哪些 enum 案例應被視為有效：
 
 ```php
 Rule::enum(ServerStatus::class)
@@ -1825,7 +1825,7 @@ Rule::enum(ServerStatus::class)
     ->except([ServerStatus::Pending, ServerStatus::Active]);
 ```
 
-The `when` method may be used to conditionally modify the `Enum` rule:
+`when` 方法可用來有條件地修改 `Enum` 規則：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -1842,14 +1842,14 @@ Rule::enum(ServerStatus::class)
 <a name="rule-exclude"></a>
 #### exclude
 
-The field under validation will be excluded from the request data returned by the `validate` and `validated` methods.
+要驗證的欄位會從 `validate` 與 `validated` 方法傳回的請求資料中排除。
 
 <a name="rule-exclude-if"></a>
 #### exclude_if:_anotherfield_,_value_
 
-The field under validation will be excluded from the request data returned by the `validate` and `validated` methods if the _anotherfield_ field is equal to _value_.
+如果 _anotherfield_ 欄位等於 _value_，則要驗證的欄位會從 `validate` 與 `validated` 方法傳回的請求資料中排除。
 
-If complex conditional exclusion logic is required, you may utilize the `Rule::excludeIf` method. This method accepts a boolean or a closure. When given a closure, the closure should return `true` or `false` to indicate if the field under validation should be excluded:
+如果需要複雜的條件排除邏輯，您可以使用 `Rule::excludeIf` 方法。此方法接受布林值或閉包。當傳入閉包時，閉包應傳回 `true` 或 `false`，以指出是否應排除要驗證的欄位：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1867,9 +1867,9 @@ Validator::make($request->all(), [
 <a name="rule-exclude-unless"></a>
 #### exclude_unless:_anotherfield_,_value_
 
-The field under validation will be excluded from the request data returned by the `validate` and `validated` methods unless _anotherfield_'s field is equal to _value_. If _value_ is `null` (`exclude_unless:name,null`), the field under validation will be excluded unless the comparison field is `null` or the comparison field is missing from the request data.
+除非 _anotherfield_ 欄位等於 _value_，否則要驗證的欄位會從 `validate` 與 `validated` 方法傳回的請求資料中排除。如果 _value_ 為 `null`（`exclude_unless:name,null`），則除非比較欄位為 `null` 或比較欄位在請求資料中缺少，否則要驗證的欄位會被排除。
 
-If complex conditional exclusion logic is required, you may utilize the `Rule::excludeUnless` method. This method accepts a boolean or a closure. When given a closure, the closure should return `true` or `false` to indicate if the field under validation should not be excluded:
+如果需要複雜的條件排除邏輯，您可以使用 `Rule::excludeUnless` 方法。此方法接受布林值或閉包。當傳入閉包時，閉包應傳回 `true` 或 `false`，以指出是否不應排除要驗證的欄位：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1887,49 +1887,49 @@ Validator::make($request->all(), [
 <a name="rule-exclude-with"></a>
 #### exclude_with:_anotherfield_
 
-The field under validation will be excluded from the request data returned by the `validate` and `validated` methods if the _anotherfield_ field is present.
+如果 _anotherfield_ 欄位存在，則要驗證的欄位會從 `validate` 與 `validated` 方法傳回的請求資料中排除。
 
 <a name="rule-exclude-without"></a>
 #### exclude_without:_anotherfield_
 
-The field under validation will be excluded from the request data returned by the `validate` and `validated` methods if the _anotherfield_ field is not present.
+如果 _anotherfield_ 欄位不存在，則要驗證的欄位會從 `validate` 與 `validated` 方法傳回的請求資料中排除。
 
 <a name="rule-exists"></a>
 #### exists:_table_,_column_
 
-The field under validation must exist in a given database table.
+要驗證的欄位必須存在於指定的資料表。
 
 <a name="basic-usage-of-exists-rule"></a>
-#### Basic Usage of Exists Rule
+#### exists 規則的基本用法
 
 ```php
 'state' => ['exists:states']
 ```
 
-If the `column` option is not specified, the field name will be used. So, in this case, the rule will validate that the `states` database table contains a record with a `state` column value matching the request's `state` attribute value.
+如果未指定 `column` 選項，則會使用欄位名稱。因此，在此情況下，規則會驗證 `states` 資料表是否包含一筆記錄，其 `state` 欄位值符合請求的 `state` 屬性值。
 
 <a name="specifying-a-custom-column-name"></a>
-#### Specifying a Custom Column Name
+#### 指定自訂欄位名稱
 
-You may explicitly specify the database column name that should be used by the validation rule by placing it after the database table name:
+您可以將資料庫欄位名稱放在資料表名稱之後，明確指定驗證規則應使用的資料庫欄位名稱：
 
 ```php
 'state' => ['exists:states,abbreviation']
 ```
 
-Occasionally, you may need to specify a specific database connection to be used for the `exists` query. You can accomplish this by prepending the connection name to the table name:
+有時您可能需要為 `exists` 查詢指定特定的資料庫連線。您可以將連線名稱加在資料表名稱前面來達成：
 
 ```php
 'email' => ['exists:connection.staff,email']
 ```
 
-Instead of specifying the table name directly, you may specify the Eloquent model which should be used to determine the table name:
+除了直接指定資料表名稱之外，您也可以指定應該用來判斷資料表名稱的 Eloquent 模型：
 
 ```php
 'user_id' => ['exists:App\Models\User,id']
 ```
 
-If you would like to customize the query executed by the validation rule, you may use the `Rule` class to fluently define the rule.
+如果您想自訂驗證規則所執行的查詢，可以使用 `Rule` 類別以流暢方式定義規則。
 
 ```php
 use Illuminate\Database\Query\Builder;
@@ -1946,69 +1946,69 @@ Validator::make($data, [
 ]);
 ```
 
-You may explicitly specify the database column name that should be used by the `exists` rule generated by the `Rule::exists` method by providing the column name as the second argument to the `exists` method:
+您可以將欄位名稱作為第二個引數提供給 `exists` 方法，明確指定 `Rule::exists` 方法所產生的 `exists` 規則應使用的資料庫欄位名稱：
 
 ```php
 'state' => [Rule::exists('states', 'abbreviation')],
 ```
 
-Sometimes, you may wish to validate whether an array of values exists in the database. You can do so by adding both the `exists` and [array](#rule-array) rules to the field being validated:
+有時您可能想驗證一組值是否存在於資料庫中。您可以將 `exists` 與 [array](#rule-array) 規則都加入要驗證的欄位來達成：
 
 ```php
 'states' => ['array', Rule::exists('states', 'abbreviation')],
 ```
 
-When both of these rules are assigned to a field, Laravel will automatically build a single query to determine if all of the given values exist in the specified table.
+當這兩個規則都指派給欄位時，Laravel 會自動建置單一查詢，以判斷所有給定的值是否存在於指定的資料表中。
 
 <a name="rule-extensions"></a>
 #### extensions:_foo_,_bar_,...
 
-The file under validation must have a user-assigned extension corresponding to one of the listed extensions:
+要驗證的檔案必須具有與所列副檔名之一相符的使用者指派副檔名：
 
 ```php
 'photo' => ['required', 'extensions:jpg,png'],
 ```
 
 > [!WARNING]
-> You should never rely on validating a file by its user-assigned extension alone. This rule should typically always be used in combination with the [mimes](#rule-mimes) or [mimetypes](#rule-mimetypes) rules.
+> 您絕不應只依賴檔案的使用者指派副檔名來驗證檔案。此規則通常應一律與 [mimes](#rule-mimes) 或 [mimetypes](#rule-mimetypes) 規則搭配使用。
 
 <a name="rule-file"></a>
 #### file
 
-The field under validation must be a successfully uploaded file.
+要驗證的欄位必須是成功上傳的檔案。
 
 <a name="rule-filled"></a>
 #### filled
 
-The field under validation must not be empty when it is present.
+要驗證的欄位存在時不得為空。
 
 <a name="rule-gt"></a>
 #### gt:_field_
 
-The field under validation must be greater than the given _field_ or _value_. The two fields must be of the same type. Strings, numerics, arrays, and files are evaluated using the same conventions as the [size](#rule-size) rule.
+要驗證的欄位必須大於給定的 _field_ 或 _value_。這兩個欄位必須是相同型別。字串、數值、陣列與檔案會使用與 [size](#rule-size) 規則相同的慣例進行評估。
 
 <a name="rule-gte"></a>
 #### gte:_field_
 
-The field under validation must be greater than or equal to the given _field_ or _value_. The two fields must be of the same type. Strings, numerics, arrays, and files are evaluated using the same conventions as the [size](#rule-size) rule.
+要驗證的欄位必須大於或等於給定的 _field_ 或 _value_。這兩個欄位必須是相同型別。字串、數值、陣列與檔案會使用與 [size](#rule-size) 規則相同的慣例進行評估。
 
 <a name="rule-hex-color"></a>
 #### hex_color
 
-The field under validation must contain a valid color value in [hexadecimal](https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color) format.
+要驗證的欄位必須包含 [十六進位](https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color) 格式的有效色彩值。
 
 <a name="rule-image"></a>
 #### image
 
-The file under validation must be an image (jpg, jpeg, png, bmp, gif, webp, avif, heic, or heif).
+要驗證的檔案必須是圖片（jpg、jpeg、png、bmp、gif、webp、avif、heic 或 heif）。
 
 > [!WARNING]
-> By default, the image rule does not allow SVG files due to the possibility of XSS vulnerabilities. If you need to allow SVG files, you may provide the `allow_svg` directive to the `image` rule (`image:allow_svg`).
+> 根據預設，image 規則不允許 SVG 檔案，因為可能存在 XSS 弱點。如果您需要允許 SVG 檔案，可以為 `image` 規則提供 `allow_svg` 指令（`image:allow_svg`）。
 
 <a name="rule-in"></a>
 #### in:_foo_,_bar_,...
 
-The field under validation must be included in the given list of values. Since this rule often requires you to `implode` an array, the `Rule::in` method may be used to fluently construct the rule:
+要驗證的欄位必須包含在給定的值清單中。由於此規則通常需要您對陣列執行 `implode`，可以使用 `Rule::in` 方法以流暢方式建構規則：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2022,7 +2022,7 @@ Validator::make($data, [
 ]);
 ```
 
-When the `in` rule is combined with the `array` rule, each value in the input array must be present within the list of values provided to the `in` rule. In the following example, the `LAS` airport code in the input array is invalid since it is not contained in the list of airports provided to the `in` rule:
+當 `in` 規則與 `array` 規則合併使用時，輸入陣列中的每個值都必須存在於提供給 `in` 規則的值清單中。在以下範例中，輸入陣列中的 `LAS` 機場代碼無效，因為它不在提供給 `in` 規則的機場清單中：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2044,12 +2044,12 @@ Validator::make($input, [
 <a name="rule-in-array"></a>
 #### in_array:_anotherfield_.*
 
-The field under validation must exist in _anotherfield_'s values.
+要驗證的欄位必須存在於 _anotherfield_ 的值中。
 
 <a name="rule-in-array-keys"></a>
 #### in_array_keys:_value_.*
 
-The field under validation must be an array having at least one of the given _values_ as a key within the array:
+要驗證的欄位必須是陣列，且其陣列中至少有一個給定的 _value_ 作為鍵：
 
 ```php
 'config' => ['array', 'in_array_keys:timezone']
@@ -2058,23 +2058,23 @@ The field under validation must be an array having at least one of the given _va
 <a name="rule-integer"></a>
 #### integer
 
-The field under validation must be an integer.
+要驗證的欄位必須是整數。
 
-You may use the `strict` parameter to only consider the field valid if its type is `integer`. Strings with integer values will be considered invalid:
+您可以使用 `strict` 參數，只在欄位的型別為 `integer` 時才視為有效。具有整數值的字串會被視為無效：
 
 ```php
 'age' => ['integer:strict']
 ```
 
 > [!WARNING]
-> This validation rule does not verify that the input is of the "integer" variable type, only that the input is of a type accepted by PHP's `FILTER_VALIDATE_INT` rule. If you need to validate the input as being a number please use this rule in combination with [the `numeric` validation rule](#rule-numeric).
+> 此驗證規則不會驗證輸入是否為「integer」變數型別，只會驗證輸入是否為 PHP 的 `FILTER_VALIDATE_INT` 規則所接受的型別。如果您需要驗證輸入為數字，請將此規則與 [`numeric` 驗證規則](#rule-numeric) 合併使用。
 
 <a name="rule-ip"></a>
 #### ip
 
-The field under validation must be an IP address.
+要驗證的欄位必須是 IP 位址。
 
-You may also use the `Rule::ip` method, optionally restricting the IP version to `4` or `6`:
+您也可以使用 `Rule::ip` 方法，並可選擇將 IP 版本限制為 `4` 或 `6`：
 
 ```php
 'ip_address' => [Rule::ip()],
@@ -2085,57 +2085,57 @@ You may also use the `Rule::ip` method, optionally restricting the IP version to
 <a name="ipv4"></a>
 #### ipv4
 
-The field under validation must be an IPv4 address.
+要驗證的欄位必須是 IPv4 位址。
 
 <a name="ipv6"></a>
 #### ipv6
 
-The field under validation must be an IPv6 address.
+要驗證的欄位必須是 IPv6 位址。
 
 <a name="rule-json"></a>
 #### json
 
-The field under validation must be a valid JSON string.
+要驗證的欄位必須是有效的 JSON 字串。
 
 <a name="rule-lt"></a>
 #### lt:_field_
 
-The field under validation must be less than the given _field_. The two fields must be of the same type. Strings, numerics, arrays, and files are evaluated using the same conventions as the [size](#rule-size) rule.
+要驗證的欄位必須小於給定的 _field_。這兩個欄位必須是相同型別。字串、數值、陣列與檔案會使用與 [size](#rule-size) 規則相同的慣例進行評估。
 
 <a name="rule-lte"></a>
 #### lte:_field_
 
-The field under validation must be less than or equal to the given _field_. The two fields must be of the same type. Strings, numerics, arrays, and files are evaluated using the same conventions as the [size](#rule-size) rule.
+要驗證的欄位必須小於或等於給定的 _field_。這兩個欄位必須是相同型別。字串、數值、陣列與檔案會使用與 [size](#rule-size) 規則相同的慣例進行評估。
 
 <a name="rule-lowercase"></a>
 #### lowercase
 
-The field under validation must be lowercase.
+要驗證的欄位必須是小寫。
 
 <a name="rule-list"></a>
 #### list
 
-The field under validation must be an array that is a list. An array is considered a list if its keys consist of consecutive numbers from 0 to `count($array) - 1`.
+要驗證的欄位必須是清單形式的陣列。如果陣列的鍵由從 0 到 `count($array) - 1` 的連續數字組成，該陣列會被視為清單。
 
 <a name="rule-mac"></a>
 #### mac_address
 
-The field under validation must be a MAC address.
+要驗證的欄位必須是 MAC 位址。
 
 <a name="rule-max"></a>
 #### max:_value_
 
-The field under validation must be less than or equal to a maximum _value_. Strings, numerics, arrays, and files are evaluated in the same fashion as the [size](#rule-size) rule.
+要驗證的欄位必須小於或等於最大 _value_。字串、數值、陣列與檔案會以與 [size](#rule-size) 規則相同的方式進行評估。
 
 <a name="rule-max-digits"></a>
 #### max_digits:_value_
 
-The integer under validation must have a maximum length of _value_.
+要驗證的整數最大長度必須為 _value_。
 
 <a name="rule-mimetypes"></a>
 #### mimetypes:_text/plain_,...
 
-The file under validation must match one of the given MIME types:
+要驗證的檔案必須符合其中一個給定的 MIME 類型：
 
 ```php
 'video' => ['mimetypes:video/avi,video/mpeg,video/quicktime'],
@@ -2143,73 +2143,73 @@ The file under validation must match one of the given MIME types:
 'media' => ['mimetypes:image/*,video/*'],
 ```
 
-To determine the MIME type of the uploaded file, the file's contents will be read and the framework will attempt to guess the MIME type, which may be different from the client's provided MIME type.
+為了判斷上傳檔案的 MIME 類型，會讀取檔案的內容，框架會嘗試猜測 MIME 類型，這可能與用戶端提供的 MIME 類型不同。
 
 <a name="rule-mimes"></a>
 #### mimes:_foo_,_bar_,...
 
-The file under validation must have a MIME type corresponding to one of the listed extensions:
+要驗證的檔案必須具有與所列副檔名之一相符的 MIME 類型：
 
 ```php
 'photo' => ['mimes:jpg,bmp,png']
 ```
 
-Even though you only need to specify the extensions, this rule actually validates the MIME type of the file by reading the file's contents and guessing its MIME type. A full listing of MIME types and their corresponding extensions may be found at the following location:
+即使您只需要指定副檔名，此規則實際上會透過讀取檔案內容並猜測其 MIME 類型來驗證檔案的 MIME 類型。完整的 MIME 類型及其對應副檔名清單可於以下位置找到：
 
 [https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types](https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types)
 
 <a name="mime-types-and-extensions"></a>
-#### MIME Types and Extensions
+#### MIME 類型與副檔名
 
-This validation rule does not verify agreement between the MIME type and the extension the user assigned to the file. For example, the `mimes:png` validation rule would consider a file containing valid PNG content to be a valid PNG image, even if the file is named `photo.txt`. If you would like to validate the user-assigned extension of the file, you may use the [extensions](#rule-extensions) rule.
+此驗證規則不會驗證 MIME 類型與使用者指派給檔案的副檔名是否一致。例如，`mimes:png` 驗證規則會將包含有效 PNG 內容的檔案視為有效的 PNG 圖片，即使檔案名稱為 `photo.txt`。如果您想驗證檔案的使用者指派副檔名，可以使用 [extensions](#rule-extensions) 規則。
 
 > [!WARNING]
-> Passing image validation does not prevent a file from being executed as PHP if it is stored with a `.php` extension. A file that begins with GIF or JPEG magic bytes can pass `mimes:gif` or `mimes:jpg` validation while also containing a PHP payload. Always use a system-generated filename (e.g. `hashName()`) when storing uploaded files, and configure your web server to deny PHP execution inside storage directories.
+> 通過圖片驗證並不能防止檔案在儲存為 `.php` 副檔名時被當作 PHP 執行。以 GIF 或 JPEG 魔術位元組開頭的檔案可以通過 `mimes:gif` 或 `mimes:jpg` 驗證，同時包含 PHP 承載內容。儲存上傳檔案時，請一律使用系統產生的檔案名稱（例如 `hashName()`），並設定您的網頁伺服器拒絕在儲存目錄內執行 PHP。
 
 <a name="rule-min"></a>
 #### min:_value_
 
-The field under validation must have a minimum _value_. Strings, numerics, arrays, and files are evaluated in the same fashion as the [size](#rule-size) rule.
+要驗證的欄位必須具有最小值 _value_。字串、數值、陣列與檔案會以與 [size](#rule-size) 規則相同的方式進行評估。
 
 <a name="rule-min-digits"></a>
 #### min_digits:_value_
 
-The integer under validation must have a minimum length of _value_.
+要驗證的整數最小長度必須為 _value_。
 
 <a name="rule-multiple-of"></a>
 #### multiple_of:_value_
 
-The field under validation must be a multiple of _value_.
+要驗證的欄位必須是 _value_ 的倍數。
 
 <a name="rule-missing"></a>
 #### missing
 
-The field under validation must not be present in the input data.
+要驗證的欄位不得存在於輸入資料中。
 
 <a name="rule-missing-if"></a>
 #### missing_if:_anotherfield_,_value_,...
 
-The field under validation must not be present if the _anotherfield_ field is equal to any _value_.
+如果 _anotherfield_ 欄位等於任何一個 _value_，則要驗證的欄位不得存在。
 
 <a name="rule-missing-unless"></a>
 #### missing_unless:_anotherfield_,_value_
 
-The field under validation must not be present unless the _anotherfield_ field is equal to any _value_.
+除非 _anotherfield_ 欄位等於任何一個 _value_，否則要驗證的欄位不得存在。
 
 <a name="rule-missing-with"></a>
 #### missing_with:_foo_,_bar_,...
 
-The field under validation must not be present _only if_ any of the other specified fields are present.
+要驗證的欄位_只有在_其他指定欄位中任一存在時才不得存在。
 
 <a name="rule-missing-with-all"></a>
 #### missing_with_all:_foo_,_bar_,...
 
-The field under validation must not be present _only if_ all of the other specified fields are present.
+要驗證的欄位_只有在_所有其他指定欄位都存在時才不得存在。
 
 <a name="rule-not-in"></a>
 #### not_in:_foo_,_bar_,...
 
-The field under validation must not be included in the given list of values. The `Rule::notIn` method may be used to fluently construct the rule:
+要驗證的欄位不得包含在給定的值清單中。可以使用 `Rule::notIn` 方法以流暢方式建構規則：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -2225,21 +2225,21 @@ Validator::make($data, [
 <a name="rule-not-regex"></a>
 #### not_regex:_pattern_
 
-The field under validation must not match the given regular expression.
+要驗證的欄位不得符合給定的正規表示式。
 
-Internally, this rule uses the PHP `preg_match` function. The pattern specified should obey the same formatting required by `preg_match` and thus also include valid delimiters. For example: `'email' => ['not_regex:/^.+$/i']`.
+在內部，此規則使用 PHP 的 `preg_match` 函式。指定的模式應遵守 `preg_match` 所需的相同格式，因此也必須包含有效的分隔符號。例如：`'email' => ['not_regex:/^.+$/i']`。
 
 <a name="rule-nullable"></a>
 #### nullable
 
-The field under validation may be `null`.
+要驗證的欄位可以是 `null`。
 
 <a name="rule-numeric"></a>
 #### numeric
 
-The field under validation must be [numeric](https://www.php.net/manual/en/function.is-numeric.php).
+要驗證的欄位必須是[數值](https://www.php.net/manual/en/function.is-numeric.php)。
 
-You may use the `strict` parameter to only consider the field valid if its value is an integer or float type. Numeric strings will be considered invalid:
+您可以使用 `strict` 參數，只在欄位的值是整數或浮點數型別時才視為有效。數值字串會被視為無效：
 
 ```php
 'amount' => ['numeric:strict']
@@ -2248,57 +2248,57 @@ You may use the `strict` parameter to only consider the field valid if its value
 <a name="rule-present"></a>
 #### present
 
-The field under validation must exist in the input data.
+要驗證的欄位必須存在於輸入資料中。
 
 <a name="rule-present-if"></a>
 #### present_if:_anotherfield_,_value_,...
 
-The field under validation must be present if the _anotherfield_ field is equal to any _value_.
+如果 _anotherfield_ 欄位等於任何一個 _value_，則要驗證的欄位必須存在。
 
 <a name="rule-present-unless"></a>
 #### present_unless:_anotherfield_,_value_
 
-The field under validation must be present unless the _anotherfield_ field is equal to any _value_.
+除非 _anotherfield_ 欄位等於任何一個 _value_，否則要驗證的欄位必須存在。
 
 <a name="rule-present-with"></a>
 #### present_with:_foo_,_bar_,...
 
-The field under validation must be present _only if_ any of the other specified fields are present.
+要驗證的欄位_只有在_其他指定欄位中任一存在時才必須存在。
 
 <a name="rule-present-with-all"></a>
 #### present_with_all:_foo_,_bar_,...
 
-The field under validation must be present _only if_ all of the other specified fields are present.
+要驗證的欄位_只有在_所有其他指定欄位都存在時才必須存在。
 
 <a name="rule-prohibited"></a>
 #### prohibited
 
-The field under validation must be missing or empty. A field is "empty" if it meets one of the following criteria:
+要驗證的欄位必須缺少或為空。如果欄位符合以下條件之一，即為「空」：
 
 <div class="content-list" markdown="1">
 
-- The value is `null`.
-- The value is an empty string.
-- The value is an empty array or empty `Countable` object.
-- The value is an uploaded file with an empty path.
+- 值是 `null`。
+- 值是空字串。
+- 值是空陣列或空的 `Countable` 物件。
+- 值是上傳的檔案，且路徑為空。
 
 </div>
 
 <a name="rule-prohibited-if"></a>
 #### prohibited_if:_anotherfield_,_value_,...
 
-The field under validation must be missing or empty if the _anotherfield_ field is equal to any _value_. A field is "empty" if it meets one of the following criteria:
+如果 _anotherfield_ 欄位等於任何一個 _value_，則要驗證的欄位必須缺少或為空。如果欄位符合以下條件之一，即為「空」：
 
 <div class="content-list" markdown="1">
 
-- The value is `null`.
-- The value is an empty string.
-- The value is an empty array or empty `Countable` object.
-- The value is an uploaded file with an empty path.
+- 值是 `null`。
+- 值是空字串。
+- 值是空陣列或空的 `Countable` 物件。
+- 值是上傳的檔案，且路徑為空。
 
 </div>
 
-If complex conditional prohibition logic is required, you may utilize the `Rule::prohibitedIf` method. This method accepts a boolean or a closure. When given a closure, the closure should return `true` or `false` to indicate if the field under validation should be prohibited:
+如果需要複雜的條件禁止邏輯，您可以使用 `Rule::prohibitedIf` 方法。此方法接受布林值或閉包。當傳入閉包時，閉包應傳回 `true` 或 `false`，以指出是否應禁止要驗證的欄位：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2315,28 +2315,28 @@ Validator::make($request->all(), [
 <a name="rule-prohibited-if-accepted"></a>
 #### prohibited_if_accepted:_anotherfield_,...
 
-The field under validation must be missing or empty if the _anotherfield_ field is equal to `"yes"`, `"on"`, `1`, `"1"`, `true`, or `"true"`.
+如果 _anotherfield_ 欄位等於 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`，則要驗證的欄位必須缺少或為空。
 
 <a name="rule-prohibited-if-declined"></a>
 #### prohibited_if_declined:_anotherfield_,...
 
-The field under validation must be missing or empty if the _anotherfield_ field is equal to `"no"`, `"off"`, `0`, `"0"`, `false`, or `"false"`.
+如果 _anotherfield_ 欄位等於 `"no"`、`"off"`、`0`、`"0"`、`false` 或 `"false"`，則要驗證的欄位必須缺少或為空。
 
 <a name="rule-prohibited-unless"></a>
 #### prohibited_unless:_anotherfield_,_value_,...
 
-The field under validation must be missing or empty unless the _anotherfield_ field is equal to any _value_. A field is "empty" if it meets one of the following criteria:
+除非 _anotherfield_ 欄位等於任何一個 _value_，否則要驗證的欄位必須缺少或為空。如果欄位符合以下條件之一，即為「空」：
 
 <div class="content-list" markdown="1">
 
-- The value is `null`.
-- The value is an empty string.
-- The value is an empty array or empty `Countable` object.
-- The value is an uploaded file with an empty path.
+- 值是 `null`。
+- 值是空字串。
+- 值是空陣列或空的 `Countable` 物件。
+- 值是上傳的檔案，且路徑為空。
 
 </div>
 
-If complex conditional prohibition logic is required, you may utilize the `Rule::prohibitedUnless` method. This method accepts a boolean or a closure. When given a closure, the closure should return `true` or `false` to indicate if the field under validation should not be prohibited:
+如果需要複雜的條件禁止邏輯，您可以使用 `Rule::prohibitedUnless` 方法。此方法接受布林值或閉包。當傳入閉包時，閉包應傳回 `true` 或 `false`，以指出是否不應禁止要驗證的欄位：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2354,44 +2354,44 @@ Validator::make($request->all(), [
 <a name="rule-prohibits"></a>
 #### prohibits:_anotherfield_,...
 
-If the field under validation is not missing or empty, all fields in _anotherfield_ must be missing or empty. A field is "empty" if it meets one of the following criteria:
+如果要驗證的欄位不是缺少或為空，則 _anotherfield_ 中的所有欄位都必須缺少或為空。如果欄位符合以下條件之一，即為「空」：
 
 <div class="content-list" markdown="1">
 
-- The value is `null`.
-- The value is an empty string.
-- The value is an empty array or empty `Countable` object.
-- The value is an uploaded file with an empty path.
+- 值是 `null`。
+- 值是空字串。
+- 值是空陣列或空的 `Countable` 物件。
+- 值是上傳的檔案，且路徑為空。
 
 </div>
 
 <a name="rule-regex"></a>
 #### regex:_pattern_
 
-The field under validation must match the given regular expression.
+要驗證的欄位必須符合給定的正規表示式。
 
-Internally, this rule uses the PHP `preg_match` function. The pattern specified should obey the same formatting required by `preg_match` and thus also include valid delimiters. For example: `'email' => ['regex:/^.+@.+$/i']`.
+在內部，此規則使用 PHP 的 `preg_match` 函式。指定的模式應遵守 `preg_match` 所需的相同格式，因此也必須包含有效的分隔符號。例如：`'email' => ['regex:/^.+@.+$/i']`。
 
 <a name="rule-required"></a>
 #### required
 
-The field under validation must be present in the input data and not empty. A field is "empty" if it meets one of the following criteria:
+要驗證的欄位必須存在於輸入資料中且不得為空。如果欄位符合以下條件之一，即為「空」：
 
 <div class="content-list" markdown="1">
 
-- The value is `null`.
-- The value is an empty string.
-- The value is an empty array or empty `Countable` object.
-- The value is an uploaded file with no path.
+- 值是 `null`。
+- 值是空字串。
+- 值是空陣列或空的 `Countable` 物件。
+- 值是上傳的檔案，且沒有路徑。
 
 </div>
 
 <a name="rule-required-if"></a>
 #### required_if:_anotherfield_,_value_,...
 
-The field under validation must be present and not empty if the _anotherfield_ field is equal to any _value_.
+如果 _anotherfield_ 欄位等於任何一個 _value_，則要驗證的欄位必須存在且不得為空。
 
-If you would like to construct a more complex condition for the `required_if` rule, you may use the `Rule::requiredIf` method. This method accepts a boolean or a closure. When passed a closure, the closure should return `true` or `false` to indicate if the field under validation is required:
+如果您想為 `required_if` 規則建構更複雜的條件，可以使用 `Rule::requiredIf` 方法。此方法接受布林值或閉包。當傳入閉包時，閉包應傳回 `true` 或 `false`，以指出要驗證的欄位是否為必填：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2409,19 +2409,19 @@ Validator::make($request->all(), [
 <a name="rule-required-if-accepted"></a>
 #### required_if_accepted:_anotherfield_,...
 
-The field under validation must be present and not empty if the _anotherfield_ field is equal to `"yes"`, `"on"`, `1`, `"1"`, `true`, or `"true"`.
+如果 _anotherfield_ 欄位等於 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`，則要驗證的欄位必須存在且不得為空。
 
 <a name="rule-required-if-declined"></a>
 #### required_if_declined:_anotherfield_,...
 
-The field under validation must be present and not empty if the _anotherfield_ field is equal to `"no"`, `"off"`, `0`, `"0"`, `false`, or `"false"`.
+如果 _anotherfield_ 欄位等於 `"no"`、`"off"`、`0`、`"0"`、`false` 或 `"false"`，則要驗證的欄位必須存在且不得為空。
 
 <a name="rule-required-unless"></a>
 #### required_unless:_anotherfield_,_value_,...
 
-The field under validation must be present and not empty unless the _anotherfield_ field is equal to any _value_. This also means _anotherfield_ must be present in the request data unless _value_ is `null`. If _value_ is `null` (`required_unless:name,null`), the field under validation will be required unless the comparison field is `null` or the comparison field is missing from the request data.
+除非 _anotherfield_ 欄位等於任何一個 _value_，否則要驗證的欄位必須存在且不得為空。這也表示除非 _value_ 為 `null`，否則 _anotherfield_ 必須存在於請求資料中。如果 _value_ 為 `null`（`required_unless:name,null`），則除非比較欄位為 `null` 或比較欄位在請求資料中缺少，否則要驗證的欄位為必填。
 
-If you would like to construct a more complex condition for the `required_unless` rule, you may use the `Rule::requiredUnless` method. This method accepts a boolean or a closure. When passed a closure, the closure should return `true` or `false` to indicate if the field under validation is not required:
+如果您想為 `required_unless` 規則建構更複雜的條件，可以使用 `Rule::requiredUnless` 方法。此方法接受布林值或閉包。當傳入閉包時，閉包應傳回 `true` 或 `false`，以指出要驗證的欄位是否不必填：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2439,37 +2439,37 @@ Validator::make($request->all(), [
 <a name="rule-required-with"></a>
 #### required_with:_foo_,_bar_,...
 
-The field under validation must be present and not empty _only if_ any of the other specified fields are present and not empty.
+要驗證的欄位_只有在_其他指定欄位中任一存在且不為空時，才必須存在且不得為空。
 
 <a name="rule-required-with-all"></a>
 #### required_with_all:_foo_,_bar_,...
 
-The field under validation must be present and not empty _only if_ all of the other specified fields are present and not empty.
+要驗證的欄位_只有在_所有其他指定欄位都存在且不為空時，才必須存在且不得為空。
 
 <a name="rule-required-without"></a>
 #### required_without:_foo_,_bar_,...
 
-The field under validation must be present and not empty _only when_ any of the other specified fields are empty or not present.
+要驗證的欄位_只有在_其他指定欄位中任一為空或不存在時，才必須存在且不得為空。
 
 <a name="rule-required-without-all"></a>
 #### required_without_all:_foo_,_bar_,...
 
-The field under validation must be present and not empty _only when_ all of the other specified fields are empty or not present.
+要驗證的欄位_只有在_所有其他指定欄位都為空或不存在時，才必須存在且不得為空。
 
 <a name="rule-required-array-keys"></a>
 #### required_array_keys:_foo_,_bar_,...
 
-The field under validation must be an array and must contain at least the specified keys.
+要驗證的欄位必須是陣列，且至少必須包含指定的鍵。
 
 <a name="rule-same"></a>
 #### same:_field_
 
-The given _field_ must match the field under validation.
+給定的 _field_ 必須與要驗證的欄位相符。
 
 <a name="rule-size"></a>
 #### size:_value_
 
-The field under validation must have a size matching the given _value_. For string data, _value_ corresponds to the number of characters. For numeric data, _value_ corresponds to a given integer value (the attribute must also have the `numeric` or `integer` rule). For an array, _size_ corresponds to the `count` of the array. For files, _size_ corresponds to the file size in kilobytes. Let's look at some examples:
+要驗證的欄位大小必須符合給定的 _value_。對於字串資料，_value_ 對應字元數。對於數值資料，_value_ 對應給定的整數值（屬性也必須具有 `numeric` 或 `integer` 規則）。對於陣列，_size_ 對應陣列的 `count`。對於檔案，_size_ 對應以千位元組計的檔案大小。讓我們看一些範例：
 
 ```php
 // Validate that a string is exactly 12 characters long...
@@ -2488,14 +2488,14 @@ The field under validation must have a size matching the given _value_. For stri
 <a name="rule-starts-with"></a>
 #### starts_with:_foo_,_bar_,...
 
-The field under validation must start with one of the given values.
+要驗證的欄位必須以其中一個給定的值開頭。
 
 <a name="rule-string"></a>
 #### string
 
-The field under validation must be a string. If you would like to allow the field to also be `null`, you should assign the `nullable` rule to the field.
+要驗證的欄位必須是字串。如果您想讓欄位也可以是 `null`，應該為欄位指派 `nullable` 規則。
 
-For convenience, string validation rules may also be constructed using the fluent `Rule::string()` rule builder:
+為了方便，也可以使用流暢的 `Rule::string()` 規則建構器來建構字串驗證規則：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -2509,14 +2509,14 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-The string rule builder provides methods for common string constraints, including `alpha`, `alphaDash`, `alphaNumeric`, `ascii`, `between`, `doesntEndWith`, `doesntStartWith`, `endsWith`, `exactly`, `lowercase`, `max`, `min`, `startsWith`, and `uppercase`. Since the rule builder is conditionable, you may also use the `when` and `unless` methods to conditionally apply constraints.
+字串規則建構器提供常用字串限制的方法，包括 `alpha`、`alphaDash`、`alphaNumeric`、`ascii`、`between`、`doesntEndWith`、`doesntStartWith`、`endsWith`、`exactly`、`lowercase`、`max`、`min`、`startsWith` 與 `uppercase`。由於規則建構器是可條件化的，您也可以使用 `when` 與 `unless` 方法來有條件地套用限制。
 
 <a name="rule-timezone"></a>
 #### timezone
 
-The field under validation must be a valid timezone identifier according to the `DateTimeZone::listIdentifiers` method.
+根據 `DateTimeZone::listIdentifiers` 方法，要驗證的欄位必須是有效的時區識別碼。
 
-The arguments [accepted by the `DateTimeZone::listIdentifiers` method](https://www.php.net/manual/en/datetimezone.listidentifiers.php) may also be provided to this validation rule:
+[`DateTimeZone::listIdentifiers` 方法接受的引數](https://www.php.net/manual/en/datetimezone.listidentifiers.php)也可以提供給此驗證規則：
 
 ```php
 'timezone' => ['required', 'timezone:all'];
@@ -2526,7 +2526,7 @@ The arguments [accepted by the `DateTimeZone::listIdentifiers` method](https://w
 'timezone' => ['required', 'timezone:per_country,US'];
 ```
 
-Alternatively, you may use the `Rule::timezone` method, passing any `listIdentifiers` arguments as an array:
+或者，您可以使用 `Rule::timezone` 方法，並以陣列傳入任何 `listIdentifiers` 引數：
 
 ```php
 'timezone' => [Rule::timezone(['per_country', 'US'])],
@@ -2535,35 +2535,35 @@ Alternatively, you may use the `Rule::timezone` method, passing any `listIdentif
 <a name="rule-unique"></a>
 #### unique:_table_,_column_
 
-The field under validation must not exist within the given database table.
+要驗證的欄位不得存在於給定的資料表中。
 
-**Specifying a Custom Table / Column Name:**
+**指定自訂資料表 / 欄位名稱：**
 
-Instead of specifying the table name directly, you may specify the Eloquent model which should be used to determine the table name:
+除了直接指定資料表名稱之外，您也可以指定應該用來判斷資料表名稱的 Eloquent 模型：
 
 ```php
 'email' => ['unique:App\Models\User,email_address']
 ```
 
-The `column` option may be used to specify the field's corresponding database column. If the `column` option is not specified, the name of the field under validation will be used.
+`column` 選項可用來指定欄位對應的資料庫欄位。如果未指定 `column` 選項，則會使用要驗證的欄位名稱。
 
 ```php
 'email' => ['unique:users,email_address']
 ```
 
-**Specifying a Custom Database Connection**
+**指定自訂資料庫連線**
 
-Occasionally, you may need to set a custom connection for database queries made by the Validator. To accomplish this, you may prepend the connection name to the table name:
+有時您可能需要為驗證器執行的資料庫查詢設定自訂連線。您可以將連線名稱加在資料表名稱前面來達成：
 
 ```php
 'email' => ['unique:connection.users,email_address']
 ```
 
-**Forcing a Unique Rule to Ignore a Given ID:**
+**強制 unique 規則忽略指定的 ID：**
 
-Sometimes, you may wish to ignore a given ID during unique validation. For example, consider an "update profile" screen that includes the user's name, email address, and location. You will probably want to verify that the email address is unique. However, if the user only changes the name field and not the email field, you do not want a validation error to be thrown because the user is already the owner of the email address in question.
+有時您可能希望在 unique 驗證期間忽略指定的 ID。例如，考慮一個包含使用者名稱、電子郵件地址與所在位置的「更新個人資料」畫面。您可能希望確認電子郵件地址是唯一的。不過，如果使用者只變更名稱欄位而沒有變更電子郵件欄位，您不希望擲出驗證錯誤，因為該使用者已經是該電子郵件地址的擁有者。
 
-To instruct the validator to ignore the user's ID, we'll use the `Rule` class to fluently define the rule.
+為了指示驗證器忽略使用者的 ID，我們將使用 `Rule` 類別以流暢方式定義規則。
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2578,43 +2578,43 @@ Validator::make($data, [
 ```
 
 > [!WARNING]
-> You should never pass any user controlled request input into the `ignore` method. Instead, you should only pass a system generated unique ID such as an auto-incrementing ID or UUID from an Eloquent model instance. Otherwise, your application will be vulnerable to an SQL injection attack.
+> 您絕不應將任何由使用者控制的請求輸入傳入 `ignore` 方法。相反地，您應該只傳入系統產生的唯一 ID，例如 Eloquent 模型實例中的自動遞增 ID 或 UUID。否則，您的應用程式將容易受到 SQL 注入攻擊。
 
-Instead of passing the model key's value to the `ignore` method, you may also pass the entire model instance. Laravel will automatically extract the key from the model:
+除了將模型鍵的值傳入 `ignore` 方法之外，您也可以傳入整個模型實例。Laravel 會自動從模型擷取鍵：
 
 ```php
 Rule::unique('users')->ignore($user);
 ```
 
-If your table uses a primary key column name other than `id`, you may specify the name of the column when calling the `ignore` method:
+如果您的資料表使用的主鍵欄位名稱不是 `id`，您可以在呼叫 `ignore` 方法時指定欄位名稱：
 
 ```php
 Rule::unique('users')->ignore($user->id, 'user_id');
 ```
 
-By default, the `unique` rule will check the uniqueness of the column matching the name of the attribute being validated. However, you may pass a different column name as the second argument to the `unique` method:
+根據預設，`unique` 規則會檢查與要驗證屬性名稱相符的欄位的唯一性。不過，您可以將不同的欄位名稱作為第二個引數傳入 `unique` 方法：
 
 ```php
 Rule::unique('users', 'email_address')->ignore($user->id);
 ```
 
-**Adding Additional Where Clauses:**
+**新增額外的 Where 子句：**
 
-You may specify additional query conditions by customizing the query using the `where` method. For example, let's add a query condition that scopes the query to only search records that have an `account_id` column value of `1`:
+您可以透過使用 `where` 方法自訂查詢來指定額外的查詢條件。例如，讓我們新增一個查詢條件，將查詢範圍限制為只搜尋 `account_id` 欄位值為 `1` 的記錄：
 
 ```php
 'email' => Rule::unique('users')->where(fn (Builder $query) => $query->where('account_id', 1))
 ```
 
-**Ignoring Soft Deleted Records in Unique Checks:**
+**在唯一性檢查中忽略軟刪除的記錄：**
 
-By default, the unique rule includes soft deleted records when determining uniqueness. To exclude soft deleted records from the uniqueness check, you may invoke the `withoutTrashed` method:
+根據預設，unique 規則在判斷唯一性時會包含軟刪除的記錄。若要從唯一性檢查中排除軟刪除的記錄，您可以叫用 `withoutTrashed` 方法：
 
 ```php
 Rule::unique('users')->withoutTrashed();
 ```
 
-If your model uses a column name other than `deleted_at` for soft deleted records, you may provide the column name when invoking the `withoutTrashed` method:
+如果您的模型使用 `deleted_at` 以外的欄位名稱來表示軟刪除的記錄，您可以在叫用 `withoutTrashed` 方法時提供欄位名稱：
 
 ```php
 Rule::unique('users')->withoutTrashed('was_deleted_at');
@@ -2623,14 +2623,14 @@ Rule::unique('users')->withoutTrashed('was_deleted_at');
 <a name="rule-uppercase"></a>
 #### uppercase
 
-The field under validation must be uppercase.
+要驗證的欄位必須是大寫。
 
 <a name="rule-url"></a>
 #### url
 
-The field under validation must be a valid URL.
+要驗證的欄位必須是有效的 URL。
 
-If you would like to specify the URL protocols that should be considered valid, you may pass the protocols as validation rule parameters:
+如果您想指定應被視為有效的 URL 協定，可以將協定作為驗證規則參數傳入：
 
 ```php
 'url' => ['url:http,https'],
@@ -2638,7 +2638,7 @@ If you would like to specify the URL protocols that should be considered valid, 
 'game' => ['url:minecraft,steam'],
 ```
 
-Alternatively, you may use the `Rule::url` method, specifying the allowed protocols via the `protocols` method:
+或者，您可以使用 `Rule::url` 方法，透過 `protocols` 方法指定允許的協定：
 
 ```php
 'url' => [Rule::url()->protocols(['http', 'https'])],
@@ -2647,32 +2647,32 @@ Alternatively, you may use the `Rule::url` method, specifying the allowed protoc
 <a name="rule-ulid"></a>
 #### ulid
 
-The field under validation must be a valid [Universally Unique Lexicographically Sortable Identifier](https://github.com/ulid/spec) (ULID).
+要驗證的欄位必須是有效的[通用唯一字典序可排序識別碼](https://github.com/ulid/spec)（ULID）。
 
 <a name="rule-uuid"></a>
 #### uuid
 
-The field under validation must be a valid RFC 9562 (version 1, 3, 4, 5, 6, 7, or 8) universally unique identifier (UUID).
+要驗證的欄位必須是有效的 RFC 9562（版本 1、3、4、5、6、7 或 8）通用唯一識別碼（UUID）。
 
-You may also validate that the given UUID matches a UUID specification by version:
+您也可以驗證給定的 UUID 是否符合指定版本的 UUID 規格：
 
 ```php
 'uuid' => ['uuid:4']
 ```
 
-Alternatively, you may use the `Rule::uuid` method and specify the UUID version via the `version` method:
+或者，您可以使用 `Rule::uuid` 方法，並透過 `version` 方法指定 UUID 版本：
 
 ```php
 'uuid' => [Rule::uuid()->version(4)],
 ```
 
 <a name="conditionally-adding-rules"></a>
-## Conditionally Adding Rules
+## 有條件地新增規則
 
 <a name="skipping-validation-when-fields-have-certain-values"></a>
-#### Skipping Validation When Fields Have Certain Values
+#### 當欄位具有特定值時略過驗證
 
-You may occasionally wish to not validate a given field if another field has a given value. You may accomplish this using the `exclude_if` validation rule. In this example, the `appointment_date` and `doctor_name` fields will not be validated if the `has_appointment` field has a value of `false`:
+您偶爾可能希望在某個欄位具有特定值時，不要驗證給定的欄位。您可以使用 `exclude_if` 驗證規則來達成。在此範例中，如果 `has_appointment` 欄位的值為 `false`，則不會驗證 `appointment_date` 與 `doctor_name` 欄位：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2684,7 +2684,7 @@ $validator = Validator::make($data, [
 ]);
 ```
 
-Alternatively, you may use the `exclude_unless` rule to not validate a given field unless another field has a given value:
+或者，您可以使用 `exclude_unless` 規則來只在另一個欄位具有特定值時才驗證給定的欄位：
 
 ```php
 $validator = Validator::make($data, [
@@ -2695,9 +2695,9 @@ $validator = Validator::make($data, [
 ```
 
 <a name="validating-when-present"></a>
-#### Validating When Present
+#### 欄位存在時進行驗證
 
-In some situations, you may wish to run validation checks against a field **only** if that field is present in the data being validated. To quickly accomplish this, add the `sometimes` rule to your rule list:
+在某些情況下，您可能希望**僅**在欄位存在於要驗證的資料中時，才對該欄位執行驗證檢查。若要快速達成此目的，請將 `sometimes` 規則加入您的規則清單：
 
 ```php
 $validator = Validator::make($data, [
@@ -2705,15 +2705,15 @@ $validator = Validator::make($data, [
 ]);
 ```
 
-In the example above, the `email` field will only be validated if it is present in the `$data` array.
+在上述範例中，只有在 `email` 欄位存在於 `$data` 陣列中時，才會驗證該欄位。
 
 > [!NOTE]
-> If you are attempting to validate a field that should always be present but may be empty, check out [this note on optional fields](#a-note-on-optional-fields).
+> 如果您嘗試驗證一個應該始終存在但可以為空的欄位，請查看[關於選填欄位的說明](#a-note-on-optional-fields)。
 
 <a name="complex-conditional-validation"></a>
-#### Complex Conditional Validation
+#### 複雜的條件式驗證
 
-Sometimes you may wish to add validation rules based on more complex conditional logic. For example, you may wish to require a given field only if another field has a greater value than 100. Or, you may need two fields to have a given value only when another field is present. Adding these validation rules doesn't have to be a pain. First, create a `Validator` instance with your _static rules_ that never change:
+有時您可能希望根據更複雜的條件邏輯來新增驗證規則。例如，您可能希望只在另一個欄位的值大於 100 時，才要求某個欄位為必填。或者，您可能需要兩個欄位只在另一個欄位存在時才具有特定值。新增這些驗證規則不必是件麻煩事。首先，使用您永不變更的_靜態規則_建立 `Validator` 實例：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2724,7 +2724,7 @@ $validator = Validator::make($request->all(), [
 ]);
 ```
 
-Let's assume our web application is for game collectors. If a game collector registers with our application and they own more than 100 games, we want them to explain why they own so many games. For example, perhaps they run a game resale shop, or maybe they just enjoy collecting games. To conditionally add this requirement, we can use the `sometimes` method on the `Validator` instance.
+假設我們的網路應用程式是為了遊戲收藏家而設計。如果遊戲收藏家在我們的應用程式註冊並且擁有超過 100 款遊戲，我們希望他們解釋為什麼擁有這麼多遊戲。例如，也許他們經營遊戲轉售店，或者只是喜歡收藏遊戲。為了有條件地新增這項要求，我們可以在 `Validator` 實例上使用 `sometimes` 方法。
 
 ```php
 use Illuminate\Support\Fluent;
@@ -2734,7 +2734,7 @@ $validator->sometimes('reason', ['required', 'max:500'], function (Fluent $input
 });
 ```
 
-The first argument passed to the `sometimes` method is the name of the field we are conditionally validating. The second argument is a list of the rules we want to add. If the closure passed as the third argument returns `true`, the rules will be added. This method makes it a breeze to build complex conditional validations. You may even add conditional validations for several fields at once:
+傳遞給 `sometimes` 方法的第一個引數是我們要條件式驗證的欄位名稱。第二個引數是我們想要新增的規則清單。如果作為第三個引數傳入的閉包傳回 `true`，就會新增規則。此方法讓建立複雜的條件式驗證變得輕而易舉。您甚至可以一次為多個欄位新增條件式驗證：
 
 ```php
 $validator->sometimes(['reason', 'cost'], 'required', function (Fluent $input) {
@@ -2743,12 +2743,12 @@ $validator->sometimes(['reason', 'cost'], 'required', function (Fluent $input) {
 ```
 
 > [!NOTE]
-> The `$input` parameter passed to your closure will be an instance of `Illuminate\Support\Fluent` and may be used to access your input and files under validation.
+> 傳遞給閉包的 `$input` 參數會是 `Illuminate\Support\Fluent` 的實例，可用來存取要驗證的輸入與檔案。
 
 <a name="complex-conditional-array-validation"></a>
-#### Complex Conditional Array Validation
+#### 複雜的條件式陣列驗證
 
-Sometimes you may want to validate a field based on another field in the same nested array whose index you do not know. In these situations, you may allow your closure to receive a second argument which will be the current individual item in the array being validated:
+有時您可能想根據同一個巢狀陣列中的另一個欄位來驗證某個欄位，而您不知道該欄位的索引。在這些情況下，您可以讓閉包接收第二個引數，該引數會是正在驗證的陣列中目前的個別項目：
 
 ```php
 $input = [
@@ -2773,12 +2773,12 @@ $validator->sometimes('channels.*.address', 'url', function (Fluent $input, Flue
 });
 ```
 
-Like the `$input` parameter passed to the closure, the `$item` parameter is an instance of `Illuminate\Support\Fluent` when the attribute data is an array; otherwise, it is a string.
+與傳遞給閉包的 `$input` 參數相同，當屬性資料是陣列時，`$item` 參數會是 `Illuminate\Support\Fluent` 的實例；否則，它會是字串。
 
 <a name="validating-arrays"></a>
-## Validating Arrays
+## 驗證陣列
 
-As discussed in the [array validation rule documentation](#rule-array), the `array` rule accepts a list of allowed array keys. If any additional keys are present within the array, validation will fail:
+如 [array 驗證規則說明文件](#rule-array)中所討論的，`array` 規則接受允許的陣列鍵清單。如果陣列中存在任何額外的鍵，驗證就會失敗：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2796,12 +2796,12 @@ Validator::make($input, [
 ]);
 ```
 
-In general, you should always specify the array keys that are allowed to be present within your array. Otherwise, the validator's `validate` and `validated` methods will return all of the validated data, including the array and all of its keys, even if those keys were not validated by other nested array validation rules.
+一般而言，您應該一律指定允許出現在陣列中的陣列鍵。否則，驗證器的 `validate` 與 `validated` 方法會傳回所有已驗證的資料，包括陣列及其所有鍵，即使這些鍵未由其他巢狀陣列驗證規則驗證也一樣。
 
 <a name="validating-nested-array-input"></a>
-### Validating Nested Array Input
+### 驗證巢狀陣列輸入
 
-Validating nested array-based form input fields doesn't have to be a pain. You may use "dot notation" to validate attributes within an array. For example, if the incoming HTTP request contains a `photos[profile]` field, you may validate it like so:
+驗證以陣列為基礎的巢狀表單輸入欄位不必是件麻煩事。您可以使用「點記法」來驗證陣列內的屬性。例如，如果傳入的 HTTP 請求包含 `photos[profile]` 欄位，您可以這樣驗證：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2811,7 +2811,7 @@ $validator = Validator::make($request->all(), [
 ]);
 ```
 
-You may also validate each element of an array. For example, to validate that each email in a given array input field is unique, you may do the following:
+您也可以驗證陣列的每個元素。例如，若要驗證給定陣列輸入欄位中的每個電子郵件地址都是唯一的，您可以這樣做：
 
 ```php
 $validator = Validator::make($request->all(), [
@@ -2820,7 +2820,7 @@ $validator = Validator::make($request->all(), [
 ]);
 ```
 
-Likewise, you may use the `*` character when specifying [custom validation messages in your language files](#custom-messages-for-specific-attributes), making it a breeze to use a single validation message for array-based fields:
+同樣地，您可以在[語言檔案中指定自訂驗證訊息](#custom-messages-for-specific-attributes)時使用 `*` 字元，讓為以陣列為基礎的欄位使用單一驗證訊息變得輕而易舉：
 
 ```php
 'custom' => [
@@ -2831,9 +2831,9 @@ Likewise, you may use the `*` character when specifying [custom validation messa
 ```
 
 <a name="accessing-nested-array-data"></a>
-#### Accessing Nested Array Data
+#### 存取巢狀陣列資料
 
-Sometimes you may need to access the value for a given nested array element when assigning validation rules to the attribute. You may accomplish this using the `Rule::forEach` method. The `forEach` method accepts a closure that will be invoked for each iteration of the array attribute under validation and will receive the attribute's value and explicit, fully-expanded attribute name. The closure should return an array of rules to assign to the array element:
+有時您可能需要在為屬性指派驗證規則時，存取給定巢狀陣列元素的值。您可以使用 `Rule::forEach` 方法來達成。`forEach` 方法接受一個閉包，該閉包會針對要驗證的陣列屬性的每次迭代被叫用，並接收屬性的值與明確、完整展開的屬性名稱。閉包應傳回要指派給陣列元素的規則陣列：
 
 ```php
 use App\Rules\HasPermission;
@@ -2851,9 +2851,9 @@ $validator = Validator::make($request->all(), [
 ```
 
 <a name="error-message-indexes-and-positions"></a>
-### Error Message Indexes and Positions
+### 錯誤訊息索引與位置
 
-When validating arrays, you may want to reference the index or position of a particular item that failed validation within the error message displayed by your application. To accomplish this, you may include the `:index` (starts from `0`), `:position` (starts from `1`), or `:ordinal-position` (starts from `1st`) placeholders within your [custom validation message](#manual-customizing-the-error-messages):
+驗證陣列時，您可能想在應用程式顯示的錯誤訊息中參照驗證失敗之特定項目的索引或位置。為此，您可以將 `:index`（從 `0` 開始）、`:position`（從 `1` 開始）或 `:ordinal-position`（從 `1st` 開始）預留位置加入您的[自訂驗證訊息](#manual-customizing-the-error-messages)中：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2878,18 +2878,18 @@ Validator::validate($input, [
 ]);
 ```
 
-Given the example above, validation will fail and the user will be presented with the following error of _"Please describe photo #2."_
+在上述範例中，驗證會失敗，使用者會看到下列錯誤：_"Please describe photo #2."_
 
-If necessary, you may reference more deeply nested indexes and positions via `second-index`, `second-position`, `third-index`, `third-position`, etc.
+如有需要，您可以透過 `second-index`、`second-position`、`third-index`、`third-position` 等來參照更深層巢狀的索引與位置。
 
 ```php
 'photos.*.attributes.*.string' => 'Invalid attribute for photo #:second-position.',
 ```
 
 <a name="validating-files"></a>
-## Validating Files
+## 驗證檔案
 
-Laravel provides a variety of validation rules that may be used to validate uploaded files, such as `mimes`, `image`, `min`, and `max`. While you are free to specify these rules individually when validating files, Laravel also offers a fluent file validation rule builder that you may find convenient:
+Laravel 提供了各種驗證規則，可用來驗證上傳的檔案，例如 `mimes`、`image`、`min` 與 `max`。雖然您可以在驗證檔案時自由個別指定這些規則，Laravel 也提供了流暢的檔案驗證規則建構器，您可能會覺得很方便：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2906,16 +2906,16 @@ Validator::validate($input, [
 ```
 
 <a name="validating-files-file-types"></a>
-#### Validating File Types
+#### 驗證檔案類型
 
-Even though you only need to specify the extensions when invoking the `types` method, this method actually validates the MIME type of the file by reading the file's contents and guessing its MIME type. A full listing of MIME types and their corresponding extensions may be found at the following location:
+即使您只需要在叫用 `types` 方法時指定副檔名，此方法實際上會透過讀取檔案內容並猜測其 MIME 類型來驗證檔案的 MIME 類型。完整的 MIME 類型及其對應副檔名清單可於以下位置找到：
 
 [https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types](https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types)
 
 <a name="validating-files-file-sizes"></a>
-#### Validating File Sizes
+#### 驗證檔案大小
 
-For convenience, minimum and maximum file sizes may be specified as a string with a suffix indicating the file size units. The `kb`, `mb`, `gb`, and `tb` suffixes are supported:
+為了方便，檔案大小下限與上限可以指定為帶有檔案大小單位後綴的字串。支援 `kb`、`mb`、`gb` 與 `tb` 後綴：
 
 ```php
 File::types(['mp3', 'wav'])
@@ -2924,11 +2924,11 @@ File::types(['mp3', 'wav'])
 ```
 
 <a name="validating-files-image-files"></a>
-#### Validating Image Files
+#### 驗證圖片檔案
 
-If your application accepts images uploaded by your users, you may use the `File` rule's `image` constructor method to ensure that the file under validation is an image (jpg, jpeg, png, bmp, gif, webp, avif, heic, or heif).
+如果您的應用程式接受使用者上傳的圖片，您可以使用 `File` 規則的 `image` 建構函式方法，確保要驗證的檔案是圖片（jpg、jpeg、png、bmp、gif、webp、avif、heic 或 heif）。
 
-In addition, the `dimensions` rule may be used to limit the dimensions of the image:
+此外，可以使用 `dimensions` 規則來限制圖片的尺寸：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2947,15 +2947,15 @@ Validator::validate($input, [
 ```
 
 > [!NOTE]
-> More information regarding validating image dimensions may be found in the [dimension rule documentation](#rule-dimensions).
+> 更多關於驗證圖片尺寸的資訊，請參閱 [dimensions 規則說明文件](#rule-dimensions)。
 
 > [!WARNING]
-> By default, the `image` rule does not allow SVG files due to the possibility of XSS vulnerabilities. If you need to allow SVG files, you may pass `allowSvg: true` to the `image` rule: `File::image(allowSvg: true)`.
+> 根據預設，`image` 規則不允許 SVG 檔案，因為可能存在 XSS 弱點。如果您需要允許 SVG 檔案，可以將 `allowSvg: true` 傳入 `image` 規則：`File::image(allowSvg: true)`。
 
 <a name="validating-files-image-dimensions"></a>
-#### Validating Image Dimensions
+#### 驗證圖片尺寸
 
-You may also validate the dimensions of an image. For example, to validate that an uploaded image is at least 1000 pixels wide and 500 pixels tall, you may use the `dimensions` rule:
+您也可以驗證圖片的尺寸。例如，若要驗證上傳的圖片寬度至少 1000 像素且高度至少 500 像素，您可以使用 `dimensions` 規則：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -2969,12 +2969,12 @@ File::image()->dimensions(
 ```
 
 > [!NOTE]
-> More information regarding validating image dimensions may be found in the [dimension rule documentation](#rule-dimensions).
+> 更多關於驗證圖片尺寸的資訊，請參閱 [dimensions 規則說明文件](#rule-dimensions)。
 
 <a name="validating-passwords"></a>
-## Validating Passwords
+## 驗證密碼
 
-To ensure that passwords have an adequate level of complexity, you may use Laravel's `Password` rule object:
+為確保密碼具有足夠的複雜度，您可以使用 Laravel 的 `Password` 規則物件：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2985,7 +2985,7 @@ $validator = Validator::make($request->all(), [
 ]);
 ```
 
-The `Password` rule object allows you to easily customize the password complexity requirements for your application, such as specifying that passwords require at least one letter, number, symbol, or characters with mixed casing:
+`Password` 規則物件可讓您輕鬆自訂應用程式的密碼複雜度要求，例如指定密碼需要至少一個字母、數字、符號或混合大小寫的字元：
 
 ```php
 // Require at least 8 characters...
@@ -3007,22 +3007,22 @@ Password::min(8)->numbers();
 Password::min(8)->symbols();
 ```
 
-In addition, you may ensure that a password has not been compromised in a public password data breach leak using the `uncompromised` method:
+此外，您可以使用 `uncompromised` 方法，確保密碼未在公開的密碼資料外洩事件中遭到洩露：
 
 ```php
 Password::min(8)->uncompromised();
 ```
 
-Internally, the `Password` rule object uses the [k-Anonymity](https://en.wikipedia.org/wiki/K-anonymity) model to determine if a password has been leaked via the [haveibeenpwned.com](https://haveibeenpwned.com) service without sacrificing the user's privacy or security.
+在內部，`Password` 規則物件使用 [k 匿名性](https://en.wikipedia.org/wiki/K-anonymity) 模型，透過 [haveibeenpwned.com](https://haveibeenpwned.com) 服務來判斷密碼是否已外洩，而不會犧牲使用者的隱私或安全。
 
-By default, if a password appears at least once in a data leak, it will be considered compromised. You can customize this threshold using the first argument of the `uncompromised` method:
+根據預設，如果密碼在資料外洩中至少出現一次，就會被視為已遭洩露。您可以使用 `uncompromised` 方法的第一個引數來自訂此閾值：
 
 ```php
 // Ensure the password appears no more than 3 times in the same data leak...
 Password::min(8)->uncompromised(3);
 ```
 
-Of course, you may chain all the methods in the examples above:
+當然，您可以串連上述範例中的所有方法：
 
 ```php
 Password::min(8)
@@ -3034,7 +3034,7 @@ Password::min(8)
     ->uncompromised();
 ```
 
-You may convert a `Password` rule object to a string suitable for the HTML `passwordrules` attribute using the `toPasswordRulesString` method:
+您可以使用 `toPasswordRulesString` 方法，將 `Password` 規則物件轉換為適合 HTML `passwordrules` 屬性的字串：
 
 ```blade
 <input
@@ -3046,9 +3046,9 @@ You may convert a `Password` rule object to a string suitable for the HTML `pass
 ```
 
 <a name="defining-default-password-rules"></a>
-#### Defining Default Password Rules
+#### 定義預設密碼規則
 
-You may find it convenient to specify the default validation rules for passwords in a single location of your application. You can easily accomplish this using the `Password::defaults` method, which accepts a closure. The closure given to the `defaults` method should return the default configuration of the Password rule. Typically, the `defaults` rule should be called within the `boot` method of one of your application's service providers:
+您可能會發現將密碼的預設驗證規則指定在應用程式的單一位置很方便。您可以使用 `Password::defaults` 方法輕鬆達成，該方法接受閉包。傳遞給 `defaults` 方法的閉包應傳回 Password 規則的預設設定。通常，`defaults` 規則應該在應用程式的某個服務提供者的 `boot` 方法中呼叫：
 
 ```php
 use Illuminate\Validation\Rules\Password;
@@ -3068,13 +3068,13 @@ public function boot(): void
 }
 ```
 
-Then, when you would like to apply the default rules to a particular password undergoing validation, you may invoke the `defaults` method with no arguments:
+然後，當您想將預設規則套用至要驗證的特定密碼時，可以叫用不帶引數的 `defaults` 方法：
 
 ```php
 'password' => ['required', Password::defaults()],
 ```
 
-Occasionally, you may want to attach additional validation rules to your default password validation rules. You may use the `rules` method to accomplish this:
+您偶爾可能想將額外的驗證規則附加到預設密碼驗證規則中。您可以使用 `rules` 方法來達成：
 
 ```php
 use App\Rules\ZxcvbnRule;
@@ -3087,9 +3087,9 @@ Password::defaults(function () {
 ```
 
 <a name="deriving-rules-from-json-schemas"></a>
-## Deriving Rules From JSON Schemas
+## 從 JSON Schema 推導規則
 
-If your application describes data schemas using Laravel's [JSON Schema](/docs/{{version}}/ai-sdk#tools) builder or raw JSON Schema definitions (such as tool inputs in [Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)), you may use the `JsonSchema::rules` method to automatically derive Laravel validation rules from an object schema:
+如果您的應用程式使用 Laravel 的 [JSON Schema](/docs/{{version}}/ai-sdk#tools) 建構器或原始 JSON Schema 定義（例如 [Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas) 中的工具輸入）來說明資料結構描述，您可以使用 `JsonSchema::rules` 方法自動從物件結構描述推導 Laravel 驗證規則：
 
 ```php
 use Illuminate\JsonSchema\JsonSchema;
@@ -3104,7 +3104,7 @@ $schema = JsonSchema::object(fn ($s) => [
 $validator = Validator::make($request->all(), JsonSchema::rules($schema));
 ```
 
-The `JsonSchema::rules` method also accepts a raw JSON Schema array:
+`JsonSchema::rules` 方法也接受原始 JSON Schema 陣列：
 
 ```php
 use Illuminate\JsonSchema\JsonSchema;
@@ -3120,7 +3120,7 @@ $rules = JsonSchema::rules([
 // ['email' => ['required', 'string', 'email']]
 ```
 
-You may use the derived rules anywhere Laravel accepts validation rules, including within your [form request's](#creating-form-requests) `rules` method:
+您可以在 Laravel 接受驗證規則的任何地方使用推導出的規則，包括在您的[表單請求](#creating-form-requests)的 `rules` 方法內：
 
 ```php
 use Illuminate\Foundation\Http\FormRequest;
@@ -3144,18 +3144,18 @@ class StoreUserRequest extends FormRequest
 ```
 
 <a name="custom-validation-rules"></a>
-## Custom Validation Rules
+## 自訂驗證規則
 
 <a name="using-rule-objects"></a>
-### Using Rule Objects
+### 使用規則物件
 
-Laravel provides a variety of helpful validation rules; however, you may wish to specify some of your own. One method of registering custom validation rules is using rule objects. To generate a new rule object, you may use the `make:rule` Artisan command. Let's use this command to generate a rule that verifies a string is uppercase. Laravel will place the new rule in the `app/Rules` directory. If this directory does not exist, Laravel will create it when you execute the Artisan command to create your rule:
+Laravel 提供了各種有用的驗證規則；不過，您可能想指定一些自己的規則。註冊自訂驗證規則的一種方法是使用規則物件。若要產生新的規則物件，您可以使用 `make:rule` Artisan 指令。讓我們使用此指令產生一個驗證字串是否為大寫的規則。Laravel 會將新規則放在 `app/Rules` 目錄中。如果此目錄不存在，Laravel 會在您執行建立規則的 Artisan 指令時建立它：
 
 ```shell
 php artisan make:rule Uppercase
 ```
 
-Once the rule has been created, we are ready to define its behavior. A rule object contains a single method: `validate`. This method receives the attribute name, its value, and a callback that should be invoked on failure with the validation error message:
+規則建立完成後，我們準備好定義其行為。規則物件包含單一方法：`validate`。此方法會接收屬性名稱、其值，以及一個應在失敗時以驗證錯誤訊息叫用的回呼：
 
 ```php
 <?php
@@ -3179,7 +3179,7 @@ class Uppercase implements ValidationRule
 }
 ```
 
-Once the rule has been defined, you may attach it to a validator by passing an instance of the rule object with your other validation rules:
+規則定義完成後，您可以將規則物件的實例與其他驗證規則一起傳入來將其附加到驗證器：
 
 ```php
 use App\Rules\Uppercase;
@@ -3189,9 +3189,9 @@ $request->validate([
 ]);
 ```
 
-#### Translating Validation Messages
+#### 翻譯驗證訊息
 
-Instead of providing a literal error message to the `$fail` closure, you may also provide a [translation string key](/docs/{{version}}/localization) and instruct Laravel to translate the error message:
+除了向 `$fail` 閉包提供字面上的錯誤訊息之外，您也可以提供[翻譯字串鍵](/docs/{{version}}/localization)，並指示 Laravel 翻譯錯誤訊息：
 
 ```php
 if (strtoupper($value) !== $value) {
@@ -3199,7 +3199,7 @@ if (strtoupper($value) !== $value) {
 }
 ```
 
-If necessary, you may provide placeholder replacements and the preferred language as the first and second arguments to the `translate` method:
+如有需要，您可以將預留位置替換與偏好的語言分別作為第一個與第二個引數提供給 `translate` 方法：
 
 ```php
 $fail('validation.location')->translate([
@@ -3207,9 +3207,9 @@ $fail('validation.location')->translate([
 ], 'fr');
 ```
 
-#### Accessing Additional Data
+#### 存取額外資料
 
-If your custom validation rule class needs to access all of the other data undergoing validation, your rule class may implement the `Illuminate\Contracts\Validation\DataAwareRule` interface. This interface requires your class to define a `setData` method. This method will automatically be invoked by Laravel (before validation proceeds) with all of the data under validation:
+如果您的自訂驗證規則類別需要存取所有其他正在驗證的資料，您的規則類別可以實作 `Illuminate\Contracts\Validation\DataAwareRule` 介面。此介面要求您的類別定義 `setData` 方法。此方法會由 Laravel 自動叫用（在驗證繼續之前），並傳入所有要驗證的資料：
 
 ```php
 <?php
@@ -3244,7 +3244,7 @@ class Uppercase implements DataAwareRule, ValidationRule
 }
 ```
 
-Or, if your validation rule requires access to the validator instance performing the validation, you may implement the `ValidatorAwareRule` interface:
+或者，如果您的驗證規則需要存取執行驗證的驗證器實例，您可以實作 `ValidatorAwareRule` 介面：
 
 ```php
 <?php
@@ -3279,9 +3279,9 @@ class Uppercase implements ValidationRule, ValidatorAwareRule
 ```
 
 <a name="using-closures"></a>
-### Using Closures
+### 使用閉包
 
-If you only need the functionality of a custom rule once throughout your application, you may use a closure instead of a rule object. The closure receives the attribute's name, the attribute's value, and a `$fail` callback that should be called if validation fails:
+如果您只需要在應用程式中使用一次自訂規則的功能，您可以使用閉包代替規則物件。閉包會接收屬性的名稱、屬性的值，以及一個應在驗證失敗時呼叫的 `$fail` 回呼：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -3301,9 +3301,9 @@ $validator = Validator::make($request->all(), [
 ```
 
 <a name="implicit-rules"></a>
-### Implicit Rules
+### 隱式規則
 
-By default, when an attribute being validated is not present or contains an empty string, normal validation rules, including custom rules, are not run. For example, the [unique](#rule-unique) rule will not be run against an empty string:
+根據預設，當要驗證的屬性不存在或包含空字串時，一般驗證規則（包括自訂規則）不會執行。例如，[unique](#rule-unique) 規則不會針對空字串執行：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -3315,11 +3315,11 @@ $input = ['name' => ''];
 Validator::make($input, $rules)->passes(); // true
 ```
 
-For a custom rule to run even when an attribute is empty, the rule must imply that the attribute is required. To quickly generate a new implicit rule object, you may use the `make:rule` Artisan command with the `--implicit` option:
+若要讓自訂規則在屬性為空時仍能執行，規則必須隱含該屬性為必填。若要快速產生新的隱式規則物件，您可以使用帶有 `--implicit` 選項的 `make:rule` Artisan 指令：
 
 ```shell
 php artisan make:rule Uppercase --implicit
 ```
 
 > [!WARNING]
-> An "implicit" rule only _implies_ that the attribute is required. Whether it actually invalidates a missing or empty attribute is up to you.
+> 「隱式」規則只會_隱含_屬性為必填。它是否真的會使缺少或為空的屬性無效，取決於您。

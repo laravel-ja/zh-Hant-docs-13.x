@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 4/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 8/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -47,7 +47,7 @@
 | 23 | vite.md | 1180 | 未訳 |
 | 24 | urls.md | 368 | 未訳 |
 | 25 | session.md | 409 | 未訳 |
-| 26 | validation.md | 3325 | 未訳 |
+| 26 | validation.md | 3325 | 完了 |
 | 27 | errors.md | 497 | 未訳 |
 | 28 | logging.md | 592 | 未訳 |
 | 29 | artisan.md | 1046 | 未訳 |
@@ -67,7 +67,7 @@
 | 43 | notifications.md | 2031 | 未訳 |
 | 44 | packages.md | 477 | 未訳 |
 | 45 | processes.md | 687 | 未訳 |
-| 46 | queues.md | 3698 | 未訳 |
+| 46 | queues.md | 3698 | 完了 |
 | 47 | rate-limiting.md | 152 | 未訳 |
 | 48 | search.md | 317 | 未訳 |
 | 49 | strings.md | 4118 | 完了 |
@@ -94,14 +94,14 @@
 | 70 | eloquent-factories.md | 675 | 未訳 |
 | 71 | ai-getting-started.md | 37 | 未訳 |
 | 72 | ai-sdk.md | 3971 | 完了 |
-| 73 | converse.md | 2995 | 未訳 |
+| 73 | converse.md | 2995 | 完了 |
 | 74 | mcp.md | 2561 | 未訳 |
 | 75 | boost.md | 497 | 未訳 |
 | 76 | agent-kit.md | 409 | 未訳 |
 | 77 | testing.md | 280 | 未訳 |
 | 78 | http-tests.md | 2239 | 未訳 |
 | 79 | console-tests.md | 225 | 未訳 |
-| 80 | dusk.md | 2687 | 未訳 |
+| 80 | dusk.md | 2687 | 完了 |
 | 81 | database-testing.md | 304 | 未訳 |
 | 82 | mocking.md | 297 | 未訳 |
 | 83 | billing.md | 2650 | 未訳 |
