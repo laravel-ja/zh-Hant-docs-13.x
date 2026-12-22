@@ -1,46 +1,46 @@
-# Eloquent: API Resources
+# Eloquent：API 資源
 
-- [Introduction](#introduction)
-- [Generating Resources](#generating-resources)
-- [Concept Overview](#concept-overview)
-    - [Resource Collections](#resource-collections)
-- [Writing Resources](#writing-resources)
-    - [Data Wrapping](#data-wrapping)
-    - [Pagination](#pagination)
-    - [Conditional Attributes](#conditional-attributes)
-    - [Conditional Relationships](#conditional-relationships)
-    - [Adding Meta Data](#adding-meta-data)
-- [JSON:API Resources](#jsonapi-resources)
-    - [Generating JSON:API Resources](#generating-jsonapi-resources)
-    - [Defining Attributes](#defining-jsonapi-attributes)
-    - [Defining Relationships](#defining-jsonapi-relationships)
-    - [Resource Type and ID](#jsonapi-resource-type-and-id)
-    - [Sparse Fieldsets and Includes](#jsonapi-sparse-fieldsets-and-includes)
-    - [Links and Meta](#jsonapi-links-and-meta)
-- [Resource Responses](#resource-responses)
+- [簡介](#introduction)
+- [產生資源](#generating-resources)
+- [概念概覽](#concept-overview)
+    - [資源集合](#resource-collections)
+- [撰寫資源](#writing-resources)
+    - [資料包裝](#data-wrapping)
+    - [分頁](#pagination)
+    - [條件式屬性](#conditional-attributes)
+    - [條件式關聯](#conditional-relationships)
+    - [新增中繼資料](#adding-meta-data)
+- [JSON:API 資源](#jsonapi-resources)
+    - [產生 JSON:API 資源](#generating-jsonapi-resources)
+    - [定義屬性](#defining-jsonapi-attributes)
+    - [定義關聯](#defining-jsonapi-relationships)
+    - [資源類型與 ID](#jsonapi-resource-type-and-id)
+    - [稀疏欄位集與包含](#jsonapi-sparse-fieldsets-and-includes)
+    - [連結與中繼資料](#jsonapi-links-and-meta)
+- [資源回應](#resource-responses)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-When building an API, you may need a transformation layer that sits between your Eloquent models and the JSON responses that are actually returned to your application's users. For example, you may wish to display certain attributes for a subset of users and not others, or you may wish to always include certain relationships in the JSON representation of your models. Eloquent's resource classes allow you to expressively and easily transform your models and model collections into JSON.
+建立 API 時，您可能需要一個位於 Eloquent 模型與實際傳回給應用程式使用者的 JSON 回應之間的轉換層。例如，您可能希望只對部分使用者顯示特定屬性，而不對其他使用者顯示；或者您可能希望一律在模型的 JSON 表示中包含特定關聯。Eloquent 的資源類別可讓您以具表達力且輕鬆的方式，將模型與模型集合轉換為 JSON。
 
-Of course, you may always convert Eloquent models or collections to JSON using their `toJson` methods; however, Eloquent resources provide more granular and robust control over the JSON serialization of your models and their relationships.
+當然，您隨時可以使用模型的 `toJson` 方法將 Eloquent 模型或集合轉換為 JSON；然而，Eloquent 資源針對模型及其關聯的 JSON 序列化，提供了更精細且更穩健的控制。
 
 <a name="generating-resources"></a>
-## Generating Resources
+## 產生資源
 
-To generate a resource class, you may use the `make:resource` Artisan command. By default, resources will be placed in the `app/Http/Resources` directory of your application. Resources extend the `Illuminate\Http\Resources\Json\JsonResource` class:
+若要產生資源類別，您可以使用 `make:resource` Artisan 指令。根據預設，資源會放在應用程式的 `app/Http/Resources` 目錄中。資源會繼承 `Illuminate\Http\Resources\Json\JsonResource` 類別：
 
 ```shell
 php artisan make:resource UserResource
 ```
 
 <a name="generating-resource-collections"></a>
-#### Resource Collections
+#### 資源集合
 
-In addition to generating resources that transform individual models, you may generate resources that are responsible for transforming collections of models. This allows your JSON responses to include links and other meta information that is relevant to an entire collection of a given resource.
+除了產生轉換個別模型的資源之外，您也可以產生負責轉換模型集合的資源。這可讓您的 JSON 回應包含與特定資源之整個集合相關的連結和其他中繼資訊。
 
-To create a resource collection, you should use the `--collection` flag when creating the resource. Or, including the word `Collection` in the resource name will indicate to Laravel that it should create a collection resource. Collection resources extend the `Illuminate\Http\Resources\Json\ResourceCollection` class:
+若要建立資源集合，在建立資源時應使用 `--collection` 旗標。或者，在資源名稱中包含 `Collection` 一字，會向 Laravel 指出應建立集合資源。集合資源會繼承 `Illuminate\Http\Resources\Json\ResourceCollection` 類別：
 
 ```shell
 php artisan make:resource User --collection
@@ -49,12 +49,12 @@ php artisan make:resource UserCollection
 ```
 
 <a name="concept-overview"></a>
-## Concept Overview
+## 概念概覽
 
 > [!NOTE]
-> This is a high-level overview of resources and resource collections. You are highly encouraged to read the other sections of this documentation to gain a deeper understanding of the customization and power offered to you by resources.
+> 本節為資源與資源集合的高階概覽。強烈建議您閱讀本說明文件的其他章節，以更深入瞭解資源所提供的自訂能力與強大功能。
 
-Before diving into all of the options available to you when writing resources, let's first take a high-level look at how resources are used within Laravel. A resource class represents a single model that needs to be transformed into a JSON structure. For example, here is a simple `UserResource` resource class:
+在深入探討撰寫資源時所有可用選項之前，讓我們先從高階觀點看看資源在 Laravel 中是如何使用的。資源類別代表需要轉換為 JSON 結構的單一模型。例如，以下是一個簡單的 `UserResource` 資源類別：
 
 ```php
 <?php
@@ -84,9 +84,9 @@ class UserResource extends JsonResource
 }
 ```
 
-Every resource class defines a `toArray` method which returns the array of attributes that should be converted to JSON when the resource is returned as a response from a route or controller method.
+每個資源類別都會定義 `toArray` 方法，該方法傳回的屬性陣列會在資源從路由或控制器方法作為回應傳回時轉換為 JSON。
 
-Note that we can access model properties directly from the `$this` variable. This is because a resource class will automatically proxy property and method access down to the underlying model for convenient access. Once the resource is defined, it may be returned from a route or controller. The resource accepts the underlying model instance via its constructor:
+請注意，我們可以直接從 `$this` 變數存取模型屬性。這是因為資源類別會自動將屬性與方法的存取代理至底層模型，以方便存取。定義資源之後，即可從路由或控制器傳回。資源會透過建構函式接收底層模型執行個體：
 
 ```php
 use App\Http\Resources\UserResource;
@@ -97,15 +97,15 @@ Route::get('/user/{id}', function (string $id) {
 });
 ```
 
-For convenience, you may use the model's `toResource` method, which will use framework conventions to automatically discover the model's underlying resource:
+為了方便起見，您可以使用模型的 `toResource` 方法，它會依框架慣例自動探索模型的底層資源：
 
 ```php
 return User::findOrFail($id)->toResource();
 ```
 
-When invoking the `toResource` method, Laravel will attempt to locate a resource that matches the model's name and is optionally suffixed with `Resource` within the `Http\Resources` namespace closest to the model's namespace.
+呼叫 `toResource` 方法時，Laravel 會嘗試在距離模型命名空間最近的 `Http\Resources` 命名空間中，尋找符合模型名稱且可能以 `Resource` 為後綴的資源。
 
-If your resource class doesn't follow this naming convention or is located in a different namespace, you may specify the default resource for the model using the `UseResource` attribute:
+如果您的資源類別未遵循此命名慣例，或位於不同的命名空間，您可以使用 `UseResource` 屬性來指定模型的預設資源：
 
 ```php
 <?php
@@ -123,16 +123,16 @@ class User extends Model
 }
 ```
 
-Alternatively, you may specify resource class by passing it to the `toResource` method:
+或者，您可以將資源類別傳遞給 `toResource` 方法來指定：
 
 ```php
 return User::findOrFail($id)->toResource(CustomUserResource::class);
 ```
 
 <a name="resource-collections"></a>
-### Resource Collections
+### 資源集合
 
-If you are returning a collection of resources or a paginated response, you should use the `collection` method provided by your resource class when creating the resource instance in your route or controller:
+如果您要傳回資源集合或分頁回應，在路由或控制器中建立資源執行個體時，應使用資源類別提供的 `collection` 方法：
 
 ```php
 use App\Http\Resources\UserResource;
@@ -143,15 +143,15 @@ Route::get('/users', function () {
 });
 ```
 
-Or, for convenience, you may use the Eloquent collection's `toResourceCollection` method, which will use framework conventions to automatically discover the model's underlying resource collection:
+或者，為了方便起見，您可以使用 Eloquent 集合的 `toResourceCollection` 方法，它會依框架慣例自動探索模型的底層資源集合：
 
 ```php
 return User::all()->toResourceCollection();
 ```
 
-When invoking the `toResourceCollection` method, Laravel will attempt to locate a resource collection that matches the model's name and is suffixed with `Collection` within the `Http\Resources` namespace closest to the model's namespace.
+呼叫 `toResourceCollection` 方法時，Laravel 會嘗試在距離模型命名空間最近的 `Http\Resources` 命名空間中，尋找符合模型名稱且以 `Collection` 為後綴的資源集合。
 
-If your resource collection class doesn't follow this naming convention or is located in a different namespace, you may specify the default resource collection for the model using the `UseResourceCollection` attribute:
+如果您的資源集合類別未遵循此命名慣例，或位於不同的命名空間，您可以使用 `UseResourceCollection` 屬性來指定模型的預設資源集合：
 
 ```php
 <?php
@@ -169,22 +169,22 @@ class User extends Model
 }
 ```
 
-Alternatively, you may specify the resource collection class by passing it to the `toResourceCollection` method:
+或者，您可以將資源集合類別傳遞給 `toResourceCollection` 方法來指定：
 
 ```php
 return User::all()->toResourceCollection(CustomUserCollection::class);
 ```
 
 <a name="custom-resource-collections"></a>
-#### Custom Resource Collections
+#### 自訂資源集合
 
-By default, resource collections do not allow any addition of custom meta data that may need to be returned with your collection. If you would like to customize the resource collection response, you may create a dedicated resource to represent the collection:
+根據預設，資源集合不允許新增任何可能需要隨集合傳回的自訂中繼資料。如果您想要自訂資源集合回應，可以建立專屬資源來代表該集合：
 
 ```shell
 php artisan make:resource UserCollection
 ```
 
-Once the resource collection class has been generated, you may easily define any meta data that should be included with the response:
+產生資源集合類別後，您就可以輕鬆定義任何應隨回應包含的中繼資料：
 
 ```php
 <?php
@@ -213,7 +213,7 @@ class UserCollection extends ResourceCollection
 }
 ```
 
-After defining your resource collection, it may be returned from a route or controller:
+定義資源集合之後，即可從路由或控制器傳回：
 
 ```php
 use App\Http\Resources\UserCollection;
@@ -224,18 +224,18 @@ Route::get('/users', function () {
 });
 ```
 
-Or, for convenience, you may use the Eloquent collection's `toResourceCollection` method, which will use framework conventions to automatically discover the model's underlying resource collection:
+或者，為了方便起見，您可以使用 Eloquent 集合的 `toResourceCollection` 方法，它會依框架慣例自動探索模型的底層資源集合：
 
 ```php
 return User::all()->toResourceCollection();
 ```
 
-When invoking the `toResourceCollection` method, Laravel will attempt to locate a resource collection that matches the model's name and is suffixed with `Collection` within the `Http\Resources` namespace closest to the model's namespace.
+呼叫 `toResourceCollection` 方法時，Laravel 會嘗試在距離模型命名空間最近的 `Http\Resources` 命名空間中，尋找符合模型名稱且以 `Collection` 為後綴的資源集合。
 
 <a name="preserving-collection-keys"></a>
-#### Preserving Collection Keys
+#### 保留集合鍵
 
-When returning a resource collection from a route, Laravel resets the collection's keys so that they are in numerical order. However, you may use the `PreserveKeys` attribute on your resource class indicating whether a collection's original keys should be preserved:
+從路由傳回資源集合時，Laravel 會重設集合的鍵，使其依數字順序排列。然而，您可以在資源類別上使用 `PreserveKeys` 屬性，指出是否應保留集合的原始鍵：
 
 ```php
 <?php
@@ -252,7 +252,7 @@ class UserResource extends JsonResource
 }
 ```
 
-When the `preserveKeys` property is set to `true`, collection keys will be preserved when the collection is returned from a route or controller:
+當 `preserveKeys` 屬性設為 `true` 時，從路由或控制器傳回集合時將保留集合鍵：
 
 ```php
 use App\Http\Resources\UserResource;
@@ -264,11 +264,11 @@ Route::get('/users', function () {
 ```
 
 <a name="customizing-the-underlying-resource-class"></a>
-#### Customizing the Underlying Resource Class
+#### 自訂底層資源類別
 
-Typically, the `$this->collection` property of a resource collection is automatically populated with the result of mapping each item of the collection to its singular resource class. The singular resource class is assumed to be the collection's class name without the trailing `Collection` portion of the class name. In addition, depending on your personal preference, the singular resource class may or may not be suffixed with `Resource`.
+一般而言，資源集合的 `$this->collection` 屬性會自動填入將集合中每個項目對應至其單一資源類別的結果。單一資源類別假設為集合類別名稱去除結尾 `Collection` 部分後的名稱。此外，依照您的個人偏好，單一資源類別可能帶有或不帶有 `Resource` 後綴。
 
-For example, `UserCollection` will attempt to map the given user instances into the `UserResource` resource. To customize this behavior, you may use the `Collects` attribute on your resource collection:
+例如，`UserCollection` 會嘗試將指定的使用者執行個體對應至 `UserResource` 資源。若要自訂此行為，您可以在資源集合上使用 `Collects` 屬性：
 
 ```php
 <?php
@@ -286,12 +286,12 @@ class UserCollection extends ResourceCollection
 ```
 
 <a name="writing-resources"></a>
-## Writing Resources
+## 撰寫資源
 
 > [!NOTE]
-> If you have not read the [concept overview](#concept-overview), you are highly encouraged to do so before proceeding with this documentation.
+> 如果您尚未閱讀[概念概覽](#concept-overview)，強烈建議您在繼續閱讀本說明文件之前先閱讀該節。
 
-Resources only need to transform a given model into an array. So, each resource contains a `toArray` method which translates your model's attributes into an API friendly array that can be returned from your application's routes or controllers:
+資源只需將指定的模型轉換為陣列。因此，每個資源都包含 `toArray` 方法，可將模型的屬性轉換為適合 API 使用的陣列，並從應用程式的路由或控制器傳回：
 
 ```php
 <?php
@@ -321,7 +321,7 @@ class UserResource extends JsonResource
 }
 ```
 
-Once a resource has been defined, it may be returned directly from a route or controller:
+定義資源之後，即可直接從路由或控制器傳回：
 
 ```php
 use App\Models\User;
@@ -332,9 +332,9 @@ Route::get('/user/{id}', function (string $id) {
 ```
 
 <a name="relationships"></a>
-#### Relationships
+#### 關聯
 
-If you would like to include related resources in your response, you may add them to the array returned by your resource's `toArray` method. In this example, we will use the `PostResource` resource's `collection` method to add the user's blog posts to the resource response:
+如果您想要在回應中包含相關資源，可以將它們加入資源的 `toArray` 方法所傳回的陣列中。在此範例中，我們將使用 `PostResource` 資源的 `collection` 方法，將使用者的部落格文章加入資源回應：
 
 ```php
 use App\Http\Resources\PostResource;
@@ -359,12 +359,12 @@ public function toArray(Request $request): array
 ```
 
 > [!NOTE]
-> If you would like to include relationships only when they have already been loaded, check out the documentation on [conditional relationships](#conditional-relationships).
+> 如果您只想在關聯已預先載入時才包含關聯，請參閱[條件式關聯](#conditional-relationships)的說明文件。
 
 <a name="writing-resource-collections"></a>
-#### Resource Collections
+#### 資源集合
 
-While resources transform a single model into an array, resource collections transform a collection of models into an array. However, it is not absolutely necessary to define a resource collection class for each one of your models since all Eloquent model collections provide a `toResourceCollection` method to generate an "ad-hoc" resource collection on the fly:
+資源會將單一模型轉換為陣列，而資源集合則會將模型集合轉換為陣列。然而，您不必為每個模型都定義資源集合類別，因為所有 Eloquent 模型集合都提供 `toResourceCollection` 方法，可即時產生「臨時」資源集合：
 
 ```php
 use App\Models\User;
@@ -374,7 +374,7 @@ Route::get('/users', function () {
 });
 ```
 
-However, if you need to customize the meta data returned with the collection, it is necessary to define your own resource collection:
+然而，如果您需要自訂隨集合傳回的中繼資料，就必須定義自己的資源集合：
 
 ```php
 <?php
@@ -403,7 +403,7 @@ class UserCollection extends ResourceCollection
 }
 ```
 
-Like singular resources, resource collections may be returned directly from routes or controllers:
+與單一資源一樣，資源集合可以直接從路由或控制器傳回：
 
 ```php
 use App\Http\Resources\UserCollection;
@@ -414,18 +414,18 @@ Route::get('/users', function () {
 });
 ```
 
-Or, for convenience, you may use the Eloquent collection's `toResourceCollection` method, which will use framework conventions to automatically discover the model's underlying resource collection:
+或者，為了方便起見，您可以使用 Eloquent 集合的 `toResourceCollection` 方法，它會依框架慣例自動探索模型的底層資源集合：
 
 ```php
 return User::all()->toResourceCollection();
 ```
 
-When invoking the `toResourceCollection` method, Laravel will attempt to locate a resource collection that matches the model's name and is suffixed with `Collection` within the `Http\Resources` namespace closest to the model's namespace.
+呼叫 `toResourceCollection` 方法時，Laravel 會嘗試在距離模型命名空間最近的 `Http\Resources` 命名空間中，尋找符合模型名稱且以 `Collection` 為後綴的資源集合。
 
 <a name="data-wrapping"></a>
-### Data Wrapping
+### 資料包裝
 
-By default, your outermost resource is wrapped in a `data` key when the resource response is converted to JSON. So, for example, a typical resource collection response looks like the following:
+根據預設，當資源回應轉換為 JSON 時，您最外層的資源會包裝在 `data` 鍵中。因此，例如典型的資源集合回應如下所示：
 
 ```json
 {
@@ -444,7 +444,7 @@ By default, your outermost resource is wrapped in a `data` key when the resource
 }
 ```
 
-If you would like to disable the wrapping of the outermost resource, you should invoke the `withoutWrapping` method on the base `Illuminate\Http\Resources\Json\JsonResource` class. Typically, you should call this method from your `AppServiceProvider` or another [service provider](/docs/{{version}}/providers) that is loaded on every request to your application:
+如果您想要停用最外層資源的包裝，應在基底 `Illuminate\Http\Resources\Json\JsonResource` 類別上呼叫 `withoutWrapping` 方法。一般而言，您應在 `AppServiceProvider` 或另一個會對應用程式的每個請求載入的[服務提供者](/docs/{{version}}/providers)中呼叫此方法：
 
 ```php
 <?php
@@ -475,14 +475,14 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 > [!WARNING]
-> The `withoutWrapping` method only affects the outermost response and will not remove `data` keys that you manually add to your own resource collections.
+> `withoutWrapping` 方法只會影響最外層的回應，不會移除您手動添加到自有資源集合中的 `data` 鍵。
 
 <a name="wrapping-nested-resources"></a>
-#### Wrapping Nested Resources
+#### 包裝巢狀資源
 
-You have total freedom to determine how your resource's relationships are wrapped. If you would like all resource collections to be wrapped in a `data` key, regardless of their nesting, you should define a resource collection class for each resource and return the collection within a `data` key.
+您可以完全自由地決定如何包裝資源的關聯。如果您希望所有資源集合都包裝在 `data` 鍵中，不論其巢狀層級為何，您應為每個資源定義資源集合類別，並在 `data` 鍵中傳回該集合。
 
-You may be wondering if this will cause your outermost resource to be wrapped in two `data` keys. Don't worry, Laravel will never let your resources be accidentally double-wrapped, so you don't have to be concerned about the nesting level of the resource collection you are transforming:
+您可能會想，這是否會導致最外層資源被包裝在兩個 `data` 鍵中。別擔心，Laravel 絕不會讓您的資源意外地被重複包裝，因此您不必擔心所轉換之資源集合的巢狀層級：
 
 ```php
 <?php
@@ -506,9 +506,9 @@ class CommentsCollection extends ResourceCollection
 ```
 
 <a name="data-wrapping-and-pagination"></a>
-#### Data Wrapping and Pagination
+#### 資料包裝與分頁
 
-When returning paginated collections via a resource response, Laravel will wrap your resource data in a `data` key even if the `withoutWrapping` method has been called. This is because paginated responses always contain `meta` and `links` keys with information about the paginator's state:
+透過資源回應傳回分頁集合時，即使已呼叫 `withoutWrapping` 方法，Laravel 仍會將您的資源資料包裝在 `data` 鍵中。這是因為分頁回應一定會包含帶有分頁器狀態資訊的 `meta` 與 `links` 鍵：
 
 ```json
 {
@@ -543,9 +543,9 @@ When returning paginated collections via a resource response, Laravel will wrap 
 ```
 
 <a name="pagination"></a>
-### Pagination
+### 分頁
 
-You may pass a Laravel paginator instance to the `collection` method of a resource or to a custom resource collection:
+您可以將 Laravel 分頁器執行個體傳遞給資源的 `collection` 方法或自訂資源集合：
 
 ```php
 use App\Http\Resources\UserCollection;
@@ -556,13 +556,13 @@ Route::get('/users', function () {
 });
 ```
 
-Or, for convenience, you may use the paginator's `toResourceCollection` method, which will use framework conventions to automatically discover the paginated model's underlying resource collection:
+或者，為了方便起見，您可以使用分頁器的 `toResourceCollection` 方法，它會依框架慣例自動探索分頁模型的底層資源集合：
 
 ```php
 return User::paginate()->toResourceCollection();
 ```
 
-Paginated responses always contain `meta` and `links` keys with information about the paginator's state:
+分頁回應一定會包含帶有分頁器狀態資訊的 `meta` 與 `links` 鍵：
 
 ```json
 {
@@ -597,9 +597,9 @@ Paginated responses always contain `meta` and `links` keys with information abou
 ```
 
 <a name="customizing-the-pagination-information"></a>
-#### Customizing the Pagination Information
+#### 自訂分頁資訊
 
-If you would like to customize the information included in the `links` or `meta` keys of the pagination response, you may define a `paginationInformation` method on the resource. This method will receive the `$paginated` data and the array of `$default` information, which is an array containing the `links` and `meta` keys:
+如果您想要自訂分頁回應之 `links` 或 `meta` 鍵中所包含的資訊，可以在資源上定義 `paginationInformation` 方法。此方法會接收 `$paginated` 資料與 `$default` 資訊陣列，後者是包含 `links` 與 `meta` 鍵的陣列：
 
 ```php
 /**
@@ -619,9 +619,9 @@ public function paginationInformation($request, $paginated, $default)
 ```
 
 <a name="conditional-attributes"></a>
-### Conditional Attributes
+### 條件式屬性
 
-Sometimes you may wish to only include an attribute in a resource response if a given condition is met. For example, you may wish to only include a value if the current user is an "administrator". Laravel provides a variety of helper methods to assist you in this situation. The `when` method may be used to conditionally add an attribute to a resource response:
+有時您可能希望只在符合指定條件時，才在資源回應中包含某個屬性。例如，您可能希望只在目前使用者為「管理員」時才包含某個值。Laravel 提供多種輔助方法來協助您處理這種情況。`when` 方法可用來有條件地將屬性加入資源回應：
 
 ```php
 /**
@@ -642,9 +642,9 @@ public function toArray(Request $request): array
 }
 ```
 
-In this example, the `secret` key will only be returned in the final resource response if the authenticated user's `isAdmin` method returns `true`. If the method returns `false`, the `secret` key will be removed from the resource response before it is sent to the client. The `when` method allows you to expressively define your resources without resorting to conditional statements when building the array.
+在此範例中，只有在已驗證使用者的 `isAdmin` 方法傳回 `true` 時，最終資源回應才會包含 `secret` 鍵。如果該方法傳回 `false`，`secret` 鍵會在資源回應傳送給用戶端之前被移除。`when` 方法可讓您以具表達力的方式定義資源，而不必在建置陣列時使用條件陳述式。
 
-The `when` method also accepts a closure as its second argument, allowing you to calculate the resulting value only if the given condition is `true`:
+`when` 方法也接受閉包作為第二個引數，讓您只在指定條件為 `true` 時才計算產生的值：
 
 ```php
 'secret' => $this->when($request->user()->isAdmin(), function () {
@@ -652,22 +652,22 @@ The `when` method also accepts a closure as its second argument, allowing you to
 }),
 ```
 
-The `whenHas` method may be used to include an attribute if it is actually present on the underlying model:
+`whenHas` 方法可用來在底層模型確實具有某個屬性時將其包含：
 
 ```php
 'name' => $this->whenHas('name'),
 ```
 
-Additionally, the `whenNotNull` method may be used to include an attribute in the resource response if the attribute is not null:
+此外，`whenNotNull` 方法可用來在屬性不為 null 時，將該屬性包含在資源回應中：
 
 ```php
 'name' => $this->whenNotNull($this->name),
 ```
 
 <a name="merging-conditional-attributes"></a>
-#### Merging Conditional Attributes
+#### 合併條件式屬性
 
-Sometimes you may have several attributes that should only be included in the resource response based on the same condition. In this case, you may use the `mergeWhen` method to include the attributes in the response only when the given condition is `true`:
+有時您可能有多個屬性應根據相同條件才包含在資源回應中。在這種情況下，您可以使用 `mergeWhen` 方法，只在指定條件為 `true` 時將這些屬性包含在回應中：
 
 ```php
 /**
@@ -691,17 +691,17 @@ public function toArray(Request $request): array
 }
 ```
 
-Again, if the given condition is `false`, these attributes will be removed from the resource response before it is sent to the client.
+同樣地，如果指定條件為 `false`，這些屬性會在資源回應傳送給用戶端之前被移除。
 
 > [!WARNING]
-> The `mergeWhen` method should not be used within arrays that mix string and numeric keys. Furthermore, it should not be used within arrays with numeric keys that are not ordered sequentially.
+> `mergeWhen` 方法不應用於混合字串與數字鍵的陣列中。此外，也不應用於數字鍵未依順序排列的陣列中。
 
 <a name="conditional-relationships"></a>
-### Conditional Relationships
+### 條件式關聯
 
-In addition to conditionally loading attributes, you may conditionally include relationships on your resource responses based on if the relationship has already been loaded on the model. This allows your controller to decide which relationships should be loaded on the model and your resource can easily include them only when they have actually been loaded. Ultimately, this makes it easier to avoid "N+1" query problems within your resources.
+除了有條件地載入屬性之外，您也可以根據模型上是否已載入關聯，有條件地將關聯包含在資源回應中。這可讓您的控制器決定應在模型上載入哪些關聯，而您的資源則可以輕鬆地只在關聯確實已載入時將其包含。最終，這可讓您更容易避免資源中的「N+1」查詢問題。
 
-The `whenLoaded` method may be used to conditionally load a relationship. In order to avoid unnecessarily loading relationships, this method accepts the name of the relationship instead of the relationship itself:
+`whenLoaded` 方法可用來有條件地載入關聯。為了避免不必要地載入關聯，此方法接受關聯的名稱，而非關聯本身：
 
 ```php
 use App\Http\Resources\PostResource;
@@ -724,18 +724,18 @@ public function toArray(Request $request): array
 }
 ```
 
-In this example, if the relationship has not been loaded, the `posts` key will be removed from the resource response before it is sent to the client.
+在此範例中，如果尚未載入該關聯，`posts` 鍵會在資源回應傳送給用戶端之前被移除。
 
 <a name="conditional-relationship-counts"></a>
-#### Conditional Relationship Counts
+#### 條件式關聯計數
 
-In addition to conditionally including relationships, you may conditionally include relationship "counts" on your resource responses based on if the relationship's count has been loaded on the model:
+除了有條件地包含關聯之外，您也可以根據模型上是否已載入關聯的「計數」，有條件地在資源回應中包含關聯計數：
 
 ```php
 new UserResource($user->loadCount('posts'));
 ```
 
-The `whenCounted` method may be used to conditionally include a relationship's count in your resource response. This method avoids unnecessarily including the attribute if the relationships' count is not present:
+`whenCounted` 方法可用來有條件地在資源回應中包含關聯的計數。如果關聯的計數不存在，此方法可避免不必要地包含該屬性：
 
 ```php
 /**
@@ -756,9 +756,9 @@ public function toArray(Request $request): array
 }
 ```
 
-In this example, if the `posts` relationship's count has not been loaded, the `posts_count` key will be removed from the resource response before it is sent to the client.
+在此範例中，如果尚未載入 `posts` 關聯的計數，`posts_count` 鍵會在資源回應傳送給用戶端之前被移除。
 
-Other types of aggregates, such as `avg`, `sum`, `min`, and `max` may also be conditionally loaded using the `whenAggregated` method:
+其他類型的彙總，例如 `avg`、`sum`、`min` 與 `max`，也可以使用 `whenAggregated` 方法有條件地載入：
 
 ```php
 'words_avg' => $this->whenAggregated('posts', 'words', 'avg'),
@@ -768,9 +768,9 @@ Other types of aggregates, such as `avg`, `sum`, `min`, and `max` may also be co
 ```
 
 <a name="conditional-pivot-information"></a>
-#### Conditional Pivot Information
+#### 條件式 pivot 資訊
 
-In addition to conditionally including relationship information in your resource responses, you may conditionally include data from the intermediate tables of many-to-many relationships using the `whenPivotLoaded` method. The `whenPivotLoaded` method accepts the name of the pivot table as its first argument. The second argument should be a closure that returns the value to be returned if the pivot information is available on the model:
+除了有條件地在資源回應中包含關聯資訊之外，您也可以使用 `whenPivotLoaded` 方法，有條件地包含多對多關聯之中介表的資料。`whenPivotLoaded` 方法接受 pivot 表的名稱作為第一個引數。第二個引數應為閉包，在模型上可取得 pivot 資訊時傳回應傳回的值：
 
 ```php
 /**
@@ -790,7 +790,7 @@ public function toArray(Request $request): array
 }
 ```
 
-If your relationship is using a [custom intermediate table model](/docs/{{version}}/eloquent-relationships#defining-custom-intermediate-table-models), you may pass an instance of the intermediate table model as the first argument to the `whenPivotLoaded` method:
+如果您的關聯使用[自訂中介表模型](/docs/{{version}}/eloquent-relationships#defining-custom-intermediate-table-models)，您可以將中介表模型的執行個體作為第一個引數傳遞給 `whenPivotLoaded` 方法：
 
 ```php
 'expires_at' => $this->whenPivotLoaded(new Membership, function () {
@@ -798,7 +798,7 @@ If your relationship is using a [custom intermediate table model](/docs/{{versio
 }),
 ```
 
-If your intermediate table is using an accessor other than `pivot`, you may use the `whenPivotLoadedAs` method:
+如果您的中介表使用 `pivot` 以外的存取子，您可以使用 `whenPivotLoadedAs` 方法：
 
 ```php
 /**
@@ -819,9 +819,9 @@ public function toArray(Request $request): array
 ```
 
 <a name="adding-meta-data"></a>
-### Adding Meta Data
+### 新增中繼資料
 
-Some JSON API standards require the addition of meta data to your resource and resource collections responses. This often includes things like `links` to the resource or related resources, or meta data about the resource itself. If you need to return additional meta data about a resource, include it in your `toArray` method. For example, you might include `links` information when transforming a resource collection:
+有些 JSON API 標準要求在資源與資源集合回應中新增中繼資料。這通常包含資源或相關資源的 `links` 連結，或關於資源本身的中繼資料。如果您需要傳回關於資源的額外中繼資料，請將其包含在 `toArray` 方法中。例如，您可能會在轉換資源集合時包含 `links` 資訊：
 
 ```php
 /**
@@ -840,12 +840,12 @@ public function toArray(Request $request): array
 }
 ```
 
-When returning additional meta data from your resources, you never have to worry about accidentally overriding the `links` or `meta` keys that are automatically added by Laravel when returning paginated responses. Any additional `links` you define will be merged with the links provided by the paginator.
+從資源傳回額外中繼資料時，您永遠不必擔心意外覆寫 Laravel 在傳回分頁回應時自動新增的 `links` 或 `meta` 鍵。您定義的任何額外 `links` 都會與分頁器提供的連結合併。
 
 <a name="top-level-meta-data"></a>
-#### Top Level Meta Data
+#### 頂層中繼資料
 
-Sometimes you may wish to only include certain meta data with a resource response if the resource is the outermost resource being returned. Typically, this includes meta information about the response as a whole. To define this meta data, add a `with` method to your resource class. This method should return an array of meta data to be included with the resource response only when the resource is the outermost resource being transformed:
+有時您可能希望只在傳回的資源為最外層資源時，才在資源回應中包含特定中繼資料。這通常包含關於整體回應的中繼資訊。若要定義此中繼資料，請在資源類別中新增 `with` 方法。此方法應傳回僅在資源為正在轉換之最外層資源時，才隨資源回應包含的中繼資料陣列：
 
 ```php
 <?php
@@ -883,9 +883,9 @@ class UserCollection extends ResourceCollection
 ```
 
 <a name="adding-meta-data-when-constructing-resources"></a>
-#### Adding Meta Data When Constructing Resources
+#### 建構資源時新增中繼資料
 
-You may also add top-level data when constructing resource instances in your route or controller. The `additional` method, which is available on all resources, accepts an array of data that should be added to the resource response:
+您也可以在路由或控制器中建構資源執行個體時新增頂層資料。所有資源都可使用的 `additional` 方法接受應加入資源回應的資料陣列：
 
 ```php
 return User::all()
@@ -897,23 +897,23 @@ return User::all()
 ```
 
 <a name="jsonapi-resources"></a>
-## JSON:API Resources
+## JSON:API 資源
 
-Laravel ships with `JsonApiResource`, a resource class that produces responses compliant with the [JSON:API specification](https://jsonapi.org/). It extends the standard `JsonResource` class and automatically handles resource object structure, relationships, sparse fieldsets, includes, lazy attribute evaluation, and sets the `Content-Type` header to `application/vnd.api+json`.
+Laravel 內建 `JsonApiResource`，這個資源類別會產生符合 [JSON:API 規格](https://jsonapi.org/) 的回應。它繼承標準的 `JsonResource` 類別，並自動處理資源物件結構、關聯、稀疏欄位集、包含、延遲屬性求值，並將 `Content-Type` 標頭設為 `application/vnd.api+json`。
 
 > [!NOTE]
-> Laravel's JSON:API resources handle the serialization of your responses. If you also need to parse incoming JSON:API query parameters such as filters and sorts, [Spatie's Laravel Query Builder](https://spatie.be/docs/laravel-query-builder) is a great companion package.
+> Laravel 的 JSON:API 資源負責回應的序列化。如果您還需要解析傳入的 JSON:API 查詢參數，例如篩選與排序，[Spatie 的 Laravel Query Builder](https://spatie.be/docs/laravel-query-builder) 是絕佳的配套套件。
 
 <a name="generating-jsonapi-resources"></a>
-### Generating JSON:API Resources
+### 產生 JSON:API 資源
 
-To generate a JSON:API resource, use the `make:resource` Artisan command with the `--json-api` flag:
+若要產生 JSON:API 資源，請使用搭配 `--json-api` 旗標的 `make:resource` Artisan 指令：
 
 ```shell
 php artisan make:resource PostResource --json-api
 ```
 
-The generated class will extend `Illuminate\Http\Resources\JsonApi\JsonApiResource` and include `$attributes` and `$relationships` properties for you to define:
+產生的類別會繼承 `Illuminate\Http\Resources\JsonApi\JsonApiResource`，並包含 `$attributes` 與 `$relationships` 屬性供您定義：
 
 ```php
 <?php
@@ -941,7 +941,7 @@ class PostResource extends JsonApiResource
 }
 ```
 
-JSON:API resources may be returned from routes and controllers just like standard resources:
+JSON:API 資源可以像標準資源一樣從路由與控制器傳回：
 
 ```php
 use App\Http\Resources\PostResource;
@@ -952,7 +952,7 @@ Route::get('/api/posts/{post}', function (Post $post) {
 });
 ```
 
-Or, for convenience, you may use the model's `toResource` method:
+或者，為了方便起見，您可以使用模型的 `toResource` 方法：
 
 ```php
 Route::get('/api/posts/{post}', function (Post $post) {
@@ -960,7 +960,7 @@ Route::get('/api/posts/{post}', function (Post $post) {
 });
 ```
 
-This will produce a JSON:API compliant response:
+這會產生符合 JSON:API 的回應：
 
 ```json
 {
@@ -975,7 +975,7 @@ This will produce a JSON:API compliant response:
 }
 ```
 
-To return a collection of JSON:API resources, use the `collection` method or the `toResourceCollection` convenience method:
+若要傳回 JSON:API 資源集合，請使用 `collection` 方法或方便的 `toResourceCollection` 方法：
 
 ```php
 return PostResource::collection(Post::all());
@@ -984,11 +984,11 @@ return Post::all()->toResourceCollection();
 ```
 
 <a name="defining-jsonapi-attributes"></a>
-### Defining Attributes
+### 定義屬性
 
-There are two ways to define which attributes are included in your JSON:API resource.
+定義 JSON:API 資源要包含哪些屬性有兩種方式。
 
-The simplest approach is to define an `$attributes` property on your resource. You may list attribute names as values, which will be read directly from the underlying model:
+最簡單的方法是在資源上定義 `$attributes` 屬性。您可以將屬性名稱列為值，這些屬性會直接從底層模型讀取：
 
 ```php
 public $attributes = [
@@ -998,9 +998,9 @@ public $attributes = [
 ];
 ```
 
-If an attribute is expensive to calculate, you may return it from `toAttributes` as a closure so it is only evaluated when the attribute is actually needed in the response.
+如果某個屬性的計算成本高昂，您可以從 `toAttributes` 以閉包形式傳回它，使其只在回應中確實需要該屬性時才求值。
 
-Or, for full control over the resource's attributes, you may override the `toAttributes` method on the resource:
+或者，若要完全控制資源的屬性，您可以覆寫資源上的 `toAttributes` 方法：
 
 ```php
 /**
@@ -1021,13 +1021,13 @@ public function toAttributes(Request $request): array
 ```
 
 <a name="defining-jsonapi-relationships"></a>
-### Defining Relationships
+### 定義關聯
 
-JSON:API resources support defining relationships that follow the JSON:API specification. Relationships are only serialized when requested by the client via the `include` query parameter.
+JSON:API 資源支援定義遵循 JSON:API 規格的關聯。只有在用戶端透過 `include` 查詢參數要求時，關聯才會被序列化。
 
-#### The `$relationships` Property
+#### `$relationships` 屬性
 
-You may define your resource's includable relationships via the `$relationships` property on your resource:
+您可以透過資源上的 `$relationships` 屬性定義資源可包含的關聯：
 
 ```php
 public $relationships = [
@@ -1036,7 +1036,7 @@ public $relationships = [
 ];
 ```
 
-When listing a relationship name as a value, Laravel will resolve the corresponding Eloquent relationship and automatically discover the appropriate resource class. If you need to specify the resource class explicitly, you may define the relationship as a key / class pair:
+將關聯名稱列為值時，Laravel 會解析對應的 Eloquent 關聯，並自動探索適當的資源類別。如果您需要明確指定資源類別，可以將關聯定義為鍵／類別配對：
 
 ```php
 use App\Http\Resources\UserResource;
@@ -1047,7 +1047,7 @@ public $relationships = [
 ];
 ```
 
-Alternatively, you may override the `toRelationships` method on the resource:
+或者，您可以覆寫資源上的 `toRelationships` 方法：
 
 ```php
 /**
@@ -1066,17 +1066,17 @@ public function toRelationships(Request $request): array
 }
 ```
 
-Using closures gives you more control over the relationship payload, while still only resolving the relationship when the client requests it.
+使用閉包可讓您更精細地控制關聯酬載，同時仍然只在用戶端要求時才解析關聯。
 
-#### Including Relationships
+#### 包含關聯
 
-Clients may request related resources using the `include` query parameter:
+用戶端可以使用 `include` 查詢參數要求相關資源：
 
 ```
 GET /api/posts/1?include=author,comments
 ```
 
-This produces a response with resource identifier objects in the `relationships` key and full resource objects in the top-level `included` array:
+這會產生在 `relationships` 鍵中包含資源識別碼物件，並在頂層 `included` 陣列中包含完整資源物件的回應：
 
 ```json
 {
@@ -1122,16 +1122,16 @@ This produces a response with resource identifier objects in the `relationships`
 }
 ```
 
-Nested relationships may be included using dot notation:
+巢狀關聯可以使用點記法包含：
 
 ```
 GET /api/posts/1?include=comments.author
 ```
 
 <a name="jsonapi-relationship-depth"></a>
-#### Relationship Depth
+#### 關聯深度
 
-By default, nested relationship includes are limited to a maximum depth. You may customize this limit using the `maxRelationshipDepth` method, typically in one of your application's service provider:
+根據預設，巢狀關聯包含的最大深度有所限制。您可以使用 `maxRelationshipDepth` 方法自訂此限制，通常是在應用程式的某個服務提供者中：
 
 ```php
 use Illuminate\Http\Resources\JsonApi\JsonApiResource;
@@ -1140,11 +1140,11 @@ JsonApiResource::maxRelationshipDepth(3);
 ```
 
 <a name="jsonapi-resource-type-and-id"></a>
-### Resource Type and ID
+### 資源類型與 ID
 
-By default, the resource's `type` is derived from the resource class name. For example, `PostResource` produces the type `posts` and `BlogPostResource` produces `blog_posts`. The resource's `id` is resolved from the model's primary key.
+根據預設，資源的 `type` 衍生自資源類別名稱。例如，`PostResource` 產生類型 `posts`，而 `BlogPostResource` 產生 `blog_posts`。資源的 `id` 則從模型的主鍵解析。
 
-If you need to customize these values, you may override the `toType` and `toId` methods on your resource:
+如果您需要自訂這些值，可以覆寫資源上的 `toType` 與 `toId` 方法：
 
 ```php
 /**
@@ -1164,23 +1164,23 @@ public function toId(Request $request): string
 }
 ```
 
-This is particularly useful when a resource's type should differ from its class name, such as when an `AuthorResource` wraps a `User` model and should output the type `authors`.
+當資源的類型應與其類別名稱不同時，這特別有用，例如 `AuthorResource` 包裝 `User` 模型且應輸出類型 `authors` 時。
 
 <a name="jsonapi-sparse-fieldsets-and-includes"></a>
-### Sparse Fieldsets and Includes
+### 稀疏欄位集與包含
 
-JSON:API resources support [sparse fieldsets](https://jsonapi.org/format/#fetching-sparse-fieldsets), allowing clients to request only specific attributes for each resource type using the `fields` query parameter:
+JSON:API 資源支援[稀疏欄位集](https://jsonapi.org/format/#fetching-sparse-fieldsets)，讓用戶端可以使用 `fields` 查詢參數，為每種資源類型只要求特定屬性：
 
 ```
 GET /api/posts?fields[posts]=title,created_at&fields[users]=name
 ```
 
-This will only include the `title` and `created_at` attributes for `posts` resources, and the `name` attribute for `users` resources.
+這只會在 `posts` 資源中包含 `title` 與 `created_at` 屬性，並在 `users` 資源中包含 `name` 屬性。
 
 <a name="jsonapi-ignoring-query-string"></a>
-#### Ignoring the Query String
+#### 忽略查詢字串
 
-If you would like to disable sparse fieldset filtering for a given resource response, you may call the `ignoreFieldsAndIncludesInQueryString` method:
+如果您想要停用特定資源回應的稀疏欄位集篩選，可以呼叫 `ignoreFieldsAndIncludesInQueryString` 方法：
 
 ```php
 return $post->toResource()
@@ -1188,9 +1188,9 @@ return $post->toResource()
 ```
 
 <a name="jsonapi-including-previously-loaded-relationships"></a>
-#### Including Previously Loaded Relationships
+#### 包含先前載入的關聯
 
-By default, relationships are only included in the response when requested via the `include` query parameter. If you would like to include all previously eager-loaded relationships regardless of the query string, you may call the `includePreviouslyLoadedRelationships` method:
+根據預設，只有透過 `include` 查詢參數要求時，關聯才會包含在回應中。如果您想要不論查詢字串為何都包含所有先前預先載入的關聯，可以呼叫 `includePreviouslyLoadedRelationships` 方法：
 
 ```php
 return $post->load('author', 'comments')
@@ -1199,9 +1199,9 @@ return $post->load('author', 'comments')
 ```
 
 <a name="jsonapi-links-and-meta"></a>
-### Links and Meta
+### 連結與中繼資料
 
-You may add links and meta information to your JSON:API resource objects by overriding the `toLinks` and `toMeta` methods on the resource:
+您可以覆寫資源上的 `toLinks` 與 `toMeta` 方法，將連結與中繼資訊加入 JSON:API 資源物件：
 
 ```php
 /**
@@ -1225,7 +1225,7 @@ public function toMeta(Request $request): array
 }
 ```
 
-This will add `links` and `meta` keys to the resource object in the response:
+這會在回應中的資源物件新增 `links` 與 `meta` 鍵：
 
 ```json
 {
@@ -1246,9 +1246,9 @@ This will add `links` and `meta` keys to the resource object in the response:
 ```
 
 <a name="resource-responses"></a>
-## Resource Responses
+## 資源回應
 
-As you have already read, resources may be returned directly from routes and controllers:
+如您已閱讀過的，資源可以直接從路由與控制器傳回：
 
 ```php
 use App\Models\User;
@@ -1258,7 +1258,7 @@ Route::get('/user/{id}', function (string $id) {
 });
 ```
 
-However, sometimes you may need to customize the outgoing HTTP response before it is sent to the client. There are two ways to accomplish this. First, you may chain the `response` method onto the resource. This method will return an `Illuminate\Http\JsonResponse` instance, giving you full control over the response's headers:
+然而，有時您可能需要在傳出的 HTTP 回應傳送給用戶端之前加以自訂。有兩種方式可以達成。首先，您可以將 `response` 方法串接到資源上。此方法會傳回 `Illuminate\Http\JsonResponse` 執行個體，讓您完全控制回應的標頭：
 
 ```php
 use App\Http\Resources\UserResource;
@@ -1272,7 +1272,7 @@ Route::get('/user', function () {
 });
 ```
 
-Alternatively, you may define a `withResponse` method within the resource itself. This method will be called when the resource is returned as the outermost resource in a response:
+或者，您可以在資源本身定義 `withResponse` 方法。當資源作為回應中的最外層資源傳回時，將會呼叫此方法：
 
 ```php
 <?php

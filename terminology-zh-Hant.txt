@@ -79,3 +79,11 @@
 # event discovery = 事件探索 / fake（動詞）= 模擬 / lock = 鎖定 / atomic locks = 原子鎖定 / defer = 延後
 # manifest = 資訊清單 / cache store = 快取存放區 / cache repository = 快取儲存庫 / queueable = 可排入佇列的
 #
+# 翻訳中に確定した用語（第7波・2026-12-22）
+# feature flag = 功能旗標（ai-sdk.md の既訳に準拠）/ store = 存放區 / lottery = 樂透 / morph map は英語のまま
+# starter kit = 入門套件 / plugin = 外掛 / asset = 資源 / bundle = 綑綁 / optimized = 最佳化
+# font face = 字型面 / HMR = 熱模組替換
+# mutator = 變更器 / accessor = 存取器 / primitive（PHP 型）→ 基本型別 / inbound casting = 傳入轉型
+# Castables・castable は英語のまま / offset（陣列）= 個別項目 / key rotation = 金鑰輪替
+# deserialize = 反序列化 / enum = 列舉
+#

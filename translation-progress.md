@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 24/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 28/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -44,7 +44,7 @@
 | 20 | responses.md | 1106 | 未訳 |
 | 21 | views.md | 300 | 未訳 |
 | 22 | blade.md | 2109 | 完了 |
-| 23 | vite.md | 1180 | 未訳 |
+| 23 | vite.md | 1180 | 完了 |
 | 24 | urls.md | 368 | 未訳 |
 | 25 | session.md | 409 | 未訳 |
 | 26 | validation.md | 3325 | 完了 |
@@ -88,8 +88,8 @@
 | 64 | eloquent.md | 2030 | 完了 |
 | 65 | eloquent-relationships.md | 2652 | 完了 |
 | 66 | eloquent-collections.md | 391 | 未訳 |
-| 67 | eloquent-mutators.md | 1150 | 未訳 |
-| 68 | eloquent-resources.md | 1308 | 未訳 |
+| 67 | eloquent-mutators.md | 1150 | 完了 |
+| 68 | eloquent-resources.md | 1308 | 完了 |
 | 69 | eloquent-serialization.md | 249 | 未訳 |
 | 70 | eloquent-factories.md | 675 | 未訳 |
 | 71 | ai-getting-started.md | 37 | 未訳 |
@@ -115,7 +115,7 @@
 | 91 | mix.md | 23 | 未訳 |
 | 92 | octane.md | 711 | 未訳 |
 | 93 | passport.md | 1431 | 完了 |
-| 94 | pennant.md | 1210 | 未訳 |
+| 94 | pennant.md | 1210 | 完了 |
 | 95 | pint.md | 292 | 未訳 |
 | 96 | precognition.md | 704 | 未訳 |
 | 97 | prompts.md | 1604 | 完了 |
