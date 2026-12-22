@@ -1,0 +1,18 @@
+#
+# 繁体字中国語（zh-Hant）の用語を統一するための定義ファイルです。
+#
+# 行形式： 統一用語 : バリエーション１, バリエーション２，…
+# 空白は検査時に除去されるため、複数語の禁止表現は空白なしのパターンになる点に注意（親が本文へ直接 grep して0件を確認する）。
+#
+# 標準用語（種。翻訳中に積み上げて確定していく）
+# route = 路由 / routing = 路由 / request = 請求 / response = 回應
+# controller = 控制器 / session = 工作階段 / validation = 驗證
+# database = 資料庫 / table = 資料表 / column = 欄 / migration = 遷移
+# queue = 佇列 / authentication = 身分驗證 / authorization = 授權
+# directory = 目錄 / file = 檔案 / user = 使用者 / password = ***
+# email = 電子郵件 / screen = 畫面 / middleware = 中介層 / job = 任務
+# view = 視圖 / guard = 守衛 / provider = 服務提供者 / facade = 門面
+#
+# 禁止表現の種（混同しやすい訳語）
+# 台湾以外の表記揺れ（「队列」ではなく「佇列」、「数据库」ではなく「資料庫」）。一人称は「您」を使う。
+#

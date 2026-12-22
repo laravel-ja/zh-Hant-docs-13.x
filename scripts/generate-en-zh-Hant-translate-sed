@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# 引数:
+# generate-en-zh-Hant-translate-sed original-en translation-zh-Hant
+# $1: オリジナル英文ディレクトリ(original-enなど)
+# $2: 繁体字中国語訳ディレクトリ(translation-zh-Hantなど)
+# ※パス名の最後に/を付けない
+#
+# 翻訳バージョンアップ時用、sed生成シェル（繁体字中国語版）
+
+mkdir -p trans-sed
+
+find "${1}" -name '*.md' | awk -v original="${1}" -v translation="${2}" -e '
+  {
+    zh=gensub(original, translation, "1")
+    sed=gensub(original, "trans-sed", "1")
+    sed=gensub(".md", ".sed", "1", sed)
+    print "generate-sed-replace", $1, es, ">", sed
+  }
+' | bash

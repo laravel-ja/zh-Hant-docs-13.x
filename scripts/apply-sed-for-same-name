@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# 翻訳バージョンアップ時用、sed適用シェル
+
+# 原文が存在するoriginal-enディレクトリ中で実行すること
+
+# バージョンアップ手順:
+# 1. generate-en-ja-translate-sedを実行し、変換sedファイルを生成しておく
+# 2. trans-sedを変換するディレクトリへ移動する
+# 3. Laravelバージョンアップの場合は、新バージョンの英語ファイルをoriginal-enへコピーする
+# 4. このコマンドを以下の例で示すように、original-enの中で実行する
+
+# ディレクトリー中のmdファイルと同じ名前のsedファイルが
+# 第一引数で指定したフォルダーに存在していれば適用する。
+#
+# 翻訳バージョンが変更時に、生成した翻訳sedファイルを
+# 新しいバージョンに適用するためのコマンド
+#
+# apply-sed-for-same-name ../trans-sed ../translation-ja
+#
+# 第１引数：sedファイルの存在しているディレクトリー(最後に/なし)
+# 第２引数：適用結果を出力するディレクトリー(最後に/なし)
+# ディレクトリ名はフルパスで指定
+
+find . -name '*.md' | awk -v sed_dir="${1}" -v out_dir="${2}" -e '\
+{
+  sed=gensub('/^\./', sed_dir, "1")
+  sed=gensub(".md", ".sed", "1", sed)
+  ja=gensub('/^\./', out_dir, "1")
+  print "if [ -f", sed, "]; then sed -f", sed, $0,">",ja,"; fi;"
+}' | bash

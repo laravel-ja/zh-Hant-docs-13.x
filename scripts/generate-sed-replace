@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# 最初のmdファイルを2つ目のmdファイルに置換するsedスクリプトを生成するフィルター
+
+# cat $1 | only-md-description | sed-escape > temp-sed-source1
+# cat $2 | only-md-description | sed -e 's/\\/\\\\/g' -e 's+/+\\/+g'
+
+cat $1 | sed-escape > temp-sed-source1
+cat $2 | sed -e 's/\\/\\\\/g' -e 's+/+\\/+g' -e 's/&/\\&/g' > temp-sed-source2
+paste temp-sed-source1 temp-sed-source2 | awk -e '
+BEGIN { FS="\t" }
+/^$/ { next }
+/^[[:blank:]]$/ { next }
+{
+    if ($1 != $2) {
+        print "s/^" $1 "$/" $2 "/"
+    }
+    next
+}
+'
+rm temp-sed-source?

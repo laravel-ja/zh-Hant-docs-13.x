@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# md記法のコード部分や<で始まる行を空行に置き換え、
+# 記述部分を残すフィルター
+
+awk -e '
+  /^    / { print ""; next }
+  /^\t/ { print ""; next }
+  /^</ { print ""; next }
+  { print }
+'

@@ -1,0 +1,63 @@
+#!/bin/bash
+
+# diff -e 古いディレクトリ 新しいディレクトリ の形式により生成される
+# edコマンドはそのままでは、edで利用できないため、生成内容を
+# 反映するスクリプトを生成する
+
+tr -d '\r' > /tmp/diffed2ed.ed
+
+awk -e '
+    BEGIN {
+        line = 0
+        print "#!/bin/bash"
+    }
+
+    /diff -e/ {
+
+        if ( line > 0 ) {
+            print "ed",filename,"<< EOC"
+        }
+        for (l in buff) {
+            print buff[l]
+        }
+        if ( line > 0 ) {
+            print "w"
+            print "q"
+            print "EOC"
+        }
+        line = 0
+        delete buff
+
+        match($0, /diff -.+ .+\/(.+) /, matched);
+        filename = matched[1];
+
+        next;
+    }
+
+    /^\.$/ {
+        buff[line++] = $0;
+
+        next;
+    }
+
+    {
+        gsub( /`/, "\\`");
+        gsub( /\$/, "\\$");
+        buff[line++] = $0;
+    }
+
+    END { \
+        if ( line > 0 ) { \
+            print "ed",filename,"<< EOC"; \
+        } \
+        for (l in buff) { \
+            print buff[l]; \
+        } \
+        if ( line > 0 ) { \
+            print "w"; \
+            print "q"; \
+            print "EOC" \
+        } \
+    } \
+    ' /tmp/diffed2ed.ed 
+
