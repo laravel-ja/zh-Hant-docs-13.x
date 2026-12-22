@@ -58,3 +58,12 @@
 # global scope = 全域範圍 / local scope = 本地範圍 / pruning = 修剪 / strictness = 嚴格性
 # pending attributes = 待定屬性 / ORM = 物件關聯對應器（ORM）/ seeder = 種子資料填充器
 #
+# 翻訳中に確定した用語（第5波・2026-12-22）
+# statement = 陳述式 / join = 聯結 / union = 聯合 / lateral join = 側向聯結 / embedding = 嵌入
+# row = 資料列 / affected rows = 受影響的資料列數 / SQL injection = 插入攻擊
+# squash = 壓縮 / rollback = 回溯 / foreign key = 外部鍵 / stub = 存根
+# envelope = Envelope / round robin = Round Robin（英語のまま）/ transport = 傳輸 / attachment = 附件
+# header = 標頭 / metadata = 中繼資料 / message stream = 訊息串流 / tenant = 租戶 / sandbox は製品名のまま
+# prompt = 提示 / callout = 標註框 / spinner = 旋轉指示器 / ghost text = 幽靈文字（ghost text）
+# fallback = 備援 / placeholder text = 預留位置文字 / table（終端機）= 表格 / process = 處理程序
+#

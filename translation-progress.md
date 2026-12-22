@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 16/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 20/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -63,7 +63,7 @@
 | 39 | http-client.md | 991 | 未訳 |
 | 40 | images.md | 465 | 未訳 |
 | 41 | localization.md | 287 | 未訳 |
-| 42 | mail.md | 1656 | 未訳 |
+| 42 | mail.md | 1656 | 完了 |
 | 43 | notifications.md | 2031 | 完了 |
 | 44 | packages.md | 477 | 未訳 |
 | 45 | processes.md | 687 | 未訳 |
@@ -79,9 +79,9 @@
 | 55 | hashing.md | 122 | 未訳 |
 | 56 | passwords.md | 256 | 未訳 |
 | 57 | database.md | 635 | 未訳 |
-| 58 | queries.md | 1776 | 未訳 |
+| 58 | queries.md | 1776 | 完了 |
 | 59 | pagination.md | 416 | 未訳 |
-| 60 | migrations.md | 1664 | 未訳 |
+| 60 | migrations.md | 1664 | 完了 |
 | 61 | seeding.md | 156 | 未訳 |
 | 62 | redis.md | 519 | 未訳 |
 | 63 | mongodb.md | 107 | 未訳 |
@@ -118,7 +118,7 @@
 | 94 | pennant.md | 1210 | 未訳 |
 | 95 | pint.md | 292 | 未訳 |
 | 96 | precognition.md | 704 | 未訳 |
-| 97 | prompts.md | 1604 | 未訳 |
+| 97 | prompts.md | 1604 | 完了 |
 | 98 | pulse.md | 834 | 未訳 |
 | 99 | reverb.md | 346 | 未訳 |
 | 100 | sail.md | 582 | 未訳 |
