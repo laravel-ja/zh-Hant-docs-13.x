@@ -1,70 +1,70 @@
-# Eloquent: Getting Started
+# Eloquent：入門
 
-- [Introduction](#introduction)
-- [Generating Model Classes](#generating-model-classes)
-- [Eloquent Model Conventions](#eloquent-model-conventions)
-    - [Table Names](#table-names)
-    - [Primary Keys](#primary-keys)
-    - [UUID and ULID Keys](#uuid-and-ulid-keys)
-    - [Timestamps](#timestamps)
-    - [Database Connections](#database-connections)
-    - [Default Attribute Values](#default-attribute-values)
-    - [Refreshing Attributes After Writes](#refreshing-attributes-after-writes)
-    - [Configuring Eloquent Strictness](#configuring-eloquent-strictness)
-- [Retrieving Models](#retrieving-models)
-    - [Collections](#collections)
-    - [Chunking Results](#chunking-results)
-    - [Chunking Using Lazy Collections](#chunking-using-lazy-collections)
-    - [Cursors](#cursors)
-    - [Advanced Subqueries](#advanced-subqueries)
-- [Retrieving Single Models / Aggregates](#retrieving-single-models)
-    - [Retrieving or Creating Models](#retrieving-or-creating-models)
-    - [Retrieving Aggregates](#retrieving-aggregates)
-- [Inserting and Updating Models](#inserting-and-updating-models)
-    - [Inserts](#inserts)
-    - [Updates](#updates)
-    - [Mass Assignment](#mass-assignment)
-    - [Upserts](#upserts)
-- [Deleting Models](#deleting-models)
-    - [Soft Deleting](#soft-deleting)
-    - [Querying Soft Deleted Models](#querying-soft-deleted-models)
-- [Pruning Models](#pruning-models)
-- [Replicating Models](#replicating-models)
-- [Query Scopes](#query-scopes)
-    - [Global Scopes](#global-scopes)
-    - [Local Scopes](#local-scopes)
-    - [Pending Attributes](#pending-attributes)
-    - [After Query Callbacks](#after-query-callbacks)
-- [Comparing Models](#comparing-models)
-- [Events](#events)
-    - [Using Closures](#events-using-closures)
-    - [Observers](#observers)
-    - [Muting Events](#muting-events)
+- [簡介](#introduction)
+- [產生模型類別](#generating-model-classes)
+- [Eloquent 模型慣例](#eloquent-model-conventions)
+    - [資料表名稱](#table-names)
+    - [主鍵](#primary-keys)
+    - [UUID 與 ULID 鍵](#uuid-and-ulid-keys)
+    - [時間戳記](#timestamps)
+    - [資料庫連線](#database-connections)
+    - [預設屬性值](#default-attribute-values)
+    - [寫入後重新整理屬性](#refreshing-attributes-after-writes)
+    - [設定 Eloquent 嚴格性](#configuring-eloquent-strictness)
+- [擷取模型](#retrieving-models)
+    - [集合](#collections)
+    - [將結果分塊處理](#chunking-results)
+    - [使用延遲集合分塊處理](#chunking-using-lazy-collections)
+    - [游標](#cursors)
+    - [進階子查詢](#advanced-subqueries)
+- [擷取單一模型 / 彙總](#retrieving-single-models)
+    - [擷取或建立模型](#retrieving-or-creating-models)
+    - [擷取彙總](#retrieving-aggregates)
+- [插入與更新模型](#inserting-and-updating-models)
+    - [插入](#inserts)
+    - [更新](#updates)
+    - [大量指派](#mass-assignment)
+    - [Upsert（更新或插入）](#upserts)
+- [刪除模型](#deleting-models)
+    - [軟刪除](#soft-deleting)
+    - [查詢軟刪除的模型](#querying-soft-deleted-models)
+- [修剪模型](#pruning-models)
+- [複製模型](#replicating-models)
+- [查詢範圍](#query-scopes)
+    - [全域範圍](#global-scopes)
+    - [本地範圍](#local-scopes)
+    - [待定屬性](#pending-attributes)
+    - [查詢後回呼](#after-query-callbacks)
+- [比較模型](#comparing-models)
+- [事件](#events)
+    - [使用閉包](#events-using-closures)
+    - [觀察器](#observers)
+    - [靜音事件](#muting-events)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Laravel includes Eloquent, an object-relational mapper (ORM) that makes it enjoyable to interact with your database. When using Eloquent, each database table has a corresponding "Model" that is used to interact with that table. In addition to retrieving records from the database table, Eloquent models allow you to insert, update, and delete records from the table as well.
+Laravel 包含 Eloquent，這是一個物件關聯對應器（ORM），讓您能愉快地與資料庫互動。使用 Eloquent 時，每個資料表都有對應的「模型」，用來與該資料表互動。除了從資料表擷取記錄之外，Eloquent 模型還可讓您插入、更新與刪除資料表中的記錄。
 
 > [!NOTE]
-> Before getting started, be sure to configure a database connection in your application's `config/database.php` configuration file. For more information on configuring your database, check out [the database configuration documentation](/docs/{{version}}/database#configuration).
+> 開始之前，請務必在應用程式的 `config/database.php` 設定檔中設定資料庫連線。如需設定資料庫的詳細資訊，請參閱[資料庫設定文件](/docs/{{version}}/database#configuration)。
 
 <a name="generating-model-classes"></a>
-## Generating Model Classes
+## 產生模型類別
 
-To get started, let's create an Eloquent model. Models typically live in the `app\Models` directory and extend the `Illuminate\Database\Eloquent\Model` class. You may use the `make:model` [Artisan command](/docs/{{version}}/artisan) to generate a new model:
+首先，讓我們建立一個 Eloquent 模型。模型通常位於 `app\Models` 目錄，並延伸 `Illuminate\Database\Eloquent\Model` 類別。您可以使用 `make:model` [Artisan 指令](/docs/{{version}}/artisan)產生新模型：
 
 ```shell
 php artisan make:model Flight
 ```
 
-If you would like to generate a [database migration](/docs/{{version}}/migrations) when you generate the model, you may use the `--migration` or `-m` option:
+如果您希望在產生模型時一併產生[資料庫遷移](/docs/{{version}}/migrations)，可以使用 `--migration` 或 `-m` 選項：
 
 ```shell
 php artisan make:model Flight --migration
 ```
 
-You may generate various other types of classes when generating a model, such as factories, seeders, policies, controllers, and form requests. In addition, these options may be combined to create multiple classes at once:
+產生模型時，您也可以產生其他類型的類別，例如工廠、種子資料填充器、原則、控制器與表單請求。此外，這些選項可以組合起來一次建立多個類別：
 
 ```shell
 # Generate a model and a FlightFactory class...
@@ -99,18 +99,18 @@ php artisan make:model Member -p
 ```
 
 <a name="inspecting-models"></a>
-#### Inspecting Models
+#### 檢視模型
 
-Sometimes it can be difficult to determine all of a model's available attributes and relationships just by skimming its code. Instead, try the `model:show` Artisan command, which provides a convenient overview of all the model's attributes and relations:
+有時僅快速瀏覽模型的程式碼，很難判斷模型有哪些可用的屬性與關聯。此時可以試試 `model:show` Artisan 指令，它能方便地總覽模型的所有屬性與關聯：
 
 ```shell
 php artisan model:show Flight
 ```
 
 <a name="eloquent-model-conventions"></a>
-## Eloquent Model Conventions
+## Eloquent 模型慣例
 
-Models generated by the `make:model` command will be placed in the `app/Models` directory. Let's examine a basic model class and discuss some of Eloquent's key conventions:
+`make:model` 指令產生的模型會放在 `app/Models` 目錄中。讓我們來看一個基本的模型類別，並討論 Eloquent 的一些主要慣例：
 
 ```php
 <?php
@@ -126,11 +126,11 @@ class Flight extends Model
 ```
 
 <a name="table-names"></a>
-### Table Names
+### 資料表名稱
 
-After glancing at the example above, you may have noticed that we did not tell Eloquent which database table corresponds to our `Flight` model. By convention, the "snake case", plural name of the class will be used as the table name unless another name is explicitly specified. So, in this case, Eloquent will assume the `Flight` model stores records in the `flights` table, while an `AirTrafficController` model would store records in an `air_traffic_controllers` table.
+看過上面的範例後，您可能注意到我們沒有告訴 Eloquent 哪個資料表對應我們的 `Flight` 模型。依照慣例，類別的「蛇形命名」（"snake case"）複數名稱會作為資料表名稱，除非明確指定其他名稱。因此在此情況下，Eloquent 會假設 `Flight` 模型將記錄儲存在 `flights` 資料表中，而 `AirTrafficController` 模型會將記錄儲存在 `air_traffic_controllers` 資料表中。
 
-If your model's corresponding database table does not fit this convention, you may manually specify the model's table name using the `Table` attribute:
+如果您的模型所對應的資料表不符合此慣例，您可以使用 `Table` 屬性手動指定模型的資料表名稱：
 
 ```php
 <?php
@@ -149,9 +149,9 @@ class Flight extends Model
 
 
 <a name="primary-keys"></a>
-### Primary Keys
+### 主鍵
 
-Eloquent will also assume that each model's corresponding database table has a primary key column named `id`. If necessary, you may specify a different column that serves as your model's primary key using the `key` argument on the `Table` attribute:
+Eloquent 也會假設每個模型所對應的資料表有一個名為 `id` 的主鍵欄位。如有需要，您可以使用 `Table` 屬性上的 `key` 引數指定其他欄位作為模型的主鍵：
 
 ```php
 <?php
@@ -168,7 +168,7 @@ class Flight extends Model
 }
 ```
 
-In addition, Eloquent assumes that the primary key is an incrementing integer value, which means that Eloquent will automatically cast the primary key to an integer. If you wish to use a non-incrementing or a non-numeric primary key, you should specify the `keyType` and `incrementing` arguments on the `Table` attribute:
+此外，Eloquent 假設主鍵是遞增的整數值，這表示 Eloquent 會自動將主鍵轉型為整數。如果您希望使用非遞增或非數值的主鍵，您應該在 `Table` 屬性上指定 `keyType` 與 `incrementing` 引數：
 
 ```php
 <?php
@@ -185,7 +185,7 @@ class Flight extends Model
 }
 ```
 
-If you only need to disable auto-incrementing IDs, you may use the `WithoutIncrementing` attribute:
+如果您只需要停用自動遞增的 ID，可以使用 `WithoutIncrementing` 屬性：
 
 ```php
 <?php
@@ -203,16 +203,16 @@ class Flight extends Model
 ```
 
 <a name="composite-primary-keys"></a>
-#### "Composite" Primary Keys
+#### 「複合」主鍵
 
-Eloquent requires each model to have at least one uniquely identifying "ID" that can serve as its primary key. "Composite" primary keys are not supported by Eloquent models. However, you are free to add additional multi-column, unique indexes to your database tables in addition to the table's uniquely identifying primary key.
+Eloquent 要求每個模型至少有一個可作為主鍵的唯一識別「ID」。Eloquent 模型不支援「複合」主鍵。不過，您可以在資料表中，除了用來唯一識別資料表的主鍵之外，自由新增其他多欄位的唯一索引。
 
 <a name="uuid-and-ulid-keys"></a>
-### UUID and ULID Keys
+### UUID 與 ULID 鍵
 
-Instead of using auto-incrementing integers as your Eloquent model's primary keys, you may choose to use UUIDs instead. UUIDs are universally unique alpha-numeric identifiers that are 36 characters long.
+您也可以選擇使用 UUID 作為 Eloquent 模型的主鍵，而不使用自動遞增的整數。UUID 是長度 36 個字元的通用唯一英數字識別碼。
 
-If you would like a model to use a UUID key instead of an auto-incrementing integer key, you may use the `Illuminate\Database\Eloquent\Concerns\HasUuids` trait on the model. Of course, you should ensure that the model has a [UUID equivalent primary key column](/docs/{{version}}/migrations#column-method-uuid):
+如果您希望模型使用 UUID 鍵而非自動遞增整數鍵，可以在模型上使用 `Illuminate\Database\Eloquent\Concerns\HasUuids` trait。當然，您應確保模型具有[對應 UUID 的主鍵欄位](/docs/{{version}}/migrations#column-method-uuid)：
 
 ```php
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -230,9 +230,9 @@ $article = Article::create(['title' => 'Traveling to Europe']);
 $article->id; // "018f2b5c-6a7f-7b12-9d6f-2f8a4e0c9c11"
 ```
 
-By default, the `HasUuids` trait will generate [UUIDv7](/docs/{{version}}/strings#method-str-uuid7) identifiers for your models. These UUIDs are more efficient for indexed database storage because they can be sorted lexicographically.
+依照預設，`HasUuids` trait 會為您的模型產生 [UUIDv7](/docs/{{version}}/strings#method-str-uuid7) 識別碼。這些 UUID 對於索引式資料庫儲存更有效率，因為它們可以依字典順序排序。
 
-You can override the UUID generation process for a given model by defining a `newUniqueId` method on the model. In addition, you may specify which columns should receive UUIDs by defining a `uniqueIds` method on the model:
+您可以透過在模型上定義 `newUniqueId` 方法，覆寫指定模型的 UUID 產生程序。此外，您也可以在模型上定義 `uniqueIds` 方法，指定哪些欄位應接收 UUID：
 
 ```php
 use Ramsey\Uuid\Uuid;
@@ -256,7 +256,7 @@ public function uniqueIds(): array
 }
 ```
 
-If you wish, you may choose to utilize "ULIDs" instead of UUIDs. ULIDs are similar to UUIDs; however, they are only 26 characters in length. Like ordered UUIDs, ULIDs are lexicographically sortable for efficient database indexing. To utilize ULIDs, you should use the `Illuminate\Database\Eloquent\Concerns\HasUlids` trait on your model. You should also ensure that the model has a [ULID equivalent primary key column](/docs/{{version}}/migrations#column-method-ulid):
+如果您願意，可以選擇使用「ULID」而非 UUID。ULID 與 UUID 相似，但長度只有 26 個字元。與有序 UUID 一樣，ULID 可以依字典順序排序，以便有效率地建立資料庫索引。若要使用 ULID，您應在模型上使用 `Illuminate\Database\Eloquent\Concerns\HasUlids` trait。您也應確保模型具有[對應 ULID 的主鍵欄位](/docs/{{version}}/migrations#column-method-ulid)：
 
 ```php
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -275,9 +275,9 @@ $article->id; // "01gd4d3tgrrfqeda94gdbtdk5c"
 ```
 
 <a name="timestamps"></a>
-### Timestamps
+### 時間戳記
 
-By default, Eloquent expects `created_at` and `updated_at` columns to exist on your model's corresponding database table. Eloquent will automatically set these column's values when models are created or updated. If you do not want these columns to be automatically managed by Eloquent, you may set `timestamps` to `false` on your model's `Table` attribute:
+依照預設，Eloquent 期望模型所對應的資料表具有 `created_at` 與 `updated_at` 欄位。當模型建立或更新時，Eloquent 會自動設定這些欄位的值。如果您不希望這些欄位由 Eloquent 自動管理，可以在模型的 `Table` 屬性上將 `timestamps` 設為 `false`：
 
 ```php
 <?php
@@ -294,7 +294,7 @@ class Flight extends Model
 }
 ```
 
-If you only need to disable timestamps, you may use the `WithoutTimestamps` attribute:
+如果您只需要停用時間戳記，可以使用 `WithoutTimestamps` 屬性：
 
 ```php
 <?php
@@ -311,7 +311,7 @@ class Flight extends Model
 }
 ```
 
-If you need to customize the format of your model's timestamps, you may use the `dateFormat` argument on the `Table` attribute. This determines how date attributes are stored in the database:
+如果您需要自訂模型時間戳記的格式，可以使用 `Table` 屬性上的 `dateFormat` 引數。這會決定日期屬性在資料庫中的儲存方式：
 
 ```php
 <?php
@@ -328,7 +328,7 @@ class Flight extends Model
 }
 ```
 
-If you only need to define a date format, you may use the `DateFormat` attribute:
+如果您只需要定義日期格式，可以使用 `DateFormat` 屬性：
 
 ```php
 <?php
@@ -345,7 +345,7 @@ class Flight extends Model
 }
 ```
 
-If you need to customize the names of the columns used to store the timestamps, you may define `CREATED_AT` and `UPDATED_AT` constants on your model:
+如果您需要自訂儲存時間戳記所用欄位的名稱，可以在模型上定義 `CREATED_AT` 與 `UPDATED_AT` 常數：
 
 ```php
 <?php
@@ -368,16 +368,16 @@ class Flight extends Model
 }
 ```
 
-If you would like to perform model operations without the model having its `updated_at` timestamp modified, you may operate on the model within a closure given to the `withoutTimestamps` method:
+如果您希望執行模型操作時不要修改模型的 `updated_at` 時間戳記，可以在傳遞給 `withoutTimestamps` 方法的閉包內操作模型：
 
 ```php
 Model::withoutTimestamps(fn () => $post->increment('reads'));
 ```
 
 <a name="database-connections"></a>
-### Database Connections
+### 資料庫連線
 
-By default, all Eloquent models will use the default database connection that is configured for your application. If you would like to specify a different connection that should be used when interacting with a particular model, you may use the `Connection` attribute:
+依照預設，所有 Eloquent 模型都會使用應用程式設定的預設資料庫連線。如果您想指定與特定模型互動時應使用的不同連線，可以使用 `Connection` 屬性：
 
 ```php
 <?php
@@ -395,9 +395,9 @@ class Flight extends Model
 ```
 
 <a name="default-attribute-values"></a>
-### Default Attribute Values
+### 預設屬性值
 
-By default, a newly instantiated model instance will not contain any attribute values. If you would like to define the default values for some of your model's attributes, you may define an `$attributes` property on your model. Attribute values placed in the `$attributes` array should be in their raw, "storable" format as if they were just read from the database:
+依照預設，新實例化的模型實例不會包含任何屬性值。如果您想為模型的某些屬性定義預設值，可以在模型上定義 `$attributes` 屬性。放在 `$attributes` 陣列中的屬性值應為原始、「可儲存」的格式，就像剛從資料庫讀取一樣：
 
 ```php
 <?php
@@ -421,9 +421,9 @@ class Flight extends Model
 ```
 
 <a name="refreshing-attributes-after-writes"></a>
-### Refreshing Attributes After Writes
+### 寫入後重新整理屬性
 
-If your database contains generated columns, you may configure Eloquent to refresh specific attributes after a model is inserted or updated. To do so, define the `Refreshes` attribute on your model:
+如果您的資料庫包含產生的欄位，您可以設定 Eloquent 在模型插入或更新後重新整理特定屬性。若要這麼做，請在模型上定義 `Refreshes` 屬性：
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Refreshes;
@@ -435,20 +435,20 @@ class User extends Model
 }
 ```
 
-You may specify multiple attributes as an array:
+您可以將多個屬性指定為陣列：
 
 ```php
 #[Refreshes(['name', 'slug'])]
 ```
 
-After the model is written, the configured attributes will be refreshed from the database.
+模型寫入後，設定的屬性將從資料庫重新整理。
 
 <a name="configuring-eloquent-strictness"></a>
-### Configuring Eloquent Strictness
+### 設定 Eloquent 嚴格性
 
-Laravel offers several methods that allow you to configure Eloquent's behavior and "strictness" in a variety of situations.
+Laravel 提供數種方法，讓您在各種情況下設定 Eloquent 的行為與「嚴格性」。
 
-First, the `preventLazyLoading` method accepts an optional boolean argument that indicates if lazy loading should be prevented. For example, you may wish to only disable lazy loading in non-production environments so that your production environment will continue to function normally even if a lazy loaded relationship is accidentally present in production code. Typically, this method should be invoked in the `boot` method of your application's `AppServiceProvider`:
+首先，`preventLazyLoading` 方法接受一個選用的布林引數，表示是否應防止延遲載入。例如，您可能希望只在非正式環境中停用延遲載入，這樣正式環境即使意外出現延遲載入的關聯，也能繼續正常運作。通常，此方法應在應用程式 `AppServiceProvider` 的 `boot` 方法中呼叫：
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -462,16 +462,16 @@ public function boot(): void
 }
 ```
 
-Also, you may instruct Laravel to throw an exception when attempting to fill an unfillable attribute by invoking the `preventSilentlyDiscardingAttributes` method. This can help prevent unexpected errors during local development when attempting to set an attribute that has not been added to the model's `fillable` array:
+此外，您可以呼叫 `preventSilentlyDiscardingAttributes` 方法，指示 Laravel 在嘗試填入不可填入的屬性時擲出例外。這有助於避免本機開發期間，在嘗試設定尚未加入模型 `fillable` 陣列的屬性時發生意外錯誤：
 
 ```php
 Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
 ```
 
 <a name="retrieving-models"></a>
-## Retrieving Models
+## 擷取模型
 
-Once you have created a model and [its associated database table](/docs/{{version}}/migrations#generating-migrations), you are ready to start retrieving data from your database. You can think of each Eloquent model as a powerful [query builder](/docs/{{version}}/queries) allowing you to fluently query the database table associated with the model. The model's `all` method will retrieve all of the records from the model's associated database table:
+建立模型及其[關聯的資料表](/docs/{{version}}/migrations#generating-migrations)後，您就可以開始從資料庫擷取資料。您可以將每個 Eloquent 模型視為強大的[查詢建構器](/docs/{{version}}/queries)，讓您流暢地查詢與模型關聯的資料表。模型的 `all` 方法會擷取模型關聯資料表中的所有記錄：
 
 ```php
 use App\Models\Flight;
@@ -482,9 +482,9 @@ foreach (Flight::all() as $flight) {
 ```
 
 <a name="building-queries"></a>
-#### Building Queries
+#### 建構查詢
 
-The Eloquent `all` method will return all of the results in the model's table. However, since each Eloquent model serves as a [query builder](/docs/{{version}}/queries), you may add additional constraints to queries and then invoke the `get` method to retrieve the results:
+Eloquent 的 `all` 方法會傳回模型資料表中的所有結果。不過，由於每個 Eloquent 模型都可作為[查詢建構器](/docs/{{version}}/queries)，您可以為查詢新增額外條件，然後呼叫 `get` 方法來擷取結果：
 
 ```php
 $flights = Flight::where('active', 1)
@@ -494,12 +494,12 @@ $flights = Flight::where('active', 1)
 ```
 
 > [!NOTE]
-> Since Eloquent models are query builders, you should review all of the methods provided by Laravel's [query builder](/docs/{{version}}/queries). You may use any of these methods when writing your Eloquent queries.
+> 由於 Eloquent 模型是查詢建構器，您應檢閱 Laravel [查詢建構器](/docs/{{version}}/queries)提供的所有方法。撰寫 Eloquent 查詢時，您可以使用其中任何方法。
 
 <a name="refreshing-models"></a>
-#### Refreshing Models
+#### 重新整理模型
 
-If you already have an instance of an Eloquent model that was retrieved from the database, you can "refresh" the model using the `fresh` and `refresh` methods. The `fresh` method will re-retrieve the model from the database. The existing model instance will not be affected:
+如果您已有從資料庫擷取的 Eloquent 模型實例，可以使用 `fresh` 與 `refresh` 方法「重新整理」模型。`fresh` 方法會從資料庫重新擷取模型。現有的模型實例不會受到影響：
 
 ```php
 $flight = Flight::where('number', 'FR 900')->first();
@@ -507,7 +507,7 @@ $flight = Flight::where('number', 'FR 900')->first();
 $freshFlight = $flight->fresh();
 ```
 
-The `refresh` method will re-hydrate the existing model using fresh data from the database. In addition, all of its loaded relationships will be refreshed as well:
+`refresh` 方法會使用資料庫中的最新資料重新填入現有模型。此外，所有已載入的關聯也會一併重新整理：
 
 ```php
 $flight = Flight::where('number', 'FR 900')->first();
@@ -519,7 +519,7 @@ $flight->refresh();
 $flight->number; // "FR 900"
 ```
 
-If you need to refresh a model and acquire a pessimistic lock within a transaction, you may use the `refreshForUpdate` method. This method reloads the model using a `FOR UPDATE` lock:
+如果您需要在交易中重新整理模型並取得悲觀鎖定，可以使用 `refreshForUpdate` 方法。此方法會使用 `FOR UPDATE` 鎖定重新載入模型：
 
 ```php
 DB::transaction(function () use ($flight) {
@@ -530,11 +530,11 @@ DB::transaction(function () use ($flight) {
 ```
 
 <a name="collections"></a>
-### Collections
+### 集合
 
-As we have seen, Eloquent methods like `all` and `get` retrieve multiple records from the database. However, these methods don't return a plain PHP array. Instead, an instance of `Illuminate\Database\Eloquent\Collection` is returned.
+如我們所見，`all` 與 `get` 等 Eloquent 方法會從資料庫擷取多筆記錄。然而，這些方法不會傳回純 PHP 陣列，而是傳回 `Illuminate\Database\Eloquent\Collection` 的實例。
 
-The Eloquent `Collection` class extends Laravel's base `Illuminate\Support\Collection` class, which provides a [variety of helpful methods](/docs/{{version}}/collections#available-methods) for interacting with data collections. For example, the `reject` method may be used to remove models from a collection based on the results of an invoked closure:
+Eloquent 的 `Collection` 類別延伸 Laravel 基礎的 `Illuminate\Support\Collection` 類別，後者提供[各種實用方法](/docs/{{version}}/collections#available-methods)來操作資料集合。例如，`reject` 方法可根據所呼叫閉包的結果，從集合中移除模型：
 
 ```php
 $flights = Flight::where('destination', 'Paris')->get();
@@ -544,9 +544,9 @@ $flights = $flights->reject(function (Flight $flight) {
 });
 ```
 
-In addition to the methods provided by Laravel's base collection class, the Eloquent collection class provides [a few extra methods](/docs/{{version}}/eloquent-collections#available-methods) that are specifically intended for interacting with collections of Eloquent models.
+除了 Laravel 基礎集合類別提供的方法之外，Eloquent 集合類別還提供[一些額外方法](/docs/{{version}}/eloquent-collections#available-methods)，專門用於操作 Eloquent 模型的集合。
 
-Since all of Laravel's collections implement PHP's iterable interfaces, you may loop over collections as if they were an array:
+由於 Laravel 的所有集合都實作 PHP 的可迭代介面，您可以像陣列一樣迴圈遍歷集合：
 
 ```php
 foreach ($flights as $flight) {
@@ -555,11 +555,11 @@ foreach ($flights as $flight) {
 ```
 
 <a name="chunking-results"></a>
-### Chunking Results
+### 將結果分塊處理
 
-Your application may run out of memory if you attempt to load tens of thousands of Eloquent records via the `all` or `get` methods. Instead of using these methods, the `chunk` method may be used to process large numbers of models more efficiently.
+如果您嘗試透過 `all` 或 `get` 方法載入數萬筆 Eloquent 記錄，應用程式可能會耗盡記憶體。您可以改用 `chunk` 方法來更有效率地處理大量模型。
 
-The `chunk` method will retrieve a subset of Eloquent models, passing them to a closure for processing. Since only the current chunk of Eloquent models is retrieved at a time, the `chunk` method will provide significantly reduced memory usage when working with a large number of models:
+`chunk` 方法會擷取一部分 Eloquent 模型，將它們傳遞給閉包進行處理。由於一次只擷取目前的區塊，當處理大量模型時，`chunk` 方法能大幅降低記憶體用量：
 
 ```php
 use App\Models\Flight;
@@ -572,9 +572,9 @@ Flight::chunk(200, function (Collection $flights) {
 });
 ```
 
-The first argument passed to the `chunk` method is the number of records you wish to receive per "chunk". The closure passed as the second argument will be invoked for each chunk that is retrieved from the database. A database query will be executed to retrieve each chunk of records passed to the closure.
+傳遞給 `chunk` 方法的第一個引數是您希望每「區塊」接收的記錄數。作為第二個引數傳遞的閉包，會針對從資料庫擷取的每個區塊呼叫。每次擷取傳遞給閉包的記錄區塊時，都會執行一次資料庫查詢。
 
-If you are filtering the results of the `chunk` method based on a column that you will also be updating while iterating over the results, you should use the `chunkById` method. Using the `chunk` method in these scenarios could lead to unexpected and inconsistent results. Internally, the `chunkById` method will always retrieve models with an `id` column greater than the last model in the previous chunk:
+如果您依據某個欄位篩選 `chunk` 方法的結果，而您在迭代結果時也會更新該欄位，則應使用 `chunkById` 方法。在這些情況下使用 `chunk` 方法，可能導致非預期且不一致的結果。在內部，`chunkById` 方法一律會擷取 `id` 欄位大於前一個區塊中最後一個模型的模型：
 
 ```php
 Flight::where('departed', true)
@@ -583,7 +583,7 @@ Flight::where('departed', true)
     }, column: 'id');
 ```
 
-Since the `chunkById` and `lazyById` methods add their own "where" conditions to the query being executed, you should typically [logically group](/docs/{{version}}/queries#logical-grouping) your own conditions within a closure:
+由於 `chunkById` 與 `lazyById` 方法會為執行中的查詢新增自己的「where」條件，您通常應在閉包內將自己的條件[邏輯分組](/docs/{{version}}/queries#logical-grouping)：
 
 ```php
 Flight::where(function ($query) {
@@ -597,9 +597,9 @@ Flight::where(function ($query) {
 ```
 
 <a name="chunking-using-lazy-collections"></a>
-### Chunking Using Lazy Collections
+### 使用延遲集合分塊處理
 
-The `lazy` method works similarly to [the `chunk` method](#chunking-results) in the sense that, behind the scenes, it executes the query in chunks. However, instead of passing each chunk directly into a callback as is, the `lazy` method returns a flattened [LazyCollection](/docs/{{version}}/collections#lazy-collections) of Eloquent models, which lets you interact with the results as a single stream:
+`lazy` 方法的運作方式類似[`chunk` 方法](#chunking-results)，因為它在幕後會分塊執行查詢。然而，`lazy` 方法不是直接將每個區塊傳入回呼，而是傳回 Eloquent 模型的扁平 [LazyCollection](/docs/{{version}}/collections#lazy-collections)，讓您以單一資料流的方式操作結果：
 
 ```php
 use App\Models\Flight;
@@ -609,7 +609,7 @@ foreach (Flight::lazy() as $flight) {
 }
 ```
 
-If you are filtering the results of the `lazy` method based on a column that you will also be updating while iterating over the results, you should use the `lazyById` method. Internally, the `lazyById` method will always retrieve models with an `id` column greater than the last model in the previous chunk:
+如果您依據某個欄位篩選 `lazy` 方法的結果，而您在迭代結果時也會更新該欄位，則應使用 `lazyById` 方法。在內部，`lazyById` 方法一律會擷取 `id` 欄位大於前一個區塊中最後一個模型的模型：
 
 ```php
 Flight::where('departed', true)
@@ -617,19 +617,19 @@ Flight::where('departed', true)
     ->each->update(['departed' => false]);
 ```
 
-You may filter the results based on the descending order of the `id` using the `lazyByIdDesc` method.
+您可以使用 `lazyByIdDesc` 方法，依 `id` 的遞減順序篩選結果。
 
 <a name="cursors"></a>
-### Cursors
+### 游標
 
-Similar to the `lazy` method, the `cursor` method may be used to significantly reduce your application's memory consumption when iterating through tens of thousands of Eloquent model records.
+與 `lazy` 方法類似，`cursor` 方法可在迭代數萬筆 Eloquent 模型記錄時，大幅減少應用程式的記憶體消耗。
 
-The `cursor` method will only execute a single database query; however, the individual Eloquent models will not be hydrated until they are actually iterated over. Therefore, only one Eloquent model is kept in memory at any given time while iterating over the cursor.
+`cursor` 方法只會執行一次資料庫查詢；然而，個別 Eloquent 模型直到實際迭代時才會被填入。因此，迭代游標時記憶體中一次只會保留一個 Eloquent 模型。
 
 > [!WARNING]
-> Since the `cursor` method only ever holds a single Eloquent model in memory at a time, it cannot eager load relationships. If you need to eager load relationships, consider using [the `lazy` method](#chunking-using-lazy-collections) instead.
+> 由於 `cursor` 方法一次只在記憶體中保留一個 Eloquent 模型，因此無法預先載入關聯。如果您需要預先載入關聯，請考慮改用 [`lazy` 方法](#chunking-using-lazy-collections)。
 
-Internally, the `cursor` method uses PHP [generators](https://www.php.net/manual/en/language.generators.overview.php) to implement this functionality:
+在內部，`cursor` 方法使用 PHP [generators](https://www.php.net/manual/en/language.generators.overview.php) 來實作此功能：
 
 ```php
 use App\Models\Flight;
@@ -639,7 +639,7 @@ foreach (Flight::where('destination', 'Zurich')->cursor() as $flight) {
 }
 ```
 
-The `cursor` returns an `Illuminate\Support\LazyCollection` instance. [Lazy collections](/docs/{{version}}/collections#lazy-collections) allow you to use many of the collection methods available on typical Laravel collections while only loading a single model into memory at a time:
+`cursor` 會傳回 `Illuminate\Support\LazyCollection` 實例。[延遲集合](/docs/{{version}}/collections#lazy-collections)可讓您使用一般 Laravel 集合中可用的許多方法，同時一次只在記憶體中載入一個模型：
 
 ```php
 use App\Models\User;
@@ -653,17 +653,17 @@ foreach ($users as $user) {
 }
 ```
 
-Although the `cursor` method uses far less memory than a regular query (by only holding a single Eloquent model in memory at a time), it will still eventually run out of memory. This is [due to PHP's PDO driver internally caching all raw query results in its buffer](https://www.php.net/manual/en/mysqlinfo.concepts.buffering.php). If you're dealing with a very large number of Eloquent records, consider using [the `lazy` method](#chunking-using-lazy-collections) instead.
+雖然 `cursor` 方法比一般查詢使用少得多的記憶體（因為一次只在記憶體中保留一個 Eloquent 模型），但它最終仍會耗盡記憶體。這是[因為 PHP 的 PDO 驅動程式會在內部緩衝區中快取所有原始查詢結果](https://www.php.net/manual/en/mysqlinfo.concepts.buffering.php)。如果您要處理非常大量的 Eloquent 記錄，請考慮改用 [`lazy` 方法](#chunking-using-lazy-collections)。
 
 <a name="advanced-subqueries"></a>
-### Advanced Subqueries
+### 進階子查詢
 
 <a name="subquery-selects"></a>
-#### Subquery Selects
+#### 子查詢選取
 
-Eloquent also offers advanced subquery support, which allows you to pull information from related tables in a single query. For example, let's imagine that we have a table of flight `destinations` and a table of `flights` to destinations. The `flights` table contains an `arrived_at` column which indicates when the flight arrived at the destination.
+Eloquent 也提供進階子查詢支援，可讓您在單一查詢中從相關資料表提取資訊。例如，假設我們有一個航班 `destinations` 資料表，以及一個存有前往各目的地航班的 `flights` 資料表。`flights` 資料表包含 `arrived_at` 欄位，表示航班抵達目的地的時間。
 
-Using the subquery functionality available to the query builder's `select` and `addSelect` methods, we can select all of the `destinations` and the name of the flight that most recently arrived at that destination using a single query:
+使用查詢建構器的 `select` 與 `addSelect` 方法提供的子查詢功能，我們可以用單一查詢選取所有 `destinations`，以及最近抵達該目的地的航班名稱：
 
 ```php
 use App\Models\Destination;
@@ -677,9 +677,9 @@ return Destination::addSelect(['last_flight' => Flight::select('name')
 ```
 
 <a name="subquery-ordering"></a>
-#### Subquery Ordering
+#### 子查詢排序
 
-In addition, the query builder's `orderBy` function supports subqueries. Continuing to use our flight example, we may use this functionality to sort all destinations based on when the last flight arrived at that destination. Again, this may be done while executing a single database query:
+此外，查詢建構器的 `orderBy` 函式支援子查詢。延續我們的航班範例，我們可以使用此功能，依據最後一班航班抵達各目的地的時間來排序所有目的地。同樣地，這可以在執行單一資料庫查詢時完成：
 
 ```php
 return Destination::orderByDesc(
@@ -691,9 +691,9 @@ return Destination::orderByDesc(
 ```
 
 <a name="retrieving-single-models"></a>
-## Retrieving Single Models / Aggregates
+## 擷取單一模型 / 彙總
 
-In addition to retrieving all of the records matching a given query, you may also retrieve single records using the `find`, `first`, or `firstWhere` methods. Instead of returning a collection of models, these methods return a single model instance:
+除了擷取符合給定查詢的所有記錄外，您還可以使用 `find`、`first` 或 `firstWhere` 方法擷取單一記錄。這些方法不會傳回模型集合，而是傳回單一模型實例：
 
 ```php
 use App\Models\Flight;
@@ -708,7 +708,7 @@ $flight = Flight::where('active', 1)->first();
 $flight = Flight::firstWhere('active', 1);
 ```
 
-Sometimes you may wish to perform some other action if no results are found. The `findOr` and `firstOr` methods will return a single model instance or, if no results are found, execute the given closure. The value returned by the closure will be considered the result of the method:
+有時您可能希望在找不到結果時執行其他動作。`findOr` 與 `firstOr` 方法會傳回單一模型實例，或者若找不到結果，則執行給定的閉包。閉包傳回的值將被視為該方法的結果：
 
 ```php
 $flight = Flight::findOr(1, function () {
@@ -721,30 +721,30 @@ $flight = Flight::where('legs', '>', 3)->firstOr(function () {
 ```
 
 <a name="retrieving-single-column-values"></a>
-#### Retrieving Single Column Values
+#### 擷取單一欄位值
 
-If you don't need an entire model, you may retrieve the value of a single column from the first model matching the query using the `value` method. If no matching model is found, `null` is returned:
+如果您不需要整個模型，可以使用 `value` 方法，從符合查詢的第一個模型中擷取單一欄位的值。如果找不到符合的模型，則傳回 `null`：
 
 ```php
 $name = Flight::where('active', 1)->value('name');
 ```
 
-The `valueOrFail` method behaves like `value`; however, if no result is found, an `Illuminate\Database\Eloquent\ModelNotFoundException` will be thrown:
+`valueOrFail` 方法的行為與 `value` 類似；然而，若找不到結果，將會擲出 `Illuminate\Database\Eloquent\ModelNotFoundException`：
 
 ```php
 $name = Flight::where('active', 1)->valueOrFail('name');
 ```
 
-The `soleValue` method retrieves the column's value only if exactly one model matches the query. If no result is found, an `Illuminate\Database\Eloquent\ModelNotFoundException` will be thrown. If more than one model matches, an `Illuminate\Database\MultipleRecordsFoundException` will be thrown:
+`soleValue` 方法只在恰好有一個模型符合查詢時擷取該欄位的值。如果找不到結果，將會擲出 `Illuminate\Database\Eloquent\ModelNotFoundException`。如果有多個模型符合，則會擲出 `Illuminate\Database\MultipleRecordsFoundException`：
 
 ```php
 $name = Flight::where('number', 'FR 900')->soleValue('name');
 ```
 
 <a name="not-found-exceptions"></a>
-#### Not Found Exceptions
+#### 找不到例外
 
-Sometimes you may wish to throw an exception if a model is not found. This is particularly useful in routes or controllers. The `findOrFail` and `firstOrFail` methods will retrieve the first result of the query; however, if no result is found, an `Illuminate\Database\Eloquent\ModelNotFoundException` will be thrown:
+有時您可能希望在找不到模型時擲出例外。這在路由或控制器中特別有用。`findOrFail` 與 `firstOrFail` 方法會擷取查詢的第一個結果；然而，若找不到結果，將會擲出 `Illuminate\Database\Eloquent\ModelNotFoundException`：
 
 ```php
 $flight = Flight::findOrFail(1);
@@ -752,7 +752,7 @@ $flight = Flight::findOrFail(1);
 $flight = Flight::where('legs', '>', 3)->firstOrFail();
 ```
 
-If the `ModelNotFoundException` is not caught, a 404 HTTP response is automatically sent back to the client:
+如果未攔截 `ModelNotFoundException`，系統會自動傳回 404 HTTP 回應給用戶端：
 
 ```php
 use App\Models\Flight;
@@ -763,11 +763,11 @@ Route::get('/api/flights/{id}', function (string $id) {
 ```
 
 <a name="retrieving-or-creating-models"></a>
-### Retrieving or Creating Models
+### 擷取或建立模型
 
-The `firstOrCreate` method will attempt to locate a database record using the given column / value pairs. If the model cannot be found in the database, a record will be inserted with the attributes resulting from merging the first array argument with the optional second array argument.
+`firstOrCreate` 方法會嘗試使用給定的欄位 / 值配對尋找資料庫記錄。如果資料庫中找不到該模型，將會插入一筆記錄，其屬性為第一個陣列引數與選用的第二個陣列引數合併的結果。
 
-The `firstOrNew` method, like `firstOrCreate`, will attempt to locate a record in the database matching the given attributes. However, if a model is not found, a new model instance will be returned. Note that the model returned by `firstOrNew` has not yet been persisted to the database. You will need to manually call the `save` method to persist it:
+`firstOrNew` 方法與 `firstOrCreate` 類似，會嘗試在資料庫中尋找符合給定屬性的記錄。然而，若找不到模型，則會傳回新的模型實例。請注意，`firstOrNew` 傳回的模型尚未保存到資料庫。您需要手動呼叫 `save` 方法來保存它：
 
 ```php
 use App\Models\Flight;
@@ -796,9 +796,9 @@ $flight = Flight::firstOrNew(
 ```
 
 <a name="retrieving-aggregates"></a>
-### Retrieving Aggregates
+### 擷取彙總
 
-When interacting with Eloquent models, you may also use the `count`, `sum`, `max`, and other [aggregate methods](/docs/{{version}}/queries#aggregates) provided by the Laravel [query builder](/docs/{{version}}/queries). As you might expect, these methods return a scalar value instead of an Eloquent model instance:
+與 Eloquent 模型互動時，您還可以使用 Laravel [查詢建構器](/docs/{{version}}/queries)提供的 `count`、`sum`、`max` 與其他[彙總方法](/docs/{{version}}/queries#aggregates)。如您所預期，這些方法會傳回純量值，而不是 Eloquent 模型實例：
 
 ```php
 $count = Flight::where('active', 1)->count();
@@ -807,12 +807,12 @@ $max = Flight::where('active', 1)->max('price');
 ```
 
 <a name="inserting-and-updating-models"></a>
-## Inserting and Updating Models
+## 插入與更新模型
 
 <a name="inserts"></a>
-### Inserts
+### 插入
 
-Of course, when using Eloquent, we don't only need to retrieve models from the database. We also need to insert new records. Thankfully, Eloquent makes it simple. To insert a new record into the database, you should instantiate a new model instance and set attributes on the model. Then, call the `save` method on the model instance:
+當然，使用 Eloquent 時，我們不只需要從資料庫擷取模型，還需要插入新記錄。幸運的是，Eloquent 讓這件事變得很簡單。若要將新記錄插入資料庫，您應實例化新的模型實例並在模型上設定屬性。然後，呼叫模型實例上的 `save` 方法：
 
 ```php
 <?php
@@ -843,15 +843,15 @@ class FlightController extends Controller
 }
 ```
 
-In this example, we assign the `name` field from the incoming HTTP request to the `name` attribute of the `App\Models\Flight` model instance. When we call the `save` method, a record will be inserted into the database. The model's `created_at` and `updated_at` timestamps will automatically be set when the `save` method is called, so there is no need to set them manually.
+在此範例中，我們將傳入 HTTP 請求中的 `name` 欄位指派給 `App\Models\Flight` 模型實例的 `name` 屬性。當我們呼叫 `save` 方法時，將會在資料庫中插入一筆記錄。呼叫 `save` 方法時，模型的 `created_at` 與 `updated_at` 時間戳記會自動設定，因此不需要手動設定它們。
 
-If you would like to save the model within a database transaction, you may use the `saveOrFail` method. If an exception is thrown during the save, the transaction will automatically be rolled back:
+如果您希望在資料庫交易中儲存模型，可以使用 `saveOrFail` 方法。如果在儲存期間擲出例外，交易將會自動復原：
 
 ```php
 $flight->saveOrFail();
 ```
 
-Alternatively, you may use the `create` method to "save" a new model using a single PHP statement. The inserted model instance will be returned to you by the `create` method:
+或者，您可以使用 `create` 方法，以單一 PHP 陳述式「儲存」新模型。`create` 方法會將插入的模型實例傳回給您：
 
 ```php
 use App\Models\Flight;
@@ -861,12 +861,12 @@ $flight = Flight::create([
 ]);
 ```
 
-However, before using the `create` method, you will need to specify either a `Fillable` or `Guarded` attribute on your model class. These attributes are required because all Eloquent models are protected against mass assignment vulnerabilities by default. To learn more about mass assignment, please consult the [mass assignment documentation](#mass-assignment).
+然而，在使用 `create` 方法之前，您需要在模型類別上指定 `Fillable` 或 `Guarded` 屬性。這些屬性是必要的，因為所有 Eloquent 模型預設都受到保護，免於大量指派弱點。如要進一步瞭解大量指派，請參閱[大量指派文件](#mass-assignment)。
 
 <a name="updates"></a>
-### Updates
+### 更新
 
-The `save` method may also be used to update models that already exist in the database. To update a model, you should retrieve it and set any attributes you wish to update. Then, you should call the model's `save` method. Again, the `updated_at` timestamp will automatically be updated, so there is no need to manually set its value:
+`save` 方法也可用於更新資料庫中已存在的模型。若要更新模型，您應擷取它並設定任何想更新的屬性。然後，您應呼叫模型的 `save` 方法。同樣地，`updated_at` 時間戳記會自動更新，因此不需要手動設定其值：
 
 ```php
 use App\Models\Flight;
@@ -878,15 +878,15 @@ $flight->name = 'Paris to London';
 $flight->save();
 ```
 
-If you would like to update the model within a database transaction, you may use the `updateOrFail` method. If an exception is thrown during the update, the transaction will automatically be rolled back:
+如果您希望在資料庫交易中更新模型，可以使用 `updateOrFail` 方法。如果在更新期間擲出例外，交易將會自動復原：
 
 ```php
 $flight->updateOrFail(['name' => 'Paris to London']);
 ```
 
-Occasionally, you may need to update an existing model or create a new model if no matching model exists. Like the `firstOrCreate` method, the `updateOrCreate` method persists the model, so there's no need to manually call the `save` method.
+有時您可能需要更新現有模型，或者若找不到符合的模型則建立新模型。與 `firstOrCreate` 方法一樣，`updateOrCreate` 方法會保存模型，因此不需要手動呼叫 `save` 方法。
 
-In the example below, if a flight exists with a `departure` location of `Oakland` and a `destination` location of `San Diego`, its `price` and `discounted` columns will be updated. If no such flight exists, a new flight will be created which has the attributes resulting from merging the first argument array with the second argument array:
+在下列範例中，如果有一筆航班的 `departure` 地點為 `Oakland`，且 `destination` 地點為 `San Diego`，則其 `price` 與 `discounted` 欄位將會被更新。如果沒有這樣的航班，則會建立一筆新航班，其屬性為第一個引數陣列與第二個引數陣列合併的結果：
 
 ```php
 $flight = Flight::updateOrCreate(
@@ -895,7 +895,7 @@ $flight = Flight::updateOrCreate(
 );
 ```
 
-When using methods such as `firstOrCreate` or `updateOrCreate`, you may not know whether a new model has been created or an existing one has been updated. The `wasRecentlyCreated` property indicates if the model was created during its current lifecycle:
+使用 `firstOrCreate` 或 `updateOrCreate` 等方法時，您可能不知道是建立了新模型，還是更新了現有模型。`wasRecentlyCreated` 屬性會指出模型是否在其目前生命週期中建立：
 
 ```php
 $flight = Flight::updateOrCreate(
@@ -908,9 +908,9 @@ if ($flight->wasRecentlyCreated) {
 ```
 
 <a name="mass-updates"></a>
-#### Mass Updates
+#### 大量更新
 
-Updates can also be performed against models that match a given query. In this example, all flights that are `active` and have a `destination` of `San Diego` will be marked as delayed:
+更新也可以針對符合給定查詢的模型執行。在此範例中，所有 `active` 且 `destination` 為 `San Diego` 的航班將被標記為延誤：
 
 ```php
 Flight::where('active', 1)
@@ -918,17 +918,17 @@ Flight::where('active', 1)
     ->update(['delayed' => 1]);
 ```
 
-The `update` method expects an array of column and value pairs representing the columns that should be updated. The `update` method returns the number of affected rows.
+`update` 方法期望一個由欄位與值配對組成的陣列，代表應更新的欄位。`update` 方法會傳回受影響的列數。
 
 > [!WARNING]
-> When issuing a mass update via Eloquent, the `saving`, `saved`, `updating`, and `updated` model events will not be fired for the updated models. This is because the models are never actually retrieved when issuing a mass update.
+> 透過 Eloquent 發出大量更新時，不會為被更新的模型觸發 `saving`、`saved`、`updating` 與 `updated` 模型事件。這是因為發出大量更新時，模型從未被實際擷取。
 
 <a name="examining-attribute-changes"></a>
-#### Examining Attribute Changes
+#### 檢查屬性變更
 
-Eloquent provides the `isDirty`, `isClean`, and `wasChanged` methods to examine the internal state of your model and determine how its attributes have changed from when the model was originally retrieved.
+Eloquent 提供 `isDirty`、`isClean` 與 `wasChanged` 方法，用來檢查模型的內部狀態，並判斷其屬性自模型最初擷取以來有何變更。
 
-The `isDirty` method determines if any of the model's attributes have been changed since the model was retrieved. You may pass a specific attribute name or an array of attributes to the `isDirty` method to determine if any of the attributes are "dirty". The `isClean` method will determine if an attribute has remained unchanged since the model was retrieved. This method also accepts an optional attribute argument:
+`isDirty` 方法會判斷模型的任何屬性自擷取以來是否已變更。您可以將特定屬性名稱或屬性陣列傳遞給 `isDirty` 方法，以判斷是否有任何屬性「已變更」。`isClean` 方法會判斷屬性自模型擷取以來是否維持不變。此方法也接受選用的屬性引數：
 
 ```php
 use App\Models\User;
@@ -957,7 +957,7 @@ $user->isDirty(); // false
 $user->isClean(); // true
 ```
 
-The `wasChanged` method determines if any attributes were changed when the model was last saved within the current request cycle. If needed, you may pass an attribute name to see if a particular attribute was changed:
+`wasChanged` 方法會判斷在目前請求週期內最後一次儲存模型時，是否有任何屬性被變更。如有需要，您可以傳遞屬性名稱，查看特定屬性是否被變更：
 
 ```php
 $user = User::create([
@@ -977,7 +977,7 @@ $user->wasChanged('first_name'); // false
 $user->wasChanged(['first_name', 'title']); // true
 ```
 
-The `getOriginal` method returns an array containing the original attributes of the model regardless of any changes to the model since it was retrieved. If needed, you may pass a specific attribute name to get the original value of a particular attribute:
+`getOriginal` 方法會傳回一個包含模型原始屬性的陣列，不受模型擷取以來任何變更的影響。如有需要，您可以傳遞特定屬性名稱，以取得特定屬性的原始值：
 
 ```php
 $user = User::find(1);
@@ -992,7 +992,7 @@ $user->getOriginal('name'); // John
 $user->getOriginal(); // Array of original attributes...
 ```
 
-The `getChanges` method returns an array containing the attributes that changed when the model was last saved, while the `getPrevious` method returns an array containing the original attribute values before the model was last saved:
+`getChanges` 方法會傳回一個包含最後一次儲存模型時所變更屬性的陣列，而 `getPrevious` 方法則會傳回一個包含模型最後一次儲存前原始屬性值的陣列：
 
 ```php
 $user = User::find(1);
@@ -1025,9 +1025,9 @@ $user->getPrevious();
 ```
 
 <a name="mass-assignment"></a>
-### Mass Assignment
+### 大量指派
 
-You may use the `create` method to "save" a new model using a single PHP statement. The inserted model instance will be returned to you by the method:
+您可以使用 `create` 方法，以單一 PHP 陳述式「儲存」新模型。此方法會將插入的模型實例傳回給您：
 
 ```php
 use App\Models\Flight;
@@ -1037,11 +1037,11 @@ $flight = Flight::create([
 ]);
 ```
 
-However, before using the `create` method, you will need to specify either a `Fillable` or `Guarded` attribute on your model class. These attributes are required because all Eloquent models are protected against mass assignment vulnerabilities by default.
+然而，在使用 `create` 方法之前，您需要在模型類別上指定 `Fillable` 或 `Guarded` 屬性。這些屬性是必要的，因為所有 Eloquent 模型預設都受到保護，免於大量指派弱點。
 
-A mass assignment vulnerability occurs when a user passes an unexpected HTTP request field and that field changes a column in your database that you did not expect. For example, a malicious user might send an `is_admin` parameter through an HTTP request, which is then passed to your model's `create` method, allowing the user to escalate themselves to an administrator.
+當使用者傳入非預期的 HTTP 請求欄位，而該欄位變更了您資料庫中未預期的欄位時，就會發生大量指派弱點。例如，惡意使用者可能透過 HTTP 請求傳送 `is_admin` 參數，該參數接著被傳遞到模型的 `create` 方法，讓使用者得以將自己升級為管理員。
 
-So, to get started, you should define which model attributes you want to make mass assignable. You may do this using the `Fillable` attribute on the model. For example, let's make the `name` attribute of our `Flight` model mass assignable:
+因此，首先您應該定義哪些模型屬性要設為可大量指派。您可以使用模型上的 `Fillable` 屬性來完成。例如，讓我們將 `Flight` 模型的 `name` 屬性設為可大量指派：
 
 ```php
 <?php
@@ -1058,22 +1058,22 @@ class Flight extends Model
 }
 ```
 
-Once you have specified which attributes are mass assignable, you may use the `create` method to insert a new record in the database. The `create` method returns the newly created model instance:
+指定哪些屬性可大量指派後，您可以使用 `create` 方法在資料庫中插入新記錄。`create` 方法會傳回新建立的模型實例：
 
 ```php
 $flight = Flight::create(['name' => 'London to Paris']);
 ```
 
-If you already have a model instance, you may use the `fill` method to populate it with an array of attributes:
+如果您已經有模型實例，可以使用 `fill` 方法，以屬性陣列填入它：
 
 ```php
 $flight->fill(['name' => 'Amsterdam to Frankfurt']);
 ```
 
 <a name="mass-assignment-json-columns"></a>
-#### Mass Assignment and JSON Columns
+#### 大量指派與 JSON 欄位
 
-When assigning JSON columns, each column's mass assignable key must be specified in your model's `Fillable` attribute. For security, Laravel does not support updating nested JSON attributes when using the `Guarded` attribute:
+指派 JSON 欄位時，每個欄位可大量指派的鍵必須在模型的 `Fillable` 屬性中指定。基於安全考量，Laravel 不支援在使用 `Guarded` 屬性時更新巢狀 JSON 屬性：
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -1086,9 +1086,9 @@ class Flight extends Model
 ```
 
 <a name="allowing-mass-assignment"></a>
-#### Allowing Mass Assignment
+#### 允許大量指派
 
-If you would like to make all of your attributes mass assignable, you may use the `Unguarded` attribute on your model. If you choose to unguard your model, you should take special care to always hand-craft the arrays passed to Eloquent's `fill`, `create`, and `update` methods:
+如果您想讓所有屬性都可大量指派，可以在模型上使用 `Unguarded` 屬性。如果您選擇不保護模型，應特別小心，務必手動精心建構傳遞給 Eloquent 的 `fill`、`create` 與 `update` 方法的陣列：
 
 ```php
 <?php
@@ -1106,11 +1106,11 @@ class Flight extends Model
 ```
 
 <a name="mass-assignment-exceptions"></a>
-#### Mass Assignment Exceptions
+#### 大量指派例外
 
-By default, attributes that are not included in the `Fillable` attribute are silently discarded when performing mass-assignment operations. In production, this is expected behavior; however, during local development it can lead to confusion as to why model changes are not taking effect.
+依照預設，執行大量指派操作時，未包含在 `Fillable` 屬性中的屬性會被靜默捨棄。在正式環境中，這是預期的行為；然而，在本機開發期間，這可能會讓您困惑於為何模型變更沒有生效。
 
-If you wish, you may instruct Laravel to throw an exception when attempting to fill an unfillable attribute by invoking the `preventSilentlyDiscardingAttributes` method. Typically, this method should be invoked in the `boot` method of your application's `AppServiceProvider` class:
+如果您願意，可以呼叫 `preventSilentlyDiscardingAttributes` 方法，指示 Laravel 在嘗試填入不可填入的屬性時擲出例外。通常，此方法應在應用程式 `AppServiceProvider` 類別的 `boot` 方法中呼叫：
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -1125,9 +1125,9 @@ public function boot(): void
 ```
 
 <a name="upserts"></a>
-### Upserts
+### Upsert（更新或插入）
 
-Eloquent's `upsert` method may be used to update or create records in a single, atomic operation. The method's first argument consists of the values to insert or update, while the second argument lists the column(s) that uniquely identify records within the associated table. The method's third and final argument is an array of the columns that should be updated if a matching record already exists in the database. The `upsert` method will automatically set the `created_at` and `updated_at` timestamps if timestamps are enabled on the model:
+Eloquent 的 `upsert` 方法可用於以單一原子操作更新或建立記錄。此方法的第一個引數包含要插入或更新的值，而第二個引數列出在關聯資料表中唯一識別記錄的欄位。此方法的第三個引數也是最後一個引數，是如果資料庫中已有符合的記錄時應更新的欄位陣列。如果模型啟用了時間戳記，`upsert` 方法會自動設定 `created_at` 與 `updated_at` 時間戳記：
 
 ```php
 Flight::upsert([
@@ -1137,12 +1137,12 @@ Flight::upsert([
 ```
 
 > [!WARNING]
-> All databases except SQL Server require the columns in the second argument of the `upsert` method to have a "primary" or "unique" index. In addition, the MariaDB and MySQL database drivers ignore the second argument of the `upsert` method and always use the "primary" and "unique" indexes of the table to detect existing records.
+> 除了 SQL Server 之外，所有資料庫都要求 `upsert` 方法第二個引數中的欄位具有「primary」或「unique」索引。此外，MariaDB 與 MySQL 資料庫驅動程式會忽略 `upsert` 方法的第二個引數，並一律使用資料表的「primary」與「unique」索引來偵測現有記錄。
 
 <a name="deleting-models"></a>
-## Deleting Models
+## 刪除模型
 
-To delete a model, you may call the `delete` method on the model instance:
+若要刪除模型，您可以呼叫模型實例上的 `delete` 方法：
 
 ```php
 use App\Models\Flight;
@@ -1152,16 +1152,16 @@ $flight = Flight::find(1);
 $flight->delete();
 ```
 
-If you would like to delete the model within a database transaction, you may use the `deleteOrFail` method. If an exception is thrown during the delete, the transaction will automatically be rolled back:
+如果您希望在資料庫交易中刪除模型，可以使用 `deleteOrFail` 方法。如果在刪除期間擲出例外，交易將會自動復原：
 
 ```php
 $flight->deleteOrFail();
 ```
 
 <a name="deleting-an-existing-model-by-its-primary-key"></a>
-#### Deleting an Existing Model by its Primary Key
+#### 依主鍵刪除現有模型
 
-In the example above, we are retrieving the model from the database before calling the `delete` method. However, if you know the primary key of the model, you may delete the model without explicitly retrieving it by calling the `destroy` method. In addition to accepting the single primary key, the `destroy` method will accept multiple primary keys, an array of primary keys, or a [collection](/docs/{{version}}/collections) of primary keys:
+在上述範例中，我們在呼叫 `delete` 方法之前先從資料庫擷取模型。然而，如果您知道模型的主鍵，可以呼叫 `destroy` 方法直接刪除模型，而不必明確擷取它。除了接受單一主鍵之外，`destroy` 方法也接受多個主鍵、主鍵陣列或主鍵的[集合](/docs/{{version}}/collections)：
 
 ```php
 Flight::destroy(1);
@@ -1173,37 +1173,37 @@ Flight::destroy([1, 2, 3]);
 Flight::destroy(collect([1, 2, 3]));
 ```
 
-If you are utilizing [soft deleting models](#soft-deleting), you may permanently delete models via the `forceDestroy` method:
+如果您使用[軟刪除模型](#soft-deleting)，可以透過 `forceDestroy` 方法永久刪除模型：
 
 ```php
 Flight::forceDestroy(1);
 ```
 
 > [!NOTE]
-> The `destroy` method loads each model individually and calls the `delete` method so that the `deleting` and `deleted` events are properly dispatched for each model.
+> `destroy` 方法會個別載入每個模型並呼叫 `delete` 方法，以便為每個模型正確派送 `deleting` 與 `deleted` 事件。
 
 <a name="deleting-models-using-queries"></a>
-#### Deleting Models Using Queries
+#### 使用查詢刪除模型
 
-Of course, you may build an Eloquent query to delete all models matching your query's criteria. In this example, we will delete all flights that are marked as inactive. Like mass updates, mass deletes will not dispatch model events for the models that are deleted:
+當然，您可以建構 Eloquent 查詢來刪除所有符合查詢條件的模型。在此範例中，我們將刪除所有標記為非使用中的航班。與大量更新一樣，大量刪除不會為被刪除的模型派送模型事件：
 
 ```php
 $deleted = Flight::where('active', 0)->delete();
 ```
 
-To delete all models in a table, you should execute a query without adding any conditions:
+若要刪除資料表中的所有模型，您應執行一個不新增任何條件的查詢：
 
 ```php
 $deleted = Flight::query()->delete();
 ```
 
 > [!WARNING]
-> When executing a mass delete statement via Eloquent, the `deleting` and `deleted` model events will not be dispatched for the deleted models. This is because the models are never actually retrieved when executing the delete statement.
+> 透過 Eloquent 執行大量刪除陳述式時，不會為被刪除的模型派送 `deleting` 與 `deleted` 模型事件。這是因為執行刪除陳述式時，模型從未被實際擷取。
 
 <a name="soft-deleting"></a>
-### Soft Deleting
+### 軟刪除
 
-In addition to actually removing records from your database, Eloquent can also "soft delete" models. When models are soft deleted, they are not actually removed from your database. Instead, a `deleted_at` attribute is set on the model indicating the date and time at which the model was "deleted". To enable soft deletes for a model, add the `Illuminate\Database\Eloquent\SoftDeletes` trait to the model:
+除了實際從資料庫移除記錄之外，Eloquent 也可以「軟刪除」模型。當模型被軟刪除時，它們不會真正從資料庫移除。而是會在模型上設定 `deleted_at` 屬性，表示模型被「刪除」的日期與時間。若要為模型啟用軟刪除，請將 `Illuminate\Database\Eloquent\SoftDeletes` trait 新增至模型：
 
 ```php
 <?php
@@ -1220,9 +1220,9 @@ class Flight extends Model
 ```
 
 > [!NOTE]
-> The `SoftDeletes` trait will automatically cast the `deleted_at` attribute to a `DateTime` / `Carbon` instance for you.
+> `SoftDeletes` trait 會自動為您將 `deleted_at` 屬性轉型為 `DateTime` / `Carbon` 實例。
 
-You should also add the `deleted_at` column to your database table. The Laravel [schema builder](/docs/{{version}}/migrations) contains a helper method to create this column:
+您也應該將 `deleted_at` 欄位新增至資料表。Laravel [結構描述建構器](/docs/{{version}}/migrations)包含一個輔助方法來建立此欄位：
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1237,9 +1237,9 @@ Schema::table('flights', function (Blueprint $table) {
 });
 ```
 
-Now, when you call the `delete` method on the model, the `deleted_at` column will be set to the current date and time. However, the model's database record will be left in the table. When querying a model that uses soft deletes, the soft deleted models will automatically be excluded from all query results.
+現在，當您呼叫模型上的 `delete` 方法時，`deleted_at` 欄位會設定為目前的日期與時間。然而，模型的資料庫記錄會留在資料表中。查詢使用軟刪除的模型時，軟刪除的模型會自動從所有查詢結果中排除。
 
-To determine if a given model instance has been soft deleted, you may use the `trashed` method:
+若要判斷指定模型實例是否已被軟刪除，可以使用 `trashed` 方法：
 
 ```php
 if ($flight->trashed()) {
@@ -1248,15 +1248,15 @@ if ($flight->trashed()) {
 ```
 
 <a name="restoring-soft-deleted-models"></a>
-#### Restoring Soft Deleted Models
+#### 還原軟刪除的模型
 
-Sometimes you may wish to "un-delete" a soft deleted model. To restore a soft deleted model, you may call the `restore` method on a model instance. The `restore` method will set the model's `deleted_at` column to `null`:
+有時您可能希望「取消刪除」軟刪除的模型。若要還原軟刪除的模型，您可以呼叫模型實例上的 `restore` 方法。`restore` 方法會將模型的 `deleted_at` 欄位設為 `null`：
 
 ```php
 $flight->restore();
 ```
 
-You may also use the `restore` method in a query to restore multiple models. Again, like other "mass" operations, this will not dispatch any model events for the models that are restored:
+您也可以在查詢中使用 `restore` 方法來還原多個模型。同樣地，與其他「大量」操作一樣，這不會為被還原的模型派送任何模型事件：
 
 ```php
 Flight::withTrashed()
@@ -1264,34 +1264,34 @@ Flight::withTrashed()
     ->restore();
 ```
 
-The `restore` method may also be used when building [relationship](/docs/{{version}}/eloquent-relationships) queries:
+`restore` 方法也可用於建構[關聯](/docs/{{version}}/eloquent-relationships)查詢時：
 
 ```php
 $flight->history()->restore();
 ```
 
 <a name="permanently-deleting-models"></a>
-#### Permanently Deleting Models
+#### 永久刪除模型
 
-Sometimes you may need to truly remove a model from your database. You may use the `forceDelete` method to permanently remove a soft deleted model from the database table:
+有時您可能需要真正從資料庫移除模型。您可以使用 `forceDelete` 方法，從資料表中永久移除軟刪除的模型：
 
 ```php
 $flight->forceDelete();
 ```
 
-You may also use the `forceDelete` method when building Eloquent relationship queries:
+建構 Eloquent 關聯查詢時，也可以使用 `forceDelete` 方法：
 
 ```php
 $flight->history()->forceDelete();
 ```
 
 <a name="querying-soft-deleted-models"></a>
-### Querying Soft Deleted Models
+### 查詢軟刪除的模型
 
 <a name="including-soft-deleted-models"></a>
-#### Including Soft Deleted Models
+#### 包含軟刪除的模型
 
-As noted above, soft deleted models will automatically be excluded from query results. However, you may force soft deleted models to be included in a query's results by calling the `withTrashed` method on the query:
+如前所述，軟刪除的模型會自動從查詢結果中排除。然而，您可以呼叫查詢上的 `withTrashed` 方法，強制將軟刪除的模型包含在查詢結果中：
 
 ```php
 use App\Models\Flight;
@@ -1301,16 +1301,16 @@ $flights = Flight::withTrashed()
     ->get();
 ```
 
-The `withTrashed` method may also be called when building a [relationship](/docs/{{version}}/eloquent-relationships) query:
+`withTrashed` 方法也可在建構[關聯](/docs/{{version}}/eloquent-relationships)查詢時呼叫：
 
 ```php
 $flight->history()->withTrashed()->get();
 ```
 
 <a name="retrieving-only-soft-deleted-models"></a>
-#### Retrieving Only Soft Deleted Models
+#### 只擷取軟刪除的模型
 
-The `onlyTrashed` method will retrieve **only** soft deleted models:
+`onlyTrashed` 方法會**只**擷取軟刪除的模型：
 
 ```php
 $flights = Flight::onlyTrashed()
@@ -1319,9 +1319,9 @@ $flights = Flight::onlyTrashed()
 ```
 
 <a name="pruning-models"></a>
-## Pruning Models
+## 修剪模型
 
-Sometimes you may want to periodically delete models that are no longer needed. To accomplish this, you may add the `Illuminate\Database\Eloquent\Prunable` or `Illuminate\Database\Eloquent\MassPrunable` trait to the models you would like to periodically prune. After adding one of the traits to the model, implement a `prunable` method which returns an Eloquent query builder that resolves the models that are no longer needed:
+有時您可能希望定期刪除不再需要的模型。若要達成此目的，您可以將 `Illuminate\Database\Eloquent\Prunable` 或 `Illuminate\Database\Eloquent\MassPrunable` trait 新增至想定期修剪的模型。將其中一個 trait 新增至模型後，實作一個 `prunable` 方法，傳回可解析出不再需要模型的 Eloquent 查詢建構器：
 
 ```php
 <?php
@@ -1346,7 +1346,7 @@ class Flight extends Model
 }
 ```
 
-When marking models as `Prunable`, you may also define a `pruning` method on the model. This method will be called before the model is deleted. This method can be useful for deleting any additional resources associated with the model, such as stored files, before the model is permanently removed from the database:
+將模型標記為 `Prunable` 時，您也可以在模型上定義 `pruning` 方法。此方法會在模型被刪除前呼叫。此方法有助於在模型從資料庫永久移除之前，刪除與模型關聯的任何其他資源，例如已儲存的檔案：
 
 ```php
 /**
@@ -1358,7 +1358,7 @@ protected function pruning(): void
 }
 ```
 
-After configuring your prunable model, you should schedule the `model:prune` Artisan command in your application's `routes/console.php` file. You are free to choose the appropriate interval at which this command should be run:
+設定可修剪模型後，您應在應用程式的 `routes/console.php` 檔案中排程 `model:prune` Artisan 指令。您可以自由選擇此指令應執行的適當間隔：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -1366,7 +1366,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('model:prune')->daily();
 ```
 
-Behind the scenes, the `model:prune` command will automatically detect "Prunable" models within your application's `app/Models` directory. If your models are in a different location, you may use the `--model` option to specify the model class names:
+在幕後，`model:prune` 指令會自動偵測應用程式 `app/Models` 目錄中的「Prunable」模型。如果您的模型位於其他位置，可以使用 `--model` 選項指定模型類別名稱：
 
 ```php
 Schedule::command('model:prune', [
@@ -1374,7 +1374,7 @@ Schedule::command('model:prune', [
 ])->daily();
 ```
 
-If you wish to exclude certain models from being pruned while pruning all other detected models, you may use the `--except` option:
+如果您希望在修剪所有其他偵測到的模型時排除某些模型，可以使用 `--except` 選項：
 
 ```php
 Schedule::command('model:prune', [
@@ -1382,19 +1382,19 @@ Schedule::command('model:prune', [
 ])->daily();
 ```
 
-You may test your `prunable` query by executing the `model:prune` command with the `--pretend` option. When pretending, the `model:prune` command will simply report how many records would be pruned if the command were to actually run:
+您可以執行帶有 `--pretend` 選項的 `model:prune` 指令來測試您的 `prunable` 查詢。模擬執行時，`model:prune` 指令只會報告如果指令實際執行會修剪多少筆記錄：
 
 ```shell
 php artisan model:prune --pretend
 ```
 
 > [!WARNING]
-> Soft deleting models will be permanently deleted (`forceDelete`) if they match the prunable query.
+> 軟刪除的模型若符合可修剪查詢，將會被永久刪除（`forceDelete`）。
 
 <a name="mass-pruning"></a>
-#### Mass Pruning
+#### 大量修剪
 
-When models are marked with the `Illuminate\Database\Eloquent\MassPrunable` trait, models are deleted from the database using mass-deletion queries. Therefore, the `pruning` method will not be invoked, nor will the `deleting` and `deleted` model events be dispatched. This is because the models are never actually retrieved before deletion, thus making the pruning process much more efficient:
+當模型標記了 `Illuminate\Database\Eloquent\MassPrunable` trait 時，會使用大量刪除查詢從資料庫刪除模型。因此，不會呼叫 `pruning` 方法，也不會派送 `deleting` 與 `deleted` 模型事件。這是因為模型在刪除前從未被實際擷取，因此讓修剪程序更有效率：
 
 ```php
 <?php
@@ -1420,9 +1420,9 @@ class Flight extends Model
 ```
 
 <a name="replicating-models"></a>
-## Replicating Models
+## 複製模型
 
-You may create an unsaved copy of an existing model instance using the `replicate` method. This method is particularly useful when you have model instances that share many of the same attributes:
+您可以使用 `replicate` 方法，建立現有模型實例的未儲存副本。當您的模型實例共用許多相同屬性時，此方法特別有用：
 
 ```php
 use App\Models\Address;
@@ -1442,7 +1442,7 @@ $billing = $shipping->replicate()->fill([
 $billing->save();
 ```
 
-To exclude one or more attributes from being replicated to the new model, you may pass an array to the `replicate` method:
+若要排除一個或多個屬性被複製到新模型，您可以將陣列傳遞給 `replicate` 方法：
 
 ```php
 $flight = Flight::create([
@@ -1459,26 +1459,26 @@ $flight = $flight->replicate([
 ```
 
 <a name="query-scopes"></a>
-## Query Scopes
+## 查詢範圍
 
 <a name="global-scopes"></a>
-### Global Scopes
+### 全域範圍
 
-Global scopes allow you to add constraints to all queries for a given model. Laravel's own [soft delete](#soft-deleting) functionality utilizes global scopes to only retrieve "non-deleted" models from the database. Writing your own global scopes can provide a convenient, easy way to make sure every query for a given model receives certain constraints.
+全域範圍可讓您為指定模型的所有查詢新增條件。Laravel 本身的[軟刪除](#soft-deleting)功能就是利用全域範圍，只從資料庫擷取「未刪除」的模型。撰寫自己的全域範圍，可以提供方便、簡單的方式，確保指定模型的每個查詢都會套用特定條件。
 
 <a name="generating-scopes"></a>
-#### Generating Scopes
+#### 產生範圍
 
-To generate a new global scope, you may invoke the `make:scope` Artisan command, which will place the generated scope in your application's `app/Models/Scopes` directory:
+若要產生新的全域範圍，您可以呼叫 `make:scope` Artisan 指令，它會將產生的範圍放在應用程式的 `app/Models/Scopes` 目錄中：
 
 ```shell
 php artisan make:scope AncientScope
 ```
 
 <a name="writing-global-scopes"></a>
-#### Writing Global Scopes
+#### 撰寫全域範圍
 
-Writing a global scope is simple. First, use the `make:scope` command to generate a class that implements the `Illuminate\Database\Eloquent\Scope` interface. The `Scope` interface requires you to implement one method: `apply`. The `apply` method may add `where` constraints or other types of clauses to the query as needed:
+撰寫全域範圍很簡單。首先，使用 `make:scope` 指令產生一個實作 `Illuminate\Database\Eloquent\Scope` 介面的類別。`Scope` 介面要求您實作一個方法：`apply`。`apply` 方法可視需要為查詢新增 `where` 條件或其他類型的子句：
 
 ```php
 <?php
@@ -1502,12 +1502,12 @@ class AncientScope implements Scope
 ```
 
 > [!NOTE]
-> If your global scope is adding columns to the select clause of the query, you should use the `addSelect` method instead of `select`. This will prevent the unintentional replacement of the query's existing select clause.
+> 如果您的全域範圍要將欄位新增至查詢的 select 子句，您應使用 `addSelect` 方法而非 `select`。這可以避免意外取代查詢現有的 select 子句。
 
 <a name="applying-global-scopes"></a>
-#### Applying Global Scopes
+#### 套用全域範圍
 
-To assign a global scope to a model, you may simply place the `ScopedBy` attribute on the model:
+若要為模型指派全域範圍，您只需在模型上放置 `ScopedBy` 屬性：
 
 ```php
 <?php
@@ -1524,7 +1524,7 @@ class User extends Model
 }
 ```
 
-Or, you may manually register the global scope by overriding the model's `booted` method and invoke the model's `addGlobalScope` method. The `addGlobalScope` method accepts an instance of your scope as its only argument:
+或者，您可以覆寫模型的 `booted` 方法並呼叫模型的 `addGlobalScope` 方法，手動註冊全域範圍。`addGlobalScope` 方法接受您的範圍實例作為其唯一引數：
 
 ```php
 <?php
@@ -1546,16 +1546,16 @@ class User extends Model
 }
 ```
 
-After adding the scope in the example above to the `App\Models\User` model, a call to the `User::all()` method will execute the following SQL query:
+將上述範例中的範圍新增至 `App\Models\User` 模型後，呼叫 `User::all()` 方法將會執行下列 SQL 查詢：
 
 ```sql
 select * from `users` where `created_at` < 0021-02-18 00:00:00
 ```
 
 <a name="anonymous-global-scopes"></a>
-#### Anonymous Global Scopes
+#### 匿名全域範圍
 
-Eloquent also allows you to define global scopes using closures, which is particularly useful for simple scopes that do not warrant a separate class of their own. When defining a global scope using a closure, you should provide a scope name of your own choosing as the first argument to the `addGlobalScope` method:
+Eloquent 也允許您使用閉包定義全域範圍，這對於不需要專屬類別的簡單範圍特別有用。使用閉包定義全域範圍時，您應在 `addGlobalScope` 方法的第一個引數提供您自行選擇的範圍名稱：
 
 ```php
 <?php
@@ -1580,21 +1580,21 @@ class User extends Model
 ```
 
 <a name="removing-global-scopes"></a>
-#### Removing Global Scopes
+#### 移除全域範圍
 
-If you would like to remove a global scope for a given query, you may use the `withoutGlobalScope` method. This method accepts the class name of the global scope as its only argument:
+如果您想移除給定查詢的全域範圍，可以使用 `withoutGlobalScope` 方法。此方法接受全域範圍的類別名稱作為其唯一引數：
 
 ```php
 User::withoutGlobalScope(AncientScope::class)->get();
 ```
 
-Or, if you defined the global scope using a closure, you should pass the string name that you assigned to the global scope:
+或者，如果您使用閉包定義全域範圍，則應傳遞您指派給該全域範圍的字串名稱：
 
 ```php
 User::withoutGlobalScope('ancient')->get();
 ```
 
-If you would like to remove several or even all of the query's global scopes, you may use the `withoutGlobalScopes` and `withoutGlobalScopesExcept` methods:
+如果您想移除查詢的多個甚至全部全域範圍，可以使用 `withoutGlobalScopes` 與 `withoutGlobalScopesExcept` 方法：
 
 ```php
 // Remove all of the global scopes...
@@ -1612,11 +1612,11 @@ User::withoutGlobalScopesExcept([
 ```
 
 <a name="local-scopes"></a>
-### Local Scopes
+### 本地範圍
 
-Local scopes allow you to define common sets of query constraints that you may easily re-use throughout your application. For example, you may need to frequently retrieve all users that are considered "popular". To define a scope, add the `Scope` attribute to an Eloquent method.
+本地範圍可讓您定義常見的查詢條件集合，方便在整個應用程式中重複使用。例如，您可能需要經常擷取所有被視為「熱門」的使用者。若要定義範圍，請在 Eloquent 方法上新增 `Scope` 屬性。
 
-Scopes should always return the same query builder instance or `void`:
+範圍應一律傳回相同的查詢建構器實例或 `void`：
 
 ```php
 <?php
@@ -1650,9 +1650,9 @@ class User extends Model
 ```
 
 <a name="utilizing-a-local-scope"></a>
-#### Utilizing a Local Scope
+#### 使用本地範圍
 
-Once the scope has been defined, you may call the scope methods when querying the model. You can even chain calls to various scopes:
+定義範圍後，您可以在查詢模型時呼叫範圍方法。您甚至可以將對各種範圍的呼叫串接起來：
 
 ```php
 use App\Models\User;
@@ -1660,7 +1660,7 @@ use App\Models\User;
 $users = User::popular()->active()->orderBy('created_at')->get();
 ```
 
-Combining multiple Eloquent model scopes via an `or` query operator may require the use of closures to achieve the correct [logical grouping](/docs/{{version}}/queries#logical-grouping):
+透過 `or` 查詢運算子合併多個 Eloquent 模型範圍時，可能需要使用閉包才能達成正確的[邏輯分組](/docs/{{version}}/queries#logical-grouping)：
 
 ```php
 $users = User::popular()->orWhere(function (Builder $query) {
@@ -1668,16 +1668,16 @@ $users = User::popular()->orWhere(function (Builder $query) {
 })->get();
 ```
 
-However, since this can be cumbersome, Laravel provides a "higher order" `orWhere` method that allows you to fluently chain scopes together without the use of closures:
+然而，由於這可能很繁瑣，Laravel 提供一個「高階」`orWhere` 方法，讓您能流暢地串接範圍，而無需使用閉包：
 
 ```php
 $users = User::popular()->orWhere->active()->get();
 ```
 
 <a name="dynamic-scopes"></a>
-#### Dynamic Scopes
+#### 動態範圍
 
-Sometimes you may wish to define a scope that accepts parameters. To get started, just add your additional parameters to your scope method's signature. Scope parameters should be defined after the `$query` parameter:
+有時您可能希望定義接受參數的範圍。首先，只需將額外參數新增至範圍方法的簽章。範圍參數應定義在 `$query` 參數之後：
 
 ```php
 <?php
@@ -1701,18 +1701,18 @@ class User extends Model
 }
 ```
 
-Once the expected arguments have been added to your scope method's signature, you may pass the arguments when calling the scope:
+將預期引數新增至範圍方法的簽章後，您可以在呼叫範圍時傳遞這些引數：
 
 ```php
 $users = User::ofType('admin')->get();
 ```
 
-Attributed scope methods should be `protected`. When calling an attributed scope from within the model class, call the scope through a query builder instance, such as `static::query()->ofType('admin')`, to ensure the call is routed through Eloquent's scope handling.
+帶有屬性的範圍方法應為 `protected`。從模型類別內部呼叫帶有屬性的範圍時，請透過查詢建構器實例呼叫該範圍，例如 `static::query()->ofType('admin')`，以確保呼叫會經過 Eloquent 的範圍處理程序。
 
 <a name="pending-attributes"></a>
-### Pending Attributes
+### 待定屬性
 
-If you would like to use scopes to create models that have the same attributes as those used to constrain the scope, you may use the `withAttributes` method when building the scope query:
+如果您想使用範圍來建立具有與限制範圍所用屬性相同的模型，可以在建構範圍查詢時使用 `withAttributes` 方法：
 
 ```php
 <?php
@@ -1738,7 +1738,7 @@ class Post extends Model
 }
 ```
 
-The `withAttributes` method will add `where` conditions to the query using the given attributes, and it will also add the given attributes to any models created via the scope:
+`withAttributes` 方法會使用給定屬性為查詢新增 `where` 條件，也會將給定屬性新增至透過該範圍建立的任何模型：
 
 ```php
 $draft = Post::draft()->create(['title' => 'In Progress']);
@@ -1746,7 +1746,7 @@ $draft = Post::draft()->create(['title' => 'In Progress']);
 $draft->hidden; // true
 ```
 
-To instruct the `withAttributes` method to not add `where` conditions to the query, you may set the `asConditions` argument to `false`:
+若要指示 `withAttributes` 方法不要為查詢新增 `where` 條件，您可以將 `asConditions` 引數設為 `false`：
 
 ```php
 $query->withAttributes([
@@ -1755,9 +1755,9 @@ $query->withAttributes([
 ```
 
 <a name="after-query-callbacks"></a>
-### After Query Callbacks
+### 查詢後回呼
 
-The `afterQuery` method allows you to register a closure that will be invoked with the results of the query after it has been executed. This is particularly useful within [local scopes](#local-scopes), as it allows the scope to modify the models it retrieves:
+`afterQuery` 方法可讓您註冊一個閉包，該閉包會在查詢執行完成後，以查詢結果呼叫。這在[本地範圍](#local-scopes)中特別有用，因為它可讓範圍修改其擷取的模型：
 
 ```php
 #[Scope]
@@ -1771,9 +1771,9 @@ protected function matching(Builder $query, string $term): void
 ```
 
 <a name="comparing-models"></a>
-## Comparing Models
+## 比較模型
 
-Sometimes you may need to determine if two models are the "same" or not. The `is` and `isNot` methods may be used to quickly verify two models have the same primary key, table, and database connection or not:
+有時您可能需要判斷兩個模型是否「相同」。`is` 與 `isNot` 方法可用於快速驗證兩個模型是否具有相同的主鍵、資料表與資料庫連線：
 
 ```php
 if ($post->is($anotherPost)) {
@@ -1785,7 +1785,7 @@ if ($post->isNot($anotherPost)) {
 }
 ```
 
-The `is` and `isNot` methods are also available when using the `belongsTo`, `hasOne`, `morphTo`, and `morphOne` [relationships](/docs/{{version}}/eloquent-relationships). This method is particularly helpful when you would like to compare a related model without issuing a query to retrieve that model:
+使用 `belongsTo`、`hasOne`、`morphTo` 與 `morphOne` [關聯](/docs/{{version}}/eloquent-relationships)時，也可以使用 `is` 與 `isNot` 方法。當您想比較關聯模型而不發出查詢來擷取該模型時，此方法特別有幫助：
 
 ```php
 if ($post->author()->is($user)) {
@@ -1794,16 +1794,16 @@ if ($post->author()->is($user)) {
 ```
 
 <a name="events"></a>
-## Events
+## 事件
 
 > [!NOTE]
-> Want to broadcast your Eloquent events directly to your client-side application? Check out Laravel's [model event broadcasting](/docs/{{version}}/broadcasting#model-broadcasting).
+> 想將 Eloquent 事件直接廣播到用戶端應用程式嗎？請參閱 Laravel 的[模型事件廣播](/docs/{{version}}/broadcasting#model-broadcasting)。
 
-Eloquent models dispatch several events, allowing you to hook into the following moments in a model's lifecycle: `retrieved`, `creating`, `created`, `updating`, `updated`, `saving`, `saved`, `deleting`, `deleted`, `trashed`, `forceDeleting`, `forceDeleted`, `restoring`, `restored`, and `replicating`.
+Eloquent 模型會派送數個事件，讓您可以掛接至模型生命週期中的下列時刻：`retrieved`、`creating`、`created`、`updating`、`updated`、`saving`、`saved`、`deleting`、`deleted`、`trashed`、`forceDeleting`、`forceDeleted`、`restoring`、`restored` 與 `replicating`。
 
-The `retrieved` event will dispatch when an existing model is retrieved from the database. When a new model is saved for the first time, the `creating` and `created` events will dispatch. The `updating` / `updated` events will dispatch when an existing model is modified and the `save` method is called. The `saving` / `saved` events will dispatch when a model is created or updated - even if the model's attributes have not been changed. Event names ending with `-ing` are dispatched before any changes to the model are persisted, while events ending with `-ed` are dispatched after the changes to the model are persisted.
+當從資料庫擷取現有模型時，會派送 `retrieved` 事件。當新模型第一次儲存時，會派送 `creating` 與 `created` 事件。當現有模型被修改並呼叫 `save` 方法時，會派送 `updating` / `updated` 事件。當模型被建立或更新時——即使模型的屬性未被變更——會派送 `saving` / `saved` 事件。以 `-ing` 結尾的事件名稱會在模型的任何變更被保存前派送，而以 `-ed` 結尾的事件則會在模型的變更被保存後派送。
 
-To start listening to model events, define a `$dispatchesEvents` property on your Eloquent model. This property maps various points of the Eloquent model's lifecycle to your own [event classes](/docs/{{version}}/events). Each model event class should expect to receive an instance of the affected model via its constructor:
+若要開始聆聽模型事件，請在 Eloquent 模型上定義 `$dispatchesEvents` 屬性。此屬性會將 Eloquent 模型生命週期的各個時點對應到您自己的[事件類別](/docs/{{version}}/events)。每個模型事件類別都應在其建構函式中接收受影響模型的實例：
 
 ```php
 <?php
@@ -1831,15 +1831,15 @@ class User extends Authenticatable
 }
 ```
 
-After defining and mapping your Eloquent events, you may use [event listeners](/docs/{{version}}/events#defining-listeners) to handle the events.
+定義並對應 Eloquent 事件後，您可以使用[事件監聽器](/docs/{{version}}/events#defining-listeners)來處理這些事件。
 
 > [!WARNING]
-> When issuing a mass update or delete query via Eloquent, the `saved`, `updated`, `deleting`, and `deleted` model events will not be dispatched for the affected models. This is because the models are never actually retrieved when performing mass updates or deletes.
+> 透過 Eloquent 發出大量更新或刪除查詢時，不會為受影響的模型派送 `saved`、`updated`、`deleting` 與 `deleted` 模型事件。這是因為執行大量更新或刪除時，模型從未被實際擷取。
 
 <a name="events-using-closures"></a>
-### Using Closures
+### 使用閉包
 
-Instead of using custom event classes, you may register closures that execute when various model events are dispatched. Typically, you should register these closures in the `booted` method of your model:
+您可以使用閉包，而不使用自訂事件類別，這些閉包會在各種模型事件派送時執行。通常，您應在模型的 `booted` 方法中註冊這些閉包：
 
 ```php
 <?php
@@ -1862,7 +1862,7 @@ class User extends Model
 }
 ```
 
-If needed, you may utilize [queueable anonymous event listeners](/docs/{{version}}/events#queueable-anonymous-event-listeners) when registering model events. This will instruct Laravel to execute the model event listener in the background using your application's [queue](/docs/{{version}}/queues):
+如有需要，您可以在註冊模型事件時使用[可佇列匿名事件監聽器](/docs/{{version}}/events#queueable-anonymous-event-listeners)。這會指示 Laravel 使用應用程式的[佇列](/docs/{{version}}/queues)在背景執行模型事件監聽器：
 
 ```php
 use function Illuminate\Events\queueable;
@@ -1873,18 +1873,18 @@ static::created(queueable(function (User $user) {
 ```
 
 <a name="observers"></a>
-### Observers
+### 觀察器
 
 <a name="defining-observers"></a>
-#### Defining Observers
+#### 定義觀察器
 
-If you are listening for many events on a given model, you may use observers to group all of your listeners into a single class. Observer classes have method names which reflect the Eloquent events you wish to listen for. Each of these methods receives the affected model as their only argument. The `make:observer` Artisan command is the easiest way to create a new observer class:
+如果您要聆聽指定模型的許多事件，可以使用觀察器將所有監聽器群組到單一類別中。觀察器類別具有反映您想聆聽之 Eloquent 事件的方法名稱。這些方法各自接收受影響的模型作為其唯一引數。`make:observer` Artisan 指令是建立新觀察器類別最簡單的方式：
 
 ```shell
 php artisan make:observer UserObserver --model=User
 ```
 
-This command will place the new observer in your `app/Observers` directory. If this directory does not exist, Artisan will create it for you. Your fresh observer will look like the following:
+此指令會將新觀察器放在您的 `app/Observers` 目錄中。如果此目錄不存在，Artisan 會為您建立它。您的新觀察器會如下所示：
 
 ```php
 <?php
@@ -1937,7 +1937,7 @@ class UserObserver
 }
 ```
 
-To register an observer, you may place the `ObservedBy` attribute on the corresponding model:
+若要註冊觀察器，您可以在對應的模型上放置 `ObservedBy` 屬性：
 
 ```php
 use App\Observers\UserObserver;
@@ -1950,7 +1950,7 @@ class User extends Authenticatable
 }
 ```
 
-Or, you may manually register an observer by invoking the `observe` method on the model you wish to observe. You may register observers in the `boot` method of your application's `AppServiceProvider` class:
+或者，您可以呼叫想觀察之模型上的 `observe` 方法，手動註冊觀察器。您可以在應用程式 `AppServiceProvider` 類別的 `boot` 方法中註冊觀察器：
 
 ```php
 use App\Models\User;
@@ -1966,12 +1966,12 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> There are additional events an observer can listen to, such as `saving` and `retrieved`. These events are described within the [events](#events) documentation.
+> 觀察器還可以聆聽其他事件，例如 `saving` 與 `retrieved`。這些事件在[事件](#events)文件中有說明。
 
 <a name="observers-and-database-transactions"></a>
-#### Observers and Database Transactions
+#### 觀察器與資料庫交易
 
-When models are being created within a database transaction, you may want to instruct an observer to only execute its event handlers after the database transaction is committed. You may accomplish this by implementing the `ShouldHandleEventsAfterCommit` interface on your observer. If a database transaction is not in progress, the event handlers will execute immediately:
+當模型在資料庫交易中建立時，您可能希望指示觀察器只在資料庫交易提交後才執行其事件處理常式。您可以透過在觀察器上實作 `ShouldHandleEventsAfterCommit` 介面來達成此目的。如果資料庫交易未進行中，事件處理常式會立即執行：
 
 ```php
 <?php
@@ -1994,9 +1994,9 @@ class UserObserver implements ShouldHandleEventsAfterCommit
 ```
 
 <a name="muting-events"></a>
-### Muting Events
+### 靜音事件
 
-You may occasionally need to temporarily "mute" all events fired by a model. You may achieve this using the `withoutEvents` method. The `withoutEvents` method accepts a closure as its only argument. Any code executed within this closure will not dispatch model events, and any value returned by the closure will be returned by the `withoutEvents` method:
+您有時可能需要暫時「靜音」模型觸發的所有事件。您可以使用 `withoutEvents` 方法來達成。`withoutEvents` 方法接受一個閉包作為其唯一引數。在此閉包內執行的任何程式碼都不會派送模型事件，而閉包傳回的任何值都會由 `withoutEvents` 方法傳回：
 
 ```php
 use App\Models\User;
@@ -2009,9 +2009,9 @@ $user = User::withoutEvents(function () {
 ```
 
 <a name="saving-a-single-model-without-events"></a>
-#### Saving a Single Model Without Events
+#### 儲存單一模型而不觸發事件
 
-Sometimes you may wish to "save" a given model without dispatching any events. You may accomplish this using the `saveQuietly` method:
+有時您可能希望「儲存」指定模型而不派送任何事件。您可以使用 `saveQuietly` 方法來達成：
 
 ```php
 $user = User::findOrFail(1);
@@ -2021,7 +2021,7 @@ $user->name = 'Victoria Faith';
 $user->saveQuietly();
 ```
 
-You may also "update", "delete", "soft delete", "restore", and "replicate" a given model without dispatching any events:
+您也可以「更新」、「刪除」、「軟刪除」、「還原」與「複製」指定模型而不派送任何事件：
 
 ```php
 $user->deleteQuietly();

@@ -1,80 +1,80 @@
-# Notifications
+# 通知
 
-- [Introduction](#introduction)
-- [Generating Notifications](#generating-notifications)
-- [Sending Notifications](#sending-notifications)
-    - [Using the Notifiable Trait](#using-the-notifiable-trait)
-    - [Using the Notification Facade](#using-the-notification-facade)
-    - [Specifying Delivery Channels](#specifying-delivery-channels)
-    - [Queueing Notifications](#queueing-notifications)
-    - [On-Demand Notifications](#on-demand-notifications)
-- [Mail Notifications](#mail-notifications)
-    - [Formatting Mail Messages](#formatting-mail-messages)
-    - [Customizing the Sender](#customizing-the-sender)
-    - [Customizing the Recipient](#customizing-the-recipient)
-    - [Customizing the Subject](#customizing-the-subject)
-    - [Customizing the Mailer](#customizing-the-mailer)
-    - [Customizing the Templates](#customizing-the-templates)
-    - [Attachments](#mail-attachments)
-    - [Adding Tags and Metadata](#adding-tags-metadata)
-    - [Customizing the Symfony Message](#customizing-the-symfony-message)
-    - [Using Mailables](#using-mailables)
-    - [Previewing Mail Notifications](#previewing-mail-notifications)
-- [Markdown Mail Notifications](#markdown-mail-notifications)
-    - [Generating the Message](#generating-the-message)
-    - [Writing the Message](#writing-the-message)
-    - [Customizing the Components](#customizing-the-components)
-- [Database Notifications](#database-notifications)
-    - [Prerequisites](#database-prerequisites)
-    - [Formatting Database Notifications](#formatting-database-notifications)
-    - [Accessing the Notifications](#accessing-the-notifications)
-    - [Marking Notifications as Read](#marking-notifications-as-read)
-- [Broadcast Notifications](#broadcast-notifications)
-    - [Prerequisites](#broadcast-prerequisites)
-    - [Formatting Broadcast Notifications](#formatting-broadcast-notifications)
-    - [Listening for Notifications](#listening-for-notifications)
-- [SMS Notifications](#sms-notifications)
-    - [Prerequisites](#sms-prerequisites)
-    - [Formatting SMS Notifications](#formatting-sms-notifications)
-    - [Customizing the "From" Number](#customizing-the-from-number)
-    - [Adding a Client Reference](#adding-a-client-reference)
-    - [Routing SMS Notifications](#routing-sms-notifications)
-- [Slack Notifications](#slack-notifications)
-    - [Prerequisites](#slack-prerequisites)
-    - [Formatting Slack Notifications](#formatting-slack-notifications)
-    - [Slack Interactivity](#slack-interactivity)
-    - [Routing Slack Notifications](#routing-slack-notifications)
-    - [Notifying External Slack Workspaces](#notifying-external-slack-workspaces)
-- [Localizing Notifications](#localizing-notifications)
-- [Testing](#testing)
-- [Notification Events](#notification-events)
-- [Custom Channels](#custom-channels)
+- [簡介](#introduction)
+- [產生通知](#generating-notifications)
+- [傳送通知](#sending-notifications)
+    - [使用 Notifiable trait](#using-the-notifiable-trait)
+    - [使用 Notification 門面](#using-the-notification-facade)
+    - [指定傳遞管道](#specifying-delivery-channels)
+    - [將通知排入佇列](#queueing-notifications)
+    - [隨選通知](#on-demand-notifications)
+- [郵件通知](#mail-notifications)
+    - [格式化郵件訊息](#formatting-mail-messages)
+    - [自訂寄件者](#customizing-the-sender)
+    - [自訂收件者](#customizing-the-recipient)
+    - [自訂主旨](#customizing-the-subject)
+    - [自訂郵件傳送器](#customizing-the-mailer)
+    - [自訂範本](#customizing-the-templates)
+    - [附件](#mail-attachments)
+    - [新增標籤與中繼資料](#adding-tags-metadata)
+    - [自訂 Symfony 訊息](#customizing-the-symfony-message)
+    - [使用 Mailable](#using-mailables)
+    - [預覽郵件通知](#previewing-mail-notifications)
+- [Markdown 郵件通知](#markdown-mail-notifications)
+    - [產生訊息](#generating-the-message)
+    - [撰寫訊息](#writing-the-message)
+    - [自訂元件](#customizing-the-components)
+- [資料庫通知](#database-notifications)
+    - [前置需求](#database-prerequisites)
+    - [格式化資料庫通知](#formatting-database-notifications)
+    - [存取通知](#accessing-the-notifications)
+    - [將通知標記為已讀](#marking-notifications-as-read)
+- [廣播通知](#broadcast-notifications)
+    - [前置需求](#broadcast-prerequisites)
+    - [格式化廣播通知](#formatting-broadcast-notifications)
+    - [監聽通知](#listening-for-notifications)
+- [SMS 通知](#sms-notifications)
+    - [前置需求](#sms-prerequisites)
+    - [格式化 SMS 通知](#formatting-sms-notifications)
+    - [自訂「From」號碼](#customizing-the-from-number)
+    - [新增用戶端參考](#adding-a-client-reference)
+    - [路由 SMS 通知](#routing-sms-notifications)
+- [Slack 通知](#slack-notifications)
+    - [前置需求](#slack-prerequisites)
+    - [格式化 Slack 通知](#formatting-slack-notifications)
+    - [Slack 互動性](#slack-interactivity)
+    - [路由 Slack 通知](#routing-slack-notifications)
+    - [通知外部 Slack 工作區](#notifying-external-slack-workspaces)
+- [將通知在地化](#localizing-notifications)
+- [測試](#testing)
+- [通知事件](#notification-events)
+- [自訂管道](#custom-channels)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-In addition to support for [sending email](/docs/{{version}}/mail), Laravel provides support for sending notifications across a variety of delivery channels, including email, SMS (via [Vonage](https://www.vonage.com/communications-apis/), formerly known as Nexmo), and [Slack](https://slack.com). In addition, a variety of [community built notification channels](https://laravel-notification-channels.com/about/#suggesting-a-new-channel) have been created to send notifications over dozens of different channels! Notifications may also be stored in a database so they may be displayed in your web interface.
+除了支援[傳送電子郵件](/docs/{{version}}/mail)之外，Laravel 還支援透過各種不同的傳遞管道傳送通知，包括電子郵件、SMS（透過 [Vonage](https://www.vonage.com/communications-apis/)，前身為 Nexmo）以及 [Slack](https://slack.com)。此外，也有各式各樣[由社群打造的通知管道](https://laravel-notification-channels.com/about/#suggesting-a-new-channel)，可透過數十種不同的管道傳送通知！通知也可以儲存在資料庫中，以便顯示在您的 Web 介面中。
 
-Typically, notifications should be short, informational messages that notify users of something that occurred in your application. For example, if you are writing a billing application, you might send an "Invoice Paid" notification to your users via the email and SMS channels.
+一般而言，通知應該是簡短的資訊性訊息，用來告知使用者應用程式中發生了某些事情。例如，如果您正在撰寫帳務應用程式，可能會透過電子郵件與 SMS 管道，向您的使用者傳送「發票已付款」通知。
 
 <a name="generating-notifications"></a>
-## Generating Notifications
+## 產生通知
 
-In Laravel, each notification is represented by a single class that is typically stored in the `app/Notifications` directory. Don't worry if you don't see this directory in your application - it will be created for you when you run the `make:notification` Artisan command:
+在 Laravel 中，每則通知都由單一類別表示，通常儲存在 `app/Notifications` 目錄中。如果您在應用程式中看不到這個目錄，請不用擔心 —— 當您執行 `make:notification` Artisan 指令時，系統就會為您建立該目錄：
 
 ```shell
 php artisan make:notification InvoicePaid
 ```
 
-This command will place a fresh notification class in your `app/Notifications` directory. Each notification class contains a `via` method and a variable number of message building methods, such as `toMail` or `toDatabase`, that convert the notification to a message tailored for that particular channel.
+這個指令會在您的 `app/Notifications` 目錄中放置一個全新的通知類別。每個通知類別都包含一個 `via` 方法，以及數量不定的訊息建構方法（例如 `toMail` 或 `toDatabase`），用來將通知轉換成針對該特定管道量身打造的訊息。
 
 <a name="sending-notifications"></a>
-## Sending Notifications
+## 傳送通知
 
 <a name="using-the-notifiable-trait"></a>
-### Using the Notifiable Trait
+### 使用 Notifiable trait
 
-Notifications may be sent in two ways: using the `notify` method of the `Notifiable` trait or using the `Notification` [facade](/docs/{{version}}/facades). The `Notifiable` trait is included on your application's `App\Models\User` model by default:
+通知可以用兩種方式傳送：使用 `Notifiable` trait 的 `notify` 方法，或使用 `Notification` [門面](/docs/{{version}}/facades)。您的應用程式的 `App\Models\User` 模型預設已包含 `Notifiable` trait：
 
 ```php
 <?php
@@ -90,7 +90,7 @@ class User extends Authenticatable
 }
 ```
 
-The `notify` method that is provided by this trait expects to receive a notification instance:
+這個 trait 提供的 `notify` 方法會接收一個通知執行個體：
 
 ```php
 use App\Notifications\InvoicePaid;
@@ -99,12 +99,12 @@ $user->notify(new InvoicePaid($invoice));
 ```
 
 > [!NOTE]
-> Remember, you may use the `Notifiable` trait on any of your models. You are not limited to only including it on your `User` model.
+> 請記得，您可以在任何模型上使用 `Notifiable` trait。並非只能將其包含在您的 `User` 模型上。
 
 <a name="using-the-notification-facade"></a>
-### Using the Notification Facade
+### 使用 Notification 門面
 
-Alternatively, you may send notifications via the `Notification` [facade](/docs/{{version}}/facades). This approach is useful when you need to send a notification to multiple notifiable entities such as a collection of users. To send notifications using the facade, pass all of the notifiable entities and the notification instance to the `send` method:
+或者，您可以透過 `Notification` [門面](/docs/{{version}}/facades) 傳送通知。當您需要將通知傳送給多個可通知實體（例如一組使用者）時，這種方式就很有用。若要使用門面傳送通知，請將所有可通知實體與通知執行個體傳遞給 `send` 方法：
 
 ```php
 use Illuminate\Support\Facades\Notification;
@@ -112,21 +112,21 @@ use Illuminate\Support\Facades\Notification;
 Notification::send($users, new InvoicePaid($invoice));
 ```
 
-You can also send notifications immediately using the `sendNow` method. This method will send the notification immediately even if the notification implements the `ShouldQueue` interface:
+您也可以使用 `sendNow` 方法立即傳送通知。即使通知實作了 `ShouldQueue` 介面，這個方法仍會立即傳送通知：
 
 ```php
 Notification::sendNow($developers, new DeploymentCompleted($deployment));
 ```
 
 <a name="specifying-delivery-channels"></a>
-### Specifying Delivery Channels
+### 指定傳遞管道
 
-Every notification class has a `via` method that determines on which channels the notification will be delivered. Notifications may be sent on the `mail`, `database`, `broadcast`, `vonage`, and `slack` channels.
+每個通知類別都有一個 `via` 方法，用來決定通知將透過哪些管道傳遞。通知可以透過 `mail`、`database`、`broadcast`、`vonage` 與 `slack` 管道傳送。
 
 > [!NOTE]
-> If you would like to use other delivery channels such as Telegram or Pusher, check out the community driven [Laravel Notification Channels website](http://laravel-notification-channels.com).
+> 如果您想使用其他傳遞管道（例如 Telegram 或 Pusher），請查看由社群維護的 [Laravel Notification Channels 網站](http://laravel-notification-channels.com)。
 
-The `via` method receives a `$notifiable` instance, which will be an instance of the class to which the notification is being sent. You may use `$notifiable` to determine which channels the notification should be delivered on:
+`via` 方法會接收一個 `$notifiable` 執行個體，它是通知即將傳送到的類別執行個體。您可以使用 `$notifiable` 來決定通知應傳遞到哪些管道：
 
 ```php
 /**
@@ -141,12 +141,12 @@ public function via(object $notifiable): array
 ```
 
 <a name="queueing-notifications"></a>
-### Queueing Notifications
+### 將通知排入佇列
 
 > [!WARNING]
-> Before queueing notifications, you should configure your queue and [start a worker](/docs/{{version}}/queues#running-the-queue-worker).
+> 在將通知排入佇列之前，您應該設定好佇列，並[啟動工作者](/docs/{{version}}/queues#running-the-queue-worker)。
 
-Sending notifications can take time, especially if the channel needs to make an external API call to deliver the notification. To speed up your application's response time, let your notification be queued by adding the `ShouldQueue` interface and `Queueable` trait to your class. The interface and trait are already imported for all notifications generated using the `make:notification` command, so you may immediately add them to your notification class:
+傳送通知可能需要一些時間，特別是當管道需要呼叫外部 API 才能傳遞通知時。為了加快應用程式的回應時間，您可以將 `ShouldQueue` 介面與 `Queueable` trait 加入您的類別，讓通知排入佇列。透過 `make:notification` 指令產生的所有通知都已匯入這個介面與 trait，因此您可以立即將它們加入通知類別：
 
 ```php
 <?php
@@ -165,18 +165,18 @@ class InvoicePaid extends Notification implements ShouldQueue
 }
 ```
 
-Once the `ShouldQueue` interface has been added to your notification, you may send the notification like normal. Laravel will detect the `ShouldQueue` interface on the class and automatically queue the delivery of the notification:
+一旦將 `ShouldQueue` 介面加入通知，您就可以像平常一樣傳送通知。Laravel 會偵測類別上的 `ShouldQueue` 介面，並自動將通知的傳遞排入佇列：
 
 ```php
 $user->notify(new InvoicePaid($invoice));
 ```
 
-When queueing notifications, a queued job will be created for each recipient and channel combination. For example, six jobs will be dispatched to the queue if your notification has three recipients and two channels.
+將通知排入佇列時，系統會為每個收件者與管道的組合建立一個佇列任務。例如，如果您的通知有三個收件者與兩個管道，就會派送六個任務到佇列中。
 
 <a name="delaying-notifications"></a>
-#### Delaying Notifications
+#### 延遲通知
 
-If you would like to delay the delivery of the notification, you may chain the `delay` method onto your notification instantiation:
+如果您想延遲傳遞通知，可以在建立通知執行個體時串接 `delay` 方法：
 
 ```php
 $delay = now()->plus(minutes: 10);
@@ -184,7 +184,7 @@ $delay = now()->plus(minutes: 10);
 $user->notify((new InvoicePaid($invoice))->delay($delay));
 ```
 
-You may pass an array to the `delay` method to specify the delay amount for specific channels:
+您可以傳遞陣列給 `delay` 方法，為特定管道指定延遲時間：
 
 ```php
 $user->notify((new InvoicePaid($invoice))->delay([
@@ -193,7 +193,7 @@ $user->notify((new InvoicePaid($invoice))->delay([
 ]));
 ```
 
-Alternatively, you may define a `withDelay` method on the notification class itself. The `withDelay` method should return an array of channel names and delay values:
+或者，您也可以在通知類別本身定義 `withDelay` 方法。`withDelay` 方法應回傳一個包含管道名稱與延遲值的陣列：
 
 ```php
 /**
@@ -211,12 +211,12 @@ public function withDelay(object $notifiable): array
 ```
 
 > [!WARNING]
-> The Amazon SQS queue service has a maximum delay time of 15 minutes.
+> Amazon SQS 佇列服務的最長延遲時間為 15 分鐘。
 
 <a name="customizing-the-notification-queue-connection"></a>
-#### Customizing the Notification Queue Connection
+#### 自訂通知佇列連線
 
-By default, queued notifications will be queued using your application's default queue connection. If you would like to specify a different connection that should be used for a particular notification, you may call the `onConnection` method from your notification's constructor:
+預設情況下，已排入佇列的通知會使用應用程式的預設佇列連線排入佇列。如果您想為特定通知指定其他連線，可以在通知的建構函式中呼叫 `onConnection` 方法：
 
 ```php
 <?php
@@ -241,7 +241,7 @@ class InvoicePaid extends Notification implements ShouldQueue
 }
 ```
 
-Or, if you would like to specify a specific queue connection that should be used for each notification channel supported by the notification, you may define a `viaConnections` method on your notification. This method should return an array of channel name / queue connection name pairs:
+或者，如果您想為通知支援的每個通知管道指定特定的佇列連線，可以在通知上定義 `viaConnections` 方法。這個方法應回傳一個由管道名稱與佇列連線名稱組成的配對陣列：
 
 ```php
 /**
@@ -259,9 +259,9 @@ public function viaConnections(): array
 ```
 
 <a name="customizing-notification-channel-queues"></a>
-#### Customizing Notification Channel Queues
+#### 自訂通知管道佇列
 
-If you would like to specify a specific queue that should be used for each notification channel supported by the notification, you may define a `viaQueues` method on your notification. This method should return an array of channel name / queue name pairs:
+如果您想為通知支援的每個通知管道指定特定的佇列，可以在通知上定義 `viaQueues` 方法。這個方法應回傳一個由管道名稱與佇列名稱組成的配對陣列：
 
 ```php
 /**
@@ -279,9 +279,9 @@ public function viaQueues(): array
 ```
 
 <a name="customizing-queued-notification-job-properties"></a>
-#### Customizing Queued Notification Job Attributes
+#### 自訂已排入佇列的通知任務屬性
 
-You may customize the behavior of the underlying queued job by defining queue attributes on your notification class. These attributes will be inherited by the queued job that sends the notification:
+您可以在通知類別上定義佇列屬性，以自訂底層佇列任務的行為。這些屬性會由傳送通知的佇列任務繼承：
 
 ```php
 <?php
@@ -308,7 +308,7 @@ class InvoicePaid extends Notification implements ShouldQueue
 }
 ```
 
-If you would like to ensure the privacy and integrity of a queued notification's data via [encryption](/docs/{{version}}/encryption), add the `ShouldBeEncrypted` interface to your notification class:
+如果您想透過[加密](/docs/{{version}}/encryption)確保已排入佇列通知之資料的隱私與完整性，請將 `ShouldBeEncrypted` 介面加入您的通知類別：
 
 ```php
 <?php
@@ -328,7 +328,7 @@ class InvoicePaid extends Notification implements ShouldQueue, ShouldBeEncrypted
 }
 ```
 
-In addition to defining these attributes directly on your notification class, you may also define the `RetryFor` attribute or define `backoff` and `retryUntil` methods to specify the backoff strategy and retry timeout for the queued notification job:
+除了直接在通知類別上定義這些屬性之外，您也可以定義 `RetryFor` 屬性，或定義 `backoff` 與 `retryUntil` 方法，來指定佇列通知任務的退避策略與重試逾時時間：
 
 ```php
 use DateTime;
@@ -351,12 +351,12 @@ public function retryUntil(): DateTime
 ```
 
 > [!NOTE]
-> For more information on these job attributes and methods, please review the documentation on [queued jobs](/docs/{{version}}/queues#max-job-attempts-and-timeout).
+> 有關這些任務屬性與方法的更多資訊，請參閱[佇列任務](/docs/{{version}}/queues#max-job-attempts-and-timeout)的說明文件。
 
 <a name="queued-notification-middleware"></a>
-#### Queued Notification Middleware
+#### 佇列通知中介層
 
-Queued notifications may define middleware [just like queued jobs](/docs/{{version}}/queues#job-middleware). To get started, define a `middleware` method on your notification class. The `middleware` method will receive `$notifiable` and `$channel` variables, which allow you to customize the returned middleware based on the notification's destination:
+已排入佇列的通知可以定義中介層，[就像佇列任務一樣](/docs/{{version}}/queues#job-middleware)。首先，請在通知類別上定義 `middleware` 方法。`middleware` 方法會接收 `$notifiable` 與 `$channel` 變數，讓您可以根據通知的目的地來自訂回傳的中介層：
 
 ```php
 use Illuminate\Queue\Middleware\RateLimited;
@@ -377,11 +377,11 @@ public function middleware(object $notifiable, string $channel)
 ```
 
 <a name="queued-notifications-and-database-transactions"></a>
-#### Queued Notifications and Database Transactions
+#### 佇列通知與資料庫交易
 
-When queued notifications are dispatched within database transactions, they may be processed by the queue before the database transaction has committed. When this happens, any updates you have made to models or database records during the database transaction may not yet be reflected in the database. In addition, any models or database records created within the transaction may not exist in the database. If your notification depends on these models, unexpected errors can occur when the job that sends the queued notification is processed.
+當已排入佇列的通知是在資料庫交易中派送時，佇列可能會在資料庫交易提交之前就處理這些通知。發生這種情況時，您在資料庫交易期間對模型或資料庫記錄所做的任何更新，可能尚未反映在資料庫中。此外，在交易期間建立的任何模型或資料庫記錄，也可能還不存在於資料庫中。如果您的通知依賴這些模型，那麼在處理傳送佇列通知的任務時，就可能發生非預期的錯誤。
 
-If your queue connection's `after_commit` configuration option is set to `false`, you may still indicate that a particular queued notification should be dispatched after all open database transactions have been committed by calling the `afterCommit` method when sending the notification:
+如果佇列連線的 `after_commit` 設定選項設為 `false`，您仍然可以在傳送通知時呼叫 `afterCommit` 方法，表示特定的佇列通知應在所有開啟的資料庫交易提交之後才派送：
 
 ```php
 use App\Notifications\InvoicePaid;
@@ -389,7 +389,7 @@ use App\Notifications\InvoicePaid;
 $user->notify((new InvoicePaid($invoice))->afterCommit());
 ```
 
-Alternatively, you may call the `afterCommit` method from your notification's constructor:
+或者，您也可以在通知的建構函式中呼叫 `afterCommit` 方法：
 
 ```php
 <?php
@@ -415,14 +415,14 @@ class InvoicePaid extends Notification implements ShouldQueue
 ```
 
 > [!NOTE]
-> To learn more about working around these issues, please review the documentation regarding [queued jobs and database transactions](/docs/{{version}}/queues#jobs-and-database-transactions).
+> 若要了解如何處理這些問題，請參閱有關[佇列任務與資料庫交易](/docs/{{version}}/queues#jobs-and-database-transactions)的說明文件。
 
 <a name="determining-if-the-queued-notification-should-be-sent"></a>
-#### Determining if a Queued Notification Should Be Sent
+#### 判斷是否應傳送佇列通知
 
-After a queued notification has been dispatched for the queue for background processing, it will typically be accepted by a queue worker and sent to its intended recipient.
+已排入佇列的通知派送到佇列進行背景處理之後，通常會被佇列工作者接收，並傳送給預定的收件者。
 
-However, if you would like to make the final determination on whether the queued notification should be sent after it is being processed by a queue worker, you may define a `shouldSend` method on the notification class. If this method returns `false`, the notification will not be sent:
+然而，如果您想在佇列工作者處理佇列通知之後，才做最後決定是否傳送該通知，可以在通知類別上定義 `shouldSend` 方法。如果這個方法回傳 `false`，通知就不會被傳送：
 
 ```php
 /**
@@ -435,9 +435,9 @@ public function shouldSend(object $notifiable, string $channel): bool
 ```
 
 <a name="after-sending-notifications"></a>
-#### After Sending Notifications
+#### 傳送通知之後
 
-If you would like to execute code after a notification has been sent, you may define an `afterSending` method on the notification class. This method will receive the notifiable entity, the channel name, and the response from the channel:
+如果您想在通知傳送完成之後執行程式碼，可以在通知類別上定義 `afterSending` 方法。這個方法會接收可通知實體、管道名稱，以及該管道回應的結果：
 
 ```php
 /**
@@ -450,9 +450,9 @@ public function afterSending(object $notifiable, string $channel, mixed $respons
 ```
 
 <a name="on-demand-notifications"></a>
-### On-Demand Notifications
+### 隨選通知
 
-Sometimes you may need to send a notification to someone who is not stored as a "user" of your application. Using the `Notification` facade's `route` method, you may specify ad-hoc notification routing information before sending the notification:
+有時您可能需要將通知傳送給未儲存為應用程式「使用者」的物件。使用 `Notification` 門面的 `route` 方法，您可以在傳送通知之前指定臨時的通知路由資訊：
 
 ```php
 use Illuminate\Broadcasting\Channel;
@@ -465,7 +465,7 @@ Notification::route('mail', 'taylor@example.com')
     ->notify(new InvoicePaid($invoice));
 ```
 
-If you would like to provide the recipient's name when sending an on-demand notification to the `mail` route, you may provide an array that contains the email address as the key and the name as the value of the first element in the array:
+如果您想在透過 `mail` 路由傳送隨選通知時提供收件者的名稱，可以提供一個陣列，以電子郵件地址作為鍵，並將名稱作為陣列第一個元素的值：
 
 ```php
 Notification::route('mail', [
@@ -473,7 +473,7 @@ Notification::route('mail', [
 ])->notify(new InvoicePaid($invoice));
 ```
 
-Using the `routes` method, you may provide ad-hoc routing information for multiple notification channels at once:
+使用 `routes` 方法，您可以一次為多個通知管道提供臨時的路由資訊：
 
 ```php
 Notification::routes([
@@ -483,14 +483,14 @@ Notification::routes([
 ```
 
 <a name="mail-notifications"></a>
-## Mail Notifications
+## 郵件通知
 
 <a name="formatting-mail-messages"></a>
-### Formatting Mail Messages
+### 格式化郵件訊息
 
-If a notification supports being sent as an email, you should define a `toMail` method on the notification class. This method will receive a `$notifiable` entity and should return an `Illuminate\Notifications\Messages\MailMessage` instance.
+如果通知支援以電子郵件傳送，您應該在通知類別上定義 `toMail` 方法。這個方法會接收 `$notifiable` 實體，並應回傳一個 `Illuminate\Notifications\Messages\MailMessage` 執行個體。
 
-The `MailMessage` class contains a few simple methods to help you build transactional email messages. Mail messages may contain lines of text as well as a "call to action". Let's take a look at an example `toMail` method:
+`MailMessage` 類別包含幾個簡單的方法，可協助您建構交易式電子郵件訊息。郵件訊息可以包含文字行，以及「行動呼籲」。讓我們看一個 `toMail` 方法的範例：
 
 ```php
 /**
@@ -510,19 +510,19 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 > [!NOTE]
-> Note we are using `$this->invoice->id` in our `toMail` method. You may pass any data your notification needs to generate its message into the notification's constructor.
+> 請注意，我們在 `toMail` 方法中使用了 `$this->invoice->id`。您可以將通知產生訊息所需的任何資料傳入通知的建構函式。
 
-In this example, we register a greeting, a line of text, a call to action, and then another line of text. These methods provided by the `MailMessage` object make it simple and fast to format small transactional emails. The mail channel will then translate the message components into a beautiful, responsive HTML email template with a plain-text counterpart. Here is an example of an email generated by the `mail` channel:
+在這個範例中，我們註冊了問候語、一行文字、行動呼籲，然後再一行文字。`MailMessage` 物件提供的這些方法，讓格式化小型交易式電子郵件變得簡單又快速。接著，mail 管道會將這些訊息元件轉換成美觀、響應式的 HTML 電子郵件範本，並附上一份純文字版本。以下是 `mail` 管道產生的電子郵件範例：
 
 <img src="https://laravel.com/img/docs/notification-example-2.png">
 
 > [!NOTE]
-> When sending mail notifications, be sure to set the `name` configuration option in your `config/app.php` configuration file. This value will be used in the header and footer of your mail notification messages.
+> 傳送郵件通知時，請務必在 `config/app.php` 設定檔中設定 `name` 設定選項。這個值會用於郵件通知訊息的頁首與頁尾。
 
 <a name="error-messages"></a>
-#### Error Messages
+#### 錯誤訊息
 
-Some notifications inform users of errors, such as a failed invoice payment. You may indicate that a mail message is regarding an error by calling the `error` method when building your message. When using the `error` method on a mail message, the call to action button will be red instead of black:
+有些通知會告知使用者錯誤，例如發票付款失敗。您可以在建構訊息時呼叫 `error` 方法，表示郵件訊息與錯誤有關。在郵件訊息上使用 `error` 方法時，行動呼籲按鈕會變成紅色而不是黑色：
 
 ```php
 /**
@@ -538,9 +538,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="other-mail-notification-formatting-options"></a>
-#### Other Mail Notification Formatting Options
+#### 其他郵件通知格式化選項
 
-Instead of defining the "lines" of text in the notification class, you may use the `view` method to specify a custom template that should be used to render the notification email:
+您可以不在通知類別中定義文字「行」，而是使用 `view` 方法來指定用於呈現通知電子郵件的自訂範本：
 
 ```php
 /**
@@ -554,7 +554,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-You may specify a plain-text view for the mail message by passing the view name as the second element of an array that is given to the `view` method:
+您可以將檢視名稱作為傳遞給 `view` 方法之陣列的第二個元素，為郵件訊息指定純文字檢視：
 
 ```php
 /**
@@ -569,7 +569,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-Or, if your message only has a plain-text view, you may utilize the `text` method:
+或者，如果您的訊息只有純文字檢視，可以使用 `text` 方法：
 
 ```php
 /**
@@ -584,9 +584,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="customizing-the-sender"></a>
-### Customizing the Sender
+### 自訂寄件者
 
-By default, the email's sender / from address is defined in the `config/mail.php` configuration file. However, you may specify the from address for a specific notification using the `from` method:
+預設情況下，電子郵件的寄件者／寄件地址定義在 `config/mail.php` 設定檔中。不過，您可以使用 `from` 方法為特定通知指定寄件地址：
 
 ```php
 /**
@@ -601,9 +601,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="customizing-the-recipient"></a>
-### Customizing the Recipient
+### 自訂收件者
 
-When sending notifications via the `mail` channel, the notification system will automatically look for an `email` property on your notifiable entity. You may customize which email address is used to deliver the notification by defining a `routeNotificationForMail` method on the notifiable entity:
+透過 `mail` 管道傳送通知時，通知系統會自動在您的可通知實體上尋找 `email` 屬性。您可以透過在可通知實體上定義 `routeNotificationForMail` 方法，自訂用於傳遞通知的電子郵件地址：
 
 ```php
 <?php
@@ -635,9 +635,9 @@ class User extends Authenticatable
 ```
 
 <a name="customizing-the-subject"></a>
-### Customizing the Subject
+### 自訂主旨
 
-By default, the email's subject is the class name of the notification formatted to "Title Case". So, if your notification class is named `InvoicePaid`, the email's subject will be `Invoice Paid`. If you would like to specify a different subject for the message, you may call the `subject` method when building your message:
+預設情況下，電子郵件的主旨是格式化為「標題大小寫」的通知類別名稱。因此，如果您的通知類別命名為 `InvoicePaid`，電子郵件的主旨就會是 `Invoice Paid`。如果您想為訊息指定不同的主旨，可以在建構訊息時呼叫 `subject` 方法：
 
 ```php
 /**
@@ -652,9 +652,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="customizing-the-mailer"></a>
-### Customizing the Mailer
+### 自訂郵件傳送器
 
-By default, the email notification will be sent using the default mailer defined in the `config/mail.php` configuration file. However, you may specify a different mailer at runtime by calling the `mailer` method when building your message:
+預設情況下，電子郵件通知會使用 `config/mail.php` 設定檔中定義的預設郵件傳送器來傳送。不過，您可以在建構訊息時呼叫 `mailer` 方法，在執行階段指定不同的郵件傳送器：
 
 ```php
 /**
@@ -669,18 +669,18 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="customizing-the-templates"></a>
-### Customizing the Templates
+### 自訂範本
 
-You can modify the HTML and plain-text template used by mail notifications by publishing the notification package's resources. After running this command, the mail notification templates will be located in the `resources/views/vendor/notifications` directory:
+您可以透過發佈通知套件的資源，修改郵件通知所使用的 HTML 與純文字範本。執行這個指令之後，郵件通知範本會位於 `resources/views/vendor/notifications` 目錄中：
 
 ```shell
 php artisan vendor:publish --tag=laravel-notifications
 ```
 
 <a name="mail-attachments"></a>
-### Attachments
+### 附件
 
-To add attachments to an email notification, use the `attach` method while building your message. The `attach` method accepts the absolute path to the file as its first argument:
+若要為電子郵件通知新增附件，請在建構訊息時使用 `attach` 方法。`attach` 方法的第一個引數接受檔案的絕對路徑：
 
 ```php
 /**
@@ -695,9 +695,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 > [!NOTE]
-> The `attach` method offered by notification mail messages also accepts [attachable objects](/docs/{{version}}/mail#attachable-objects). Please consult the comprehensive [attachable object documentation](/docs/{{version}}/mail#attachable-objects) to learn more.
+> 通知郵件訊息提供的 `attach` 方法也接受[可附加物件](/docs/{{version}}/mail#attachable-objects)。請參閱完整的[可附加物件說明文件](/docs/{{version}}/mail#attachable-objects)以進一步了解。
 
-When attaching files to a message, you may also specify the display name and / or MIME type by passing an `array` as the second argument to the `attach` method:
+將檔案附加到訊息時，您也可以將 `array` 作為 `attach` 方法的第二個引數傳入，以指定顯示名稱及／或 MIME 類型：
 
 ```php
 /**
@@ -714,7 +714,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-When necessary, multiple files may be attached to a message using the `attachMany` method:
+如有需要，可以使用 `attachMany` 方法將多個檔案附加到訊息：
 
 ```php
 /**
@@ -734,7 +734,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-You may use the `attachFromStorageDisk` method to attach a file that exists on a specific [filesystem disk](/docs/{{version}}/filesystem). This method accepts the disk name and the path to the file on that disk:
+您可以使用 `attachFromStorageDisk` 方法，附加位於特定[檔案系統磁碟](/docs/{{version}}/filesystem)上的檔案。這個方法接受磁碟名稱以及該磁碟上檔案的路徑：
 
 ```php
 use App\Mail\InvoicePaid as InvoicePaidMailable;
@@ -753,9 +753,9 @@ public function toMail(object $notifiable): Mailable
 ```
 
 <a name="raw-data-attachments"></a>
-#### Raw Data Attachments
+#### 原始資料附件
 
-The `attachData` method may be used to attach a raw string of bytes as an attachment. When calling the `attachData` method, you should provide the filename that should be assigned to the attachment:
+`attachData` 方法可用於將原始位元組字串附加為附件。呼叫 `attachData` 方法時，您應該提供要指派給附件的檔案名稱：
 
 ```php
 /**
@@ -772,9 +772,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="adding-tags-metadata"></a>
-### Adding Tags and Metadata
+### 新增標籤與中繼資料
 
-Some third-party email providers such as Mailgun and Postmark support message "tags" and "metadata", which may be used to group and track emails sent by your application. You may add tags and metadata to an email message via the `tag` and `metadata` methods:
+某些第三方電子郵件提供者（例如 Mailgun 與 Postmark）支援訊息「標籤」與「中繼資料」，可用來將應用程式傳送的電子郵件分組並追蹤。您可以透過 `tag` 與 `metadata` 方法，為電子郵件訊息新增標籤與中繼資料：
 
 ```php
 /**
@@ -789,14 +789,14 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-If your application is using the Mailgun driver, you may consult Mailgun's documentation for more information on [tags](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags) and [metadata](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages). Likewise, the Postmark documentation may also be consulted for more information on their support for [tags](https://postmarkapp.com/blog/tags-support-for-smtp) and [metadata](https://postmarkapp.com/support/article/1125-custom-metadata-faq).
+如果您的應用程式使用 Mailgun 驅動程式，可以查閱 Mailgun 的說明文件，以取得有關[標籤](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags)與[中繼資料](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages)的更多資訊。同樣地，您也可以查閱 Postmark 的說明文件，以了解其對[標籤](https://postmarkapp.com/blog/tags-support-for-smtp)與[中繼資料](https://postmarkapp.com/support/article/1125-custom-metadata-faq)的支援。
 
-If your application is using Amazon SES to send emails, you should use the `metadata` method to attach [SES "tags"](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html) to the message.
+如果您的應用程式使用 Amazon SES 傳送電子郵件，應該使用 `metadata` 方法將 [SES「標籤」](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html)附加到訊息。
 
 <a name="customizing-the-symfony-message"></a>
-### Customizing the Symfony Message
+### 自訂 Symfony 訊息
 
-The `withSymfonyMessage` method of the `MailMessage` class allows you to register a closure which will be invoked with the Symfony Message instance before sending the message. This gives you an opportunity to deeply customize the message before it is delivered:
+`MailMessage` 類別的 `withSymfonyMessage` 方法可讓您註冊一個閉包，在傳送訊息之前會以 Symfony Message 執行個體叫用該閉包。這讓您有機會在訊息傳遞之前深入自訂訊息：
 
 ```php
 use Symfony\Component\Mime\Email;
@@ -816,9 +816,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="using-mailables"></a>
-### Using Mailables
+### 使用 Mailable
 
-If needed, you may return a full [mailable object](/docs/{{version}}/mail) from your notification's `toMail` method. When returning a `Mailable` instead of a `MailMessage`, you will need to specify the message recipient using the mailable object's `to` method:
+如有需要，您可以從通知的 `toMail` 方法回傳完整的 [Mailable 物件](/docs/{{version}}/mail)。當回傳的是 `Mailable` 而不是 `MailMessage` 時，您需要使用 Mailable 物件的 `to` 方法來指定訊息的收件者：
 
 ```php
 use App\Mail\InvoicePaid as InvoicePaidMailable;
@@ -835,9 +835,9 @@ public function toMail(object $notifiable): Mailable
 ```
 
 <a name="mailables-and-on-demand-notifications"></a>
-#### Mailables and On-Demand Notifications
+#### Mailable 與隨選通知
 
-If you are sending an [on-demand notification](#on-demand-notifications), the `$notifiable` instance given to the `toMail` method will be an instance of `Illuminate\Notifications\AnonymousNotifiable`, which offers a `routeNotificationFor` method that may be used to retrieve the email address the on-demand notification should be sent to:
+如果您正在傳送[隨選通知](#on-demand-notifications)，傳遞給 `toMail` 方法的 `$notifiable` 執行個體會是 `Illuminate\Notifications\AnonymousNotifiable` 的執行個體，它提供了一個 `routeNotificationFor` 方法，可用來擷取隨選通知應傳送到的電子郵件地址：
 
 ```php
 use App\Mail\InvoicePaid as InvoicePaidMailable;
@@ -859,9 +859,9 @@ public function toMail(object $notifiable): Mailable
 ```
 
 <a name="previewing-mail-notifications"></a>
-### Previewing Mail Notifications
+### 預覽郵件通知
 
-When designing a mail notification template, it is convenient to quickly preview the rendered mail message in your browser like a typical Blade template. For this reason, Laravel allows you to return any mail message generated by a mail notification directly from a route closure or controller. When a `MailMessage` is returned, it will be rendered and displayed in the browser, allowing you to quickly preview its design without needing to send it to an actual email address:
+在設計郵件通知範本時，若能像一般 Blade 範本一樣，在瀏覽器中快速預覽呈現後的郵件訊息，會非常方便。基於這個原因，Laravel 允許您直接從路由閉包或控制器回傳郵件通知產生的任何郵件訊息。當回傳 `MailMessage` 時，它會被呈現並顯示在瀏覽器中，讓您快速預覽其設計，而無需傳送給實際的電子郵件地址：
 
 ```php
 use App\Models\Invoice;
@@ -876,20 +876,20 @@ Route::get('/notification', function () {
 ```
 
 <a name="markdown-mail-notifications"></a>
-## Markdown Mail Notifications
+## Markdown 郵件通知
 
-Markdown mail notifications allow you to take advantage of the pre-built templates of mail notifications, while giving you more freedom to write longer, customized messages. Since the messages are written in Markdown, Laravel is able to render beautiful, responsive HTML templates for the messages while also automatically generating a plain-text counterpart.
+Markdown 郵件通知可讓您善用郵件通知的預建範本，同時讓您更自由地撰寫更長、更自訂的訊息。由於訊息是以 Markdown 撰寫，Laravel 能夠為訊息呈現美觀、響應式的 HTML 範本，同時自動產生純文字版本。
 
 <a name="generating-the-message"></a>
-### Generating the Message
+### 產生訊息
 
-To generate a notification with a corresponding Markdown template, you may use the `--markdown` option of the `make:notification` Artisan command:
+若要產生附帶對應 Markdown 範本的通知，您可以使用 `make:notification` Artisan 指令的 `--markdown` 選項：
 
 ```shell
 php artisan make:notification InvoicePaid --markdown=mail.invoice.paid
 ```
 
-Like all other mail notifications, notifications that use Markdown templates should define a `toMail` method on their notification class. However, instead of using the `line` and `action` methods to construct the notification, use the `markdown` method to specify the name of the Markdown template that should be used. An array of data you wish to make available to the template may be passed as the method's second argument:
+與所有其他郵件通知一樣，使用 Markdown 範本的通知應該在其通知類別上定義 `toMail` 方法。不過，請不要使用 `line` 與 `action` 方法來建構通知，而是使用 `markdown` 方法來指定應使用的 Markdown 範本名稱。您希望提供給範本的資料陣列，可以作為該方法的第二個引數傳入：
 
 ```php
 /**
@@ -906,9 +906,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="writing-the-message"></a>
-### Writing the Message
+### 撰寫訊息
 
-Markdown mail notifications use a combination of Blade components and Markdown syntax which allow you to easily construct notifications while leveraging Laravel's pre-crafted notification components:
+Markdown 郵件通知結合了 Blade 元件與 Markdown 語法，讓您可以輕鬆建構通知，同時善用 Laravel 預先製作好的通知元件：
 
 ```blade
 <x-mail::message>
@@ -926,12 +926,12 @@ Thanks,<br>
 ```
 
 > [!NOTE]
-> Do not use excess indentation when writing Markdown emails. Per Markdown standards, Markdown parsers will render indented content as code blocks.
+> 撰寫 Markdown 電子郵件時，請不要使用過多的縮排。根據 Markdown 標準，Markdown 解析器會將縮排的內容呈現為程式碼區塊。
 
 <a name="button-component"></a>
-#### Button Component
+#### 按鈕元件
 
-The button component renders a centered button link. The component accepts two arguments, a `url` and an optional `color`. Supported colors are `primary`, `green`, and `red`. You may add as many button components to a notification as you wish:
+按鈕元件會呈現一個置中的按鈕連結。這個元件接受兩個引數：`url` 與選用的 `color`。支援的顏色有 `primary`、`green` 與 `red`。您可以依需要在通知中新增任意數量的按鈕元件：
 
 ```blade
 <x-mail::button :url="$url" color="green">
@@ -940,9 +940,9 @@ View Invoice
 ```
 
 <a name="panel-component"></a>
-#### Panel Component
+#### 面板元件
 
-The panel component renders the given block of text in a panel that has a slightly different background color than the rest of the notification. This allows you to draw attention to a given block of text:
+面板元件會將指定的文字區塊呈現在一個面板中，其背景顏色與通知其他部分略有不同。這讓您可以突顯特定的文字區塊：
 
 ```blade
 <x-mail::panel>
@@ -951,9 +951,9 @@ This is the panel content.
 ```
 
 <a name="table-component"></a>
-#### Table Component
+#### 表格元件
 
-The table component allows you to transform a Markdown table into an HTML table. The component accepts the Markdown table as its content. Table column alignment is supported using the default Markdown table alignment syntax:
+表格元件可讓您將 Markdown 表格轉換為 HTML 表格。這個元件以其內容接受 Markdown 表格。表格欄位的對齊方式可使用預設的 Markdown 表格對齊語法來支援：
 
 ```blade
 <x-mail::table>
@@ -965,24 +965,24 @@ The table component allows you to transform a Markdown table into an HTML table.
 ```
 
 <a name="customizing-the-components"></a>
-### Customizing the Components
+### 自訂元件
 
-You may export all of the Markdown notification components to your own application for customization. To export the components, use the `vendor:publish` Artisan command to publish the `laravel-mail` asset tag:
+您可以將所有 Markdown 通知元件匯出到自己的應用程式中進行自訂。若要匯出元件，請使用 `vendor:publish` Artisan 指令發佈 `laravel-mail` 資源標籤：
 
 ```shell
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-This command will publish the Markdown mail components to the `resources/views/vendor/mail` directory. The `mail` directory will contain an `html` and a `text` directory, each containing their respective representations of every available component. You are free to customize these components however you like.
+這個指令會將 Markdown 郵件元件發佈到 `resources/views/vendor/mail` 目錄。`mail` 目錄會包含 `html` 與 `text` 目錄，各自包含所有可用元件的對應呈現方式。您可以隨意自訂這些元件。
 
 <a name="customizing-the-css"></a>
-#### Customizing the CSS
+#### 自訂 CSS
 
-After exporting the components, the `resources/views/vendor/mail/html/themes` directory will contain a `default.css` file. You may customize the CSS in this file and your styles will automatically be in-lined within the HTML representations of your Markdown notifications.
+匯出元件之後，`resources/views/vendor/mail/html/themes` 目錄會包含一個 `default.css` 檔案。您可以自訂這個檔案中的 CSS，您的樣式會自動內嵌到 Markdown 通知的 HTML 呈現中。
 
-If you would like to build an entirely new theme for Laravel's Markdown components, you may place a CSS file within the `html/themes` directory. After naming and saving your CSS file, update the `theme` option of the `mail` configuration file to match the name of your new theme.
+如果您想為 Laravel 的 Markdown 元件建立全新的主題，可以將 CSS 檔案放在 `html/themes` 目錄中。為 CSS 檔案命名並儲存之後，請更新 `mail` 設定檔的 `theme` 選項，使其與新主題的名稱相符。
 
-To customize the theme for an individual notification, you may call the `theme` method while building the notification's mail message. The `theme` method accepts the name of the theme that should be used when sending the notification:
+若要為個別通知自訂主題，您可以在建構通知的郵件訊息時呼叫 `theme` 方法。`theme` 方法接受傳送通知時應使用的主題名稱：
 
 ```php
 /**
@@ -998,14 +998,14 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="database-notifications"></a>
-## Database Notifications
+## 資料庫通知
 
 <a name="database-prerequisites"></a>
-### Prerequisites
+### 前置需求
 
-The `database` notification channel stores the notification information in a database table. This table will contain information such as the notification type as well as a JSON data structure that describes the notification.
+`database` 通知管道會將通知資訊儲存在資料庫資料表中。這個資料表會包含通知類型等資訊，以及描述通知的 JSON 資料結構。
 
-You can query the table to display the notifications in your application's user interface. But, before you can do that, you will need to create a database table to hold your notifications. You may use the `make:notifications-table` command to generate a [migration](/docs/{{version}}/migrations) with the proper table schema:
+您可以查詢這個資料表，在應用程式的使用者介面中顯示通知。不過，在您可以這麼做之前，需要先建立一個資料庫資料表來存放通知。您可以使用 `make:notifications-table` 指令來產生具有正確資料表結構描述的[遷移](/docs/{{version}}/migrations)：
 
 ```shell
 php artisan make:notifications-table
@@ -1014,12 +1014,12 @@ php artisan migrate
 ```
 
 > [!NOTE]
-> If your notifiable models are using [UUID or ULID primary keys](/docs/{{version}}/eloquent#uuid-and-ulid-keys), you should replace the `morphs` method with [uuidMorphs](/docs/{{version}}/migrations#column-method-uuidMorphs) or [ulidMorphs](/docs/{{version}}/migrations#column-method-ulidMorphs) in the notification table migration.
+> 如果您的可通知模型使用 [UUID 或 ULID 主鍵](/docs/{{version}}/eloquent#uuid-and-ulid-keys)，您應該在通知資料表遷移中，將 `morphs` 方法取代為 [uuidMorphs](/docs/{{version}}/migrations#column-method-uuidMorphs) 或 [ulidMorphs](/docs/{{version}}/migrations#column-method-ulidMorphs)。
 
 <a name="formatting-database-notifications"></a>
-### Formatting Database Notifications
+### 格式化資料庫通知
 
-If a notification supports being stored in a database table, you should define a `toDatabase` or `toArray` method on the notification class. This method will receive a `$notifiable` entity and should return a plain PHP array. The returned array will be encoded as JSON and stored in the `data` column of your `notifications` table. Let's take a look at an example `toArray` method:
+如果通知支援儲存在資料庫資料表中，您應該在通知類別上定義 `toDatabase` 或 `toArray` 方法。這個方法會接收 `$notifiable` 實體，並應回傳一個純 PHP 陣列。回傳的陣列會編碼為 JSON，並儲存在 `notifications` 資料表的 `data` 欄中。讓我們看一個 `toArray` 方法的範例：
 
 ```php
 /**
@@ -1036,7 +1036,7 @@ public function toArray(object $notifiable): array
 }
 ```
 
-When a notification is stored in your application's database, the `type` column will be set to the notification's class name by default, and the `read_at` column will be `null`. However, you can customize this behavior by defining the `databaseType` and `initialDatabaseReadAtValue` methods in your notification class:
+當通知儲存在應用程式的資料庫中時，`type` 欄預設會設為通知的類別名稱，而 `read_at` 欄會是 `null`。不過，您可以透過在通知類別中定義 `databaseType` 與 `initialDatabaseReadAtValue` 方法來自訂這個行為：
 
 ```php
 use Illuminate\Support\Carbon;
@@ -1059,14 +1059,14 @@ public function initialDatabaseReadAtValue(): ?Carbon
 ```
 
 <a name="todatabase-vs-toarray"></a>
-#### `toDatabase` vs. `toArray`
+#### `toDatabase` 與 `toArray` 的差異
 
-The `toArray` method is also used by the `broadcast` channel to determine which data to broadcast to your JavaScript powered frontend. If you would like to have two different array representations for the `database` and `broadcast` channels, you should define a `toDatabase` method instead of a `toArray` method.
+`toArray` 方法也會被 `broadcast` 管道用來決定要廣播哪些資料給您由 JavaScript 驅動的前端。如果您希望為 `database` 與 `broadcast` 管道提供兩種不同的陣列表示法，應該定義 `toDatabase` 方法，而不是 `toArray` 方法。
 
 <a name="accessing-the-notifications"></a>
-### Accessing the Notifications
+### 存取通知
 
-Once notifications are stored in the database, you need a convenient way to access them from your notifiable entities. The `Illuminate\Notifications\Notifiable` trait, which is included on Laravel's default `App\Models\User` model, includes a `notifications` [Eloquent relationship](/docs/{{version}}/eloquent-relationships) that returns the notifications for the entity. To fetch notifications, you may access this method like any other Eloquent relationship. By default, notifications will be sorted by the `created_at` timestamp with the most recent notifications at the beginning of the collection:
+通知儲存在資料庫之後，您需要一種方便的方式從可通知實體存取它們。Laravel 預設的 `App\Models\User` 模型所包含的 `Illuminate\Notifications\Notifiable` trait，包含一個 `notifications` [Eloquent 關聯](/docs/{{version}}/eloquent-relationships)，會回傳該實體的通知。若要擷取通知，您可以像存取其他 Eloquent 關聯一樣存取這個方法。預設情況下，通知會依 `created_at` 時間戳記排序，最新的通知會位於集合的開頭：
 
 ```php
 $user = App\Models\User::find(1);
@@ -1076,7 +1076,7 @@ foreach ($user->notifications as $notification) {
 }
 ```
 
-If you want to retrieve only the "unread" notifications, you may use the `unreadNotifications` relationship. Again, these notifications will be sorted by the `created_at` timestamp with the most recent notifications at the beginning of the collection:
+如果您只想擷取「未讀」通知，可以使用 `unreadNotifications` 關聯。同樣地，這些通知會依 `created_at` 時間戳記排序，最新的通知會位於集合的開頭：
 
 ```php
 $user = App\Models\User::find(1);
@@ -1086,7 +1086,7 @@ foreach ($user->unreadNotifications as $notification) {
 }
 ```
 
-If you want to retrieve only the "read" notifications, you may use the `readNotifications` relationship:
+如果您只想擷取「已讀」通知，可以使用 `readNotifications` 關聯：
 
 ```php
 $user = App\Models\User::find(1);
@@ -1097,12 +1097,12 @@ foreach ($user->readNotifications as $notification) {
 ```
 
 > [!NOTE]
-> To access your notifications from your JavaScript client, you should define a notification controller for your application which returns the notifications for a notifiable entity, such as the current user. You may then make an HTTP request to that controller's URL from your JavaScript client.
+> 若要從您的 JavaScript 用戶端存取通知，您應該為應用程式定義一個通知控制器，負責回傳某個可通知實體（例如目前的使用者）的通知。接著，您就可以從 JavaScript 用戶端向該控制器的 URL 發出 HTTP 請求。
 
 <a name="marking-notifications-as-read"></a>
-### Marking Notifications as Read
+### 將通知標記為已讀
 
-Typically, you will want to mark a notification as "read" when a user views it. The `Illuminate\Notifications\Notifiable` trait provides a `markAsRead` method, which updates the `read_at` column on the notification's database record:
+通常，您會希望在使用者檢視通知時，將通知標記為「已讀」。`Illuminate\Notifications\Notifiable` trait 提供了 `markAsRead` 方法，會更新通知資料庫記錄上的 `read_at` 欄：
 
 ```php
 $user = App\Models\User::find(1);
@@ -1112,13 +1112,13 @@ foreach ($user->unreadNotifications as $notification) {
 }
 ```
 
-However, instead of looping through each notification, you may use the `markAsRead` method directly on a collection of notifications:
+不過，您可以不用逐一迴圈處理每則通知，而是直接在通知集合上使用 `markAsRead` 方法：
 
 ```php
 $user->unreadNotifications->markAsRead();
 ```
 
-You may also use a mass-update query to mark all of the notifications as read without retrieving them from the database:
+您也可以使用大量更新查詢，在不必從資料庫擷取通知的情況下，將所有通知標記為已讀：
 
 ```php
 $user = App\Models\User::find(1);
@@ -1126,24 +1126,24 @@ $user = App\Models\User::find(1);
 $user->unreadNotifications()->update(['read_at' => now()]);
 ```
 
-You may `delete` the notifications to remove them from the table entirely:
+您可以 `delete` 通知，將它們從資料表中完全移除：
 
 ```php
 $user->notifications()->delete();
 ```
 
 <a name="broadcast-notifications"></a>
-## Broadcast Notifications
+## 廣播通知
 
 <a name="broadcast-prerequisites"></a>
-### Prerequisites
+### 前置需求
 
-Before broadcasting notifications, you should configure and be familiar with Laravel's [event broadcasting](/docs/{{version}}/broadcasting) services. Event broadcasting provides a way to react to server-side Laravel events from your JavaScript powered frontend.
+在廣播通知之前，您應該設定好並熟悉 Laravel 的[事件廣播](/docs/{{version}}/broadcasting)服務。事件廣播提供了一種方式，讓您由 JavaScript 驅動的前端可以回應伺服器端的 Laravel 事件。
 
 <a name="formatting-broadcast-notifications"></a>
-### Formatting Broadcast Notifications
+### 格式化廣播通知
 
-The `broadcast` channel broadcasts notifications using Laravel's [event broadcasting](/docs/{{version}}/broadcasting) services, allowing your JavaScript powered frontend to catch notifications in realtime. If a notification supports broadcasting, you can define a `toBroadcast` method on the notification class. This method will receive a `$notifiable` entity and should return a `BroadcastMessage` instance. If the `toBroadcast` method does not exist, the `toArray` method will be used to gather the data that should be broadcast. The returned data will be encoded as JSON and broadcast to your JavaScript powered frontend. Let's take a look at an example `toBroadcast` method:
+`broadcast` 管道會使用 Laravel 的[事件廣播](/docs/{{version}}/broadcasting)服務來廣播通知，讓您由 JavaScript 驅動的前端能即時接收通知。如果通知支援廣播，您可以在通知類別上定義 `toBroadcast` 方法。這個方法會接收 `$notifiable` 實體，並應回傳一個 `BroadcastMessage` 執行個體。如果 `toBroadcast` 方法不存在，系統會使用 `toArray` 方法來收集應廣播的資料。回傳的資料會編碼為 JSON，並廣播給您由 JavaScript 驅動的前端。讓我們看一個 `toBroadcast` 方法的範例：
 
 ```php
 use Illuminate\Notifications\Messages\BroadcastMessage;
@@ -1161,9 +1161,9 @@ public function toBroadcast(object $notifiable): BroadcastMessage
 ```
 
 <a name="broadcast-queue-configuration"></a>
-#### Broadcast Queue Configuration
+#### 廣播佇列設定
 
-All broadcast notifications are queued for broadcasting. If you would like to configure the queue connection or queue name that is used to queue the broadcast operation, you may use the `onConnection` and `onQueue` methods of the `BroadcastMessage`:
+所有廣播通知都會排入佇列等待廣播。如果您想設定用於將廣播操作排入佇列的佇列連線或佇列名稱，可以使用 `BroadcastMessage` 的 `onConnection` 與 `onQueue` 方法：
 
 ```php
 return (new BroadcastMessage($data))
@@ -1172,9 +1172,9 @@ return (new BroadcastMessage($data))
 ```
 
 <a name="customizing-the-notification-type"></a>
-#### Customizing the Notification Type
+#### 自訂通知類型
 
-In addition to the data you specify, all broadcast notifications also have a `type` field containing the full class name of the notification. If you would like to customize the notification `type`, you may define a `broadcastType` method on the notification class:
+除了您指定的資料之外，所有廣播通知也都有一個 `type` 欄位，其中包含通知的完整類別名稱。如果您想自訂通知的 `type`，可以在通知類別上定義 `broadcastType` 方法：
 
 ```php
 /**
@@ -1187,9 +1187,9 @@ public function broadcastType(): string
 ```
 
 <a name="listening-for-notifications"></a>
-### Listening for Notifications
+### 監聽通知
 
-Notifications will broadcast on a private channel formatted using a `{notifiable}.{id}` convention. So, if you are sending a notification to an `App\Models\User` instance with an ID of `1`, the notification will be broadcast on the `App.Models.User.1` private channel. When using [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation), you may easily listen for notifications on a channel using the `notification` method:
+通知會在私人頻道上廣播，頻道名稱採用 `{notifiable}.{id}` 慣例格式化。因此，如果您要將通知傳送給 ID 為 `1` 的 `App\Models\User` 執行個體，通知會在 `App.Models.User.1` 私人頻道上廣播。使用 [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation) 時，您可以使用 `notification` 方法輕鬆在頻道上監聽通知：
 
 ```js
 Echo.private('App.Models.User.' + userId)
@@ -1199,9 +1199,9 @@ Echo.private('App.Models.User.' + userId)
 ```
 
 <a name="using-react-or-vue"></a>
-#### Using React, Vue, or Svelte
+#### 使用 React、Vue 或 Svelte
 
-Laravel Echo includes React, Vue, and Svelte hooks that make it painless to listen for notifications. To get started, invoke the `useEchoNotification` hook, which is used to listen for notifications. The `useEchoNotification` hook will automatically leave channels when the consuming component is unmounted:
+Laravel Echo 包含 React、Vue 與 Svelte 的 hook，讓監聽通知變得輕鬆簡單。首先，請叫用 `useEchoNotification` hook，它用於監聽通知。當使用它的元件卸載時，`useEchoNotification` hook 會自動離開頻道：
 
 ```js tab=React
 import { useEchoNotification } from "@laravel/echo-react";
@@ -1240,7 +1240,7 @@ useEchoNotification(
 </script>
 ```
 
-By default, the hook listens to all notifications. To specify the notification types you would like to listen to, you can provide either a string or array of types to `useEchoNotification`:
+預設情況下，這個 hook 會監聽所有通知。若要指定您想監聽的通知類型，可以將字串或類型陣列提供給 `useEchoNotification`：
 
 ```js tab=React
 import { useEchoNotification } from "@laravel/echo-react";
@@ -1282,7 +1282,7 @@ useEchoNotification(
 </script>
 ```
 
-You may also specify the shape of the notification payload data, providing greater type safety and editing convenience:
+您也可以指定通知酬載資料的結構，提供更高的類型安全與編輯便利性：
 
 ```ts
 type InvoicePaidNotification = {
@@ -1302,9 +1302,9 @@ useEchoNotification<InvoicePaidNotification>(
 ```
 
 <a name="customizing-the-notification-channel"></a>
-#### Customizing the Notification Channel
+#### 自訂通知頻道
 
-If you would like to customize which channel that an entity's broadcast notifications are broadcast on, you may define a `receivesBroadcastNotificationsOn` method on the notifiable entity:
+如果您想自訂實體的廣播通知會在哪個頻道上廣播，可以在可通知實體上定義 `receivesBroadcastNotificationsOn` 方法：
 
 ```php
 <?php
@@ -1330,29 +1330,29 @@ class User extends Authenticatable
 ```
 
 <a name="sms-notifications"></a>
-## SMS Notifications
+## SMS 通知
 
 <a name="sms-prerequisites"></a>
-### Prerequisites
+### 前置需求
 
-Sending SMS notifications in Laravel is powered by [Vonage](https://www.vonage.com/) (formerly known as Nexmo). Before you can send notifications via Vonage, you need to install the `laravel/vonage-notification-channel` and `guzzlehttp/guzzle` packages:
+Laravel 中的 SMS 通知傳送功能是由 [Vonage](https://www.vonage.com/)（前身為 Nexmo）提供。在您可以透過 Vonage 傳送通知之前，需要安裝 `laravel/vonage-notification-channel` 與 `guzzlehttp/guzzle` 套件：
 
 ```shell
 composer require laravel/vonage-notification-channel guzzlehttp/guzzle
 ```
 
-The package includes a [configuration file](https://github.com/laravel/vonage-notification-channel/blob/3.x/config/vonage.php). However, you are not required to export this configuration file to your own application. You can simply use the `VONAGE_KEY` and `VONAGE_SECRET` environment variables to define your Vonage public and secret keys.
+這個套件包含一個[設定檔](https://github.com/laravel/vonage-notification-channel/blob/3.x/config/vonage.php)。不過，您不需要將這個設定檔匯出到自己的應用程式。您可以直接使用 `VONAGE_KEY` 與 `VONAGE_SECRET` 環境變數來定義您的 Vonage 公開金鑰與密鑰。
 
-After defining your keys, you should set a `VONAGE_SMS_FROM` environment variable that defines the phone number that your SMS messages should be sent from by default. You may generate this phone number within the Vonage control panel:
+定義金鑰之後，您應該設定 `VONAGE_SMS_FROM` 環境變數，定義您的 SMS 訊息預設應從哪個電話號碼傳送。您可以在 Vonage 控制面板中產生這個電話號碼：
 
 ```ini
 VONAGE_SMS_FROM=15556666666
 ```
 
 <a name="formatting-sms-notifications"></a>
-### Formatting SMS Notifications
+### 格式化 SMS 通知
 
-If a notification supports being sent as an SMS, you should define a `toVonage` method on the notification class. This method will receive a `$notifiable` entity and should return an `Illuminate\Notifications\Messages\VonageMessage` instance:
+如果通知支援以 SMS 傳送，您應該在通知類別上定義 `toVonage` 方法。這個方法會接收 `$notifiable` 實體，並應回傳一個 `Illuminate\Notifications\Messages\VonageMessage` 執行個體：
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1368,9 +1368,9 @@ public function toVonage(object $notifiable): VonageMessage
 ```
 
 <a name="unicode-content"></a>
-#### Unicode Content
+#### Unicode 內容
 
-If your SMS message will contain unicode characters, you should call the `unicode` method when constructing the `VonageMessage` instance:
+如果您的 SMS 訊息會包含 Unicode 字元，您應該在建構 `VonageMessage` 執行個體時呼叫 `unicode` 方法：
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1387,9 +1387,9 @@ public function toVonage(object $notifiable): VonageMessage
 ```
 
 <a name="customizing-the-from-number"></a>
-### Customizing the "From" Number
+### 自訂「From」號碼
 
-If you would like to send some notifications from a phone number that is different from the phone number specified by your `VONAGE_SMS_FROM` environment variable, you may call the `from` method on a `VonageMessage` instance:
+如果您想從與 `VONAGE_SMS_FROM` 環境變數所指定電話號碼不同的電話號碼傳送某些通知，可以在 `VonageMessage` 執行個體上呼叫 `from` 方法：
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1406,9 +1406,9 @@ public function toVonage(object $notifiable): VonageMessage
 ```
 
 <a name="adding-a-client-reference"></a>
-### Adding a Client Reference
+### 新增用戶端參考
 
-If you would like to keep track of costs per user, team, or client, you may add a "client reference" to the notification. Vonage will allow you to generate reports using this client reference so that you can better understand a particular customer's SMS usage. The client reference can be any string up to 40 characters:
+如果您想追蹤每位使用者、團隊或用戶端的費用，可以為通知新增「用戶端參考」。Vonage 可讓您使用這個用戶端參考產生報表，以便更了解特定客戶的 SMS 使用情況。用戶端參考可以是任何最長 40 個字元的字串：
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1425,9 +1425,9 @@ public function toVonage(object $notifiable): VonageMessage
 ```
 
 <a name="routing-sms-notifications"></a>
-### Routing SMS Notifications
+### 路由 SMS 通知
 
-To route Vonage notifications to the proper phone number, define a `routeNotificationForVonage` method on your notifiable entity:
+若要將 Vonage 通知路由到正確的電話號碼，請在可通知實體上定義一個 `routeNotificationForVonage` 方法：
 
 ```php
 <?php
@@ -1453,22 +1453,22 @@ class User extends Authenticatable
 ```
 
 <a name="slack-notifications"></a>
-## Slack Notifications
+## Slack 通知
 
 <a name="slack-prerequisites"></a>
-### Prerequisites
+### 前置需求
 
-Before sending Slack notifications, you should install the Slack notification channel via Composer:
+在傳送 Slack 通知之前，您應該透過 Composer 安裝 Slack 通知管道：
 
 ```shell
 composer require laravel/slack-notification-channel
 ```
 
-Additionally, you must create a [Slack App](https://api.slack.com/apps?new_app=1) for your Slack workspace.
+此外，您必須為您的 Slack 工作區建立一個 [Slack 應用程式](https://api.slack.com/apps?new_app=1)。
 
-If you only need to send notifications to the same Slack workspace that the App is created in, you should ensure that your App has the `chat:write`, `chat:write.public`, and `chat:write.customize` scopes. These scopes can be added from the "OAuth & Permissions" App management tab within Slack.
+如果您只需要將通知傳送到建立應用程式的同一個 Slack 工作區，您應該確保您的應用程式具有 `chat:write`、`chat:write.public` 與 `chat:write.customize` 範圍。這些範圍可以在 Slack 中的「OAuth & Permissions」應用程式管理分頁中新增。
 
-Next, copy the App's "Bot User OAuth Token" and place it within a `slack` configuration array in your application's `services.php` configuration file. This token can be found on the "OAuth & Permissions" tab within Slack:
+接著，複製應用程式的「Bot User OAuth Token」，並將其放入應用程式 `services.php` 設定檔中的 `slack` 設定陣列中。這個權杖可以在 Slack 中的「OAuth & Permissions」分頁中找到：
 
 ```php
 'slack' => [
@@ -1480,14 +1480,14 @@ Next, copy the App's "Bot User OAuth Token" and place it within a `slack` config
 ```
 
 <a name="slack-app-distribution"></a>
-#### App Distribution
+#### 應用程式發佈
 
-If your application will be sending notifications to external Slack workspaces that are owned by your application's users, you will need to "distribute" your App via Slack. App distribution can be managed from your App's "Manage Distribution" tab within Slack. Once your App has been distributed, you may use [Socialite](/docs/{{version}}/socialite) to [obtain Slack Bot tokens](/docs/{{version}}/socialite#slack-bot-scopes) on behalf of your application's users.
+如果您的應用程式要將通知傳送到由應用程式使用者擁有的外部 Slack 工作區，您需要透過 Slack「發佈」您的應用程式。應用程式發佈可以在 Slack 中應用程式的「Manage Distribution」分頁管理。應用程式發佈之後，您可以使用 [Socialite](/docs/{{version}}/socialite) 代表應用程式的使用者[取得 Slack Bot 權杖](/docs/{{version}}/socialite#slack-bot-scopes)。
 
 <a name="formatting-slack-notifications"></a>
-### Formatting Slack Notifications
+### 格式化 Slack 通知
 
-If a notification supports being sent as a Slack message, you should define a `toSlack` method on the notification class. This method will receive a `$notifiable` entity and should return an `Illuminate\Notifications\Slack\SlackMessage` instance. You can construct rich notifications using [Slack's Block Kit API](https://api.slack.com/block-kit). The following example may be previewed in [Slack's Block Kit builder](https://app.slack.com/block-kit-builder/T01KWS6K23Z#%7B%22blocks%22:%5B%7B%22type%22:%22header%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Invoice%20Paid%22%7D%7D,%7B%22type%22:%22context%22,%22elements%22:%5B%7B%22type%22:%22plain_text%22,%22text%22:%22Customer%20%231234%22%7D%5D%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22An%20invoice%20has%20been%20paid.%22%7D,%22fields%22:%5B%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20No:*%5Cn1000%22%7D,%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20Recipient:*%5Cntaylor@laravel.com%22%7D%5D%7D,%7B%22type%22:%22divider%22%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Congratulations!%22%7D%7D%5D%7D):
+如果通知支援以 Slack 訊息傳送，您應該在通知類別上定義 `toSlack` 方法。這個方法會接收 `$notifiable` 實體，並應回傳一個 `Illuminate\Notifications\Slack\SlackMessage` 執行個體。您可以使用 [Slack 的 Block Kit API](https://api.slack.com/block-kit) 建構豐富的通知。以下範例可以在 [Slack 的 Block Kit builder](https://app.slack.com/block-kit-builder/T01KWS6K23Z#%7B%22blocks%22:%5B%7B%22type%22:%22header%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Invoice%20Paid%22%7D%7D,%7B%22type%22:%22context%22,%22elements%22:%5B%7B%22type%22:%22plain_text%22,%22text%22:%22Customer%20%231234%22%7D%5D%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22An%20invoice%20has%20been%20paid.%22%7D,%22fields%22:%5B%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20No:*%5Cn1000%22%7D,%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20Recipient:*%5Cntaylor@laravel.com%22%7D%5D%7D,%7B%22type%22:%22divider%22%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Congratulations!%22%7D%7D%5D%7D) 中預覽：
 
 ```php
 use Illuminate\Notifications\Slack\BlockKit\Blocks\ContextBlock;
@@ -1518,9 +1518,9 @@ public function toSlack(object $notifiable): SlackMessage
 ```
 
 <a name="using-slacks-block-kit-builder-template"></a>
-#### Using Slack's Block Kit Builder Template
+#### 使用 Slack 的 Block Kit Builder 範本
 
-Instead of using the fluent message builder methods to construct your Block Kit message, you may provide the raw JSON payload generated by Slack's Block Kit Builder to the `usingBlockKitTemplate` method:
+您可以使用 Slack 的 Block Kit Builder 產生的原始 JSON 酬載傳遞給 `usingBlockKitTemplate` 方法，而不使用流暢的訊息建構方法來建構您的 Block Kit 訊息：
 
 ```php
 use Illuminate\Notifications\Slack\SlackMessage;
@@ -1558,11 +1558,11 @@ public function toSlack(object $notifiable): SlackMessage
 ```
 
 <a name="slack-interactivity"></a>
-### Slack Interactivity
+### Slack 互動性
 
-Slack's Block Kit notification system provides powerful features to [handle user interaction](https://api.slack.com/interactivity/handling). To utilize these features, your Slack App should have "Interactivity" enabled and a "Request URL" configured that points to a URL served by your application. These settings can be managed from the "Interactivity & Shortcuts" App management tab within Slack.
+Slack 的 Block Kit 通知系統提供了強大的功能來[處理使用者互動](https://api.slack.com/interactivity/handling)。若要使用這些功能，您的 Slack 應用程式應啟用「Interactivity」，並設定「Request URL」指向應用程式提供的 URL。這些設定可以在 Slack 中的「Interactivity & Shortcuts」應用程式管理分頁管理。
 
-In the following example, which utilizes the `actionsBlock` method, Slack will send a `POST` request to your "Request URL" with a payload containing the Slack user who clicked the button, the ID of the clicked button, and more. Your application can then determine the action to take based on the payload. You should also [verify the request](https://api.slack.com/authentication/verifying-requests-from-slack) was made by Slack:
+在以下使用 `actionsBlock` 方法的範例中，Slack 會將 `POST` 請求傳送到您的「Request URL」，並附上包含點擊按鈕的 Slack 使用者、所點擊按鈕的 ID 等資訊的酬載。接著，您的應用程式可以根據酬載決定要採取的動作。您也應該[驗證請求](https://api.slack.com/authentication/verifying-requests-from-slack)確實來自 Slack：
 
 ```php
 use Illuminate\Notifications\Slack\BlockKit\Blocks\ActionsBlock;
@@ -1595,9 +1595,9 @@ public function toSlack(object $notifiable): SlackMessage
 ```
 
 <a name="slack-confirmation-modals"></a>
-#### Confirmation Modals
+#### 確認強制回應視窗
 
-If you would like users to be required to confirm an action before it is performed, you may invoke the `confirm` method when defining your button. The `confirm` method accepts a message and a closure which receives a `ConfirmObject` instance:
+如果您希望使用者在執行動作之前必須先確認，可以在定義按鈕時叫用 `confirm` 方法。`confirm` 方法接受一個訊息，以及一個接收 `ConfirmObject` 執行個體的閉包：
 
 ```php
 use Illuminate\Notifications\Slack\BlockKit\Blocks\ActionsBlock;
@@ -1635,9 +1635,9 @@ public function toSlack(object $notifiable): SlackMessage
 ```
 
 <a name="inspecting-slack-blocks"></a>
-#### Inspecting Slack Blocks
+#### 檢查 Slack 區塊
 
-If you would like to quickly inspect the blocks you've been building, you can invoke the `dd` method on the `SlackMessage` instance. The `dd` method will generate and dump a URL to Slack's [Block Kit Builder](https://app.slack.com/block-kit-builder/), which displays a preview of the payload and notification in your browser. You may pass `true` to the `dd` method to dump the raw payload:
+如果您想快速檢查您正在建構的區塊，可以在 `SlackMessage` 執行個體上叫用 `dd` 方法。`dd` 方法會產生並傾印一個指向 Slack [Block Kit Builder](https://app.slack.com/block-kit-builder/) 的 URL，該工具會在瀏覽器中顯示酬載與通知的預覽。您可以傳遞 `true` 給 `dd` 方法來傾印原始酬載：
 
 ```php
 return (new SlackMessage)
@@ -1647,15 +1647,15 @@ return (new SlackMessage)
 ```
 
 <a name="routing-slack-notifications"></a>
-### Routing Slack Notifications
+### 路由 Slack 通知
 
-To direct Slack notifications to the appropriate Slack team and channel, define a `routeNotificationForSlack` method on your notifiable model. This method can return one of three values:
+若要將 Slack 通知導向適當的 Slack 團隊與頻道，請在可通知模型上定義 `routeNotificationForSlack` 方法。這個方法可以回傳下列三種值之一：
 
-- `null` - which defers routing to the channel configured in the notification itself. You may use the `to` method when building your `SlackMessage` to configure the channel within the notification.
-- A string specifying the Slack channel to send the notification to, e.g. `#support-channel`.
-- A `SlackRoute` instance, which allows you to specify an OAuth token and channel name, e.g. `SlackRoute::make($this->slack_channel, $this->slack_token)`. This method should be used to send notifications to external workspaces.
+- `null` - 表示將路由交由通知本身所設定的頻道處理。您可以在建構 `SlackMessage` 時使用 `to` 方法，在通知內設定頻道。
+- 一個指定要將通知傳送到的 Slack 頻道的字串，例如 `#support-channel`。
+- 一個 `SlackRoute` 執行個體，可讓您指定 OAuth 權杖與頻道名稱，例如 `SlackRoute::make($this->slack_channel, $this->slack_token)`。若要將通知傳送到外部工作區，就應該使用這個方法。
 
-For instance, returning `#support-channel` from the `routeNotificationForSlack` method will send the notification to the `#support-channel` channel in the workspace associated with the Bot User OAuth token located in your application's `services.php` configuration file:
+例如，從 `routeNotificationForSlack` 方法回傳 `#support-channel`，會將通知傳送到與應用程式 `services.php` 設定檔中 Bot User OAuth 權杖相關聯之工作區裡的 `#support-channel` 頻道：
 
 ```php
 <?php
@@ -1681,14 +1681,14 @@ class User extends Authenticatable
 ```
 
 <a name="notifying-external-slack-workspaces"></a>
-### Notifying External Slack Workspaces
+### 通知外部 Slack 工作區
 
 > [!NOTE]
-> Before sending notifications to external Slack workspaces, your Slack App must be [distributed](#slack-app-distribution).
+> 在將通知傳送到外部 Slack 工作區之前，您的 Slack 應用程式必須先[發佈](#slack-app-distribution)。
 
-Of course, you will often want to send notifications to the Slack workspaces owned by your application's users. To do so, you will first need to obtain a Slack OAuth token for the user. Thankfully, [Laravel Socialite](/docs/{{version}}/socialite) includes a Slack driver that will allow you to easily authenticate your application's users with Slack and [obtain a bot token](/docs/{{version}}/socialite#slack-bot-scopes).
+當然，您經常會想將通知傳送到應用程式使用者所擁有的 Slack 工作區。這麼做時，您首先需要為該使用者取得 Slack OAuth 權杖。幸運的是，[Laravel Socialite](/docs/{{version}}/socialite) 包含 Slack 驅動程式，讓您可以輕鬆使用 Slack 驗證應用程式的使用者，並[取得 Bot 權杖](/docs/{{version}}/socialite#slack-bot-scopes)。
 
-Once you have obtained the bot token and stored it within your application's database, you may utilize the `SlackRoute::make` method to route a notification to the user's workspace. In addition, your application will likely need to offer an opportunity for the user to specify which channel notifications should be sent to:
+取得 Bot 權杖並將其儲存在應用程式的資料庫之後，您可以使用 `SlackRoute::make` 方法將通知路由到該使用者的工作區。此外，您的應用程式可能還需要提供機會，讓使用者指定通知應傳送到哪個頻道：
 
 ```php
 <?php
@@ -1715,17 +1715,17 @@ class User extends Authenticatable
 ```
 
 <a name="localizing-notifications"></a>
-## Localizing Notifications
+## 將通知在地化
 
-Laravel allows you to send notifications in a locale other than the HTTP request's current locale, and will even remember this locale if the notification is queued.
+Laravel 可讓您以 HTTP 請求目前地區設定以外的地區設定來傳送通知，而且如果通知已排入佇列，甚至會記住這個地區設定。
 
-To accomplish this, the `Illuminate\Notifications\Notification` class offers a `locale` method to set the desired language. The application will change into this locale when the notification is being evaluated and then revert back to the previous locale when evaluation is complete:
+為了達成這一點，`Illuminate\Notifications\Notification` 類別提供了一個 `locale` 方法來設定所需的語言。當通知被評估時，應用程式會切換到這個地區設定，並在評估完成後回復到先前的地區設定：
 
 ```php
 $user->notify((new InvoicePaid($invoice))->locale('es'));
 ```
 
-Localization of multiple notifiable entries may also be achieved via the `Notification` facade:
+多個可通知項目的在地化也可以透過 `Notification` 門面來實現：
 
 ```php
 Notification::locale('es')->send(
@@ -1734,9 +1734,9 @@ Notification::locale('es')->send(
 ```
 
 <a name="user-preferred-locales"></a>
-#### User Preferred Locales
+#### 使用者偏好的地區設定
 
-Sometimes, applications store each user's preferred locale. By implementing the `HasLocalePreference` contract on your notifiable model, you may instruct Laravel to use this stored locale when sending a notification:
+有時應用程式會儲存每位使用者偏好的地區設定。透過在可通知模型上實作 `HasLocalePreference` 契約，您可以指示 Laravel 在傳送通知時使用這個儲存的地區設定：
 
 ```php
 use Illuminate\Contracts\Translation\HasLocalePreference;
@@ -1753,18 +1753,18 @@ class User extends Model implements HasLocalePreference
 }
 ```
 
-Once you have implemented the interface, Laravel will automatically use the preferred locale when sending notifications and mailables to the model. Therefore, there is no need to call the `locale` method when using this interface:
+實作這個介面之後，Laravel 在傳送通知與 Mailable 給模型時，會自動使用偏好的地區設定。因此，使用這個介面時不需要呼叫 `locale` 方法：
 
 ```php
 $user->notify(new InvoicePaid($invoice));
 ```
 
 <a name="testing"></a>
-## Testing
+## 測試
 
-You may use the `Notification` facade's `fake` method to prevent notifications from being sent. Typically, sending notifications is unrelated to the code you are actually testing. Most likely, it is sufficient to simply assert that Laravel was instructed to send a given notification.
+您可以使用 `Notification` 門面的 `fake` 方法來防止通知被傳送。通常，傳送通知與您實際測試的程式碼無關。大多數情況下，只要斷言 Laravel 被指示要傳送某則通知就足夠了。
 
-After calling the `Notification` facade's `fake` method, you may then assert that notifications were instructed to be sent to users and even inspect the data the notifications received:
+呼叫 `Notification` 門面的 `fake` 方法之後，您可以接著斷言通知已被指示傳送給使用者，甚至檢查通知收到的資料：
 
 ```php tab=Pest
 <?php
@@ -1843,7 +1843,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-You may pass a closure to the `assertSentTo` or `assertNotSentTo` methods in order to assert that a notification was sent that passes a given "truth test". If at least one notification was sent that passes the given truth test then the assertion will be successful:
+您可以傳遞一個閉包給 `assertSentTo` 或 `assertNotSentTo` 方法，以斷言某則通過特定「真值測試」的通知已被傳送。如果至少有一則通知通過指定的真值測試而被傳送，那麼斷言就會成功：
 
 ```php
 Notification::assertSentTo(
@@ -1854,25 +1854,25 @@ Notification::assertSentTo(
 );
 ```
 
-Alternatively, you may pass an array of expected property values as the third argument to `assertSentTo` or `assertNotSentTo`:
+或者，您可以將預期屬性值的陣列作為第三個引數傳遞給 `assertSentTo` 或 `assertNotSentTo`：
 
 ```php
 Notification::assertSentTo($user, OrderShipped::class, ['order' => $order]);
 ```
 
-All specified properties must match. Values are compared using strict equality, while Eloquent models are compared using their `is` method. You may also pass an array of expected property values as the second argument to `assertSentOnDemand`.
+所有指定的屬性都必須相符。數值會以嚴格相等來比較，而 Eloquent 模型則使用其 `is` 方法來比較。您也可以將預期屬性值的陣列作為第二個引數傳遞給 `assertSentOnDemand`。
 
 <a name="testing-on-demand-notifications"></a>
-#### On-Demand Notifications
+#### 隨選通知
 
-If the code you are testing sends [on-demand notifications](#on-demand-notifications), you can test that the on-demand notification was sent via the `assertSentOnDemand` method:
+如果您測試的程式碼會傳送[隨選通知](#on-demand-notifications)，您可以使用 `assertSentOnDemand` 方法測試該隨選通知已被傳送：
 
 ```php
 Notification::assertSentOnDemand(OrderShipped::class);
 Notification::assertSentOnDemandOnce(OrderShipped::class);
 ```
 
-By passing a closure as the second argument to the `assertSentOnDemand` method, you may determine if an on-demand notification was sent to the correct "route" address:
+透過將閉包作為第二個引數傳遞給 `assertSentOnDemand` 方法，您可以判斷隨選通知是否已傳送到正確的「路由」地址：
 
 ```php
 Notification::assertSentOnDemand(
@@ -1884,12 +1884,12 @@ Notification::assertSentOnDemand(
 ```
 
 <a name="notification-events"></a>
-## Notification Events
+## 通知事件
 
 <a name="notification-sending-event"></a>
-#### Notification Sending Event
+#### 通知傳送事件
 
-When a notification is sending, the `Illuminate\Notifications\Events\NotificationSending` event is dispatched by the notification system. This contains the "notifiable" entity and the notification instance itself. You may create [event listeners](/docs/{{version}}/events) for this event within your application:
+當通知正在傳送時，通知系統會派送 `Illuminate\Notifications\Events\NotificationSending` 事件。這個事件包含「可通知」實體以及通知執行個體本身。您可以在應用程式中為這個事件建立[事件監聽器](/docs/{{version}}/events)：
 
 ```php
 use Illuminate\Notifications\Events\NotificationSending;
@@ -1906,7 +1906,7 @@ class CheckNotificationStatus
 }
 ```
 
-The notification will not be sent if an event listener for the `NotificationSending` event returns `false` from its `handle` method:
+如果 `NotificationSending` 事件的事件監聽器從其 `handle` 方法回傳 `false`，通知就不會被傳送：
 
 ```php
 /**
@@ -1918,7 +1918,7 @@ public function handle(NotificationSending $event): bool
 }
 ```
 
-Within an event listener, you may access the `notifiable`, `notification`, and `channel` properties on the event to learn more about the notification recipient or the notification itself:
+在事件監聽器中，您可以存取事件上的 `notifiable`、`notification` 與 `channel` 屬性，以進一步了解通知收件者或通知本身：
 
 ```php
 /**
@@ -1933,9 +1933,9 @@ public function handle(NotificationSending $event): void
 ```
 
 <a name="notification-sent-event"></a>
-#### Notification Sent Event
+#### 通知已傳送事件
 
-When a notification is sent, the `Illuminate\Notifications\Events\NotificationSent` [event](/docs/{{version}}/events) is dispatched by the notification system. This contains the "notifiable" entity and the notification instance itself. You may create [event listeners](/docs/{{version}}/events) for this event within your application:
+當通知已傳送時，通知系統會派送 `Illuminate\Notifications\Events\NotificationSent` [事件](/docs/{{version}}/events)。這個事件包含「可通知」實體以及通知執行個體本身。您可以在應用程式中為這個事件建立[事件監聽器](/docs/{{version}}/events)：
 
 ```php
 use Illuminate\Notifications\Events\NotificationSent;
@@ -1952,7 +1952,7 @@ class LogNotification
 }
 ```
 
-Within an event listener, you may access the `notifiable`, `notification`, `channel`, and `response` properties on the event to learn more about the notification recipient or the notification itself:
+在事件監聽器中，您可以存取事件上的 `notifiable`、`notification`、`channel` 與 `response` 屬性，以進一步了解通知收件者或通知本身：
 
 ```php
 /**
@@ -1968,11 +1968,11 @@ public function handle(NotificationSent $event): void
 ```
 
 <a name="custom-channels"></a>
-## Custom Channels
+## 自訂管道
 
-Laravel ships with a handful of notification channels, but you may want to write your own drivers to deliver notifications via other channels. Laravel makes it simple. To get started, define a class that contains a `send` method. The method should receive two arguments: a `$notifiable` and a `$notification`.
+Laravel 內建了少數幾個通知管道，但您可能需要撰寫自己的驅動程式來透過其他管道傳送通知。Laravel 讓這件事變得簡單。首先，請定義一個包含 `send` 方法的類別。這個方法應接收兩個引數：`$notifiable` 與 `$notification`。
 
-Within the `send` method, you may call methods on the notification to retrieve a message object understood by your channel and then send the notification to the `$notifiable` instance however you wish:
+在 `send` 方法中，您可以呼叫通知上的方法來取得您的管道可以理解的訊息物件，然後依您想要的方式將通知傳送給 `$notifiable` 執行個體：
 
 ```php
 <?php
@@ -1995,7 +1995,7 @@ class VoiceChannel
 }
 ```
 
-Once your notification channel class has been defined, you may return the class name from the `via` method of any of your notifications. In this example, the `toVoice` method of your notification can return whatever object you choose to represent voice messages. For example, you might define your own `VoiceMessage` class to represent these messages:
+定義好通知管道類別之後，您可以在任何通知的 `via` 方法中回傳該類別名稱。在這個範例中，通知的 `toVoice` 方法可以回傳您選擇用來表示語音訊息的任何物件。例如，您可能會定義自己的 `VoiceMessage` 類別來表示這些訊息：
 
 ```php
 <?php

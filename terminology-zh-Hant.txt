@@ -46,3 +46,15 @@
 # translation layer = 轉譯層 / dotfiles = 以點開頭的檔案（dotfiles） / scaffold = 搭建～骨架
 # fluent = 流暢 / streamed response = 串流回應 / Component = 元件 / redirect back = 重新導向回上一頁
 #
+# 翻訳中に確定した用語（第4波・2026-12-22）
+# presence channel = 在場頻道 / broadcaster = 廣播器 / socket ID = 通訊端 ID / hook・Hub は英語のまま
+# typing notification =「輸入中」通知 / trashed = 丟進垃圾桶 / slot = 插槽 / attribute bag = 屬性袋
+# layout = 版面配置 / anonymous component = 匿名元件 / echo handler = Echo 處理常式
+# kebab-case = 烤肉串命名法 / pascal-casing = 帕斯卡命名法 / directive = 指令
+# channel = 傳遞管道／通知管道 / broadcast channel = 廣播頻道 / mailer = 郵件傳送器 / on-demand = 隨選
+# modal = 強制回應視窗 / client reference = 用戶端參考 / notification type = 通知類型
+# notification instance = 通知執行個體 / notifiable entity = 可通知實體 / trait・Mailable は英語のまま
+# mass assignment = 大量指派 / upsert = Upsert / chunking = 分塊處理 / scope = 範圍
+# global scope = 全域範圍 / local scope = 本地範圍 / pruning = 修剪 / strictness = 嚴格性
+# pending attributes = 待定屬性 / ORM = 物件關聯對應器（ORM）/ seeder = 種子資料填充器
+#

@@ -1,58 +1,58 @@
-# Blade Templates
+# Blade 範本
 
-- [Introduction](#introduction)
-    - [Supercharging Blade With Livewire](#supercharging-blade-with-livewire)
-- [Displaying Data](#displaying-data)
-    - [HTML Entity Encoding](#html-entity-encoding)
-    - [Blade and JavaScript Frameworks](#blade-and-javascript-frameworks)
-- [Blade Directives](#blade-directives)
-    - [If Statements](#if-statements)
-    - [Switch Statements](#switch-statements)
-    - [Loops](#loops)
-    - [The Loop Variable](#the-loop-variable)
-    - [Conditional Classes](#conditional-classes)
-    - [Additional Attributes](#additional-attributes)
-    - [Including Subviews](#including-subviews)
-    - [The `@once` Directive](#the-once-directive)
-    - [Raw PHP](#raw-php)
-    - [Fonts](#fonts)
-    - [Comments](#comments)
-- [Components](#components)
-    - [Rendering Components](#rendering-components)
-    - [Index Components](#index-components)
-    - [Passing Data to Components](#passing-data-to-components)
-    - [Component Attributes](#component-attributes)
-    - [Reserved Keywords](#reserved-keywords)
-    - [Slots](#slots)
-    - [Inline Component Views](#inline-component-views)
-    - [Dynamic Components](#dynamic-components)
-    - [Manually Registering Components](#manually-registering-components)
-- [Anonymous Components](#anonymous-components)
-    - [Anonymous Index Components](#anonymous-index-components)
-    - [Data Properties / Attributes](#data-properties-attributes)
-    - [Accessing Parent Data](#accessing-parent-data)
-    - [Anonymous Component Paths](#anonymous-component-paths)
-- [Building Layouts](#building-layouts)
-    - [Layouts Using Components](#layouts-using-components)
-    - [Layouts Using Template Inheritance](#layouts-using-template-inheritance)
-- [Forms](#forms)
-    - [CSRF Field](#csrf-field)
-    - [Method Field](#method-field)
-    - [Validation Errors](#validation-errors)
-- [Stacks](#stacks)
-- [Service Injection](#service-injection)
-- [Rendering Inline Blade Templates](#rendering-inline-blade-templates)
-- [Rendering Blade Fragments](#rendering-blade-fragments)
-- [Extending Blade](#extending-blade)
-    - [Custom Echo Handlers](#custom-echo-handlers)
-    - [Custom If Statements](#custom-if-statements)
+- [簡介](#introduction)
+    - [使用 Livewire 強化 Blade](#supercharging-blade-with-livewire)
+- [顯示資料](#displaying-data)
+    - [HTML 實體編碼](#html-entity-encoding)
+    - [Blade 與 JavaScript 框架](#blade-and-javascript-frameworks)
+- [Blade 指令](#blade-directives)
+    - [If 陳述式](#if-statements)
+    - [Switch 陳述式](#switch-statements)
+    - [迴圈](#loops)
+    - [迴圈變數](#the-loop-variable)
+    - [條件式類別](#conditional-classes)
+    - [其他屬性](#additional-attributes)
+    - [包含子視圖](#including-subviews)
+    - [`@once` 指令](#the-once-directive)
+    - [原生 PHP](#raw-php)
+    - [字型](#fonts)
+    - [註解](#comments)
+- [元件](#components)
+    - [渲染元件](#rendering-components)
+    - [索引元件](#index-components)
+    - [傳遞資料給元件](#passing-data-to-components)
+    - [元件屬性](#component-attributes)
+    - [保留關鍵字](#reserved-keywords)
+    - [插槽](#slots)
+    - [內嵌元件視圖](#inline-component-views)
+    - [動態元件](#dynamic-components)
+    - [手動註冊元件](#manually-registering-components)
+- [匿名元件](#anonymous-components)
+    - [匿名索引元件](#anonymous-index-components)
+    - [資料屬性／屬性](#data-properties-attributes)
+    - [存取父層資料](#accessing-parent-data)
+    - [匿名元件路徑](#anonymous-component-paths)
+- [建立版面配置](#building-layouts)
+    - [使用元件的版面配置](#layouts-using-components)
+    - [使用範本繼承的版面配置](#layouts-using-template-inheritance)
+- [表單](#forms)
+    - [CSRF 欄位](#csrf-field)
+    - [Method 欄位](#method-field)
+    - [驗證錯誤](#validation-errors)
+- [堆疊](#stacks)
+- [服務注入](#service-injection)
+- [渲染內嵌 Blade 範本](#rendering-inline-blade-templates)
+- [渲染 Blade 片段](#rendering-blade-fragments)
+- [擴充 Blade](#extending-blade)
+    - [自訂 Echo 處理常式](#custom-echo-handlers)
+    - [自訂 If 陳述式](#custom-if-statements)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Blade is the simple, yet powerful templating engine that is included with Laravel. Unlike some PHP templating engines, Blade does not restrict you from using plain PHP code in your templates. In fact, all Blade templates are compiled into plain PHP code and cached until they are modified, meaning Blade adds essentially zero overhead to your application. Blade template files use the `.blade.php` file extension and are typically stored in the `resources/views` directory.
+Blade 是 Laravel 內建的簡單但強大的範本引擎。與某些 PHP 範本引擎不同，Blade 不限制您在範本中使用純 PHP 程式碼。事實上，所有 Blade 範本都會被編譯成純 PHP 程式碼並快取，直到範本被修改為止，這表示 Blade 幾乎不會為您的應用程式增加任何額外負擔。Blade 範本檔案的副檔名為 `.blade.php`，通常儲存在 `resources/views` 目錄中。
 
-Blade views may be returned from routes or controllers using the global `view` helper. Of course, as mentioned in the documentation on [views](/docs/{{version}}/views), data may be passed to the Blade view using the `view` helper's second argument:
+Blade 視圖可以透過全域 `view` 輔助函式從路由或控制器傳回。當然，如同[視圖](/docs/{{version}}/views)說明文件所述，您可以透過 `view` 輔助函式的第二個引數將資料傳遞給 Blade 視圖：
 
 ```php
 Route::get('/', function () {
@@ -61,14 +61,14 @@ Route::get('/', function () {
 ```
 
 <a name="supercharging-blade-with-livewire"></a>
-### Supercharging Blade With Livewire
+### 使用 Livewire 強化 Blade
 
-Want to take your Blade templates to the next level and build dynamic interfaces with ease? Check out [Laravel Livewire](https://livewire.laravel.com). Livewire allows you to write Blade components that are augmented with dynamic functionality that would typically only be possible via frontend frameworks like React, Svelte, or Vue, providing a great approach to building modern, reactive frontends without the complexities, client-side rendering, or build steps of many JavaScript frameworks.
+想要將您的 Blade 範本提升到另一個層次，並輕鬆建立動態介面嗎？請查看 [Laravel Livewire](https://livewire.laravel.com)。Livewire 讓您能夠撰寫 Blade 元件，並為其增添動態功能，而這通常只能透過 React、Svelte 或 Vue 等前端框架才能實現；它提供了一個絕佳的方式，讓您建構現代化、反應式的前端，同時不必承受許多 JavaScript 框架的複雜度、用戶端渲染或建置步驟。
 
 <a name="displaying-data"></a>
-## Displaying Data
+## 顯示資料
 
-You may display data that is passed to your Blade views by wrapping the variable in curly braces. For example, given the following route:
+您可以將變數包在大括號中，以顯示傳遞給 Blade 視圖的資料。例如，給定以下路由：
 
 ```php
 Route::get('/', function () {
@@ -76,25 +76,25 @@ Route::get('/', function () {
 });
 ```
 
-You may display the contents of the `name` variable like so:
+您可以像這樣顯示 `name` 變數的內容：
 
 ```blade
 Hello, {{ $name }}.
 ```
 
 > [!NOTE]
-> Blade's `{{ }}` echo statements are automatically sent through PHP's `htmlspecialchars` function to prevent XSS attacks.
+> Blade 的 `{{ }}` 輸出語句會自動經過 PHP 的 `htmlspecialchars` 函式處理，以防止 XSS 攻擊。
 
-You are not limited to displaying the contents of the variables passed to the view. You may also echo the results of any PHP function. In fact, you can put any PHP code you wish inside of a Blade echo statement:
+您可以顯示的不僅止於傳遞給視圖的變數內容。您也可以輸出任何 PHP 函式的結果。事實上，您可以在 Blade 輸出語句中放入任何您想要的 PHP 程式碼：
 
 ```blade
 The current UNIX timestamp is {{ time() }}.
 ```
 
 <a name="html-entity-encoding"></a>
-### HTML Entity Encoding
+### HTML 實體編碼
 
-By default, Blade (and the Laravel `e` function) will double encode HTML entities. If you would like to disable double encoding, call the `Blade::withoutDoubleEncoding` method from the `boot` method of your `AppServiceProvider`:
+預設情況下，Blade（以及 Laravel 的 `e` 函式）會對 HTML 實體進行雙重編碼。如果您想停用雙重編碼，請在 `AppServiceProvider` 的 `boot` 方法中呼叫 `Blade::withoutDoubleEncoding` 方法：
 
 ```php
 <?php
@@ -117,15 +117,15 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="displaying-unescaped-data"></a>
-#### Displaying Unescaped Data
+#### 顯示未跳脫的資料
 
-By default, Blade `{{ }}` statements are automatically sent through PHP's `htmlspecialchars` function to prevent XSS attacks. If you do not want your data to be escaped, you may use the following syntax:
+預設情況下，Blade 的 `{{ }}` 語句會自動經過 PHP 的 `htmlspecialchars` 函式處理，以防止 XSS 攻擊。如果您不希望資料被跳脫，可以使用以下語法：
 
 ```blade
 Hello, {!! $name !!}.
 ```
 
-Alternatively, you may wrap a string in an instance of `Illuminate\Support\HtmlString`. Blade will not escape these instances, even when displayed using the `{{ }}` statement:
+或者，您可以將字串包在 `Illuminate\Support\HtmlString` 執行個體中。即使使用 `{{ }}` 語句顯示，Blade 也不會跳脫這些執行個體：
 
 ```php
 use Illuminate\Support\HtmlString;
@@ -138,12 +138,12 @@ Hello, {{ $name }}.
 ```
 
 > [!WARNING]
-> Be very careful when echoing content that is supplied by users of your application. You should typically use the escaped, double curly brace syntax to prevent XSS attacks when displaying user supplied data.
+> 當輸出應用程式使用者所提供的內容時，請務必非常小心。顯示使用者提供的資料時，通常應使用會跳脫內容的雙大括號語法，以防止 XSS 攻擊。
 
 <a name="blade-and-javascript-frameworks"></a>
-### Blade and JavaScript Frameworks
+### Blade 與 JavaScript 框架
 
-Since many JavaScript frameworks also use "curly" braces to indicate a given expression should be displayed in the browser, you may use the `@` symbol to inform the Blade rendering engine an expression should remain untouched. For example:
+由於許多 JavaScript 框架也使用「大括號」來表示應在瀏覽器中顯示的特定運算式，您可以使用 `@` 符號告知 Blade 渲染引擎某個運算式應保持原封不動。例如：
 
 ```blade
 <h1>Laravel</h1>
@@ -151,9 +151,9 @@ Since many JavaScript frameworks also use "curly" braces to indicate a given exp
 Hello, @{{ name }}.
 ```
 
-In this example, the `@` symbol will be removed by Blade; however, the `{{ name }}` expression will remain untouched by the Blade engine, allowing it to be rendered by your JavaScript framework.
+在這個範例中，`@` 符號會被 Blade 移除；不過，`{{ name }}` 運算式會保持原樣，不受 Blade 引擎影響，讓您的 JavaScript 框架能夠渲染它。
 
-The `@` symbol may also be used to escape Blade directives:
+`@` 符號也可以用來跳脫 Blade 指令：
 
 ```blade
 {{-- Blade template --}}
@@ -164,9 +164,9 @@ The `@` symbol may also be used to escape Blade directives:
 ```
 
 <a name="rendering-json"></a>
-#### Rendering JSON
+#### 渲染 JSON
 
-Sometimes you may pass an array to your view with the intention of rendering it as JSON in order to initialize a JavaScript variable. For example:
+有時您可能會想將陣列傳遞給視圖，以便將其渲染為 JSON，藉此初始化 JavaScript 變數。例如：
 
 ```blade
 <script>
@@ -174,7 +174,7 @@ Sometimes you may pass an array to your view with the intention of rendering it 
 </script>
 ```
 
-However, instead of manually calling `json_encode`, you may use the `Illuminate\Support\Js::from` method. The `from` method accepts the same arguments as PHP's `json_encode` function; however, it will ensure that the resulting JSON has been properly escaped for inclusion within HTML quotes. The `from` method will return a string `JSON.parse` JavaScript statement that will convert the given object or array into a valid JavaScript object:
+不過，您不必手動呼叫 `json_encode`，而可以使用 `Illuminate\Support\Js::from` 方法。`from` 方法接受與 PHP 的 `json_encode` 函式相同的引數；不過，它會確保產生的 JSON 已正確跳脫，以便包含在 HTML 引號中。`from` 方法會傳回一段 `JSON.parse` JavaScript 語句的字串，將給定的物件或陣列轉換為有效的 JavaScript 物件：
 
 ```blade
 <script>
@@ -182,7 +182,7 @@ However, instead of manually calling `json_encode`, you may use the `Illuminate\
 </script>
 ```
 
-The latest versions of the Laravel application skeleton include a `Js` facade, which provides convenient access to this functionality within your Blade templates:
+最新版本的 Laravel 應用程式骨架包含 `Js` 門面，讓您能夠在 Blade 範本中方便地使用這項功能：
 
 ```blade
 <script>
@@ -191,12 +191,12 @@ The latest versions of the Laravel application skeleton include a `Js` facade, w
 ```
 
 > [!WARNING]
-> You should only use the `Js::from` method to render existing variables as JSON. The Blade templating is based on regular expressions and attempts to pass a complex expression to the directive may cause unexpected failures.
+> 您應該只使用 `Js::from` 方法將現有變數渲染為 JSON。Blade 範本是以正規表示式為基礎，嘗試將複雜的運算式傳遞給該指令可能會導致非預期的失敗。
 
 <a name="the-at-verbatim-directive"></a>
-#### The `@verbatim` Directive
+#### `@verbatim` 指令
 
-If you are displaying JavaScript variables in a large portion of your template, you may wrap the HTML in the `@verbatim` directive so that you do not have to prefix each Blade echo statement with an `@` symbol:
+如果您在範本的大部分區域中顯示 JavaScript 變數，可以將 HTML 包在 `@verbatim` 指令中，這樣就不必為每個 Blade 輸出語句加上 `@` 符號：
 
 ```blade
 @verbatim
@@ -207,14 +207,14 @@ If you are displaying JavaScript variables in a large portion of your template, 
 ```
 
 <a name="blade-directives"></a>
-## Blade Directives
+## Blade 指令
 
-In addition to template inheritance and displaying data, Blade also provides convenient shortcuts for common PHP control structures, such as conditional statements and loops. These shortcuts provide a very clean, terse way of working with PHP control structures while also remaining familiar to their PHP counterparts.
+除了範本繼承和顯示資料之外，Blade 還為常見的 PHP 控制結構（例如條件陳述式和迴圈）提供了便利的捷徑。這些捷徑提供了非常簡潔、精簡的方式來使用 PHP 控制結構，同時也保留了與其 PHP 對應結構的相似性。
 
 <a name="if-statements"></a>
-### If Statements
+### If 陳述式
 
-You may construct `if` statements using the `@if`, `@elseif`, `@else`, and `@endif` directives. These directives function identically to their PHP counterparts:
+您可以使用 `@if`、`@elseif`、`@else` 和 `@endif` 指令來建構 `if` 陳述式。這些指令的功能與其 PHP 對應結構完全相同：
 
 ```blade
 @if (count($records) === 1)
@@ -226,7 +226,7 @@ You may construct `if` statements using the `@if`, `@elseif`, `@else`, and `@end
 @endif
 ```
 
-For convenience, Blade also provides an `@unless` directive:
+為了方便起見，Blade 也提供了 `@unless` 指令：
 
 ```blade
 @unless (Auth::check())
@@ -234,7 +234,7 @@ For convenience, Blade also provides an `@unless` directive:
 @endunless
 ```
 
-In addition to the conditional directives already discussed, the `@isset` and `@empty` directives may be used as convenient shortcuts for their respective PHP functions:
+除了上述的條件指令之外，`@isset` 和 `@empty` 指令也可以作為各自 PHP 函式的便利捷徑：
 
 ```blade
 @isset($records)
@@ -247,9 +247,9 @@ In addition to the conditional directives already discussed, the `@isset` and `@
 ```
 
 <a name="authentication-directives"></a>
-#### Authentication Directives
+#### 身分驗證指令
 
-The `@auth` and `@guest` directives may be used to quickly determine if the current user is [authenticated](/docs/{{version}}/authentication) or is a guest:
+`@auth` 和 `@guest` 指令可用於快速判斷目前使用者是否已[通過身分驗證](/docs/{{version}}/authentication)或為訪客：
 
 ```blade
 @auth
@@ -261,7 +261,7 @@ The `@auth` and `@guest` directives may be used to quickly determine if the curr
 @endguest
 ```
 
-If needed, you may specify the authentication guard that should be checked when using the `@auth` and `@guest` directives:
+如有需要，您可以在使用 `@auth` 和 `@guest` 指令時指定要檢查的身分驗證守衛：
 
 ```blade
 @auth('admin')
@@ -274,9 +274,9 @@ If needed, you may specify the authentication guard that should be checked when 
 ```
 
 <a name="environment-directives"></a>
-#### Environment Directives
+#### 環境指令
 
-You may check if the application is running in the production environment using the `@production` directive:
+您可以使用 `@production` 指令檢查應用程式是否在正式環境中執行：
 
 ```blade
 @production
@@ -284,7 +284,7 @@ You may check if the application is running in the production environment using 
 @endproduction
 ```
 
-Or, you may determine if the application is running in a specific environment using the `@env` directive:
+或者，您可以使用 `@env` 指令判斷應用程式是否在特定環境中執行：
 
 ```blade
 @env('staging')
@@ -297,9 +297,9 @@ Or, you may determine if the application is running in a specific environment us
 ```
 
 <a name="section-directives"></a>
-#### Section Directives
+#### 區段指令
 
-You may determine if a template inheritance section has content using the `@hasSection` directive:
+您可以使用 `@hasSection` 指令判斷範本繼承區段是否有內容：
 
 ```blade
 @hasSection('navigation')
@@ -311,7 +311,7 @@ You may determine if a template inheritance section has content using the `@hasS
 @endif
 ```
 
-You may use the `sectionMissing` directive to determine if a section does not have content:
+您可以使用 `sectionMissing` 指令判斷區段是否沒有內容：
 
 ```blade
 @sectionMissing('navigation')
@@ -322,9 +322,9 @@ You may use the `sectionMissing` directive to determine if a section does not ha
 ```
 
 <a name="session-directives"></a>
-#### Session Directives
+#### 工作階段指令
 
-The `@session` directive may be used to determine if a [session](/docs/{{version}}/session) value exists. If the session value exists, the template contents within the `@session` and `@endsession` directives will be evaluated. Within the `@session` directive's contents, you may echo the `$value` variable to display the session value:
+`@session` 指令可用於判斷是否存在[工作階段](/docs/{{version}}/session)值。如果工作階段值存在，就會評估 `@session` 與 `@endsession` 指令內的範本內容。在 `@session` 指令的內容中，您可以輸出 `$value` 變數來顯示工作階段值：
 
 ```blade
 @session('status')
@@ -335,9 +335,9 @@ The `@session` directive may be used to determine if a [session](/docs/{{version
 ```
 
 <a name="context-directives"></a>
-#### Context Directives
+#### 情境指令
 
-The `@context` directive may be used to determine if a [context](/docs/{{version}}/context) value exists. If the context value exists, the template contents within the `@context` and `@endcontext` directives will be evaluated. Within the `@context` directive's contents, you may echo the `$value` variable to display the context value:
+`@context` 指令可用於判斷是否存在[情境](/docs/{{version}}/context)值。如果情境值存在，就會評估 `@context` 與 `@endcontext` 指令內的範本內容。在 `@context` 指令的內容中，您可以輸出 `$value` 變數來顯示情境值：
 
 ```blade
 @context('canonical')
@@ -346,9 +346,9 @@ The `@context` directive may be used to determine if a [context](/docs/{{version
 ```
 
 <a name="switch-statements"></a>
-### Switch Statements
+### Switch 陳述式
 
-Switch statements can be constructed using the `@switch`, `@case`, `@break`, `@default` and `@endswitch` directives:
+Switch 陳述式可以使用 `@switch`、`@case`、`@break`、`@default` 和 `@endswitch` 指令來建構：
 
 ```blade
 @switch($i)
@@ -366,9 +366,9 @@ Switch statements can be constructed using the `@switch`, `@case`, `@break`, `@d
 ```
 
 <a name="loops"></a>
-### Loops
+### 迴圈
 
-In addition to conditional statements, Blade provides simple directives for working with PHP's loop structures. Again, each of these directives functions identically to their PHP counterparts:
+除了條件陳述式之外，Blade 還提供了處理 PHP 迴圈結構的簡單指令。同樣地，這些指令的功能與其 PHP 對應結構完全相同：
 
 ```blade
 @for ($i = 0; $i < 10; $i++)
@@ -391,9 +391,9 @@ In addition to conditional statements, Blade provides simple directives for work
 ```
 
 > [!NOTE]
-> While iterating through a `foreach` loop, you may use the [loop variable](#the-loop-variable) to gain valuable information about the loop, such as whether you are in the first or last iteration through the loop.
+> 在透過 `foreach` 迴圈迭代時，您可以使用[迴圈變數](#the-loop-variable)來取得有關迴圈的重要資訊，例如您目前是否處於迴圈的第一個或最後一個迭代。
 
-When using loops you may also skip the current iteration or end the loop using the `@continue` and `@break` directives:
+使用迴圈時，您也可以使用 `@continue` 和 `@break` 指令略過目前迭代或結束迴圈：
 
 ```blade
 @foreach ($users as $user)
@@ -409,7 +409,7 @@ When using loops you may also skip the current iteration or end the loop using t
 @endforeach
 ```
 
-You may also include the continuation or break condition within the directive declaration:
+您也可以將繼續或中斷的條件直接包含在指令宣告中：
 
 ```blade
 @foreach ($users as $user)
@@ -422,9 +422,9 @@ You may also include the continuation or break condition within the directive de
 ```
 
 <a name="the-loop-variable"></a>
-### The Loop Variable
+### 迴圈變數
 
-While iterating through a `foreach` loop, a `$loop` variable will be available inside of your loop. This variable provides access to some useful bits of information such as the current loop index and whether this is the first or last iteration through the loop:
+在透過 `foreach` 迴圈迭代時，迴圈內部會提供 `$loop` 變數。此變數可讓您存取一些有用的資訊，例如目前的迴圈索引，以及目前是否為迴圈的第一個或最後一個迭代：
 
 ```blade
 @foreach ($users as $user)
@@ -440,7 +440,7 @@ While iterating through a `foreach` loop, a `$loop` variable will be available i
 @endforeach
 ```
 
-If you are in a nested loop, you may access the parent loop's `$loop` variable via the `parent` property:
+如果您處於巢狀迴圈中，可以透過 `parent` 屬性存取父層迴圈的 `$loop` 變數：
 
 ```blade
 @foreach ($users as $user)
@@ -452,29 +452,29 @@ If you are in a nested loop, you may access the parent loop's `$loop` variable v
 @endforeach
 ```
 
-The `$loop` variable also contains a variety of other useful properties:
+`$loop` 變數還包含各種其他有用的屬性：
 
 <div class="overflow-auto">
 
-| Property           | Description                                            |
+| 屬性               | 說明                                                   |
 | ------------------ | ------------------------------------------------------ |
-| `$loop->index`     | The index of the current loop iteration (starts at 0). |
-| `$loop->iteration` | The current loop iteration (starts at 1).              |
-| `$loop->remaining` | The iterations remaining in the loop.                  |
-| `$loop->count`     | The total number of items in the array being iterated. |
-| `$loop->first`     | Whether this is the first iteration through the loop.  |
-| `$loop->last`      | Whether this is the last iteration through the loop.   |
-| `$loop->even`      | Whether this is an even iteration through the loop.    |
-| `$loop->odd`       | Whether this is an odd iteration through the loop.     |
-| `$loop->depth`     | The nesting level of the current loop.                 |
-| `$loop->parent`    | When in a nested loop, the parent's loop variable.     |
+| `$loop->index`     | 目前迴圈迭代的索引（從 0 開始）。                      |
+| `$loop->iteration` | 目前的迴圈迭代次數（從 1 開始）。                      |
+| `$loop->remaining` | 迴圈中剩餘的迭代次數。                                |
+| `$loop->count`     | 被迭代陣列中的項目總數。                              |
+| `$loop->first`     | 目前是否為迴圈的第一個迭代。                          |
+| `$loop->last`      | 目前是否為迴圈的最後一個迭代。                        |
+| `$loop->even`      | 目前是否為迴圈的偶數次迭代。                          |
+| `$loop->odd`       | 目前是否為迴圈的奇數次迭代。                          |
+| `$loop->depth`     | 目前迴圈的巢狀層級。                                  |
+| `$loop->parent`    | 處於巢狀迴圈時，父層的迴圈變數。                      |
 
 </div>
 
 <a name="conditional-classes"></a>
-### Conditional Classes & Styles
+### 條件式類別與樣式
 
-The `@class` directive conditionally compiles a CSS class string. The directive accepts an array of classes where the array key contains the class or classes you wish to add, while the value is a boolean expression. If the array element has a numeric key, it will always be included in the rendered class list:
+`@class` 指令會依條件編譯 CSS 類別字串。此指令接受一個類別陣列，其中陣列鍵包含您想加入的類別，而值為布林運算式。如果陣列元素具有數字鍵，它一定會包含在渲染後的類別清單中：
 
 ```blade
 @php
@@ -492,7 +492,7 @@ The `@class` directive conditionally compiles a CSS class string. The directive 
 <span class="p-4 text-gray-500 bg-red"></span>
 ```
 
-Likewise, the `@style` directive may be used to conditionally add inline CSS styles to an HTML element:
+同樣地，`@style` 指令可用於依條件為 HTML 元素加入行內 CSS 樣式：
 
 ```blade
 @php
@@ -508,9 +508,9 @@ Likewise, the `@style` directive may be used to conditionally add inline CSS sty
 ```
 
 <a name="additional-attributes"></a>
-### Additional Attributes
+### 其他屬性
 
-For convenience, you may use the `@checked` directive to easily indicate if a given HTML checkbox input is "checked". This directive will echo `checked` if the provided condition evaluates to `true`:
+為了方便起見，您可以使用 `@checked` 指令輕鬆表示給定的 HTML 核取方塊輸入是否為「已勾選」。如果提供的條件評估為 `true`，此指令會輸出 `checked`：
 
 ```blade
 <input
@@ -521,7 +521,7 @@ For convenience, you may use the `@checked` directive to easily indicate if a gi
 />
 ```
 
-Likewise, the `@selected` directive may be used to indicate if a given select option should be "selected":
+同樣地，`@selected` 指令可用於表示給定的選取選項是否應為「已選取」：
 
 ```blade
 <select name="version">
@@ -533,13 +533,13 @@ Likewise, the `@selected` directive may be used to indicate if a given select op
 </select>
 ```
 
-Additionally, the `@disabled` directive may be used to indicate if a given element should be "disabled":
+此外，`@disabled` 指令可用於表示給定的元素是否應為「已停用」：
 
 ```blade
 <button type="submit" @disabled($errors->isNotEmpty())>Submit</button>
 ```
 
-Moreover, the `@readonly` directive may be used to indicate if a given element should be "readonly":
+再者，`@readonly` 指令可用於表示給定的元素是否應為「唯讀」：
 
 ```blade
 <input
@@ -550,7 +550,7 @@ Moreover, the `@readonly` directive may be used to indicate if a given element s
 />
 ```
 
-In addition, the `@required` directive may be used to indicate if a given element should be "required":
+另外，`@required` 指令可用於表示給定的元素是否應為「必填」：
 
 ```blade
 <input
@@ -562,12 +562,12 @@ In addition, the `@required` directive may be used to indicate if a given elemen
 ```
 
 <a name="including-subviews"></a>
-### Including Subviews
+### 包含子視圖
 
 > [!NOTE]
-> While you're free to use the `@include` directive, Blade [components](#components) provide similar functionality and offer several benefits over the `@include` directive such as data and attribute binding.
+> 雖然您可以自由使用 `@include` 指令，但 Blade [元件](#components)提供類似的功能，並相較於 `@include` 指令具備多項優點，例如資料與屬性的繫結。
 
-Blade's `@include` directive allows you to include a Blade view from within another view. All variables that are available to the parent view will be made available to the included view:
+Blade 的 `@include` 指令可讓您在另一個視圖中納入一個 Blade 視圖。所有可供父視圖使用的變數，也都會提供給被納入的視圖：
 
 ```blade
 <div>
@@ -579,19 +579,19 @@ Blade's `@include` directive allows you to include a Blade view from within anot
 </div>
 ```
 
-Even though the included view will inherit all data available in the parent view, you may also pass an array of additional data that should be made available to the included view:
+儘管被納入的視圖會繼承父視圖中所有可用的資料，您仍可傳遞額外資料的陣列，使其可供被納入的視圖使用：
 
 ```blade
 @include('view.name', ['status' => 'complete'])
 ```
 
-If you attempt to `@include` a view which does not exist, Laravel will throw an error. If you would like to include a view that may or may not be present, you should use the `@includeIf` directive:
+如果您嘗試 `@include` 一個不存在的視圖，Laravel 會擲出錯誤。如果您想納入一個可能存在也可能不存在的視圖，您應該使用 `@includeIf` 指令：
 
 ```blade
 @includeIf('view.name', ['status' => 'complete'])
 ```
 
-If you would like to `@include` a view if a given boolean expression evaluates to `true` or `false`, you may use the `@includeWhen` and `@includeUnless` directives:
+如果您想在某個布林運算式評估為 `true` 或 `false` 時才 `@include` 視圖，可以使用 `@includeWhen` 和 `@includeUnless` 指令：
 
 ```blade
 @includeWhen($boolean, 'view.name', ['status' => 'complete'])
@@ -599,45 +599,45 @@ If you would like to `@include` a view if a given boolean expression evaluates t
 @includeUnless($boolean, 'view.name', ['status' => 'complete'])
 ```
 
-To include the first view that exists from a given array of views, you may use the `includeFirst` directive:
+若要從給定的視圖陣列中納入第一個存在的視圖，您可以使用 `includeFirst` 指令：
 
 ```blade
 @includeFirst(['custom.admin', 'admin'], ['status' => 'complete'])
 ```
 
-If you would like to include a view without inheriting any variables from the parent view, you may use the `@includeIsolated` directive. The included view will only have access to variables you explicitly pass:
+如果您想納入視圖，但不從父視圖繼承任何變數，可以使用 `@includeIsolated` 指令。被納入的視圖只能存取您明確傳入的變數：
 
 ```blade
 @includeIsolated('view.name', ['user' => $user])
 ```
 
 > [!WARNING]
-> You should avoid using the `__DIR__` and `__FILE__` constants in your Blade views, since they will refer to the location of the cached, compiled view.
+> 您應該避免在 Blade 視圖中使用 `__DIR__` 和 `__FILE__` 常數，因為它們會指向已快取、已編譯視圖的位置。
 
 <a name="rendering-views-for-collections"></a>
-#### Rendering Views for Collections
+#### 為集合渲染視圖
 
-You may combine loops and includes into one line with Blade's `@each` directive:
+您可以使用 Blade 的 `@each` 指令，將迴圈和納入合併成一行：
 
 ```blade
 @each('view.name', $jobs, 'job')
 ```
 
-The `@each` directive's first argument is the view to render for each element in the array or collection. The second argument is the array or collection you wish to iterate over, while the third argument is the variable name that will be assigned to the current iteration within the view. So, for example, if you are iterating over an array of `jobs`, typically you will want to access each job as a `job` variable within the view. The array key for the current iteration will be available as the `key` variable within the view.
+`@each` 指令的第一個引數是針對陣列或集合中每個元素要渲染的視圖。第二個引數是您想迭代的陣列或集合，而第三個引數是將在視圖中指派給目前迭代的變數名稱。因此，舉例來說，如果您正在迭代一個 `jobs` 陣列，通常您會想在視圖中以 `job` 變數存取每個任務。目前迭代的陣列鍵將會以 `key` 變數供視圖使用。
 
-You may also pass a fourth argument to the `@each` directive. This argument determines the view that will be rendered if the given array is empty.
+您也可以傳遞第四個引數給 `@each` 指令。此引數會決定當給定陣列為空時要渲染的視圖。
 
 ```blade
 @each('view.name', $jobs, 'job', 'view.empty')
 ```
 
 > [!WARNING]
-> Views rendered via `@each` do not inherit the variables from the parent view. If the child view requires these variables, you should use the `@foreach` and `@include` directives instead.
+> 透過 `@each` 渲染的視圖不會繼承父視圖的變數。如果子視圖需要這些變數，您應該改用 `@foreach` 和 `@include` 指令。
 
 <a name="the-once-directive"></a>
-### The `@once` Directive
+### `@once` 指令
 
-The `@once` directive allows you to define a portion of the template that will only be evaluated once per rendering cycle. This may be useful for pushing a given piece of JavaScript into the page's header using [stacks](#stacks). For example, if you are rendering a given [component](#components) within a loop, you may wish to only push the JavaScript to the header the first time the component is rendered:
+`@once` 指令可讓您定義範本中在每個渲染週期只會評估一次的部分。這對於使用[堆疊](#stacks)將特定 JavaScript 推送到頁面標頭可能很有用。例如，如果您在迴圈中渲染特定的[元件](#components)，您可能希望只在元件第一次渲染時將 JavaScript 推送到標頭：
 
 ```blade
 @once
@@ -649,7 +649,7 @@ The `@once` directive allows you to define a portion of the template that will o
 @endonce
 ```
 
-Since the `@once` directive is often used in conjunction with the `@push` or `@prepend` directives, the `@pushOnce` and `@prependOnce` directives are available for your convenience:
+由於 `@once` 指令經常與 `@push` 或 `@prepend` 指令搭配使用，因此也提供了 `@pushOnce` 和 `@prependOnce` 指令，方便您使用：
 
 ```blade
 @pushOnce('scripts')
@@ -659,7 +659,7 @@ Since the `@once` directive is often used in conjunction with the `@push` or `@p
 @endPushOnce
 ```
 
-If you are pushing duplicate content from two separate Blade templates, you should provide a unique identifier as the second argument to the `@pushOnce` directive to ensure the content is only rendered once:
+如果您從兩個不同的 Blade 範本推送重複的內容，您應該提供唯一識別碼作為 `@pushOnce` 指令的第二個引數，以確保內容只會被渲染一次：
 
 ```blade
 <!-- pie-chart.blade.php -->
@@ -674,9 +674,9 @@ If you are pushing duplicate content from two separate Blade templates, you shou
 ```
 
 <a name="raw-php"></a>
-### Raw PHP
+### 原生 PHP
 
-In some situations, it's useful to embed PHP code into your views. You can use the Blade `@php` directive to execute a block of plain PHP within your template:
+在某些情況下，將 PHP 程式碼嵌入視圖中會很有用。您可以使用 Blade 的 `@php` 指令在範本中執行一段純 PHP：
 
 ```blade
 @php
@@ -684,39 +684,39 @@ In some situations, it's useful to embed PHP code into your views. You can use t
 @endphp
 ```
 
-Or, if you only need to use PHP to import a class, you may use the `@use` directive:
+或者，如果您只需要使用 PHP 匯入類別，可以使用 `@use` 指令：
 
 ```blade
 @use('App\Models\Flight')
 ```
 
-A second argument may be provided to the `@use` directive to alias the imported class:
+可以提供第二個引數給 `@use` 指令，為匯入的類別設定別名：
 
 ```blade
 @use('App\Models\Flight', 'FlightModel')
 ```
 
-If you have multiple classes within the same namespace, you may group the imports of those classes:
+如果您在相同命名空間中有多個類別，您可以將這些類別的匯入分組：
 
 ```blade
 @use('App\Models\{Flight, Airport}')
 ```
 
-The `@use` directive also supports importing PHP functions and constants by prefixing the import path with the `function` or `const` modifiers:
+`@use` 指令也支援匯入 PHP 函式與常數，只需在匯入路徑前加上 `function` 或 `const` 修飾詞：
 
 ```blade
 @use(function App\Helpers\format_currency)
 @use(const App\Constants\MAX_ATTEMPTS)
 ```
 
-Just like class imports, aliases are supported for functions and constants as well:
+就像類別匯入一樣，函式和常數也支援別名：
 
 ```blade
 @use(function App\Helpers\format_currency, 'formatMoney')
 @use(const App\Constants\MAX_ATTEMPTS, 'MAX_TRIES')
 ```
 
-Grouped imports are also supported with both function and const modifiers, allowing you to import multiple symbols from the same namespace in a single directive:
+分組匯入同時支援 function 與 const 修飾詞，讓您可以在單一指令中從相同命名空間匯入多個符號：
 
 ```blade
 @use(function App\Helpers\{format_currency, format_date})
@@ -724,9 +724,9 @@ Grouped imports are also supported with both function and const modifiers, allow
 ```
 
 <a name="fonts"></a>
-### Fonts
+### 字型
 
-When using [Laravel's Vite font optimization](/docs/{{version}}/vite#working-with-fonts), you may use the `@fonts` directive to render your configured font preload links and inline font CSS in your application's layout:
+使用 [Laravel 的 Vite 字型最佳化](/docs/{{version}}/vite#working-with-fonts)時，您可以使用 `@fonts` 指令在應用程式的版面配置中渲染已設定的字型預先載入連結與行內字型 CSS：
 
 ```blade
 <!doctype html>
@@ -738,9 +738,9 @@ When using [Laravel's Vite font optimization](/docs/{{version}}/vite#working-wit
 </head>
 ```
 
-The `@fonts` directive renders all font families configured in your `vite.config.js` file. The directive should typically be placed in the `<head>` of your application's root layout before any content that uses those fonts.
+`@fonts` 指令會渲染您在 `vite.config.js` 檔案中設定的所有字型家族。此指令通常應放在應用程式根版面配置的 `<head>` 中，並位於任何使用這些字型的內容之前。
 
-If a page only needs some of your configured fonts, you may pass one or more font aliases to the directive:
+如果頁面只需要您設定的部分字型，您可以傳遞一個或多個字型別名給該指令：
 
 ```blade
 {{-- Load a single font alias... --}}
@@ -750,48 +750,48 @@ If a page only needs some of your configured fonts, you may pass one or more fon
 @fonts(['sans', 'mono'])
 ```
 
-Font aliases are configured using the `alias` option when defining fonts in your Vite configuration. The `@fonts` directive calls the `fonts` method provided by the `Vite` facade, which may also be invoked directly:
+字型別名是在 Vite 設定中定義字型時，使用 `alias` 選項設定的。`@fonts` 指令會呼叫 `Vite` 門面提供的 `fonts` 方法，該方法也可以直接呼叫：
 
 ```blade
 {{ Vite::fonts(['sans', 'mono']) }}
 ```
 
 <a name="comments"></a>
-### Comments
+### 註解
 
-Blade also allows you to define comments in your views. However, unlike HTML comments, Blade comments are not included in the HTML returned by your application:
+Blade 也允許您在視圖中定義註解。不過，與 HTML 註解不同，Blade 註解不會包含在應用程式傳回的 HTML 中：
 
 ```blade
 {{-- This comment will not be present in the rendered HTML --}}
 ```
 
 <a name="components"></a>
-## Components
+## 元件
 
-Components and slots provide similar benefits to sections, layouts, and includes; however, some may find the mental model of components and slots easier to understand. There are two approaches to writing components: class-based components and anonymous components.
+元件與插槽提供與區段、版面配置和納入類似的優點；不過，有些人可能會覺得元件與插槽的心智模型更容易理解。撰寫元件有兩種方式：以類別為基礎的元件和匿名元件。
 
-To create a class-based component, you may use the `make:component` Artisan command. To illustrate how to use components, we will create a simple `Alert` component. The `make:component` command will place the component in the `app/View/Components` directory:
+若要建立以類別為基礎的元件，您可以使用 `make:component` Artisan 指令。為了示範如何使用元件，我們將建立一個簡單的 `Alert` 元件。`make:component` 指令會將元件放在 `app/View/Components` 目錄中：
 
 ```shell
 php artisan make:component Alert
 ```
 
-The `make:component` command will also create a view template for the component. The view will be placed in the `resources/views/components` directory. When writing components for your own application, components are automatically discovered within the `app/View/Components` directory and `resources/views/components` directory, so no further component registration is typically required.
+`make:component` 指令也會為元件建立一個視圖範本。該視圖會放在 `resources/views/components` 目錄中。為您自己的應用程式撰寫元件時，元件會在 `app/View/Components` 目錄和 `resources/views/components` 目錄中自動被探索出來，因此通常不需要再進行任何元件註冊。
 
-You may also create components within subdirectories:
+您也可以在子目錄中建立元件：
 
 ```shell
 php artisan make:component Forms/Input
 ```
 
-The command above will create an `Input` component in the `app/View/Components/Forms` directory and the view will be placed in the `resources/views/components/forms` directory.
+上述指令會在 `app/View/Components/Forms` 目錄中建立一個 `Input` 元件，並將視圖放在 `resources/views/components/forms` 目錄中。
 
 <a name="manually-registering-package-components"></a>
-#### Manually Registering Package Components
+#### 手動註冊套件元件
 
-When writing components for your own application, components are automatically discovered within the `app/View/Components` directory and `resources/views/components` directory.
+為您自己的應用程式撰寫元件時，元件會在 `app/View/Components` 目錄和 `resources/views/components` 目錄中自動被探索出來。
 
-However, if you are building a package that utilizes Blade components, you will need to manually register your component class and its HTML tag alias. You should typically register your components in the `boot` method of your package's service provider:
+不過，如果您要建置使用 Blade 元件的套件，您將需要手動註冊您的元件類別及其 HTML 標籤別名。您通常應該在套件服務提供者的 `boot` 方法中註冊元件：
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -805,13 +805,13 @@ public function boot(): void
 }
 ```
 
-Once your component has been registered, it may be rendered using its tag alias:
+元件註冊完成後，就可以使用其標籤別名來渲染：
 
 ```blade
 <x-package-alert/>
 ```
 
-Alternatively, you may use the `componentNamespace` method to autoload component classes by convention. For example, a `Nightshade` package might have `Calendar` and `ColorPicker` components that reside within the `Nightshade\Views\Components` namespace:
+或者，您可以使用 `componentNamespace` 方法，依慣例自動載入元件類別。例如，`Nightshade` 套件可能有 `Calendar` 和 `ColorPicker` 元件，位於 `Nightshade\Views\Components` 命名空間中：
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -825,19 +825,19 @@ public function boot(): void
 }
 ```
 
-This will allow the usage of package components by their vendor namespace using the `package-name::` syntax:
+這將允許使用 `package-name::` 語法，透過廠商命名空間來使用套件元件：
 
 ```blade
 <x-nightshade::calendar />
 <x-nightshade::color-picker />
 ```
 
-Blade will automatically detect the class that's linked to this component by pascal-casing the component name. Subdirectories are also supported using "dot" notation.
+Blade 會將元件名稱轉為帕斯卡命名法（pascal-casing），以自動偵測與此元件連結的類別。子目錄也支援使用「點」記法。
 
 <a name="rendering-components"></a>
-### Rendering Components
+### 渲染元件
 
-To display a component, you may use a Blade component tag within one of your Blade templates. Blade component tags start with the string `x-` followed by the kebab case name of the component class:
+若要顯示元件，您可以在其中一個 Blade 範本中使用 Blade 元件標籤。Blade 元件標籤以字串 `x-` 開頭，後接元件類別的烤肉串命名法（kebab-case）名稱：
 
 ```blade
 <x-alert/>
@@ -845,13 +845,13 @@ To display a component, you may use a Blade component tag within one of your Bla
 <x-user-profile/>
 ```
 
-If the component class is nested deeper within the `app/View/Components` directory, you may use the `.` character to indicate directory nesting. For example, if we assume a component is located at `app/View/Components/Inputs/Button.php`, we may render it like so:
+如果元件類別巢狀在 `app/View/Components` 目錄中更深處，您可以使用 `.` 字元來表示目錄巢狀結構。例如，假設元件位於 `app/View/Components/Inputs/Button.php`，我們可以像這樣渲染它：
 
 ```blade
 <x-inputs.button/>
 ```
 
-If you would like to conditionally render your component, you may define a `shouldRender` method on your component class. If the `shouldRender` method returns `false` the component will not be rendered:
+如果您想依條件渲染元件，可以在元件類別上定義 `shouldRender` 方法。如果 `shouldRender` 方法傳回 `false`，元件將不會被渲染：
 
 ```php
 use Illuminate\Support\Str;
@@ -866,9 +866,9 @@ public function shouldRender(): bool
 ```
 
 <a name="index-components"></a>
-### Index Components
+### 索引元件
 
-Sometimes components are part of a component group and you may wish to group the related components within a single directory. For example, imagine a "card" component with the following class structure:
+有時元件屬於某個元件群組，而您可能想將相關的元件分組在單一目錄中。例如，想像一個具有以下類別結構的「卡片」元件：
 
 ```text
 App\View\Components\Card\Card
@@ -876,7 +876,7 @@ App\View\Components\Card\Header
 App\View\Components\Card\Body
 ```
 
-Since the root `Card` component is nested within a `Card` directory, you might expect that you would need to render the component via `<x-card.card>`. However, when a component's file name matches the name of the component's directory, Laravel automatically assumes that component is the "root" component and allows you to render the component without repeating the directory name:
+由於根 `Card` 元件巢狀在 `Card` 目錄中，您可能會預期需要透過 `<x-card.card>` 來渲染元件。不過，當元件的檔案名稱與元件目錄名稱相符時，Laravel 會自動假設該元件是「根」元件，並允許您渲染元件時不重複目錄名稱：
 
 ```blade
 <x-card>
@@ -886,15 +886,15 @@ Since the root `Card` component is nested within a `Card` directory, you might e
 ```
 
 <a name="passing-data-to-components"></a>
-### Passing Data to Components
+### 傳遞資料給元件
 
-You may pass data to Blade components using HTML attributes. Hard-coded, primitive values may be passed to the component using simple HTML attribute strings. PHP expressions and variables should be passed to the component via attributes that use the `:` character as a prefix:
+您可以使用 HTML 屬性將資料傳遞給 Blade 元件。硬編碼的原始值可以使用簡單的 HTML 屬性字串傳遞給元件。PHP 運算式和變數則應透過以 `:` 字元為前置詞的屬性傳遞給元件：
 
 ```blade
 <x-alert type="error" :message="$message"/>
 ```
 
-You should define all of the component's data attributes in its class constructor. All public properties on a component will automatically be made available to the component's view. It is not necessary to pass the data to the view from the component's `render` method:
+您應該在元件的類別建構函式中定義其所有資料屬性。元件上的所有公用屬性都會自動提供給元件的視圖使用。不需要從元件的 `render` 方法將資料傳遞給視圖：
 
 ```php
 <?php
@@ -924,7 +924,7 @@ class Alert extends Component
 }
 ```
 
-When your component is rendered, you may display the contents of your component's public variables by echoing the variables by name:
+當您的元件被渲染時，您可以依變數名稱輸出元件公用變數的內容來顯示它們：
 
 ```blade
 <div class="alert alert-{{ $type }}">
@@ -933,9 +933,9 @@ When your component is rendered, you may display the contents of your component'
 ```
 
 <a name="casing"></a>
-#### Casing
+#### 大小寫命名
 
-Component constructor arguments should be specified using `camelCase`, while `kebab-case` should be used when referencing the argument names in your HTML attributes. For example, given the following component constructor:
+元件建構函式的引數應使用 `camelCase` 指定，而在 HTML 屬性中參照引數名稱時，則應使用 `kebab-case`。例如，給定以下元件建構函式：
 
 ```php
 /**
@@ -946,16 +946,16 @@ public function __construct(
 ) {}
 ```
 
-The `$alertType` argument may be provided to the component like so:
+`$alertType` 引數可以像這樣提供給元件：
 
 ```blade
 <x-alert alert-type="danger" />
 ```
 
 <a name="short-attribute-syntax"></a>
-#### Short Attribute Syntax
+#### 簡短屬性語法
 
-When passing attributes to components, you may also use a "short attribute" syntax. This is often convenient since attribute names frequently match the variable names they correspond to:
+將屬性傳遞給元件時，您也可以使用「簡短屬性」語法。這通常很方便，因為屬性名稱經常與其對應的變數名稱相符：
 
 ```blade
 {{-- Short attribute syntax... --}}
@@ -966,9 +966,9 @@ When passing attributes to components, you may also use a "short attribute" synt
 ```
 
 <a name="escaping-attribute-rendering"></a>
-#### Escaping Attribute Rendering
+#### 跳脫屬性渲染
 
-Since some JavaScript frameworks such as Alpine.js also use colon-prefixed attributes, you may use a double colon (`::`) prefix to inform Blade that the attribute is not a PHP expression. For example, given the following component:
+由於某些 JavaScript 框架（例如 Alpine.js）也使用以冒號為前置詞的屬性，您可以使用雙冒號（`::`）前置詞告知 Blade 該屬性不是 PHP 運算式。例如，給定以下元件：
 
 ```blade
 <x-button ::class="{ danger: isDeleting }">
@@ -976,7 +976,7 @@ Since some JavaScript frameworks such as Alpine.js also use colon-prefixed attri
 </x-button>
 ```
 
-The following HTML will be rendered by Blade:
+Blade 將渲染以下 HTML：
 
 ```blade
 <button :class="{ danger: isDeleting }">
@@ -985,9 +985,9 @@ The following HTML will be rendered by Blade:
 ```
 
 <a name="component-methods"></a>
-#### Component Methods
+#### 元件方法
 
-In addition to public variables being available to your component template, any public methods on the component may be invoked. For example, imagine a component that has an `isSelected` method:
+除了公用變數可供元件範本使用之外，元件上的任何公用方法也可以被呼叫。例如，想像一個具有 `isSelected` 方法的元件：
 
 ```php
 /**
@@ -999,7 +999,7 @@ public function isSelected(string $option): bool
 }
 ```
 
-You may execute this method from your component template by invoking the variable matching the name of the method:
+您可以透過呼叫與方法名稱相符的變數，從元件範本中執行此方法：
 
 ```blade
 <option {{ $isSelected($value) ? 'selected' : '' }} value="{{ $value }}">
@@ -1008,9 +1008,9 @@ You may execute this method from your component template by invoking the variabl
 ```
 
 <a name="additional-dependencies"></a>
-#### Additional Dependencies
+#### 其他相依性
 
-If your component requires dependencies from Laravel's [service container](/docs/{{version}}/container), you may list them before any of the component's data attributes and they will automatically be injected by the container:
+如果您的元件需要 Laravel [服務容器](/docs/{{version}}/container)中的相依性，您可以將它們列在元件的任何資料屬性之前，容器會自動注入它們：
 
 ```php
 use App\Services\AlertCreator;
@@ -1026,9 +1026,9 @@ public function __construct(
 ```
 
 <a name="hiding-attributes-and-methods"></a>
-#### Hiding Attributes / Methods
+#### 隱藏屬性／方法
 
-If you would like to prevent some public methods or properties from being exposed as variables to your component template, you may add them to an `$except` array property on your component:
+如果您想避免某些公用方法或屬性被公開為元件範本中的變數，您可以將它們加入元件上的 `$except` 陣列屬性中：
 
 ```php
 <?php
@@ -1056,15 +1056,15 @@ class Alert extends Component
 ```
 
 <a name="component-attributes"></a>
-### Component Attributes
+### 元件屬性
 
-We've already examined how to pass data attributes to a component; however, sometimes you may need to specify additional HTML attributes, such as `class`, that are not part of the data required for a component to function. Typically, you want to pass these additional attributes down to the root element of the component template. For example, imagine we want to render an `alert` component like so:
+我們已經檢視過如何將資料屬性傳遞給元件；不過，有時您可能需要指定額外的 HTML 屬性（例如 `class`），而這些屬性並不屬於元件運作所需的資料。通常，您會想將這些額外屬性傳遞到元件範本的根元素。例如，想像我們想渲染一個 `alert` 元件如下：
 
 ```blade
 <x-alert type="error" :message="$message" class="mt-4"/>
 ```
 
-All of the attributes that are not part of the component's constructor will automatically be added to the component's "attribute bag". This attribute bag is automatically made available to the component via the `$attributes` variable. All of the attributes may be rendered within the component by echoing this variable:
+所有不屬於元件建構函式的屬性都會自動加入元件的「屬性袋」。此屬性袋會透過 `$attributes` 變數自動提供給元件使用。您可以輸出此變數，在元件內渲染所有屬性：
 
 ```blade
 <div {{ $attributes }}>
@@ -1073,12 +1073,12 @@ All of the attributes that are not part of the component's constructor will auto
 ```
 
 > [!WARNING]
-> Using directives such as `@env` within component tags is not supported at this time. For example, `<x-alert :live="@env('production')"/>` will not be compiled.
+> 目前不支援在元件標籤內使用 `@env` 這類指令。例如，`<x-alert :live="@env('production')"/>` 將不會被編譯。
 
 <a name="default-merged-attributes"></a>
-#### Default / Merged Attributes
+#### 預設／合併屬性
 
-Sometimes you may need to specify default values for attributes or merge additional values into some of the component's attributes. To accomplish this, you may use the attribute bag's `merge` method. This method is particularly useful for defining a set of default CSS classes that should always be applied to a component:
+有時您可能需要為屬性指定預設值，或將額外的值合併到元件的某些屬性中。若要完成這項工作，您可以使用屬性袋的 `merge` 方法。此方法特別適用於定義一組應一律套用至元件的預設 CSS 類別：
 
 ```blade
 <div {{ $attributes->merge(['class' => 'alert alert-'.$type]) }}>
@@ -1086,13 +1086,13 @@ Sometimes you may need to specify default values for attributes or merge additio
 </div>
 ```
 
-If we assume this component is utilized like so:
+如果我們假設此元件被使用如下：
 
 ```blade
 <x-alert type="error" :message="$message" class="mb-4"/>
 ```
 
-The final, rendered HTML of the component will appear like the following:
+元件最終渲染後的 HTML 會如下所示：
 
 ```blade
 <div class="alert alert-error mb-4">
@@ -1101,9 +1101,9 @@ The final, rendered HTML of the component will appear like the following:
 ```
 
 <a name="conditionally-merge-classes"></a>
-#### Conditionally Merge Classes
+#### 條件式合併類別
 
-Sometimes you may wish to merge classes if a given condition is `true`. You can accomplish this via the `class` method, which accepts an array of classes where the array key contains the class or classes you wish to add, while the value is a boolean expression. If the array element has a numeric key, it will always be included in the rendered class list:
+有時您可能想在給定條件為 `true` 時合併類別。您可以透過 `class` 方法完成這項工作，此方法接受一個類別陣列，其中陣列鍵包含您想加入的類別，而值為布林運算式。如果陣列元素具有數字鍵，它一定會包含在渲染後的類別清單中：
 
 ```blade
 <div {{ $attributes->class(['p-4', 'bg-red' => $hasError]) }}>
@@ -1111,7 +1111,7 @@ Sometimes you may wish to merge classes if a given condition is `true`. You can 
 </div>
 ```
 
-If you need to merge other attributes onto your component, you can chain the `merge` method onto the `class` method:
+如果您需要將其他屬性合併到元件上，可以將 `merge` 方法串接到 `class` 方法之後：
 
 ```blade
 <button {{ $attributes->class(['p-4'])->merge(['type' => 'button']) }}>
@@ -1120,12 +1120,12 @@ If you need to merge other attributes onto your component, you can chain the `me
 ```
 
 > [!NOTE]
-> If you need to conditionally compile classes on other HTML elements that shouldn't receive merged attributes, you can use the [@class directive](#conditional-classes).
+> 如果您需要在其他不應接收合併屬性的 HTML 元素上依條件編譯類別，可以使用 [@class 指令](#conditional-classes)。
 
 <a name="non-class-attribute-merging"></a>
-#### Non-Class Attribute Merging
+#### 非類別屬性合併
 
-When merging attributes that are not `class` attributes, the values provided to the `merge` method will be considered the "default" values of the attribute. However, unlike the `class` attribute, these attributes will not be merged with injected attribute values. Instead, they will be overwritten. For example, a `button` component's implementation may look like the following:
+合併不是 `class` 的屬性時，提供給 `merge` 方法的值會被視為屬性的「預設」值。不過，與 `class` 屬性不同，這些屬性不會與注入的屬性值合併，而是會被覆寫。例如，`button` 元件的實作可能如下所示：
 
 ```blade
 <button {{ $attributes->merge(['type' => 'button']) }}>
@@ -1133,7 +1133,7 @@ When merging attributes that are not `class` attributes, the values provided to 
 </button>
 ```
 
-To render the button component with a custom `type`, it may be specified when consuming the component. If no type is specified, the `button` type will be used:
+若要使用自訂的 `type` 渲染按鈕元件，可以在使用元件時指定。如果未指定類型，則會使用 `button` 類型：
 
 ```blade
 <x-button type="submit">
@@ -1141,7 +1141,7 @@ To render the button component with a custom `type`, it may be specified when co
 </x-button>
 ```
 
-The rendered HTML of the `button` component in this example would be:
+此範例中 `button` 元件渲染後的 HTML 會是：
 
 ```blade
 <button type="submit">
@@ -1149,7 +1149,7 @@ The rendered HTML of the `button` component in this example would be:
 </button>
 ```
 
-If you would like an attribute other than `class` to have its default value and injected values joined together, you may use the `prepends` method. In this example, the `data-controller` attribute will always begin with `profile-controller` and any additional injected `data-controller` values will be placed after this default value:
+如果您希望非 `class` 的屬性將其預設值與注入的值串接在一起，可以使用 `prepends` 方法。在此範例中，`data-controller` 屬性一律會以 `profile-controller` 開頭，任何額外注入的 `data-controller` 值都會放在此預設值之後：
 
 ```blade
 <div {{ $attributes->merge(['data-controller' => $attributes->prepends('profile-controller')]) }}>
@@ -1158,33 +1158,33 @@ If you would like an attribute other than `class` to have its default value and 
 ```
 
 <a name="filtering-attributes"></a>
-#### Retrieving and Filtering Attributes
+#### 擷取與篩選屬性
 
-You may filter attributes using the `filter` method. This method accepts a closure which should return `true` if you wish to retain the attribute in the attribute bag:
+您可以使用 `filter` 方法篩選屬性。此方法接受一個閉包，若您希望在屬性袋中保留該屬性，閉包應傳回 `true`：
 
 ```blade
 {{ $attributes->filter(fn (string $value, string $key) => $key == 'foo') }}
 ```
 
-For convenience, you may use the `whereStartsWith` method to retrieve all attributes whose keys begin with a given string:
+為了方便起見，您可以使用 `whereStartsWith` 方法擷取所有鍵以指定字串開頭的屬性：
 
 ```blade
 {{ $attributes->whereStartsWith('wire:model') }}
 ```
 
-Conversely, the `whereDoesntStartWith` method may be used to exclude all attributes whose keys begin with a given string:
+相反地，`whereDoesntStartWith` 方法可用於排除所有鍵以指定字串開頭的屬性：
 
 ```blade
 {{ $attributes->whereDoesntStartWith('wire:model') }}
 ```
 
-Using the `first` method, you may render the first attribute in a given attribute bag:
+使用 `first` 方法，您可以渲染指定屬性袋中的第一個屬性：
 
 ```blade
 {{ $attributes->whereStartsWith('wire:model')->first() }}
 ```
 
-If you would like to check if an attribute is present on the component, you may use the `has` method. This method accepts the attribute name as its only argument and returns a boolean indicating whether or not the attribute is present:
+如果您想檢查元件上是否存在某個屬性，可以使用 `has` 方法。此方法接受屬性名稱作為其唯一引數，並傳回布林值，指出該屬性是否存在：
 
 ```blade
 @if ($attributes->has('class'))
@@ -1192,7 +1192,7 @@ If you would like to check if an attribute is present on the component, you may 
 @endif
 ```
 
-If an array is passed to the `has` method, the method will determine if all of the given attributes are present on the component:
+如果將陣列傳遞給 `has` 方法，該方法會判斷元件上是否存在所有指定的屬性：
 
 ```blade
 @if ($attributes->has(['name', 'class']))
@@ -1200,7 +1200,7 @@ If an array is passed to the `has` method, the method will determine if all of t
 @endif
 ```
 
-The `hasAny` method may be used to determine if any of the given attributes are present on the component:
+`hasAny` 方法可用於判斷元件上是否存在任何指定的屬性：
 
 ```blade
 @if ($attributes->hasAny(['href', ':href', 'v-bind:href']))
@@ -1208,28 +1208,28 @@ The `hasAny` method may be used to determine if any of the given attributes are 
 @endif
 ```
 
-You may retrieve a specific attribute's value using the `get` method:
+您可以使用 `get` 方法擷取特定屬性的值：
 
 ```blade
 {{ $attributes->get('class') }}
 ```
 
-The `only` method may be used to retrieve only the attributes with the given keys:
+`only` 方法可用於只擷取具有指定鍵的屬性：
 
 ```blade
 {{ $attributes->only(['class']) }}
 ```
 
-The `except` method may be used to retrieve all attributes except those with the given keys:
+`except` 方法可用於擷取除了具有指定鍵以外的所有屬性：
 
 ```blade
 {{ $attributes->except(['class']) }}
 ```
 
 <a name="reserved-keywords"></a>
-### Reserved Keywords
+### 保留關鍵字
 
-By default, some keywords are reserved for Blade's internal use in order to render components. The following keywords cannot be defined as public properties or method names within your components:
+預設情況下，某些關鍵字保留給 Blade 內部使用，以便渲染元件。以下關鍵字無法在您的元件中定義為公用屬性或方法名稱：
 
 <div class="content-list" markdown="1">
 
@@ -1245,9 +1245,9 @@ By default, some keywords are reserved for Blade's internal use in order to rend
 </div>
 
 <a name="slots"></a>
-### Slots
+### 插槽
 
-You will often need to pass additional content to your component via "slots". Component slots are rendered by echoing the `$slot` variable. To explore this concept, let's imagine that an `alert` component has the following markup:
+您經常需要透過「插槽」將額外的內容傳遞給元件。元件插槽是透過輸出 `$slot` 變數來渲染的。為了說明這個概念，讓我們想像一個 `alert` 元件具有以下標記：
 
 ```blade
 <!-- /resources/views/components/alert.blade.php -->
@@ -1257,7 +1257,7 @@ You will often need to pass additional content to your component via "slots". Co
 </div>
 ```
 
-We may pass content to the `slot` by injecting content into the component:
+我們可以透過將內容注入元件，將內容傳遞給 `slot`：
 
 ```blade
 <x-alert>
@@ -1265,7 +1265,7 @@ We may pass content to the `slot` by injecting content into the component:
 </x-alert>
 ```
 
-Sometimes a component may need to render multiple different slots in different locations within the component. Let's modify our alert component to allow for the injection of a "title" slot:
+有時元件可能需要在元件內不同位置渲染多個不同的插槽。讓我們修改 alert 元件，以允許注入「標題」插槽：
 
 ```blade
 <!-- /resources/views/components/alert.blade.php -->
@@ -1277,7 +1277,7 @@ Sometimes a component may need to render multiple different slots in different l
 </div>
 ```
 
-You may define the content of the named slot using the `x-slot` tag. Any content not within an explicit `x-slot` tag will be passed to the component in the `$slot` variable:
+您可以使用 `x-slot` 標籤定義具名插槽的內容。任何不在明確的 `x-slot` 標籤內的內容都會以 `$slot` 變數傳遞給元件：
 
 ```xml
 <x-alert>
@@ -1289,7 +1289,7 @@ You may define the content of the named slot using the `x-slot` tag. Any content
 </x-alert>
 ```
 
-You may invoke a slot's `isEmpty` method to determine if the slot contains content:
+您可以呼叫插槽的 `isEmpty` 方法來判斷插槽是否包含內容：
 
 ```blade
 <span class="alert-title">{{ $title }}</span>
@@ -1303,7 +1303,7 @@ You may invoke a slot's `isEmpty` method to determine if the slot contains conte
 </div>
 ```
 
-Additionally, the `hasActualContent` method may be used to determine if the slot contains any "actual" content that is not an HTML comment:
+此外，`hasActualContent` 方法可用於判斷插槽是否包含任何不是 HTML 註解的「實際」內容：
 
 ```blade
 @if ($slot->hasActualContent())
@@ -1312,9 +1312,9 @@ Additionally, the `hasActualContent` method may be used to determine if the slot
 ```
 
 <a name="scoped-slots"></a>
-#### Scoped Slots
+#### 作用域插槽
 
-If you have used a JavaScript framework such as Vue, you may be familiar with "scoped slots", which allow you to access data or methods from the component within your slot. You may achieve similar behavior in Laravel by defining public methods or properties on your component and accessing the component within your slot via the `$component` variable. In this example, we will assume that the `x-alert` component has a public `formatAlert` method defined on its component class:
+如果您使用過 Vue 這類 JavaScript 框架，您可能熟悉「作用域插槽」，它可讓您在插槽內存取元件的資料或方法。您可以透過在元件上定義公用方法或屬性，並在插槽內透過 `$component` 變數存取元件，在 Laravel 中達成類似的行為。在此範例中，我們將假設 `x-alert` 元件的元件類別上定義了一個公用 `formatAlert` 方法：
 
 ```blade
 <x-alert>
@@ -1327,9 +1327,9 @@ If you have used a JavaScript framework such as Vue, you may be familiar with "s
 ```
 
 <a name="slot-attributes"></a>
-#### Slot Attributes
+#### 插槽屬性
 
-Like Blade components, you may assign additional [attributes](#component-attributes) to slots such as CSS class names:
+與 Blade 元件一樣，您可以為插槽指派額外[屬性](#component-attributes)，例如 CSS 類別名稱：
 
 ```xml
 <x-card class="shadow-sm">
@@ -1345,7 +1345,7 @@ Like Blade components, you may assign additional [attributes](#component-attribu
 </x-card>
 ```
 
-To interact with slot attributes, you may access the `attributes` property of the slot's variable. For more information on how to interact with attributes, please consult the documentation on [component attributes](#component-attributes):
+若要與插槽屬性互動，您可以存取插槽變數的 `attributes` 屬性。如需有關如何與屬性互動的詳細資訊，請參閱[元件屬性](#component-attributes)的說明文件：
 
 ```blade
 @props([
@@ -1367,9 +1367,9 @@ To interact with slot attributes, you may access the `attributes` property of th
 ```
 
 <a name="inline-component-views"></a>
-### Inline Component Views
+### 內嵌元件視圖
 
-For very small components, it may feel cumbersome to manage both the component class and the component's view template. For this reason, you may return the component's markup directly from the `render` method by wrapping it in an `Illuminate\View\RawTemplate` instance:
+對於非常小的元件，同時管理元件類別和元件的視圖範本可能會覺得麻煩。因此，您可以將元件標記包在 `Illuminate\View\RawTemplate` 執行個體中，直接從 `render` 方法傳回：
 
 ```php
 use Illuminate\View\RawTemplate;
@@ -1388,21 +1388,21 @@ public function render(): RawTemplate
 ```
 
 > [!WARNING]
-> A `RawTemplate` is compiled and executed as Blade, so injected content could allow remote code execution. Never build the template from untrusted data. Instead, pass the data to the component and display it using Blade's escaped `{{ }}` syntax.
+> `RawTemplate` 會以 Blade 編譯並執行，因此注入的內容可能導致遠端程式碼執行。切勿從不受信任的資料建構範本。而是將資料傳遞給元件，並使用 Blade 會跳脫內容的 `{{ }}` 語法顯示。
 
 <a name="generating-inline-view-components"></a>
-#### Generating Inline View Components
+#### 產生內嵌視圖元件
 
-To create a component that renders an inline view, you may use the `inline` option when executing the `make:component` command:
+若要建立會渲染內嵌視圖的元件，您可以在執行 `make:component` 指令時使用 `inline` 選項：
 
 ```shell
 php artisan make:component Alert --inline
 ```
 
 <a name="using-attributes-slots-within-component-class"></a>
-#### Accessing Attributes and Slots in Inline Views
+#### 在內嵌視圖中存取屬性與插槽
 
-If you need the component name, attributes, or slot inside the class's `render` method, you may return a closure instead. The closure receives a `$data` array as its only argument:
+如果您需要在類別的 `render` 方法內取得元件名稱、屬性（attributes）或插槽（slot），您可以改為傳回閉包。閉包會接收 `$data` 陣列作為其唯一引數：
 
 ```php
 use Closure;
@@ -1427,17 +1427,17 @@ public function render(): Closure
 }
 ```
 
-The `componentName` is equal to the name used in the HTML tag after the `x-` prefix. So `<x-alert />`'s `componentName` will be `alert`. The `attributes` element will contain all of the attributes that were present on the HTML tag. The `slot` element is an `Illuminate\View\ComponentSlot` instance with the contents of the component's slot.
+`componentName` 等於 HTML 標籤中 `x-` 前置詞之後所使用的名稱。因此 `<x-alert />` 的 `componentName` 會是 `alert`。`attributes` 元素會包含 HTML 標籤上所有存在的屬性。`slot` 元素是 `Illuminate\View\ComponentSlot` 執行個體，其中包含元件插槽的內容。
 
-The closure should return either the name of a view or a `RawTemplate` instance.
+閉包應傳回視圖名稱或 `RawTemplate` 執行個體。
 
 > [!WARNING]
-> The elements in the `$data` array should be treated as untrusted, since they contain the attributes and slot content passed to the component. Never embed them into the template returned by your closure, as doing so could allow remote code execution.
+> `$data` 陣列中的元素應被視為不受信任，因為它們包含傳遞給元件的屬性和插槽內容。切勿將它們嵌入您的閉包傳回的範本中，因為這麼做可能導致遠端程式碼執行。
 
 <a name="dynamic-components"></a>
-### Dynamic Components
+### 動態元件
 
-Sometimes you may need to render a component but not know which component should be rendered until runtime. In this situation, you may use Laravel's built-in `dynamic-component` component to render the component based on a runtime value or variable:
+有時您可能需要渲染元件，但直到執行階段才知道要渲染哪個元件。在這種情況下，您可以使用 Laravel 內建的 `dynamic-component` 元件，根據執行階段的值或變數來渲染元件：
 
 ```blade
 // $componentName = "secondary-button";
@@ -1446,14 +1446,14 @@ Sometimes you may need to render a component but not know which component should
 ```
 
 <a name="manually-registering-components"></a>
-### Manually Registering Components
+### 手動註冊元件
 
 > [!NOTE]
-> The following documentation on manually registering components is primarily applicable to those who are writing Laravel packages that include view components. If you are not writing a package, this portion of the component documentation may not be relevant to you.
+> 以下有關手動註冊元件的說明文件，主要適用於撰寫包含視圖元件的 Laravel 套件的人員。如果您不是在撰寫套件，本節元件說明文件可能與您無關。
 
-When writing components for your own application, components are automatically discovered within the `app/View/Components` directory and `resources/views/components` directory.
+為您自己的應用程式撰寫元件時，元件會在 `app/View/Components` 目錄和 `resources/views/components` 目錄中自動被探索出來。
 
-However, if you are building a package that utilizes Blade components or placing components in non-conventional directories, you will need to manually register your component class and its HTML tag alias so that Laravel knows where to find the component. You should typically register your components in the `boot` method of your package's service provider:
+不過，如果您要建置使用 Blade 元件的套件，或將元件放在非慣例的目錄中，您將需要手動註冊您的元件類別及其 HTML 標籤別名，讓 Laravel 知道在哪裡找到該元件。您通常應該在套件服務提供者的 `boot` 方法中註冊元件：
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -1468,15 +1468,15 @@ public function boot(): void
 }
 ```
 
-Once your component has been registered, it may be rendered using its tag alias:
+元件註冊完成後，就可以使用其標籤別名來渲染：
 
 ```blade
 <x-package-alert/>
 ```
 
-#### Autoloading Package Components
+#### 自動載入套件元件
 
-Alternatively, you may use the `componentNamespace` method to autoload component classes by convention. For example, a `Nightshade` package might have `Calendar` and `ColorPicker` components that reside within the `Nightshade\Views\Components` namespace:
+或者，您可以使用 `componentNamespace` 方法，依慣例自動載入元件類別。例如，`Nightshade` 套件可能有 `Calendar` 和 `ColorPicker` 元件，位於 `Nightshade\Views\Components` 命名空間中：
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -1490,49 +1490,49 @@ public function boot(): void
 }
 ```
 
-This will allow the usage of package components by their vendor namespace using the `package-name::` syntax:
+這將允許使用 `package-name::` 語法，透過廠商命名空間來使用套件元件：
 
 ```blade
 <x-nightshade::calendar />
 <x-nightshade::color-picker />
 ```
 
-Blade will automatically detect the class that's linked to this component by pascal-casing the component name. Subdirectories are also supported using "dot" notation.
+Blade 會將元件名稱轉為帕斯卡命名法（pascal-casing），以自動偵測與此元件連結的類別。子目錄也支援使用「點」記法。
 
 <a name="anonymous-components"></a>
-## Anonymous Components
+## 匿名元件
 
-Similar to inline components, anonymous components provide a mechanism for managing a component via a single file. However, anonymous components utilize a single view file and have no associated class. To define an anonymous component, you only need to place a Blade template within your `resources/views/components` directory. For example, assuming you have defined a component at `resources/views/components/alert.blade.php`, you may simply render it like so:
+與內嵌元件類似，匿名元件提供了一種透過單一檔案管理元件的機制。不過，匿名元件使用單一視圖檔案，且沒有關聯的類別。若要定義匿名元件，您只需要將一個 Blade 範本放在 `resources/views/components` 目錄中。例如，假設您在 `resources/views/components/alert.blade.php` 定義了一個元件，您可以直接像這樣渲染它：
 
 ```blade
 <x-alert/>
 ```
 
-You may use the `.` character to indicate if a component is nested deeper inside the `components` directory. For example, assuming the component is defined at `resources/views/components/inputs/button.blade.php`, you may render it like so:
+您可以使用 `.` 字元來表示元件是否巢狀在 `components` 目錄中更深處。例如，假設元件定義在 `resources/views/components/inputs/button.blade.php`，您可以像這樣渲染它：
 
 ```blade
 <x-inputs.button/>
 ```
 
-To create an anonymous component via Artisan, you may use the `--view` flag when invoking the `make:component` command:
+若要透過 Artisan 建立匿名元件，您可以在呼叫 `make:component` 指令時使用 `--view` 選項：
 
 ```shell
 php artisan make:component forms.input --view
 ```
 
-The command above will create a Blade file at `resources/views/components/forms/input.blade.php` which can be rendered as a component via `<x-forms.input />`.
+上述指令會在 `resources/views/components/forms/input.blade.php` 建立一個 Blade 檔案，可透過 `<x-forms.input />` 作為元件渲染。
 
 <a name="anonymous-index-components"></a>
-### Anonymous Index Components
+### 匿名索引元件
 
-Sometimes, when a component is made up of many Blade templates, you may wish to group the given component's templates within a single directory. For example, imagine an "accordion" component with the following directory structure:
+有時，當元件由許多 Blade 範本組成時，您可能想將該元件的範本分組在單一目錄中。例如，想像一個具有以下目錄結構的「手風琴」元件：
 
 ```text
 /resources/views/components/accordion.blade.php
 /resources/views/components/accordion/item.blade.php
 ```
 
-This directory structure allows you to render the accordion component and its item like so:
+此目錄結構可讓您像這樣渲染手風琴元件及其項目：
 
 ```blade
 <x-accordion>
@@ -1542,9 +1542,9 @@ This directory structure allows you to render the accordion component and its it
 </x-accordion>
 ```
 
-However, in order to render the accordion component via `x-accordion`, we were forced to place the "index" accordion component template in the `resources/views/components` directory instead of nesting it within the `accordion` directory with the other accordion related templates.
+不過，若要透過 `x-accordion` 渲染手風琴元件，我們被迫將「索引」手風琴元件範本放在 `resources/views/components` 目錄中，而不是將它與其他手風琴相關範本一起巢狀在 `accordion` 目錄中。
 
-Thankfully, Blade allows you to place a file matching the component's directory name within the component's directory itself. When this template exists, it can be rendered as the "root" element of the component even though it is nested within a directory. So, we can continue to use the same Blade syntax given in the example above; however, we will adjust our directory structure like so:
+幸運的是，Blade 允許您將與元件目錄名稱相符的檔案放在元件目錄本身之內。當此範本存在時，即使它巢狀在目錄中，也可以作為元件的「根」元素來渲染。因此，我們可以繼續使用上述範例中的相同 Blade 語法；不過，我們將像這樣調整目錄結構：
 
 ```text
 /resources/views/components/accordion/accordion.blade.php
@@ -1552,11 +1552,11 @@ Thankfully, Blade allows you to place a file matching the component's directory 
 ```
 
 <a name="data-properties-attributes"></a>
-### Data Properties / Attributes
+### 資料屬性／屬性
 
-Since anonymous components do not have any associated class, you may wonder how you may differentiate which data should be passed to the component as variables and which attributes should be placed in the component's [attribute bag](#component-attributes).
+由於匿名元件沒有任何關聯的類別，您可能會想知道如何區分哪些資料應以變數傳遞給元件，以及哪些屬性應放在元件的[屬性袋](#component-attributes)中。
 
-You may specify which attributes should be considered data variables using the `@props` directive at the top of your component's Blade template. All other attributes on the component will be available via the component's attribute bag. If you wish to give a data variable a default value, you may specify the variable's name as the array key and the default value as the array value:
+您可以使用元件 Blade 範本頂端的 `@props` 指令，指定哪些屬性應被視為資料變數。元件上的所有其他屬性都會透過元件的屬性袋提供使用。如果您想為資料變數提供預設值，您可以將變數名稱指定為陣列鍵，並將預設值指定為陣列值：
 
 ```blade
 <!-- /resources/views/components/alert.blade.php -->
@@ -1568,16 +1568,16 @@ You may specify which attributes should be considered data variables using the `
 </div>
 ```
 
-Given the component definition above, we may render the component like so:
+給定上述元件定義，我們可以像這樣渲染元件：
 
 ```blade
 <x-alert type="error" :message="$message" class="mb-4"/>
 ```
 
 <a name="accessing-parent-data"></a>
-### Accessing Parent Data
+### 存取父層資料
 
-Sometimes you may want to access data from a parent component inside a child component. In these cases, you may use the `@aware` directive. For example, imagine we are building a complex menu component consisting of a parent `<x-menu>` and child `<x-menu.item>`:
+有時您可能想在子元件內存取父元件的資料。在這些情況下，您可以使用 `@aware` 指令。例如，想像我們正在建置一個複雜的選單元件，由父元件 `<x-menu>` 和子元件 `<x-menu.item>` 組成：
 
 ```blade
 <x-menu color="purple">
@@ -1586,7 +1586,7 @@ Sometimes you may want to access data from a parent component inside a child com
 </x-menu>
 ```
 
-The `<x-menu>` component may have an implementation like the following:
+`<x-menu>` 元件的實作可能如下所示：
 
 ```blade
 <!-- /resources/views/components/menu/index.blade.php -->
@@ -1598,7 +1598,7 @@ The `<x-menu>` component may have an implementation like the following:
 </ul>
 ```
 
-Because the `color` prop was only passed into the parent (`<x-menu>`), it won't be available inside `<x-menu.item>`. However, if we use the `@aware` directive, we can make it available inside `<x-menu.item>` as well:
+因為 `color` prop 只傳遞給父元件（`<x-menu>`），所以在 `<x-menu.item>` 內無法使用。不過，如果我們使用 `@aware` 指令，我們也可以讓它在 `<x-menu.item>` 內使用：
 
 ```blade
 <!-- /resources/views/components/menu/item.blade.php -->
@@ -1611,14 +1611,14 @@ Because the `color` prop was only passed into the parent (`<x-menu>`), it won't 
 ```
 
 > [!WARNING]
-> The `@aware` directive cannot access parent data that is not explicitly passed to the parent component via HTML attributes. Default `@props` values that are not explicitly passed to the parent component cannot be accessed by the `@aware` directive.
+> `@aware` 指令無法存取未透過 HTML 屬性明確傳遞給父元件的父層資料。未明確傳遞給父元件的 `@props` 預設值無法由 `@aware` 指令存取。
 
 <a name="anonymous-component-paths"></a>
-### Anonymous Component Paths
+### 匿名元件路徑
 
-As previously discussed, anonymous components are typically defined by placing a Blade template within your `resources/views/components` directory. However, you may occasionally want to register other anonymous component paths with Laravel in addition to the default path.
+如先前所述，匿名元件通常是透過將 Blade 範本放在 `resources/views/components` 目錄中來定義。不過，您有時可能會想在 Laravel 中註冊其他匿名元件路徑，作為預設路徑之外的補充。
 
-The `anonymousComponentPath` method accepts the "path" to the anonymous component location as its first argument and an optional "namespace" that components should be placed under as its second argument. Typically, this method should be called from the `boot` method of one of your application's [service providers](/docs/{{version}}/providers):
+`anonymousComponentPath` 方法接受匿名元件位置的「路徑」作為其第一個引數，以及元件應置於其下的選用「命名空間」作為其第二個引數。通常，此方法應從應用程式的某個[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中呼叫：
 
 ```php
 /**
@@ -1630,36 +1630,36 @@ public function boot(): void
 }
 ```
 
-When component paths are registered without a specified prefix as in the example above, they may be rendered in your Blade components without a corresponding prefix as well. For example, if a `panel.blade.php` component exists in the path registered above, it may be rendered like so:
+當元件路徑在註冊時未指定前置詞，如上述範例所示，它們也可以在您的 Blade 元件中渲染，而不需要對應的前置詞。例如，如果上述註冊的路徑中存在一個 `panel.blade.php` 元件，它可以像這樣渲染：
 
 ```blade
 <x-panel />
 ```
 
-Prefix "namespaces" may be provided as the second argument to the `anonymousComponentPath` method:
+前置詞「命名空間」可以作為第二個引數提供給 `anonymousComponentPath` 方法：
 
 ```php
 Blade::anonymousComponentPath(__DIR__.'/../components', 'dashboard');
 ```
 
-When a prefix is provided, components within that "namespace" may be rendered by prefixing the component's namespace to the component name when the component is rendered:
+當提供前置詞時，該「命名空間」內的元件可以在渲染時，將元件的命名空間前置在元件名稱之前來渲染：
 
 ```blade
 <x-dashboard::panel />
 ```
 
 <a name="building-layouts"></a>
-## Building Layouts
+## 建立版面配置
 
 <a name="layouts-using-components"></a>
-### Layouts Using Components
+### 使用元件的版面配置
 
-Most web applications maintain the same general layout across various pages. It would be incredibly cumbersome and hard to maintain our application if we had to repeat the entire layout HTML in every view we create. Thankfully, it's convenient to define this layout as a single [Blade component](#components) and then use it throughout our application.
+大多數網頁應用程式會在各種頁面中維持相同的一般版面配置。如果我們必須在建立的每個視圖中重複整個版面配置 HTML，我們的應用程式將會變得非常麻煩且難以維護。幸運的是，我們可以將此版面配置定義為單一 [Blade 元件](#components)，然後在整個應用程式中使用它，這非常方便。
 
 <a name="defining-the-layout-component"></a>
-#### Defining the Layout Component
+#### 定義版面配置元件
 
-For example, imagine we are building a "todo" list application. We might define a `layout` component that looks like the following:
+例如，想像我們正在建置一個「待辦事項」清單應用程式。我們可能會定義一個 `layout` 元件，如下所示：
 
 ```blade
 <!-- resources/views/components/layout.blade.php -->
@@ -1677,9 +1677,9 @@ For example, imagine we are building a "todo" list application. We might define 
 ```
 
 <a name="applying-the-layout-component"></a>
-#### Applying the Layout Component
+#### 套用版面配置元件
 
-Once the `layout` component has been defined, we may create a Blade view that utilizes the component. In this example, we will define a simple view that displays our task list:
+定義好 `layout` 元件後，我們可以建立一個使用該元件的 Blade 視圖。在此範例中，我們將定義一個簡單的視圖來顯示我們的任務清單：
 
 ```blade
 <!-- resources/views/tasks.blade.php -->
@@ -1691,7 +1691,7 @@ Once the `layout` component has been defined, we may create a Blade view that ut
 </x-layout>
 ```
 
-Remember, content that is injected into a component will be supplied to the default `$slot` variable within our `layout` component. As you may have noticed, our `layout` also respects a `$title` slot if one is provided; otherwise, a default title is shown. We may inject a custom title from our task list view using the standard slot syntax discussed in the [component documentation](#components):
+請記住，注入元件的內容會提供給 `layout` 元件內的預設 `$slot` 變數。正如您可能注意到的，我們的 `layout` 也會在提供 `$title` 插槽時使用它；否則，會顯示預設標題。我們可以使用[元件說明文件](#components)中討論的標準插槽語法，從任務清單視圖注入自訂標題：
 
 ```blade
 <!-- resources/views/tasks.blade.php -->
@@ -1707,7 +1707,7 @@ Remember, content that is injected into a component will be supplied to the defa
 </x-layout>
 ```
 
-Now that we have defined our layout and task list views, we just need to return the `task` view from a route:
+現在我們已經定義了版面配置和工作清單視圖，我們只需要從路由傳回 `task` 視圖：
 
 ```php
 use App\Models\Task;
@@ -1718,14 +1718,14 @@ Route::get('/tasks', function () {
 ```
 
 <a name="layouts-using-template-inheritance"></a>
-### Layouts Using Template Inheritance
+### 使用範本繼承的版面配置
 
 <a name="defining-a-layout"></a>
-#### Defining a Layout
+#### 定義版面配置
 
-Layouts may also be created via "template inheritance". This was the primary way of building applications prior to the introduction of [components](#components).
+版面配置也可以透過「範本繼承」來建立。在[元件](#components)推出之前，這是建置應用程式的主要方式。
 
-To get started, let's take a look at a simple example. First, we will examine a page layout. Since most web applications maintain the same general layout across various pages, it's convenient to define this layout as a single Blade view:
+首先，讓我們看一個簡單的範例。我們先來檢視頁面的版面配置。由於大多數網頁應用程式會在各種頁面中維持相同的一般版面配置，因此將此版面配置定義為單一 Blade 視圖非常方便：
 
 ```blade
 <!-- resources/views/layouts/app.blade.php -->
@@ -1746,14 +1746,14 @@ To get started, let's take a look at a simple example. First, we will examine a 
 </html>
 ```
 
-As you can see, this file contains typical HTML mark-up. However, take note of the `@section` and `@yield` directives. The `@section` directive, as the name implies, defines a section of content, while the `@yield` directive is used to display the contents of a given section.
+如您所見，此檔案包含典型的 HTML 標記。不過，請注意 `@section` 和 `@yield` 指令。`@section` 指令，如其名稱所示，定義一個內容區段，而 `@yield` 指令則用於顯示指定區段的內容。
 
-Now that we have defined a layout for our application, let's define a child page that inherits the layout.
+現在我們已經為應用程式定義了版面配置，讓我們定義一個繼承該版面配置的子頁面。
 
 <a name="extending-a-layout"></a>
-#### Extending a Layout
+#### 擴充版面配置
 
-When defining a child view, use the `@extends` Blade directive to specify which layout the child view should "inherit". Views which extend a Blade layout may inject content into the layout's sections using `@section` directives. Remember, as seen in the example above, the contents of these sections will be displayed in the layout using `@yield`:
+定義子視圖時，請使用 `@extends` Blade 指令指定子視圖要「繼承」哪個版面配置。擴充 Blade 版面配置的視圖可以使用 `@section` 指令將內容注入版面配置的區段中。請記住，如上述範例所示，這些區段的內容會使用 `@yield` 顯示在版面配置中：
 
 ```blade
 <!-- resources/views/child.blade.php -->
@@ -1773,24 +1773,24 @@ When defining a child view, use the `@extends` Blade directive to specify which 
 @endsection
 ```
 
-In this example, the `sidebar` section is utilizing the `@@parent` directive to append (rather than overwriting) content to the layout's sidebar. The `@@parent` directive will be replaced by the content of the layout when the view is rendered.
+在此範例中，`sidebar` 區段使用 `@@parent` 指令將內容附加（而不是覆寫）到版面配置的側邊欄。當視圖被渲染時，`@@parent` 指令會由版面配置的內容取代。
 
 > [!NOTE]
-> Contrary to the previous example, this `sidebar` section ends with `@endsection` instead of `@show`. The `@endsection` directive will only define a section while `@show` will define and **immediately yield** the section.
+> 與前一個範例相反，此 `sidebar` 區段以 `@endsection` 結束，而不是 `@show`。`@endsection` 指令只會定義區段，而 `@show` 則會定義並**立即輸出**該區段。
 
-The `@yield` directive also accepts a default value as its second parameter. This value will be rendered if the section being yielded is undefined:
+`@yield` 指令也接受預設值作為其第二個參數。如果要輸出的區段未定義，則會渲染此值：
 
 ```blade
 @yield('content', 'Default content')
 ```
 
 <a name="forms"></a>
-## Forms
+## 表單
 
 <a name="csrf-field"></a>
-### CSRF Field
+### CSRF 欄位
 
-Anytime you define an HTML form in your application, you should include a hidden CSRF token field in the form so that [the CSRF protection](/docs/{{version}}/csrf) middleware can validate the request. You may use the `@csrf` Blade directive to generate the token field:
+每當您在應用程式中定義 HTML 表單時，都應該在表單中包含一個隱藏的 CSRF 權杖欄位，以便[CSRF 保護](/docs/{{version}}/csrf)中介層可以驗證請求。您可以使用 `@csrf` Blade 指令來產生權杖欄位：
 
 ```blade
 <form method="POST" action="/profile">
@@ -1801,9 +1801,9 @@ Anytime you define an HTML form in your application, you should include a hidden
 ```
 
 <a name="method-field"></a>
-### Method Field
+### Method 欄位
 
-Since HTML forms can't make `PUT`, `PATCH`, or `DELETE` requests, you will need to add a hidden `_method` field to spoof these HTTP verbs. The `@method` Blade directive can create this field for you:
+由於 HTML 表單無法發出 `PUT`、`PATCH` 或 `DELETE` 請求，您將需要加入一個隱藏的 `_method` 欄位來偽造這些 HTTP 動詞。`@method` Blade 指令可以為您建立此欄位：
 
 ```blade
 <form action="/foo/bar" method="POST">
@@ -1814,9 +1814,9 @@ Since HTML forms can't make `PUT`, `PATCH`, or `DELETE` requests, you will need 
 ```
 
 <a name="validation-errors"></a>
-### Validation Errors
+### 驗證錯誤
 
-The `@error` directive may be used to quickly check if [validation error messages](/docs/{{version}}/validation#quick-displaying-the-validation-errors) exist for a given attribute. Within an `@error` directive, you may echo the `$message` variable to display the error message:
+`@error` 指令可用於快速檢查指定屬性是否存在[驗證錯誤訊息](/docs/{{version}}/validation#quick-displaying-the-validation-errors)。在 `@error` 指令內，您可以輸出 `$message` 變數來顯示錯誤訊息：
 
 ```blade
 <!-- /resources/views/post/create.blade.php -->
@@ -1834,7 +1834,7 @@ The `@error` directive may be used to quickly check if [validation error message
 @enderror
 ```
 
-Since the `@error` directive compiles to an "if" statement, you may use the `@else` directive to render content when there is not an error for an attribute:
+由於 `@error` 指令會編譯為「if」陳述式，您可以使用 `@else` 指令在屬性沒有錯誤時渲染內容：
 
 ```blade
 <!-- /resources/views/auth.blade.php -->
@@ -1848,7 +1848,7 @@ Since the `@error` directive compiles to an "if" statement, you may use the `@el
 />
 ```
 
-You may pass [the name of a specific error bag](/docs/{{version}}/validation#named-error-bags) as the second parameter to the `@error` directive to retrieve validation error messages on pages containing multiple forms:
+您可以將[特定錯誤袋的名稱](/docs/{{version}}/validation#named-error-bags)作為第二個參數傳遞給 `@error` 指令，以在包含多個表單的頁面上擷取驗證錯誤訊息：
 
 ```blade
 <!-- /resources/views/auth.blade.php -->
@@ -1867,9 +1867,9 @@ You may pass [the name of a specific error bag](/docs/{{version}}/validation#nam
 ```
 
 <a name="stacks"></a>
-## Stacks
+## 堆疊
 
-Blade allows you to push to named stacks which can be rendered somewhere else in another view or layout. This can be particularly useful for specifying any JavaScript libraries required by your child views:
+Blade 可讓您推送到具名堆疊，這些堆疊可以在另一個視圖或版面配置中的其他位置渲染。這對於指定子視圖所需的任何 JavaScript 程式庫特別有用：
 
 ```blade
 @push('scripts')
@@ -1877,7 +1877,7 @@ Blade allows you to push to named stacks which can be rendered somewhere else in
 @endpush
 ```
 
-If you would like to `@push` content if a given boolean expression evaluates to `true`, you may use the `@pushIf` directive:
+如果您想在給定布林運算式評估為 `true` 時 `@push` 內容，可以使用 `@pushIf` 指令：
 
 ```blade
 @pushIf($shouldPush, 'scripts')
@@ -1885,7 +1885,7 @@ If you would like to `@push` content if a given boolean expression evaluates to 
 @endPushIf
 ```
 
-You may push to a stack as many times as needed. To render the complete stack contents, pass the name of the stack to the `@stack` directive:
+您可以依需要多次推送到堆疊。若要渲染完整的堆疊內容，請將堆疊名稱傳遞給 `@stack` 指令：
 
 ```blade
 <head>
@@ -1895,9 +1895,9 @@ You may push to a stack as many times as needed. To render the complete stack co
 </head>
 ```
 
-The `@stack` directive renders the content that has been pushed at the moment it is reached. Content pushed afterwards, such as from a component rendered below the `@stack` directive in the same layout component, will not be included. If you need to push from such components, place the `@stack` directive after them, for example at the end of the `<body>` tag.
+`@stack` 指令會在執行到它的當下，渲染已推送的內容。之後才推送的內容（例如在同一版面配置元件中，渲染於 `@stack` 指令下方的元件所推送的內容）將不會包含在內。如果您需要從這類元件推送，請將 `@stack` 指令放在它們之後，例如放在 `<body>` 標籤的結尾。
 
-If you would like to prepend content onto the beginning of a stack, you should use the `@prepend` directive:
+如果您想將內容前置到堆疊的開頭，您應該使用 `@prepend` 指令：
 
 ```blade
 @push('scripts')
@@ -1911,7 +1911,7 @@ If you would like to prepend content onto the beginning of a stack, you should u
 @endprepend
 ```
 
-The `@hasstack` directive may be used to determine if a stack is empty:
+`@hasstack` 指令可用於判斷堆疊是否為空：
 
 ```blade
 @hasstack('list')
@@ -1922,9 +1922,9 @@ The `@hasstack` directive may be used to determine if a stack is empty:
 ```
 
 <a name="service-injection"></a>
-## Service Injection
+## 服務注入
 
-The `@inject` directive may be used to retrieve a service from the Laravel [service container](/docs/{{version}}/container). The first argument passed to `@inject` is the name of the variable the service will be placed into, while the second argument is the class or interface name of the service you wish to resolve:
+`@inject` 指令可用於從 Laravel [服務容器](/docs/{{version}}/container)擷取服務。傳遞給 `@inject` 的第一個引數是服務將放入的變數名稱，而第二個引數是您想解析的服務類別或介面名稱：
 
 ```blade
 @inject('metrics', 'App\Services\MetricsService')
@@ -1935,9 +1935,9 @@ The `@inject` directive may be used to retrieve a service from the Laravel [serv
 ```
 
 <a name="rendering-inline-blade-templates"></a>
-## Rendering Inline Blade Templates
+## 渲染內嵌 Blade 範本
 
-Sometimes you may need to transform a raw Blade template string into valid HTML. You may accomplish this using the `render` method provided by the `Blade` facade. The `render` method accepts the Blade template string and an optional array of data to provide to the template:
+有時您可能需要將原始的 Blade 範本字串轉換為有效的 HTML。您可以使用 `Blade` 門面提供的 `render` 方法來完成這項工作。`render` 方法接受 Blade 範本字串，以及一個選用的資料陣列以提供給範本：
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -1945,7 +1945,7 @@ use Illuminate\Support\Facades\Blade;
 return Blade::render('Hello, {{ $name }}', ['name' => 'Julian Bashir']);
 ```
 
-Laravel renders inline Blade templates by writing them to the `storage/framework/views` directory. If you would like Laravel to remove these temporary files after rendering the Blade template, you may provide the `deleteCachedView` argument to the method:
+Laravel 會將內嵌 Blade 範本寫入 `storage/framework/views` 目錄來進行渲染。如果您想讓 Laravel 在渲染 Blade 範本後移除這些暫存檔案，您可以將 `deleteCachedView` 引數提供給該方法：
 
 ```php
 return Blade::render(
@@ -1956,12 +1956,12 @@ return Blade::render(
 ```
 
 > [!WARNING]
-> The template string passed to the `render` method is compiled and executed as Blade, so injected content could allow remote code execution. Never build the template from untrusted data. Instead, pass the data using the method's second argument and display it using Blade's escaped `{{ }}` syntax.
+> 傳遞給 `render` 方法的範本字串會以 Blade 編譯並執行，因此注入的內容可能導致遠端程式碼執行。切勿從不受信任的資料建構範本。而是使用該方法的第二個引數傳遞資料，並使用 Blade 會跳脫內容的 `{{ }}` 語法顯示。
 
 <a name="rendering-blade-fragments"></a>
-## Rendering Blade Fragments
+## 渲染 Blade 片段
 
-When using frontend frameworks such as [Turbo](https://turbo.hotwired.dev/) and [htmx](https://htmx.org/), you may occasionally need to only return a portion of a Blade template within your HTTP response. Blade "fragments" allow you to do just that. To get started, place a portion of your Blade template within `@fragment` and `@endfragment` directives:
+使用 [Turbo](https://turbo.hotwired.dev/) 和 [htmx](https://htmx.org/) 這類前端框架時，您有時可能需要在 HTTP 回應中只傳回 Blade 範本的一部分。Blade「片段」可讓您做到這一點。首先，請將 Blade 範本的一部分放在 `@fragment` 與 `@endfragment` 指令中：
 
 ```blade
 @fragment('user-list')
@@ -1973,20 +1973,20 @@ When using frontend frameworks such as [Turbo](https://turbo.hotwired.dev/) and 
 @endfragment
 ```
 
-Then, when rendering the view that utilizes this template, you may invoke the `fragment` method to specify that only the specified fragment should be included in the outgoing HTTP response:
+然後，在渲染使用此範本的視圖時，您可以呼叫 `fragment` 方法，指定僅將指定的片段包含在傳出的 HTTP 回應中：
 
 ```php
 return view('dashboard', ['users' => $users])->fragment('user-list');
 ```
 
-The `fragmentIf` method allows you to conditionally return a fragment of a view based on a given condition. Otherwise, the entire view will be returned:
+`fragmentIf` 方法可讓您根據給定條件，依條件傳回視圖的片段。否則，將傳回整個視圖：
 
 ```php
 return view('dashboard', ['users' => $users])
     ->fragmentIf($request->hasHeader('HX-Request'), 'user-list');
 ```
 
-The `fragments` and `fragmentsIf` methods allow you to return multiple view fragments in the response. The fragments will be concatenated together:
+`fragments` 和 `fragmentsIf` 方法可讓您在回應中傳回多個視圖片段。這些片段會串接在一起：
 
 ```php
 view('dashboard', ['users' => $users])
@@ -2000,11 +2000,11 @@ view('dashboard', ['users' => $users])
 ```
 
 <a name="extending-blade"></a>
-## Extending Blade
+## 擴充 Blade
 
-Blade allows you to define your own custom directives using the `directive` method. When the Blade compiler encounters the custom directive, it will call the provided callback with the expression that the directive contains.
+Blade 可讓您使用 `directive` 方法定義自己的自訂指令。當 Blade 編譯器遇到自訂指令時，它會呼叫提供的回呼，並傳入該指令包含的運算式。
 
-The following example creates a `@datetime($var)` directive which formats a given `$var`, which should be an instance of `DateTime`:
+以下範例會建立一個 `@datetime($var)` 指令，用於格式化給定的 `$var`，該變數應為 `DateTime` 的執行個體：
 
 ```php
 <?php
@@ -2036,21 +2036,21 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-As you can see, we will chain the `format` method onto whatever expression is passed into the directive. So, in this example, the final PHP generated by this directive will be:
+如您所見，我們會將 `format` 方法串接到傳遞給該指令的任何運算式上。因此，在此範例中，此指令產生的最終 PHP 會是：
 
 ```php
 <?php echo ($var)->format('m/d/Y H:i'); ?>
 ```
 
 > [!WARNING]
-> After updating the logic of a Blade directive, you will need to delete all of the cached Blade views. The cached Blade views may be removed using the `view:clear` Artisan command.
+> 更新 Blade 指令的邏輯後，您將需要刪除所有已快取的 Blade 視圖。已快取的 Blade 視圖可以使用 `view:clear` Artisan 指令移除。
 
 <a name="custom-echo-handlers"></a>
-### Custom Echo Handlers
+### 自訂 Echo 處理常式
 
-If you attempt to "echo" an object using Blade, the object's `__toString` method will be invoked. The [__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) method is one of PHP's built-in "magic methods". However, sometimes you may not have control over the `__toString` method of a given class, such as when the class that you are interacting with belongs to a third-party library.
+如果您嘗試使用 Blade「echo」一個物件，物件的 `__toString` 方法會被呼叫。[__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) 方法是 PHP 內建的「魔術方法」之一。不過，有時您可能無法控制給定類別的 `__toString` 方法，例如當您互動的類別屬於第三方程式庫時。
 
-In these cases, Blade allows you to register a custom echo handler for that particular type of object. To accomplish this, you should invoke Blade's `stringable` method. The `stringable` method accepts a closure. This closure should type-hint the type of object that it is responsible for rendering. Typically, the `stringable` method should be invoked within the `boot` method of your application's `AppServiceProvider` class:
+在這些情況下，Blade 允許您針對該特定類型的物件註冊自訂 echo 處理常式。若要完成這項工作，您應該呼叫 Blade 的 `stringable` 方法。`stringable` 方法接受一個閉包。此閉包應為其負責渲染的物件類型提供型別提示。通常，`stringable` 方法應在應用程式的 `AppServiceProvider` 類別的 `boot` 方法中呼叫：
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -2067,16 +2067,16 @@ public function boot(): void
 }
 ```
 
-Once your custom echo handler has been defined, you may simply echo the object in your Blade template:
+定義好自訂 echo 處理常式後，您可以直接在 Blade 範本中輸出該物件：
 
 ```blade
 Cost: {{ $money }}
 ```
 
 <a name="custom-if-statements"></a>
-### Custom If Statements
+### 自訂 If 陳述式
 
-Programming a custom directive is sometimes more complex than necessary when defining simple, custom conditional statements. For that reason, Blade provides a `Blade::if` method which allows you to quickly define custom conditional directives using closures. For example, let's define a custom conditional that checks the configured default "disk" for the application. We may do this in the `boot` method of our `AppServiceProvider`:
+在定義簡單的自訂條件陳述式時，撰寫自訂指令有時會比必要的更複雜。因此，Blade 提供了 `Blade::if` 方法，可讓您使用閉包快速定義自訂條件指令。例如，讓我們定義一個自訂條件，用於檢查應用程式所設定的預設「磁碟」。我們可以在我們的 `AppServiceProvider` 的 `boot` 方法中這麼做：
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -2092,7 +2092,7 @@ public function boot(): void
 }
 ```
 
-Once the custom conditional has been defined, you can use it within your templates:
+定義好自訂條件後，您可以在範本中使用它：
 
 ```blade
 @disk('local')

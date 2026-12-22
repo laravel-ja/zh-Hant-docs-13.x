@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 12/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 16/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -43,7 +43,7 @@
 | 19 | requests.md | 973 | 未訳 |
 | 20 | responses.md | 1106 | 未訳 |
 | 21 | views.md | 300 | 未訳 |
-| 22 | blade.md | 2109 | 未訳 |
+| 22 | blade.md | 2109 | 完了 |
 | 23 | vite.md | 1180 | 未訳 |
 | 24 | urls.md | 368 | 未訳 |
 | 25 | session.md | 409 | 未訳 |
@@ -51,7 +51,7 @@
 | 27 | errors.md | 497 | 未訳 |
 | 28 | logging.md | 592 | 未訳 |
 | 29 | artisan.md | 1046 | 未訳 |
-| 30 | broadcasting.md | 2149 | 未訳 |
+| 30 | broadcasting.md | 2149 | 完了 |
 | 31 | cache.md | 817 | 未訳 |
 | 32 | collections.md | 4479 | 完了 |
 | 33 | concurrency.md | 112 | 未訳 |
@@ -64,7 +64,7 @@
 | 40 | images.md | 465 | 未訳 |
 | 41 | localization.md | 287 | 未訳 |
 | 42 | mail.md | 1656 | 未訳 |
-| 43 | notifications.md | 2031 | 未訳 |
+| 43 | notifications.md | 2031 | 完了 |
 | 44 | packages.md | 477 | 未訳 |
 | 45 | processes.md | 687 | 未訳 |
 | 46 | queues.md | 3698 | 完了 |
@@ -85,7 +85,7 @@
 | 61 | seeding.md | 156 | 未訳 |
 | 62 | redis.md | 519 | 未訳 |
 | 63 | mongodb.md | 107 | 未訳 |
-| 64 | eloquent.md | 2030 | 未訳 |
+| 64 | eloquent.md | 2030 | 完了 |
 | 65 | eloquent-relationships.md | 2652 | 完了 |
 | 66 | eloquent-collections.md | 391 | 未訳 |
 | 67 | eloquent-mutators.md | 1150 | 未訳 |
