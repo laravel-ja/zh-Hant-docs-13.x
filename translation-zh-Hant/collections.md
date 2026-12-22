@@ -1,20 +1,20 @@
-# Collections
+# 集合
 
-- [Introduction](#introduction)
-    - [Creating Collections](#creating-collections)
-    - [Extending Collections](#extending-collections)
-- [Available Methods](#available-methods)
-- [Higher Order Messages](#higher-order-messages)
-- [Lazy Collections](#lazy-collections)
-    - [Introduction](#lazy-collection-introduction)
-    - [Creating Lazy Collections](#creating-lazy-collections)
-    - [The Enumerable Contract](#the-enumerable-contract)
-    - [Lazy Collection Methods](#lazy-collection-methods)
+- [簡介](#introduction)
+    - [建立集合](#creating-collections)
+    - [擴充集合](#extending-collections)
+- [可用方法](#available-methods)
+- [高階訊息](#higher-order-messages)
+- [延遲集合](#lazy-collections)
+    - [簡介](#lazy-collection-introduction)
+    - [建立延遲集合](#creating-lazy-collections)
+    - [Enumerable 契約](#the-enumerable-contract)
+    - [延遲集合方法](#lazy-collection-methods)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-The `Illuminate\Support\Collection` class provides a fluent, convenient wrapper for working with arrays of data. For example, check out the following code. We'll use the `collect` helper to create a new collection instance from the array, run the `strtoupper` function on each element, and then remove all empty elements:
+`Illuminate\Support\Collection` 類別提供了流暢、便利的包裝，用來處理資料陣列。例如，請看以下程式碼。我們會使用 `collect` 輔助函式從陣列建立新的集合實例，對每個元素執行 `strtoupper` 函式，然後移除所有空元素：
 
 ```php
 $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name) {
@@ -24,26 +24,26 @@ $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name)
 });
 ```
 
-As you can see, the `Collection` class allows you to chain its methods to perform fluent mapping and reducing of the underlying array. In general, collections are immutable, meaning every `Collection` method returns an entirely new `Collection` instance.
+如您所見，`Collection` 類別讓您能夠串連其方法，以流暢地對底層陣列進行映射與歸約。一般而言，集合是不可變的，也就是說每個 `Collection` 方法都會回傳一個全新的 `Collection` 實例。
 
 <a name="creating-collections"></a>
-### Creating Collections
+### 建立集合
 
-As mentioned above, the `collect` helper returns a new `Illuminate\Support\Collection` instance for the given array. So, creating a collection is as simple as:
+如上所述，`collect` 輔助函式會針對指定的陣列回傳新的 `Illuminate\Support\Collection` 實例。因此，建立集合就是這麼簡單：
 
 ```php
 $collection = collect([1, 2, 3]);
 ```
 
-You may also create a collection using the [make](#method-make) and [fromJson](#method-fromjson) methods.
+您也可以使用 [make](#method-make) 與 [fromJson](#method-fromjson) 方法來建立集合。
 
 > [!NOTE]
-> The results of [Eloquent](/docs/{{version}}/eloquent) queries are always returned as `Collection` instances.
+> [Eloquent](/docs/{{version}}/eloquent) 查詢的結果一律以 `Collection` 實例回傳。
 
 <a name="extending-collections"></a>
-### Extending Collections
+### 擴充集合
 
-Collections are "macroable", which allows you to add additional methods to the `Collection` class at run time. The `Illuminate\Support\Collection` class' `macro` method accepts a closure that will be executed when your macro is called. The macro closure may access the collection's other methods via `$this`, just as if it were a real method of the collection class. For example, the following code adds a `toUpper` method to the `Collection` class:
+集合是「可巨集化的」，這讓您可以在執行階段為 `Collection` 類別加入額外的方法。`Illuminate\Support\Collection` 類別的 `macro` 方法接受一個閉包，當您的巨集被呼叫時就會執行。巨集閉包可以透過 `$this` 存取集合的其他方法，就像它是集合類別的真實方法一樣。例如，以下程式碼會為 `Collection` 類別加入 `toUpper` 方法：
 
 ```php
 use Illuminate\Support\Collection;
@@ -62,12 +62,12 @@ $upper = $collection->toUpper();
 // ['FIRST', 'SECOND']
 ```
 
-Typically, you should declare collection macros in the `boot` method of a [service provider](/docs/{{version}}/providers).
+通常，您應該在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中宣告集合巨集。
 
 <a name="macro-arguments"></a>
-#### Macro Arguments
+#### 巨集引數
 
-If necessary, you may define macros that accept additional arguments:
+如有需要，您可以定義接受額外引數的巨集：
 
 ```php
 use Illuminate\Support\Collection;
@@ -87,9 +87,9 @@ $translated = $collection->toLocale('es');
 ```
 
 <a name="available-methods"></a>
-## Available Methods
+## 可用方法
 
-For the majority of the remaining collection documentation, we'll discuss each method available on the `Collection` class. Remember, all of these methods may be chained to fluently manipulate the underlying array. Furthermore, almost every method returns a new `Collection` instance, allowing you to preserve the original copy of the collection when necessary:
+在本集合說明文件的剩餘大部分內容中，我們會討論 `Collection` 類別上可用的每個方法。請記住，所有這些方法都可以串連起來，流暢地操作底層陣列。此外，幾乎每個方法都會回傳新的 `Collection` 實例，讓您可以在必要時保留集合的原始副本：
 
 <style>
     .collection-method-list > p {
@@ -267,7 +267,7 @@ For the majority of the remaining collection documentation, we'll discuss each m
 </div>
 
 <a name="method-listing"></a>
-## Method Listing
+## 方法清單
 
 <style>
     .collection-method code {
@@ -282,7 +282,7 @@ For the majority of the remaining collection documentation, we'll discuss each m
 <a name="method-after"></a>
 #### `after()` {.collection-method .first-collection-method}
 
-The `after` method returns the item after the given item. `null` is returned if the given item is not found or is the last item:
+`after` 方法會回傳指定項目之後的項目。如果找不到指定的項目，或者該項目是最後一個項目，則會回傳 `null`：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -296,7 +296,7 @@ $collection->after(5);
 // null
 ```
 
-This method searches for the given item using "loose" comparison, meaning a string containing an integer value will be considered equal to an integer of the same value. To use "strict" comparison, you may provide the `strict` argument to the method:
+此方法使用「寬鬆」比較來搜尋指定的項目，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要使用「嚴格」比較，您可以將 `strict` 引數傳給此方法：
 
 ```php
 collect([2, 4, 6, 8])->after('4', strict: true);
@@ -304,7 +304,7 @@ collect([2, 4, 6, 8])->after('4', strict: true);
 // null
 ```
 
-Alternatively, you may provide your own closure to search for the first item that passes a given truth test:
+或者，您也可以提供自己的閉包，搜尋第一個通過指定真值測試的項目：
 
 ```php
 collect([2, 4, 6, 8])->after(function (int $item, int $key) {
@@ -317,7 +317,7 @@ collect([2, 4, 6, 8])->after(function (int $item, int $key) {
 <a name="method-all"></a>
 #### `all()` {.collection-method}
 
-The `all` method returns the underlying array represented by the collection:
+`all` 方法會回傳集合所代表的底層陣列：
 
 ```php
 collect([1, 2, 3])->all();
@@ -328,12 +328,12 @@ collect([1, 2, 3])->all();
 <a name="method-average"></a>
 #### `average()` {.collection-method}
 
-Alias for the [avg](#method-avg) method.
+這是 [avg](#method-avg) 方法的別名。
 
 <a name="method-avg"></a>
 #### `avg()` {.collection-method}
 
-The `avg` method returns the [average value](https://en.wikipedia.org/wiki/Average) of a given key:
+`avg` 方法會回傳指定鍵值的[平均值](https://en.wikipedia.org/wiki/Average)：
 
 ```php
 $average = collect([
@@ -353,7 +353,7 @@ $average = collect([1, 1, 2, 4])->avg();
 <a name="method-before"></a>
 #### `before()` {.collection-method}
 
-The `before` method is the opposite of the [after](#method-after) method. It returns the item before the given item. `null` is returned if the given item is not found or is the first item:
+`before` 方法是 [after](#method-after) 方法的相反。它會回傳指定項目之前的項目。如果找不到指定的項目，或者該項目是第一個項目，則會回傳 `null`：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -380,7 +380,7 @@ collect([2, 4, 6, 8])->before(function (int $item, int $key) {
 <a name="method-chunk"></a>
 #### `chunk()` {.collection-method}
 
-The `chunk` method breaks the collection into multiple, smaller collections of a given size:
+`chunk` 方法會將集合分割成多個較小、指定大小的集合：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7]);
@@ -392,7 +392,7 @@ $chunks->all();
 // [[1, 2, 3, 4], [5, 6, 7]]
 ```
 
-This method is especially useful in [views](/docs/{{version}}/views) when working with a grid system such as [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/). For example, imagine you have a collection of [Eloquent](/docs/{{version}}/eloquent) models you want to display in a grid:
+此方法在[視圖](/docs/{{version}}/views)中使用像 [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/) 這類格線系統時特別有用。例如，假設您有一組想要以格線顯示的 [Eloquent](/docs/{{version}}/eloquent) 模型集合：
 
 ```blade
 @foreach ($products->chunk(3) as $chunk)
@@ -407,13 +407,13 @@ This method is especially useful in [views](/docs/{{version}}/views) when workin
 <a name="method-chunkby"></a>
 #### `chunkBy()` {.collection-method}
 
-The `chunkBy` method breaks the collection into multiple, smaller collections by grouping adjacent items that have the same value for a given key or callback. For example, you may group adjacent products that share the same parent:
+`chunkBy` 方法會將集合分割成多個較小的集合，方式是將指定鍵值或回呼中具有相同值的相鄰項目分組在一起。例如，您可以將共用相同父項的相鄰產品分組：
 
 ```php
 $chunks = $products->chunkBy('parent');
 ```
 
-Unlike the `groupBy` method, items with the same value that are not adjacent are placed in separate chunks:
+與 `groupBy` 方法不同，具有相同值但不相鄰的項目會被放入不同的區塊中：
 
 ```php
 $collection = collect([1, 1, 2, 2, 1]);
@@ -428,7 +428,7 @@ $chunks->all();
 <a name="method-chunkwhile"></a>
 #### `chunkWhile()` {.collection-method}
 
-The `chunkWhile` method breaks the collection into multiple, smaller collections based on the evaluation of the given callback. The `$chunk` variable passed to the closure may be used to inspect the previous element:
+`chunkWhile` 方法會根據指定回呼的評估結果，將集合分割成多個較小的集合。傳遞給閉包的 `$chunk` 變數可用來檢查前一個元素：
 
 ```php
 $collection = collect(str_split('AABBCCCD'));
@@ -445,7 +445,7 @@ $chunks->all();
 <a name="method-collapse"></a>
 #### `collapse()` {.collection-method}
 
-The `collapse` method collapses a collection of arrays or collections into a single, flat collection:
+`collapse` 方法會將由陣列或集合組成的集合摺疊成單一的扁平集合：
 
 ```php
 $collection = collect([
@@ -464,7 +464,7 @@ $collapsed->all();
 <a name="method-collapsewithkeys"></a>
 #### `collapseWithKeys()` {.collection-method}
 
-The `collapseWithKeys` method flattens a collection of arrays or collections into a single collection, keeping the original keys intact. If the collection is already flat, it will return an empty collection:
+`collapseWithKeys` 方法會將由陣列或集合組成的集合扁平化為單一集合，並保留原始的鍵值不變。如果集合已經是扁平的，則會回傳空集合：
 
 ```php
 $collection = collect([
@@ -487,7 +487,7 @@ $collapsed->all();
 <a name="method-collect"></a>
 #### `collect()` {.collection-method}
 
-The `collect` method returns a new `Collection` instance with the items currently in the collection:
+`collect` 方法會回傳一個新的 `Collection` 實例，其中包含集合中目前的項目：
 
 ```php
 $collectionA = collect([1, 2, 3]);
@@ -499,7 +499,7 @@ $collectionB->all();
 // [1, 2, 3]
 ```
 
-The `collect` method is primarily useful for converting [lazy collections](#lazy-collections) into standard `Collection` instances:
+`collect` 方法主要用於將[延遲集合](#lazy-collections)轉換為標準的 `Collection` 實例：
 
 ```php
 $lazyCollection = LazyCollection::make(function () {
@@ -520,12 +520,12 @@ $collection->all();
 ```
 
 > [!NOTE]
-> The `collect` method is especially useful when you have an instance of `Enumerable` and need a non-lazy collection instance. Since `collect()` is part of the `Enumerable` contract, you can safely use it to get a `Collection` instance.
+> 當您持有 `Enumerable` 的實例，而需要一個非延遲的集合實例時，`collect` 方法特別有用。由於 `collect()` 屬於 `Enumerable` 契約的一部分，您可以放心地用它來取得 `Collection` 實例。
 
 <a name="method-combine"></a>
 #### `combine()` {.collection-method}
 
-The `combine` method combines the values of the collection, as keys, with the values of another array or collection:
+`combine` 方法會將集合的值作為鍵值，與另一個陣列或集合的值結合：
 
 ```php
 $collection = collect(['name', 'age']);
@@ -540,7 +540,7 @@ $combined->all();
 <a name="method-concat"></a>
 #### `concat()` {.collection-method}
 
-The `concat` method appends the given array or collection's values onto the end of another collection:
+`concat` 方法會將指定陣列或集合的值附加到另一個集合的尾端：
 
 ```php
 $collection = collect(['John Doe']);
@@ -552,12 +552,12 @@ $concatenated->all();
 // ['John Doe', 'Jane Doe', 'Johnny Doe']
 ```
 
-The `concat` method numerically reindexes keys for items concatenated onto the original collection. To maintain keys in associative collections, see the [merge](#method-merge) method.
+`concat` 方法會以數字重新索引附加到原始集合的項目的鍵值。若要在關聯式集合中保留鍵值，請參閱 [merge](#method-merge) 方法。
 
 <a name="method-contains"></a>
 #### `contains()` {.collection-method}
 
-The `contains` method determines whether the collection contains a given item. You may pass a closure to the `contains` method to determine if an element exists in the collection matching a given truth test:
+`contains` 方法會判斷集合是否包含指定的項目。您可以將閉包傳給 `contains` 方法，以判斷集合中是否存在符合指定真值測試的元素：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -569,7 +569,7 @@ $collection->contains(function (int $value, int $key) {
 // false
 ```
 
-Alternatively, you may pass a string to the `contains` method to determine whether the collection contains a given item value:
+或者，您可以傳入字串給 `contains` 方法，以判斷集合是否包含指定的項目值：
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 100]);
@@ -583,7 +583,7 @@ $collection->contains('New York');
 // false
 ```
 
-You may also pass a key / value pair to the `contains` method, which will determine if the given pair exists in the collection:
+您也可以將鍵 / 值對傳給 `contains` 方法，它會判斷指定的配對是否存在於集合中：
 
 ```php
 $collection = collect([
@@ -596,22 +596,22 @@ $collection->contains('product', 'Bookcase');
 // false
 ```
 
-The `contains` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value. Use the [containsStrict](#method-containsstrict) method to filter using "strict" comparisons.
+`contains` 方法在檢查項目值時使用「寬鬆」比較，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [containsStrict](#method-containsstrict) 方法。
 
-For the inverse of `contains`, see the [doesntContain](#method-doesntcontain) method.
+若要取得 `contains` 的反向結果，請參閱 [doesntContain](#method-doesntcontain) 方法。
 
 <a name="method-containsstrict"></a>
 #### `containsStrict()` {.collection-method}
 
-This method has the same signature as the [contains](#method-contains) method; however, all values are compared using "strict" comparisons.
+此方法與 [contains](#method-contains) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-contains).
+> 使用 [Eloquent 集合](/docs/{{version}}/eloquent-collections#method-contains) 時，此方法的行為會有所調整。
 
 <a name="method-count"></a>
 #### `count()` {.collection-method}
 
-The `count` method returns the total number of items in the collection:
+`count` 方法會回傳集合中項目的總數：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -624,7 +624,7 @@ $collection->count();
 <a name="method-countBy"></a>
 #### `countBy()` {.collection-method}
 
-The `countBy` method counts the occurrences of values in the collection. By default, the method counts the occurrences of every element, allowing you to count certain "types" of elements in the collection:
+`countBy` 方法會計算集合中各值出現的次數。依預設，該方法會計算每個元素的出現次數，讓您可以計算集合中特定「類型」元素的數量：
 
 ```php
 $collection = collect([1, 2, 2, 2, 3]);
@@ -636,7 +636,7 @@ $counted->all();
 // [1 => 1, 2 => 3, 3 => 1]
 ```
 
-You may pass a closure to the `countBy` method to count all items by a custom value:
+您可以將閉包傳給 `countBy` 方法，以自訂的值來計算所有項目：
 
 ```php
 $collection = collect(['alice@gmail.com', 'bob@yahoo.com', 'carlos@gmail.com']);
@@ -653,7 +653,7 @@ $counted->all();
 <a name="method-crossjoin"></a>
 #### `crossJoin()` {.collection-method}
 
-The `crossJoin` method cross joins the collection's values among the given arrays or collections, returning a Cartesian product with all possible combinations:
+`crossJoin` 方法會將集合的值與指定的陣列或集合進行交叉串接，回傳包含所有可能組合的笛卡兒積：
 
 ```php
 $collection = collect([1, 2]);
@@ -694,7 +694,7 @@ $matrix->all();
 <a name="method-dd"></a>
 #### `dd()` {.collection-method}
 
-The `dd` method dumps the collection's items and ends execution of the script:
+`dd` 方法會傾印集合的項目，並結束指令碼的執行：
 
 ```php
 $collection = collect(['John Doe', 'Jane Doe']);
@@ -709,12 +709,12 @@ $collection->dd();
 */
 ```
 
-If you do not want to stop executing the script, use the [dump](#method-dump) method instead.
+如果您不想停止執行指令碼，請改用 [dump](#method-dump) 方法。
 
 <a name="method-diff"></a>
 #### `diff()` {.collection-method}
 
-The `diff` method compares the collection against another collection or a plain PHP `array` based on its values. This method will return the values in the original collection that are not present in the given collection:
+`diff` 方法會根據值來比較集合與另一個集合或純 PHP `array`。此方法會回傳原始集合中不存在於指定集合的值：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -727,12 +727,12 @@ $diff->all();
 ```
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-diff).
+> 使用 [Eloquent 集合](/docs/{{version}}/eloquent-collections#method-diff) 時，此方法的行為會有所調整。
 
 <a name="method-diffassoc"></a>
 #### `diffAssoc()` {.collection-method}
 
-The `diffAssoc` method compares the collection against another collection or a plain PHP `array` based on its keys and values. This method will return the key / value pairs in the original collection that are not present in the given collection:
+`diffAssoc` 方法會根據鍵與值來比較集合與另一個集合或純 PHP `array`。此方法會回傳原始集合中不存在於指定集合的鍵 / 值對：
 
 ```php
 $collection = collect([
@@ -756,7 +756,7 @@ $diff->all();
 <a name="method-diffassocusing"></a>
 #### `diffAssocUsing()` {.collection-method}
 
-Unlike `diffAssoc`, `diffAssocUsing` accepts a user supplied callback function for the indices comparison:
+與 `diffAssoc` 不同，`diffAssocUsing` 接受由使用者提供的回呼函式來比較索引：
 
 ```php
 $collection = collect([
@@ -776,12 +776,12 @@ $diff->all();
 // ['color' => 'orange', 'remain' => 6]
 ```
 
-The callback must be a comparison function that returns an integer less than, equal to, or greater than zero. For more information, refer to the PHP documentation on [array_diff_uassoc](https://www.php.net/array_diff_uassoc#refsect1-function.array-diff-uassoc-parameters), which is the PHP function that the `diffAssocUsing` method utilizes internally.
+此回呼必須是比較函式，回傳小於、等於或大於零的整數。如需更多資訊，請參閱 PHP 文件中有關 [array_diff_uassoc](https://www.php.net/array_diff_uassoc#refsect1-function.array-diff-uassoc-parameters) 的說明，`diffAssocUsing` 方法內部就是使用這個 PHP 函式。
 
 <a name="method-diffkeys"></a>
 #### `diffKeys()` {.collection-method}
 
-The `diffKeys` method compares the collection against another collection or a plain PHP `array` based on its keys. This method will return the key / value pairs in the original collection that are not present in the given collection:
+`diffKeys` 方法會根據鍵來比較集合與另一個集合或純 PHP `array`。此方法會回傳原始集合中不存在於指定集合的鍵 / 值對：
 
 ```php
 $collection = collect([
@@ -807,7 +807,7 @@ $diff->all();
 <a name="method-doesntcontain"></a>
 #### `doesntContain()` {.collection-method}
 
-The `doesntContain` method determines whether the collection does not contain a given item. You may pass a closure to the `doesntContain` method to determine if an element does not exist in the collection matching a given truth test:
+`doesntContain` 方法會判斷集合是否不包含指定的項目。您可以將閉包傳給 `doesntContain` 方法，以判斷集合中是否不存在符合指定真值測試的元素：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -819,7 +819,7 @@ $collection->doesntContain(function (int $value, int $key) {
 // false
 ```
 
-Alternatively, you may pass a string to the `doesntContain` method to determine whether the collection does not contain a given item value:
+或者，您可以傳入字串給 `doesntContain` 方法，以判斷集合是否不包含指定的項目值：
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 100]);
@@ -833,7 +833,7 @@ $collection->doesntContain('Desk');
 // false
 ```
 
-You may also pass a key / value pair to the `doesntContain` method, which will determine if the given pair does not exist in the collection:
+您也可以將鍵 / 值對傳給 `doesntContain` 方法，它會判斷指定的配對是否不存在於集合中：
 
 ```php
 $collection = collect([
@@ -846,17 +846,17 @@ $collection->doesntContain('product', 'Bookcase');
 // true
 ```
 
-The `doesntContain` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value.
+`doesntContain` 方法在檢查項目值時使用「寬鬆」比較，也就是說，包含整數值的字串會被視為等於相同數值的整數。
 
 <a name="method-doesntcontainstrict"></a>
 #### `doesntContainStrict()` {.collection-method}
 
-This method has the same signature as the [doesntContain](#method-doesntcontain) method; however, all values are compared using "strict" comparisons.
+此方法與 [doesntContain](#method-doesntcontain) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
 
 <a name="method-dot"></a>
 #### `dot()` {.collection-method}
 
-The `dot` method flattens a multi-dimensional collection into a single level collection that uses "dot" notation to indicate depth:
+`dot` 方法會將多維集合扁平化為單層集合，並使用「點」標記法來表示深度：
 
 ```php
 $collection = collect(['products' => ['desk' => ['price' => 100]]]);
@@ -871,7 +871,7 @@ $flattened->all();
 <a name="method-dump"></a>
 #### `dump()` {.collection-method}
 
-The `dump` method dumps the collection's items:
+`dump` 方法會傾印集合的項目：
 
 ```php
 $collection = collect(['John Doe', 'Jane Doe']);
@@ -886,12 +886,12 @@ $collection->dump();
 */
 ```
 
-If you want to stop executing the script after dumping the collection, use the [dd](#method-dd) method instead.
+如果您想在傾印集合後停止執行指令碼，請改用 [dd](#method-dd) 方法。
 
 <a name="method-duplicates"></a>
 #### `duplicates()` {.collection-method}
 
-The `duplicates` method retrieves and returns duplicate values from the collection:
+`duplicates` 方法會從集合中擷取並回傳重複的值：
 
 ```php
 $collection = collect(['a', 'b', 'a', 'c', 'b']);
@@ -901,7 +901,7 @@ $collection->duplicates();
 // [2 => 'a', 4 => 'b']
 ```
 
-If the collection contains arrays or objects, you can pass the key of the attributes that you wish to check for duplicate values:
+如果集合包含陣列或物件，您可以傳入想要檢查重複值的屬性鍵：
 
 ```php
 $employees = collect([
@@ -918,12 +918,12 @@ $employees->duplicates('position');
 <a name="method-duplicatesstrict"></a>
 #### `duplicatesStrict()` {.collection-method}
 
-This method has the same signature as the [duplicates](#method-duplicates) method; however, all values are compared using "strict" comparisons.
+此方法與 [duplicates](#method-duplicates) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
 
 <a name="method-each"></a>
 #### `each()` {.collection-method}
 
-The `each` method iterates over the items in the collection and passes each item to a closure:
+`each` 方法會逐一迭代集合中的項目，並將每個項目傳遞給閉包：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -933,7 +933,7 @@ $collection->each(function (int $item, int $key) {
 });
 ```
 
-If you would like to stop iterating through the items, you may return `false` from your closure:
+如果您想要停止迭代項目，可以從閉包回傳 `false`：
 
 ```php
 $collection->each(function (int $item, int $key) {
@@ -946,7 +946,7 @@ $collection->each(function (int $item, int $key) {
 <a name="method-eachspread"></a>
 #### `eachSpread()` {.collection-method}
 
-The `eachSpread` method iterates over the collection's items, passing each nested item value into the given callback:
+`eachSpread` 方法會逐一迭代集合的項目，並將每個巢狀項目的值傳入指定的回呼：
 
 ```php
 $collection = collect([['John Doe', 35], ['Jane Doe', 33]]);
@@ -956,7 +956,7 @@ $collection->eachSpread(function (string $name, int $age) {
 });
 ```
 
-You may stop iterating through the items by returning `false` from the callback:
+您可以從回呼回傳 `false` 來停止迭代項目：
 
 ```php
 $collection->eachSpread(function (string $name, int $age) {
@@ -967,7 +967,7 @@ $collection->eachSpread(function (string $name, int $age) {
 <a name="method-ensure"></a>
 #### `ensure()` {.collection-method}
 
-The `ensure` method may be used to verify that all elements of a collection are of a given type or list of types. Otherwise, an `UnexpectedValueException` will be thrown:
+`ensure` 方法可用來驗證集合的所有元素是否為指定的類型或類型清單。否則，將會擲出 `UnexpectedValueException`：
 
 ```php
 return $collection->ensure(User::class);
@@ -975,19 +975,19 @@ return $collection->ensure(User::class);
 return $collection->ensure([User::class, Customer::class]);
 ```
 
-Primitive types such as `string`, `int`, `float`, `bool`, and `array` may also be specified:
+也可以指定 `string`、`int`、`float`、`bool` 與 `array` 等基本類型：
 
 ```php
 return $collection->ensure('int');
 ```
 
 > [!WARNING]
-> The `ensure` method does not guarantee that elements of different types will not be added to the collection at a later time.
+> `ensure` 方法並不保證之後不會有其他類型的元素被加入集合中。
 
 <a name="method-every"></a>
 #### `every()` {.collection-method}
 
-The `every` method may be used to verify that all elements of a collection pass a given truth test:
+`every` 方法可用來驗證集合的所有元素是否都通過指定的真值測試：
 
 ```php
 collect([1, 2, 3, 4])->every(function (int $value, int $key) {
@@ -997,7 +997,7 @@ collect([1, 2, 3, 4])->every(function (int $value, int $key) {
 // false
 ```
 
-If the collection is empty, the `every` method will return true:
+如果集合是空的，`every` 方法會回傳 true：
 
 ```php
 $collection = collect([]);
@@ -1012,7 +1012,7 @@ $collection->every(function (int $value, int $key) {
 <a name="method-except"></a>
 #### `except()` {.collection-method}
 
-The `except` method returns all items in the collection except for those with the specified keys:
+`except` 方法會回傳集合中除了具有指定鍵之外的所有項目：
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100, 'discount' => false]);
@@ -1024,15 +1024,15 @@ $filtered->all();
 // ['product_id' => 1]
 ```
 
-For the inverse of `except`, see the [only](#method-only) method.
+若要取得 `except` 的反向結果，請參閱 [only](#method-only) 方法。
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-except).
+> 使用 [Eloquent 集合](/docs/{{version}}/eloquent-collections#method-except) 時，此方法的行為會有所調整。
 
 <a name="method-filter"></a>
 #### `filter()` {.collection-method}
 
-The `filter` method filters the collection using the given callback, keeping only those items that pass a given truth test:
+`filter` 方法會使用指定的回呼來篩選集合，只保留那些通過指定真值測試的項目：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -1046,7 +1046,7 @@ $filtered->all();
 // [3, 4]
 ```
 
-If no callback is supplied, all entries of the collection that are equivalent to `false` will be removed:
+如果未提供回呼，集合中所有等同於 `false` 的項目都會被移除：
 
 ```php
 $collection = collect([1, 2, 3, null, false, '', 0, []]);
@@ -1056,12 +1056,12 @@ $collection->filter()->all();
 // [1, 2, 3]
 ```
 
-For the inverse of `filter`, see the [reject](#method-reject) method.
+若要取得 `filter` 的反向結果，請參閱 [reject](#method-reject) 方法。
 
 <a name="method-first"></a>
 #### `first()` {.collection-method}
 
-The `first` method returns the first element in the collection that passes a given truth test:
+`first` 方法會回傳集合中第一個通過指定真值測試的元素：
 
 ```php
 collect([1, 2, 3, 4])->first(function (int $value, int $key) {
@@ -1071,7 +1071,7 @@ collect([1, 2, 3, 4])->first(function (int $value, int $key) {
 // 3
 ```
 
-You may also call the `first` method with no arguments to get the first element in the collection. If the collection is empty, `null` is returned:
+您也可以不帶引數呼叫 `first` 方法，以取得集合中的第一個元素。如果集合是空的，則會回傳 `null`：
 
 ```php
 collect([1, 2, 3, 4])->first();
@@ -1082,7 +1082,7 @@ collect([1, 2, 3, 4])->first();
 <a name="method-first-or-fail"></a>
 #### `firstOrFail()` {.collection-method}
 
-The `firstOrFail` method is identical to the `first` method; however, if no result is found, an `Illuminate\Support\ItemNotFoundException` exception will be thrown:
+`firstOrFail` 方法與 `first` 方法相同；然而，如果找不到結果，將會擲出 `Illuminate\Support\ItemNotFoundException` 例外：
 
 ```php
 collect([1, 2, 3, 4])->firstOrFail(function (int $value, int $key) {
@@ -1092,7 +1092,7 @@ collect([1, 2, 3, 4])->firstOrFail(function (int $value, int $key) {
 // Throws ItemNotFoundException...
 ```
 
-You may also call the `firstOrFail` method with no arguments to get the first element in the collection. If the collection is empty, an `Illuminate\Support\ItemNotFoundException` exception will be thrown:
+您也可以不帶引數呼叫 `firstOrFail` 方法，以取得集合中的第一個元素。如果集合是空的，將會擲出 `Illuminate\Support\ItemNotFoundException` 例外：
 
 ```php
 collect([])->firstOrFail();
@@ -1103,7 +1103,7 @@ collect([])->firstOrFail();
 <a name="method-first-where"></a>
 #### `firstWhere()` {.collection-method}
 
-The `firstWhere` method returns the first element in the collection with the given key / value pair:
+`firstWhere` 方法會回傳集合中第一個具有指定鍵 / 值對的元素：
 
 ```php
 $collection = collect([
@@ -1118,7 +1118,7 @@ $collection->firstWhere('name', 'Linda');
 // ['name' => 'Linda', 'age' => 14]
 ```
 
-You may also call the `firstWhere` method with a comparison operator:
+您也可以使用比較運算子來呼叫 `firstWhere` 方法：
 
 ```php
 $collection->firstWhere('age', '>=', 18);
@@ -1126,7 +1126,7 @@ $collection->firstWhere('age', '>=', 18);
 // ['name' => 'Diego', 'age' => 23]
 ```
 
-Like the [where](#method-where) method, you may pass one argument to the `firstWhere` method. In this scenario, the `firstWhere` method will return the first item where the given item key's value is "truthy":
+與 [where](#method-where) 方法類似，您可以只傳一個引數給 `firstWhere` 方法。在這種情況下，`firstWhere` 方法會回傳第一個其指定項目鍵的值為「真值」的項目：
 
 ```php
 $collection->firstWhere('age');
@@ -1137,7 +1137,7 @@ $collection->firstWhere('age');
 <a name="method-flatmap"></a>
 #### `flatMap()` {.collection-method}
 
-The `flatMap` method iterates through the collection and passes each value to the given closure. The closure is free to modify the item and return it, thus forming a new collection of modified items. Then, the array is flattened by one level:
+`flatMap` 方法會逐一迭代集合，並將每個值傳遞給指定的閉包。閉包可以自由修改項目並回傳它，從而形成由修改後項目組成的新集合。然後，陣列會扁平化一層：
 
 ```php
 $collection = collect([
@@ -1158,7 +1158,7 @@ $flattened->all();
 <a name="method-flatten"></a>
 #### `flatten()` {.collection-method}
 
-The `flatten` method flattens a multi-dimensional collection into a single dimension:
+`flatten` 方法會將多維集合扁平化為單一維度：
 
 ```php
 $collection = collect([
@@ -1175,7 +1175,7 @@ $flattened->all();
 // ['Taylor', 'PHP', 'JavaScript'];
 ```
 
-If necessary, you may pass the `flatten` method a "depth" argument:
+如有需要，您可以傳遞「深度」引數給 `flatten` 方法：
 
 ```php
 $collection = collect([
@@ -1205,12 +1205,12 @@ $products->values()->all();
 */
 ```
 
-In this example, calling `flatten` without providing the depth would have also flattened the nested arrays, resulting in `['iPhone 6S', 'Apple', 'Galaxy S7', 'Samsung']`. Providing a depth allows you to specify the number of levels nested arrays will be flattened.
+在此範例中，若不提供深度而呼叫 `flatten`，也會將巢狀陣列扁平化，結果為 `['iPhone 6S', 'Apple', 'Galaxy S7', 'Samsung']`。提供深度可讓您指定巢狀陣列要被扁平化的層數。
 
 <a name="method-flip"></a>
 #### `flip()` {.collection-method}
 
-The `flip` method swaps the collection's keys with their corresponding values:
+`flip` 方法會交換集合的鍵與其對應的值：
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1225,7 +1225,7 @@ $flipped->all();
 <a name="method-forget"></a>
 #### `forget()` {.collection-method}
 
-The `forget` method removes an item from the collection by its key:
+`forget` 方法會依鍵移除集合中的項目：
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1242,12 +1242,12 @@ $collection->forget(['name', 'framework']);
 ```
 
 > [!WARNING]
-> Unlike most other collection methods, `forget` does not return a new modified collection; it modifies and returns the collection it is called on.
+> 與大多數其他集合方法不同，`forget` 不會回傳新的修改後集合；它會修改並回傳被呼叫的集合本身。
 
 <a name="method-forpage"></a>
 #### `forPage()` {.collection-method}
 
-The `forPage` method returns a new collection containing the items that would be present on a given page number. The method accepts the page number as its first argument and the number of items to show per page as its second argument:
+`forPage` 方法會回傳一個新集合，其中包含指定頁碼上會出現的項目。此方法接受頁碼作為第一個引數，每頁顯示的項目數作為第二個引數：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -1262,7 +1262,7 @@ $chunk->all();
 <a name="method-fromjson"></a>
 #### `fromJson()` {.collection-method}
 
-The static `fromJson` method creates a new collection instance by decoding a given JSON string using the `json_decode` PHP function:
+靜態 `fromJson` 方法會使用 PHP 的 `json_decode` 函式解碼指定的 JSON 字串，藉此建立新的集合實例：
 
 ```php
 use Illuminate\Support\Collection;
@@ -1279,7 +1279,7 @@ $collection = Collection::fromJson($json);
 <a name="method-get"></a>
 #### `get()` {.collection-method}
 
-The `get` method returns the item at a given key. If the key does not exist, `null` is returned:
+`get` 方法會回傳指定鍵上的項目。如果鍵不存在，則會回傳 `null`：
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1289,7 +1289,7 @@ $value = $collection->get('name');
 // Taylor
 ```
 
-You may optionally pass a default value as the second argument:
+您可以選擇性地將預設值作為第二個引數傳入：
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1299,7 +1299,7 @@ $value = $collection->get('age', 34);
 // 34
 ```
 
-You may even pass a callback as the method's default value. The result of the callback will be returned if the specified key does not exist:
+您甚至可以傳遞回呼作為此方法的預設值。如果指定的鍵不存在，就會回傳回呼的結果：
 
 ```php
 $collection->get('email', function () {
@@ -1312,7 +1312,7 @@ $collection->get('email', function () {
 <a name="method-groupby"></a>
 #### `groupBy()` {.collection-method}
 
-The `groupBy` method groups the collection's items by a given key:
+`groupBy` 方法會依指定的鍵將集合中的項目分組：
 
 ```php
 $collection = collect([
@@ -1338,7 +1338,7 @@ $grouped->all();
 */
 ```
 
-Instead of passing a string `key`, you may pass a callback. The callback should return the value you wish to key the group by:
+除了傳入字串 `key` 之外，您也可以傳入回呼。此回呼應回傳您希望用來做為群組鍵的值：
 
 ```php
 $grouped = $collection->groupBy(function (array $item, int $key) {
@@ -1360,7 +1360,7 @@ $grouped->all();
 */
 ```
 
-Multiple grouping criteria may be passed as an array. Each array element will be applied to the corresponding level within a multi-dimensional array:
+可以將多個分組準則組成陣列傳入。每個陣列元素會套用至多維陣列中對應的層級：
 
 ```php
 $data = new Collection([
@@ -1403,7 +1403,7 @@ $result = $data->groupBy(['skill', function (array $item) {
 <a name="method-has"></a>
 #### `has()` {.collection-method}
 
-The `has` method determines if a given key exists in the collection:
+`has` 方法會判斷指定的鍵是否存在於集合中：
 
 ```php
 $collection = collect(['account_id' => 1, 'product' => 'Desk', 'amount' => 5]);
@@ -1424,7 +1424,7 @@ $collection->has(['amount', 'price']);
 <a name="method-hasany"></a>
 #### `hasAny()` {.collection-method}
 
-The `hasAny` method determines whether any of the given keys exist in the collection:
+`hasAny` 方法會判斷指定的任何一個鍵是否存在於集合中：
 
 ```php
 $collection = collect(['account_id' => 1, 'product' => 'Desk', 'amount' => 5]);
@@ -1441,7 +1441,7 @@ $collection->hasAny(['name', 'price']);
 <a name="method-hasmany"></a>
 #### `hasMany()` {.collection-method}
 
-The `hasMany` method determines whether the collection contains multiple items:
+`hasMany` 方法會判斷集合是否包含多個項目：
 
 ```php
 collect([])->hasMany();
@@ -1467,7 +1467,7 @@ collect([
 <a name="method-hassole"></a>
 #### `hasSole()` {.collection-method}
 
-The `hasSole` method determines if the collection contains a single item, optionally matching the given criteria:
+`hasSole` 方法會判斷集合是否只包含單一項目，並可選擇性地符合指定準則：
 
 ```php
 collect([])->hasSole();
@@ -1486,7 +1486,7 @@ collect([1, 2, 3])->hasSole(fn (int $item) => $item === 2);
 <a name="method-implode"></a>
 #### `implode()` {.collection-method}
 
-The `implode` method joins items in a collection. Its arguments depend on the type of items in the collection. If the collection contains arrays or objects, you should pass the key of the attributes you wish to join, and the "glue" string you wish to place between the values:
+`implode` 方法會串接集合中的項目。其引數取決於集合中項目的類型。如果集合包含陣列或物件，您應該傳入想要串接的屬性鍵，以及想要放置在值之間的「黏合」字串：
 
 ```php
 $collection = collect([
@@ -1499,7 +1499,7 @@ $collection->implode('product', ', ');
 // 'Desk, Chair'
 ```
 
-If the collection contains simple strings or numeric values, you should pass the "glue" as the only argument to the method:
+如果集合包含簡單字串或數值，您應該將「黏合」字串作為此方法的唯一引數傳入：
 
 ```php
 collect([1, 2, 3, 4, 5])->implode('-');
@@ -1507,7 +1507,7 @@ collect([1, 2, 3, 4, 5])->implode('-');
 // '1-2-3-4-5'
 ```
 
-You may pass a closure to the `implode` method if you would like to format the values being imploded:
+如果您想要格式化被串接的值，可以將閉包傳給 `implode` 方法：
 
 ```php
 $collection->implode(function (array $item, int $key) {
@@ -1520,7 +1520,7 @@ $collection->implode(function (array $item, int $key) {
 <a name="method-intersect"></a>
 #### `intersect()` {.collection-method}
 
-The `intersect` method removes any values from the original collection that are not present in the given array or collection. The resulting collection will preserve the original collection's keys:
+`intersect` 方法會移除原始集合中不存在於指定陣列或集合的任何值。產生的集合會保留原始集合的鍵：
 
 ```php
 $collection = collect(['Desk', 'Sofa', 'Chair']);
@@ -1533,12 +1533,12 @@ $intersect->all();
 ```
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-intersect).
+> 使用 [Eloquent 集合](/docs/{{version}}/eloquent-collections#method-intersect) 時，此方法的行為會有所調整。
 
 <a name="method-intersectusing"></a>
 #### `intersectUsing()` {.collection-method}
 
-The `intersectUsing` method removes any values from the original collection that are not present in the given array or collection, using a custom callback to compare the values. The resulting collection will preserve the original collection's keys:
+`intersectUsing` 方法會使用自訂的回呼來比較值，移除原始集合中不存在於指定陣列或集合的任何值。產生的集合會保留原始集合的鍵：
 
 ```php
 $collection = collect(['Desk', 'Sofa', 'Chair']);
@@ -1555,7 +1555,7 @@ $intersect->all();
 <a name="method-intersectAssoc"></a>
 #### `intersectAssoc()` {.collection-method}
 
-The `intersectAssoc` method compares the original collection against another collection or array, returning the key / value pairs that are present in all of the given collections:
+`intersectAssoc` 方法會比較原始集合與另一個集合或陣列，回傳在所有指定集合中都存在的鍵 / 值對：
 
 ```php
 $collection = collect([
@@ -1578,7 +1578,7 @@ $intersect->all();
 <a name="method-intersectassocusing"></a>
 #### `intersectAssocUsing()` {.collection-method}
 
-The `intersectAssocUsing` method compares the original collection against another collection or array, returning the key / value pairs that are present in both, using a custom comparison callback to compare the keys:
+`intersectAssocUsing` 方法會使用自訂的比較回呼來比較鍵，比較原始集合與另一個集合或陣列，回傳兩者中都存在的鍵 / 值對：
 
 ```php
 $collection = collect([
@@ -1603,7 +1603,7 @@ $intersect->all();
 <a name="method-intersectbykeys"></a>
 #### `intersectByKeys()` {.collection-method}
 
-The `intersectByKeys` method removes any keys and their corresponding values from the original collection that are not present in the given array or collection:
+`intersectByKeys` 方法會從原始集合中移除不存在於指定陣列或集合的任何鍵及其對應的值：
 
 ```php
 $collection = collect([
@@ -1622,7 +1622,7 @@ $intersect->all();
 <a name="method-isempty"></a>
 #### `isEmpty()` {.collection-method}
 
-The `isEmpty` method returns `true` if the collection is empty; otherwise, `false` is returned:
+如果集合是空的，`isEmpty` 方法會回傳 `true`；否則回傳 `false`：
 
 ```php
 collect([])->isEmpty();
@@ -1633,7 +1633,7 @@ collect([])->isEmpty();
 <a name="method-isnotempty"></a>
 #### `isNotEmpty()` {.collection-method}
 
-The `isNotEmpty` method returns `true` if the collection is not empty; otherwise, `false` is returned:
+如果集合不是空的，`isNotEmpty` 方法會回傳 `true`；否則回傳 `false`：
 
 ```php
 collect([])->isNotEmpty();
@@ -1644,7 +1644,7 @@ collect([])->isNotEmpty();
 <a name="method-join"></a>
 #### `join()` {.collection-method}
 
-The `join` method joins the collection's values with a string. Using this method's second argument, you may also specify how the final element should be appended to the string:
+`join` 方法會以字串串接集合的值。使用此方法的第二個引數，您也可以指定最後一個元素應如何附加到字串：
 
 ```php
 collect(['a', 'b', 'c'])->join(', '); // 'a, b, c'
@@ -1657,7 +1657,7 @@ collect([])->join(', ', ' and '); // ''
 <a name="method-keyby"></a>
 #### `keyBy()` {.collection-method}
 
-The `keyBy` method keys the collection by the given key. If multiple items have the same key, only the last one will appear in the new collection:
+`keyBy` 方法會依指定的鍵為集合設定索引鍵。如果有多個項目具有相同的鍵，只有最後一個會出現在新集合中：
 
 ```php
 $collection = collect([
@@ -1677,7 +1677,7 @@ $keyed->all();
 */
 ```
 
-You may also pass a callback to the method. The callback should return the value to key the collection by:
+您也可以將回呼傳給此方法。此回呼應回傳用來為集合設定索引鍵的值：
 
 ```php
 $keyed = $collection->keyBy(function (array $item, int $key) {
@@ -1697,7 +1697,7 @@ $keyed->all();
 <a name="method-keys"></a>
 #### `keys()` {.collection-method}
 
-The `keys` method returns all of the collection's keys:
+`keys` 方法會回傳集合的所有鍵：
 
 ```php
 $collection = collect([
@@ -1715,7 +1715,7 @@ $keys->all();
 <a name="method-last"></a>
 #### `last()` {.collection-method}
 
-The `last` method returns the last element in the collection that passes a given truth test:
+`last` 方法會回傳集合中最後一個通過指定真值測試的元素：
 
 ```php
 collect([1, 2, 3, 4])->last(function (int $value, int $key) {
@@ -1725,7 +1725,7 @@ collect([1, 2, 3, 4])->last(function (int $value, int $key) {
 // 2
 ```
 
-You may also call the `last` method with no arguments to get the last element in the collection. If the collection is empty, `null` is returned:
+您也可以不帶引數呼叫 `last` 方法，以取得集合中的最後一個元素。如果集合是空的，則會回傳 `null`：
 
 ```php
 collect([1, 2, 3, 4])->last();
@@ -1736,7 +1736,7 @@ collect([1, 2, 3, 4])->last();
 <a name="method-lazy"></a>
 #### `lazy()` {.collection-method}
 
-The `lazy` method returns a new [LazyCollection](#lazy-collections) instance from the underlying array of items:
+`lazy` 方法會從底層的項目陣列回傳新的 [LazyCollection](#lazy-collections) 實例：
 
 ```php
 $lazyCollection = collect([1, 2, 3, 4])->lazy();
@@ -1750,7 +1750,7 @@ $lazyCollection->all();
 // [1, 2, 3, 4]
 ```
 
-This is especially useful when you need to perform transformations on a huge `Collection` that contains many items:
+當您需要對包含許多項目的龐大 `Collection` 執行轉換時，這特別有用：
 
 ```php
 $count = $hugeCollection
@@ -1760,17 +1760,17 @@ $count = $hugeCollection
     ->count();
 ```
 
-By converting the collection to a `LazyCollection`, we avoid having to allocate a ton of additional memory. Though the original collection still keeps _its_ values in memory, the subsequent filters will not. Therefore, virtually no additional memory will be allocated when filtering the collection's results.
+藉由將集合轉換為 `LazyCollection`，我們避免了必須配置大量額外記憶體的情況。雖然原始集合仍會將*自身*的值保留在記憶體中，但後續的篩選器則不會。因此，篩選集合的結果時幾乎不會配置任何額外的記憶體。
 
 <a name="method-macro"></a>
 #### `macro()` {.collection-method}
 
-The static `macro` method allows you to add methods to the `Collection` class at run time. Refer to the documentation on [extending collections](#extending-collections) for more information.
+靜態 `macro` 方法讓您可以在執行階段為 `Collection` 類別加入方法。如需更多資訊，請參閱[擴充集合](#extending-collections)的說明文件。
 
 <a name="method-make"></a>
 #### `make()` {.collection-method}
 
-The static `make` method creates a new collection instance. See the [Creating Collections](#creating-collections) section.
+靜態 `make` 方法會建立新的集合實例。請參閱[建立集合](#creating-collections)一節。
 
 ```php
 use Illuminate\Support\Collection;
@@ -1781,7 +1781,7 @@ $collection = Collection::make([1, 2, 3]);
 <a name="method-map"></a>
 #### `map()` {.collection-method}
 
-The `map` method iterates through the collection and passes each value to the given callback. The callback is free to modify the item and return it, thus forming a new collection of modified items:
+`map` 方法會逐一迭代集合，並將每個值傳遞給指定的回呼。回呼可以自由修改項目並回傳它，從而形成由修改後項目組成的新集合：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -1796,12 +1796,12 @@ $multiplied->all();
 ```
 
 > [!NOTE]
-> Like most other collection methods, `map` returns a new collection instance; it does not modify the collection it is called on. If you want to transform the original collection, use the [transform](#method-transform) method.
+> 與大多數其他集合方法一樣，`map` 會回傳新的集合實例；它不會修改被呼叫的集合本身。如果您想要轉換原始集合，請使用 [transform](#method-transform) 方法。
 
 <a name="method-mapinto"></a>
 #### `mapInto()` {.collection-method}
 
-The `mapInto()` method iterates over the collection, creating a new instance of the given class by passing the value into the constructor:
+`mapInto()` 方法會逐一迭代集合，將值傳入建構函式，藉此建立指定類別的新實例：
 
 ```php
 class Currency
@@ -1826,7 +1826,7 @@ $currencies->all();
 <a name="method-mapspread"></a>
 #### `mapSpread()` {.collection-method}
 
-The `mapSpread` method iterates over the collection's items, passing each nested item value into the given closure. The closure is free to modify the item and return it, thus forming a new collection of modified items:
+`mapSpread` 方法會逐一迭代集合的項目，將每個巢狀項目的值傳入指定的閉包。閉包可以自由修改項目並回傳它，從而形成由修改後項目組成的新集合：
 
 ```php
 $collection = collect([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -1845,7 +1845,7 @@ $sequence->all();
 <a name="method-maptogroups"></a>
 #### `mapToGroups()` {.collection-method}
 
-The `mapToGroups` method groups the collection's items by the given closure. The closure should return an associative array containing a single key / value pair, thus forming a new collection of grouped values:
+`mapToGroups` 方法會依指定的閉包將集合中的項目分組。閉包應回傳包含單一鍵 / 值對的關聯式陣列，從而形成由分組值組成的新集合：
 
 ```php
 $collection = collect([
@@ -1884,7 +1884,7 @@ $grouped->get('Sales')->all();
 <a name="method-mapwithkeys"></a>
 #### `mapWithKeys()` {.collection-method}
 
-The `mapWithKeys` method iterates through the collection and passes each value to the given callback. The callback should return an associative array containing a single key / value pair:
+`mapWithKeys` 方法會逐一迭代集合，並將每個值傳遞給指定的回呼。回呼應回傳包含單一鍵 / 值對的關聯式陣列：
 
 ```php
 $collection = collect([
@@ -1917,7 +1917,7 @@ $keyed->all();
 <a name="method-max"></a>
 #### `max()` {.collection-method}
 
-The `max` method returns the maximum value of a given key:
+`max` 方法會回傳指定鍵的最大值：
 
 ```php
 $max = collect([
@@ -1935,7 +1935,7 @@ $max = collect([1, 2, 3, 4, 5])->max();
 <a name="method-median"></a>
 #### `median()` {.collection-method}
 
-The `median` method returns the [median value](https://en.wikipedia.org/wiki/Median) of a given key:
+`median` 方法會回傳指定鍵的[中位數值](https://en.wikipedia.org/wiki/Median)：
 
 ```php
 $median = collect([
@@ -1955,7 +1955,7 @@ $median = collect([1, 1, 2, 4])->median();
 <a name="method-merge"></a>
 #### `merge()` {.collection-method}
 
-The `merge` method merges the given array or collection with the original collection. If a string key in the given items matches a string key in the original collection, the given item's value will overwrite the value in the original collection:
+`merge` 方法會將指定的陣列或集合與原始集合合併。如果指定項目中的字串鍵與原始集合中的字串鍵相符，指定項目的值將會覆寫原始集合中的值：
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100]);
@@ -1967,7 +1967,7 @@ $merged->all();
 // ['product_id' => 1, 'price' => 200, 'discount' => false]
 ```
 
-If the given item's keys are numeric, the values will be appended to the end of the collection:
+如果指定項目的鍵是數字，值將會附加到集合的尾端：
 
 ```php
 $collection = collect(['Desk', 'Chair']);
@@ -1982,7 +1982,7 @@ $merged->all();
 <a name="method-mergerecursive"></a>
 #### `mergeRecursive()` {.collection-method}
 
-The `mergeRecursive` method merges the given array or collection recursively with the original collection. If a string key in the given items matches a string key in the original collection, then the values for these keys are merged together into an array, and this is done recursively:
+`mergeRecursive` 方法會遞迴地將指定的陣列或集合與原始集合合併。如果指定項目中的字串鍵與原始集合中的字串鍵相符，這些鍵的值會合併成一個陣列，並且以遞迴方式進行：
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100]);
@@ -2001,7 +2001,7 @@ $merged->all();
 <a name="method-min"></a>
 #### `min()` {.collection-method}
 
-The `min` method returns the minimum value of a given key:
+`min` 方法會回傳指定鍵的最小值：
 
 ```php
 $min = collect([
@@ -2019,7 +2019,7 @@ $min = collect([1, 2, 3, 4, 5])->min();
 <a name="method-mode"></a>
 #### `mode()` {.collection-method}
 
-The `mode` method returns the [mode value](https://en.wikipedia.org/wiki/Mode_(statistics)) of a given key:
+`mode` 方法會回傳指定鍵的[眾數值](https://en.wikipedia.org/wiki/Mode_(statistics))：
 
 ```php
 $mode = collect([
@@ -2043,7 +2043,7 @@ $mode = collect([1, 1, 2, 2])->mode();
 <a name="method-multiply"></a>
 #### `multiply()` {.collection-method}
 
-The `multiply` method creates the specified number of copies of all items in the collection:
+`multiply` 方法會為集合中的所有項目建立指定數量的複本：
 
 ```php
 $users = collect([
@@ -2066,7 +2066,7 @@ $users = collect([
 <a name="method-nth"></a>
 #### `nth()` {.collection-method}
 
-The `nth` method creates a new collection consisting of every n-th element:
+`nth` 方法會建立由每第 n 個元素組成的新集合：
 
 ```php
 $collection = collect(['a', 'b', 'c', 'd', 'e', 'f']);
@@ -2076,7 +2076,7 @@ $collection->nth(4);
 // ['a', 'e']
 ```
 
-You may optionally pass a starting offset as the second argument:
+您可以選擇性地將起始位移作為第二個引數傳入：
 
 ```php
 $collection->nth(4, 1);
@@ -2087,7 +2087,7 @@ $collection->nth(4, 1);
 <a name="method-only"></a>
 #### `only()` {.collection-method}
 
-The `only` method returns the items in the collection with the specified keys:
+`only` 方法會回傳集合中具有指定鍵的項目：
 
 ```php
 $collection = collect([
@@ -2104,17 +2104,17 @@ $filtered->all();
 // ['product_id' => 1, 'name' => 'Desk']
 ```
 
-For the inverse of `only`, see the [except](#method-except) method.
+若要取得 `only` 的反向結果，請參閱 [except](#method-except) 方法。
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-only).
+> 使用 [Eloquent 集合](/docs/{{version}}/eloquent-collections#method-only) 時，此方法的行為會有所調整。
 
 <a name="method-pad"></a>
 #### `pad()` {.collection-method}
 
-The `pad` method will fill the array with the given value until the array reaches the specified size. This method behaves like the [array_pad](https://secure.php.net/manual/en/function.array-pad.php) PHP function.
+`pad` 方法會以指定的值填滿陣列，直到陣列達到指定的大小為止。此方法的行為類似 PHP 的 [array_pad](https://secure.php.net/manual/en/function.array-pad.php) 函式。
 
-To pad to the left, you should specify a negative size. No padding will take place if the absolute value of the given size is less than or equal to the length of the array:
+若要向左填補，您應該指定負數的大小。如果指定大小的絕對值小於或等於陣列的長度，則不會進行任何填補：
 
 ```php
 $collection = collect(['A', 'B', 'C']);
@@ -2135,7 +2135,7 @@ $filtered->all();
 <a name="method-partition"></a>
 #### `partition()` {.collection-method}
 
-The `partition` method may be combined with PHP array destructuring to separate elements that pass a given truth test from those that do not:
+`partition` 方法可以搭配 PHP 的陣列解構，將通過指定真值測試的元素與未通過的元素分開：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6]);
@@ -2154,12 +2154,12 @@ $equalOrAboveThree->all();
 ```
 
 > [!NOTE]
-> This method's behavior is modified when interacting with [Eloquent collections](/docs/{{version}}/eloquent-collections#method-partition).
+> 與 [Eloquent 集合](/docs/{{version}}/eloquent-collections#method-partition) 互動時，此方法的行為會有所調整。
 
 <a name="method-percentage"></a>
 #### `percentage()` {.collection-method}
 
-The `percentage` method may be used to quickly determine the percentage of items in the collection that pass a given truth test:
+`percentage` 方法可用來快速計算集合中通過指定真值測試的項目百分比：
 
 ```php
 $collection = collect([1, 1, 2, 2, 2, 3]);
@@ -2169,7 +2169,7 @@ $percentage = $collection->percentage(fn (int $value) => $value === 1);
 // 33.33
 ```
 
-By default, the percentage will be rounded to two decimal places. However, you may customize this behavior by providing a second argument to the method:
+依預設，百分比會四捨五入至小數點後兩位。然而，您可以透過提供第二個引數給此方法來自訂此行為：
 
 ```php
 $percentage = $collection->percentage(fn (int $value) => $value === 1, precision: 3);
@@ -2180,7 +2180,7 @@ $percentage = $collection->percentage(fn (int $value) => $value === 1, precision
 <a name="method-pipe"></a>
 #### `pipe()` {.collection-method}
 
-The `pipe` method passes the collection to the given closure and returns the result of the executed closure:
+`pipe` 方法會將集合傳遞給指定的閉包，並回傳執行後閉包的結果：
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -2195,7 +2195,7 @@ $piped = $collection->pipe(function (Collection $collection) {
 <a name="method-pipeinto"></a>
 #### `pipeInto()` {.collection-method}
 
-The `pipeInto` method creates a new instance of the given class and passes the collection into the constructor:
+`pipeInto` 方法會建立指定類別的新實例，並將集合傳入建構函式：
 
 ```php
 class ResourceCollection
@@ -2220,7 +2220,7 @@ $resource->collection->all();
 <a name="method-pipethrough"></a>
 #### `pipeThrough()` {.collection-method}
 
-The `pipeThrough` method passes the collection to the given array of closures and returns the result of the executed closures:
+`pipeThrough` 方法會將集合傳遞給指定的閉包陣列，並回傳執行後閉包的結果：
 
 ```php
 use Illuminate\Support\Collection;
@@ -2242,7 +2242,7 @@ $result = $collection->pipeThrough([
 <a name="method-pluck"></a>
 #### `pluck()` {.collection-method}
 
-The `pluck` method retrieves all of the values for a given key:
+`pluck` 方法會擷取指定鍵的所有值：
 
 ```php
 $collection = collect([
@@ -2257,7 +2257,7 @@ $plucked->all();
 // ['Desk', 'Chair']
 ```
 
-You may also specify how you wish the resulting collection to be keyed:
+您也可以指定希望結果集合如何設定索引鍵：
 
 ```php
 $plucked = $collection->pluck('name', 'product_id');
@@ -2267,7 +2267,7 @@ $plucked->all();
 // ['prod-100' => 'Desk', 'prod-200' => 'Chair']
 ```
 
-The `pluck` method also supports retrieving nested values using "dot" notation:
+`pluck` 方法也支援使用「點」標記法擷取巢狀值：
 
 ```php
 $collection = collect([
@@ -2292,7 +2292,7 @@ $plucked->all();
 // [['Rosa', 'Judith'], ['Abigail', 'Joey']]
 ```
 
-If duplicate keys exist, the last matching element will be inserted into the plucked collection:
+如果存在重複的鍵，最後一個符合的元素會被插入到擷取後的集合中：
 
 ```php
 $collection = collect([
@@ -2312,7 +2312,7 @@ $plucked->all();
 <a name="method-pop"></a>
 #### `pop()` {.collection-method}
 
-The `pop` method removes and returns the last item from the collection. If the collection is empty, `null` will be returned:
+`pop` 方法會移除並回傳集合中的最後一個項目。如果集合是空的，則會回傳 `null`：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2326,7 +2326,7 @@ $collection->all();
 // [1, 2, 3, 4]
 ```
 
-You may pass an integer to the `pop` method to remove and return multiple items from the end of a collection:
+您可以將整數傳給 `pop` 方法，以從集合尾端移除並回傳多個項目：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2343,7 +2343,7 @@ $collection->all();
 <a name="method-prepend"></a>
 #### `prepend()` {.collection-method}
 
-The `prepend` method adds an item to the beginning of the collection:
+`prepend` 方法會將項目加到集合的開頭：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2355,7 +2355,7 @@ $collection->all();
 // [0, 1, 2, 3, 4, 5]
 ```
 
-You may also pass a second argument to specify the key of the prepended item:
+您也可以傳入第二個引數，以指定前置項目的鍵：
 
 ```php
 $collection = collect(['one' => 1, 'two' => 2]);
@@ -2370,7 +2370,7 @@ $collection->all();
 <a name="method-pull"></a>
 #### `pull()` {.collection-method}
 
-The `pull` method removes and returns an item from the collection by its key:
+`pull` 方法會依鍵移除並回傳集合中的項目：
 
 ```php
 $collection = collect(['product_id' => 'prod-100', 'name' => 'Desk']);
@@ -2387,7 +2387,7 @@ $collection->all();
 <a name="method-push"></a>
 #### `push()` {.collection-method}
 
-The `push` method appends an item to the end of the collection:
+`push` 方法會將項目附加到集合的尾端：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2399,7 +2399,7 @@ $collection->all();
 // [1, 2, 3, 4, 5]
 ```
 
-You may also provide multiple items to append to the end of the collection:
+您也可以提供多個項目附加到集合的尾端：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2414,7 +2414,7 @@ $collection->all();
 <a name="method-put"></a>
 #### `put()` {.collection-method}
 
-The `put` method sets the given key and value in the collection:
+`put` 方法會在集合中設定指定的鍵與值：
 
 ```php
 $collection = collect(['product_id' => 1, 'name' => 'Desk']);
@@ -2429,7 +2429,7 @@ $collection->all();
 <a name="method-random"></a>
 #### `random()` {.collection-method}
 
-The `random` method returns a random item from the collection:
+`random` 方法會從集合中回傳隨機的項目：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2439,7 +2439,7 @@ $collection->random();
 // 4 - (retrieved randomly)
 ```
 
-You may pass an integer to `random` to specify how many items you would like to randomly retrieve. A collection of items is always returned when explicitly passing the number of items you wish to receive:
+您可以將整數傳給 `random`，以指定您想要隨機擷取的項目數量。當您明確傳入想要取得的項目數量時，一律會回傳項目集合：
 
 ```php
 $random = $collection->random(3);
@@ -2449,9 +2449,9 @@ $random->all();
 // [2, 4, 5] - (retrieved randomly)
 ```
 
-If the collection instance has fewer items than requested, the `random` method will throw an `InvalidArgumentException`.
+如果集合實例的項目數量少於所要求的數量，`random` 方法將會擲出 `InvalidArgumentException`。
 
-The `random` method also accepts a closure, which will receive the current collection instance:
+`random` 方法也接受閉包，該閉包會收到目前的集合實例：
 
 ```php
 use Illuminate\Support\Collection;
@@ -2466,7 +2466,7 @@ $random->all();
 <a name="method-range"></a>
 #### `range()` {.collection-method}
 
-The `range` method returns a collection containing integers between the specified range:
+`range` 方法會回傳包含指定範圍之間整數的集合：
 
 ```php
 $collection = collect()->range(3, 6);
@@ -2479,7 +2479,7 @@ $collection->all();
 <a name="method-reduce"></a>
 #### `reduce()` {.collection-method}
 
-The `reduce` method reduces the collection to a single value, passing the result of each iteration into the subsequent iteration:
+`reduce` 方法會將集合歸約為單一值，並將每次迭代的結果傳入下一次迭代：
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -2491,7 +2491,7 @@ $total = $collection->reduce(function (?int $carry, int $item) {
 // 6
 ```
 
-The value for `$carry` on the first iteration is `null`; however, you may specify its initial value by passing a second argument to `reduce`:
+第一次迭代時 `$carry` 的值為 `null`；然而，您可以透過傳入第二個引數給 `reduce` 來指定其初始值：
 
 ```php
 $collection->reduce(function (int $carry, int $item) {
@@ -2501,7 +2501,7 @@ $collection->reduce(function (int $carry, int $item) {
 // 10
 ```
 
-The `reduce` method also passes array keys to the given callback:
+`reduce` 方法也會將陣列鍵傳遞給指定的回呼：
 
 ```php
 $collection = collect([
@@ -2526,7 +2526,7 @@ $collection->reduce(function (int $carry, int $value, string $key) use ($ratio) 
 <a name="method-reduce-into"></a>
 #### `reduceInto()` {.collection-method}
 
-The `reduceInto` method reduces the collection to a single value by mutating the given initial value. Unlike the `reduce` method, the given callback does not need to return the accumulated value:
+`reduceInto` 方法會藉由變更指定的初始值，將集合歸約為單一值。與 `reduce` 方法不同，指定的回呼不需要回傳累積的值：
 
 ```php
 class OrderStats
@@ -2552,7 +2552,7 @@ $stats->total;
 // 400
 ```
 
-When reducing into a scalar or array, you should accept it by reference in the callback so that your mutations are applied to the original value:
+當歸約至純量或陣列時，您應該在回呼中以參照方式接受它，這樣您的變更才會套用到原始值：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2569,7 +2569,7 @@ $even = $collection->reduceInto([], function (array &$result, int $value) {
 <a name="method-reduce-spread"></a>
 #### `reduceSpread()` {.collection-method}
 
-The `reduceSpread` method reduces the collection to an array of values, passing the results of each iteration into the subsequent iteration. This method is similar to the `reduce` method; however, it can accept multiple initial values:
+`reduceSpread` 方法會將集合歸約為值的陣列，並將每次迭代的結果傳入下一次迭代。此方法與 `reduce` 方法類似；然而，它可以接受多個初始值：
 
 ```php
 [$creditsRemaining, $batch] = Image::where('status', 'unprocessed')
@@ -2588,7 +2588,7 @@ The `reduceSpread` method reduces the collection to an array of values, passing 
 <a name="method-reject"></a>
 #### `reject()` {.collection-method}
 
-The `reject` method filters the collection using the given closure. The closure should return `true` if the item should be removed from the resulting collection:
+`reject` 方法會使用指定的閉包來篩選集合。如果項目應該從結果集合中移除，該閉包應回傳 `true`：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2602,12 +2602,12 @@ $filtered->all();
 // [1, 2]
 ```
 
-For the inverse of the `reject` method, see the [filter](#method-filter) method.
+若要取得 `reject` 方法的反向結果，請參閱 [filter](#method-filter) 方法。
 
 <a name="method-replace"></a>
 #### `replace()` {.collection-method}
 
-The `replace` method behaves similarly to `merge`; however, in addition to overwriting matching items that have string keys, the `replace` method will also overwrite items in the collection that have matching numeric keys:
+`replace` 方法的行為與 `merge` 類似；然而，除了覆寫具有字串鍵的相符項目之外，`replace` 方法也會覆寫集合中具有相符數字鍵的項目：
 
 ```php
 $collection = collect(['Taylor', 'Abigail', 'James']);
@@ -2622,7 +2622,7 @@ $replaced->all();
 <a name="method-replacerecursive"></a>
 #### `replaceRecursive()` {.collection-method}
 
-The `replaceRecursive` method behaves similarly to `replace`, but it will recur into arrays and apply the same replacement process to the inner values:
+`replaceRecursive` 方法的行為與 `replace` 類似，但它會遞迴進入陣列，並對內部的值套用相同的取代流程：
 
 ```php
 $collection = collect([
@@ -2648,7 +2648,7 @@ $replaced->all();
 <a name="method-reverse"></a>
 #### `reverse()` {.collection-method}
 
-The `reverse` method reverses the order of the collection's items, preserving the original keys:
+`reverse` 方法會反轉集合項目的順序，並保留原始的鍵：
 
 ```php
 $collection = collect(['a', 'b', 'c', 'd', 'e']);
@@ -2671,7 +2671,7 @@ $reversed->all();
 <a name="method-search"></a>
 #### `search()` {.collection-method}
 
-The `search` method searches the collection for the given value and returns its key if found. If the item is not found, `false` is returned:
+`search` 方法會在集合中搜尋指定的值，若找到則回傳其鍵。如果找不到該項目，則回傳 `false`：
 
 ```php
 $collection = collect([2, 4, 6, 8]);
@@ -2681,7 +2681,7 @@ $collection->search(4);
 // 1
 ```
 
-The search is done using a "loose" comparison, meaning a string with an integer value will be considered equal to an integer of the same value. To use "strict" comparison, pass `true` as the second argument to the method:
+搜尋是使用「寬鬆」比較來進行，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要使用「嚴格」比較，請將 `true` 作為第二個引數傳給此方法：
 
 ```php
 collect([2, 4, 6, 8])->search('4', strict: true);
@@ -2689,7 +2689,7 @@ collect([2, 4, 6, 8])->search('4', strict: true);
 // false
 ```
 
-Alternatively, you may provide your own closure to search for the first item that passes a given truth test:
+或者，您也可以提供自己的閉包，搜尋第一個通過指定真值測試的項目：
 
 ```php
 collect([2, 4, 6, 8])->search(function (int $item, int $key) {
@@ -2702,7 +2702,7 @@ collect([2, 4, 6, 8])->search(function (int $item, int $key) {
 <a name="method-select"></a>
 #### `select()` {.collection-method}
 
-The `select` method selects the given keys from the collection, similar to an SQL `SELECT` statement:
+`select` 方法會從集合中選取指定的鍵，類似於 SQL 的 `SELECT` 敘述：
 
 ```php
 $users = collect([
@@ -2723,7 +2723,7 @@ $users->select(['name', 'role']);
 <a name="method-shift"></a>
 #### `shift()` {.collection-method}
 
-The `shift` method removes and returns the first item from the collection:
+`shift` 方法會移除並回傳集合中的第一個項目：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2737,7 +2737,7 @@ $collection->all();
 // [2, 3, 4, 5]
 ```
 
-You may pass an integer to the `shift` method to remove and return multiple items from the beginning of a collection:
+您可以將整數傳給 `shift` 方法，以從集合開頭移除並回傳多個項目：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2754,7 +2754,7 @@ $collection->all();
 <a name="method-shuffle"></a>
 #### `shuffle()` {.collection-method}
 
-The `shuffle` method randomly shuffles the items in the collection:
+`shuffle` 方法會隨機洗牌集合中的項目：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2769,7 +2769,7 @@ $shuffled->all();
 <a name="method-skip"></a>
 #### `skip()` {.collection-method}
 
-The `skip` method returns a new collection, with the given number of elements removed from the beginning of the collection:
+`skip` 方法會回傳新集合，其中已從集合開頭移除指定數量的元素：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -2784,7 +2784,7 @@ $collection->all();
 <a name="method-skipuntil"></a>
 #### `skipUntil()` {.collection-method}
 
-The `skipUntil` method skips over items from the collection while the given callback returns `false`. Once the callback returns `true` all of the remaining items in the collection will be returned as a new collection:
+`skipUntil` 方法會在指定的回呼回傳 `false` 時略過集合中的項目。一旦回呼回傳 `true`，集合中所有剩餘的項目都會作為新集合回傳：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2798,7 +2798,7 @@ $subset->all();
 // [3, 4]
 ```
 
-You may also pass a simple value to the `skipUntil` method to skip all items until the given value is found:
+您也可以傳入簡單的值給 `skipUntil` 方法，以略過所有項目直到找到指定的值為止：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2811,12 +2811,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> If the given value is not found or the callback never returns `true`, the `skipUntil` method will return an empty collection.
+> 如果找不到指定的值，或者回呼從未回傳 `true`，`skipUntil` 方法將會回傳空集合。
 
 <a name="method-skipwhile"></a>
 #### `skipWhile()` {.collection-method}
 
-The `skipWhile` method skips over items from the collection while the given callback returns `true`. Once the callback returns `false` all of the remaining items in the collection will be returned as a new collection:
+`skipWhile` 方法會在指定的回呼回傳 `true` 時略過集合中的項目。一旦回呼回傳 `false`，集合中所有剩餘的項目都會作為新集合回傳：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2831,12 +2831,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> If the callback never returns `false`, the `skipWhile` method will return an empty collection.
+> 如果回呼從未回傳 `false`，`skipWhile` 方法將會回傳空集合。
 
 <a name="method-slice"></a>
 #### `slice()` {.collection-method}
 
-The `slice` method returns a slice of the collection starting at the given index:
+`slice` 方法會從指定索引開始，回傳集合的一部分：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -2848,7 +2848,7 @@ $slice->all();
 // [5, 6, 7, 8, 9, 10]
 ```
 
-If you would like to limit the size of the returned slice, pass the desired size as the second argument to the method:
+如果您想要限制回傳片段的大小，請將所需的大小作為第二個引數傳給此方法：
 
 ```php
 $slice = $collection->slice(4, 2);
@@ -2858,12 +2858,12 @@ $slice->all();
 // [5, 6]
 ```
 
-The returned slice will preserve keys by default. If you do not wish to preserve the original keys, you can use the [values](#method-values) method to reindex them.
+回傳的片段依預設會保留鍵。如果您不希望保留原始的鍵，可以使用 [values](#method-values) 方法重新索引它們。
 
 <a name="method-sliding"></a>
 #### `sliding()` {.collection-method}
 
-The `sliding` method returns a new collection of chunks representing a "sliding window" view of the items in the collection:
+`sliding` 方法會回傳由區塊組成的新集合，代表集合中項目的「滑動視窗」檢視：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2875,7 +2875,7 @@ $chunks->toArray();
 // [[1, 2], [2, 3], [3, 4], [4, 5]]
 ```
 
-This is especially useful in conjunction with the [eachSpread](#method-eachspread) method:
+這與 [eachSpread](#method-eachspread) 方法搭配使用時特別有用：
 
 ```php
 $transactions->sliding(2)->eachSpread(function ($previous, $current) {
@@ -2883,7 +2883,7 @@ $transactions->sliding(2)->eachSpread(function ($previous, $current) {
 });
 ```
 
-You may optionally pass a second "step" value, which determines the distance between the first item of every chunk:
+您可以選擇性地傳入第二個「步進」值，用來決定每個區塊第一個項目之間的距離：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2898,7 +2898,7 @@ $chunks->toArray();
 <a name="method-sole"></a>
 #### `sole()` {.collection-method}
 
-The `sole` method returns the first element in the collection that passes a given truth test, but only if the truth test matches exactly one element:
+`sole` 方法會回傳集合中第一個通過指定真值測試的元素，但僅限於該真值測試只符合一個元素時：
 
 ```php
 collect([1, 2, 3, 4])->sole(function (int $value, int $key) {
@@ -2908,7 +2908,7 @@ collect([1, 2, 3, 4])->sole(function (int $value, int $key) {
 // 2
 ```
 
-You may also pass a key / value pair to the `sole` method, which will return the first element in the collection that matches the given pair, but only if it exactly one element matches:
+您也可以將鍵 / 值對傳給 `sole` 方法，它會回傳集合中第一個符合指定配對的元素，但僅限於只有一個元素符合時：
 
 ```php
 $collection = collect([
@@ -2921,7 +2921,7 @@ $collection->sole('product', 'Chair');
 // ['product' => 'Chair', 'price' => 100]
 ```
 
-Alternatively, you may also call the `sole` method with no argument to get the first element in the collection if there is only one element:
+或者，您也可以不帶引數呼叫 `sole` 方法；如果集合中只有一個元素，就會取得該元素：
 
 ```php
 $collection = collect([
@@ -2933,17 +2933,17 @@ $collection->sole();
 // ['product' => 'Desk', 'price' => 200]
 ```
 
-If there are no elements in the collection that should be returned by the `sole` method, an `\Illuminate\Support\ItemNotFoundException` exception will be thrown. If there is more than one element that should be returned, an `\Illuminate\Support\MultipleItemsFoundException` will be thrown.
+如果集合中沒有任何元素應該由 `sole` 方法回傳，將會擲出 `\Illuminate\Support\ItemNotFoundException` 例外。如果有超過一個元素應該被回傳，則會擲出 `\Illuminate\Support\MultipleItemsFoundException`。
 
 <a name="method-some"></a>
 #### `some()` {.collection-method}
 
-Alias for the [contains](#method-contains) method.
+這是 [contains](#method-contains) 方法的別名。
 
 <a name="method-sort"></a>
 #### `sort()` {.collection-method}
 
-The `sort` method sorts the collection. The sorted collection keeps the original array keys, so in the following example we will use the [values](#method-values) method to reset the keys to consecutively numbered indexes:
+`sort` 方法會排序集合。排序後的集合會保留原始的陣列鍵，因此在以下範例中，我們會使用 [values](#method-values) 方法將鍵重設為連續編號的索引：
 
 ```php
 $collection = collect([5, 3, 1, 2, 4]);
@@ -2955,15 +2955,15 @@ $sorted->values()->all();
 // [1, 2, 3, 4, 5]
 ```
 
-If your sorting needs are more advanced, you may pass a callback to `sort` with your own algorithm. Refer to the PHP documentation on [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters), which is what the collection's `sort` method calls utilizes internally.
+如果您的排序需求較為進階，您可以將自己的演算法透過回呼傳給 `sort`。請參閱 PHP 文件中有關 [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters) 的說明，集合的 `sort` 方法內部呼叫的就是這個函式。
 
 > [!NOTE]
-> If you need to sort a collection of nested arrays or objects, see the [sortBy](#method-sortby) and [sortByDesc](#method-sortbydesc) methods.
+> 如果您需要排序由巢狀陣列或物件組成的集合，請參閱 [sortBy](#method-sortby) 與 [sortByDesc](#method-sortbydesc) 方法。
 
 <a name="method-sortby"></a>
 #### `sortBy()` {.collection-method}
 
-The `sortBy` method sorts the collection by the given key. The sorted collection keeps the original array keys, so in the following example we will use the [values](#method-values) method to reset the keys to consecutively numbered indexes:
+`sortBy` 方法會依指定的鍵排序集合。排序後的集合會保留原始的陣列鍵，因此在以下範例中，我們會使用 [values](#method-values) 方法將鍵重設為連續編號的索引：
 
 ```php
 $collection = collect([
@@ -2985,7 +2985,7 @@ $sorted->values()->all();
 */
 ```
 
-The `sortBy` method accepts [sort flags](https://www.php.net/manual/en/function.sort.php) as its second argument:
+`sortBy` 方法接受[排序旗標](https://www.php.net/manual/en/function.sort.php)作為其第二個引數：
 
 ```php
 $collection = collect([
@@ -3007,7 +3007,7 @@ $sorted->values()->all();
 */
 ```
 
-Alternatively, you may pass your own closure to determine how to sort the collection's values:
+或者，您也可以傳入自己的閉包，以決定如何排序集合的值：
 
 ```php
 $collection = collect([
@@ -3031,7 +3031,7 @@ $sorted->values()->all();
 */
 ```
 
-If you would like to sort your collection by multiple attributes, you may pass an array of sort operations to the `sortBy` method. Each sort operation should be an array consisting of the attribute that you wish to sort by and the direction of the desired sort:
+如果您想要依多個屬性排序集合，可以將排序操作的陣列傳給 `sortBy` 方法。每個排序操作都應該是一個陣列，包含您想要排序的屬性以及所需的排序方向：
 
 ```php
 $collection = collect([
@@ -3058,7 +3058,7 @@ $sorted->values()->all();
 */
 ```
 
-When sorting a collection by multiple attributes, you may also provide closures that define each sort operation:
+依多個屬性排序集合時，您也可以提供閉包來定義每個排序操作：
 
 ```php
 $collection = collect([
@@ -3088,12 +3088,12 @@ $sorted->values()->all();
 <a name="method-sortbydesc"></a>
 #### `sortByDesc()` {.collection-method}
 
-This method has the same signature as the [sortBy](#method-sortby) method, but will sort the collection in the opposite order.
+此方法與 [sortBy](#method-sortby) 方法具有相同的簽章，但會以相反的順序排序集合。
 
 <a name="method-sortdesc"></a>
 #### `sortDesc()` {.collection-method}
 
-This method will sort the collection in the opposite order as the [sort](#method-sort) method:
+此方法會以相反於 [sort](#method-sort) 方法的順序來排序集合：
 
 ```php
 $collection = collect([5, 3, 1, 2, 4]);
@@ -3105,12 +3105,12 @@ $sorted->values()->all();
 // [5, 4, 3, 2, 1]
 ```
 
-Unlike `sort`, you may not pass a closure to `sortDesc`. Instead, you should use the [sort](#method-sort) method and invert your comparison.
+與 `sort` 不同，您不能將閉包傳給 `sortDesc`。您應該改用 [sort](#method-sort) 方法並反轉您的比較。
 
 <a name="method-sortkeys"></a>
 #### `sortKeys()` {.collection-method}
 
-The `sortKeys` method sorts the collection by the keys of the underlying associative array:
+`sortKeys` 方法會依底層關聯式陣列的鍵來排序集合：
 
 ```php
 $collection = collect([
@@ -3135,12 +3135,12 @@ $sorted->all();
 <a name="method-sortkeysdesc"></a>
 #### `sortKeysDesc()` {.collection-method}
 
-This method has the same signature as the [sortKeys](#method-sortkeys) method, but will sort the collection in the opposite order.
+此方法與 [sortKeys](#method-sortkeys) 方法具有相同的簽章，但會以相反的順序排序集合。
 
 <a name="method-sortkeysusing"></a>
 #### `sortKeysUsing()` {.collection-method}
 
-The `sortKeysUsing` method sorts the collection by the keys of the underlying associative array using a callback:
+`sortKeysUsing` 方法會使用回呼，依底層關聯式陣列的鍵來排序集合：
 
 ```php
 $collection = collect([
@@ -3162,12 +3162,12 @@ $sorted->all();
 */
 ```
 
-The callback must be a comparison function that returns an integer less than, equal to, or greater than zero. For more information, refer to the PHP documentation on [uksort](https://www.php.net/manual/en/function.uksort.php#refsect1-function.uksort-parameters), which is the PHP function that `sortKeysUsing` method utilizes internally.
+此回呼必須是比較函式，回傳小於、等於或大於零的整數。如需更多資訊，請參閱 PHP 文件中有關 [uksort](https://www.php.net/manual/en/function.uksort.php#refsect1-function.uksort-parameters) 的說明，`sortKeysUsing` 方法內部就是使用這個 PHP 函式。
 
 <a name="method-splice"></a>
 #### `splice()` {.collection-method}
 
-The `splice` method removes and returns a slice of items starting at the specified index:
+`splice` 方法會從指定索引開始，移除並回傳一部分的項目：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3183,7 +3183,7 @@ $collection->all();
 // [1, 2]
 ```
 
-You may pass a second argument to limit the size of the resulting collection:
+您可以傳入第二個引數，以限制結果集合的大小：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3199,7 +3199,7 @@ $collection->all();
 // [1, 2, 4, 5]
 ```
 
-In addition, you may pass a third argument containing the new items to replace the items removed from the collection:
+此外，您可以傳入第三個引數，其中包含要替換從集合中移除之項目的新項目：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3218,7 +3218,7 @@ $collection->all();
 <a name="method-split"></a>
 #### `split()` {.collection-method}
 
-The `split` method breaks a collection into the given number of groups:
+`split` 方法會將集合分割成指定數量的群組：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3233,7 +3233,7 @@ $groups->all();
 <a name="method-splitin"></a>
 #### `splitIn()` {.collection-method}
 
-The `splitIn` method breaks a collection into the given number of groups, filling non-terminal groups completely before allocating the remainder to the final group:
+`splitIn` 方法會將集合分割成指定數量的群組，先將非終端群組完全填滿，再將剩餘的項目分配給最後一個群組：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -3248,7 +3248,7 @@ $groups->all();
 <a name="method-sum"></a>
 #### `sum()` {.collection-method}
 
-The `sum` method returns the sum of all items in the collection:
+`sum` 方法會回傳集合中所有項目的總和：
 
 ```php
 collect([1, 2, 3, 4, 5])->sum();
@@ -3256,7 +3256,7 @@ collect([1, 2, 3, 4, 5])->sum();
 // 15
 ```
 
-If the collection contains nested arrays or objects, you should pass a key that will be used to determine which values to sum:
+如果集合包含巢狀陣列或物件，您應該傳入一個鍵，用來判斷要加總哪些值：
 
 ```php
 $collection = collect([
@@ -3269,7 +3269,7 @@ $collection->sum('pages');
 // 1272
 ```
 
-In addition, you may pass your own closure to determine which values of the collection to sum:
+此外，您可以傳入自己的閉包來決定要加總集合中的哪些值：
 
 ```php
 $collection = collect([
@@ -3288,7 +3288,7 @@ $collection->sum(function (array $product) {
 <a name="method-take"></a>
 #### `take()` {.collection-method}
 
-The `take` method returns a new collection with the specified number of items:
+`take` 方法會回傳包含指定數量項目的新集合：
 
 ```php
 $collection = collect([0, 1, 2, 3, 4, 5]);
@@ -3300,7 +3300,7 @@ $chunk->all();
 // [0, 1, 2]
 ```
 
-You may also pass a negative integer to take the specified number of items from the end of the collection:
+您也可以傳入負整數，以從集合的尾端取得指定數量的項目：
 
 ```php
 $collection = collect([0, 1, 2, 3, 4, 5]);
@@ -3315,7 +3315,7 @@ $chunk->all();
 <a name="method-takeuntil"></a>
 #### `takeUntil()` {.collection-method}
 
-The `takeUntil` method returns items in the collection until the given callback returns `true`:
+`takeUntil` 方法會回傳集合中的項目，直到指定的回呼回傳 `true` 為止：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -3329,7 +3329,7 @@ $subset->all();
 // [1, 2]
 ```
 
-You may also pass a simple value to the `takeUntil` method to get the items until the given value is found:
+您也可以傳入簡單的值給 `takeUntil` 方法，以取得項目直到找到指定的值為止：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -3342,12 +3342,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> If the given value is not found or the callback never returns `true`, the `takeUntil` method will return all items in the collection.
+> 如果找不到指定的值，或者回呼從未回傳 `true`，`takeUntil` 方法將會回傳集合中的所有項目。
 
 <a name="method-takewhile"></a>
 #### `takeWhile()` {.collection-method}
 
-The `takeWhile` method returns items in the collection until the given callback returns `false`:
+`takeWhile` 方法會回傳集合中的項目，直到指定的回呼回傳 `false` 為止：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -3362,12 +3362,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> If the callback never returns `false`, the `takeWhile` method will return all items in the collection.
+> 如果回呼從未回傳 `false`，`takeWhile` 方法將會回傳集合中的所有項目。
 
 <a name="method-tap"></a>
 #### `tap()` {.collection-method}
 
-The `tap` method passes the collection to the given callback, allowing you to "tap" into the collection at a specific point and do something with the items while not affecting the collection itself. The collection is then returned by the `tap` method:
+`tap` 方法會將集合傳遞給指定的回呼，讓您能夠在特定時間點「介入」集合，對項目執行某些操作，而不影響集合本身。然後，`tap` 方法會回傳該集合：
 
 ```php
 collect([2, 4, 3, 1, 5])
@@ -3383,7 +3383,7 @@ collect([2, 4, 3, 1, 5])
 <a name="method-times"></a>
 #### `times()` {.collection-method}
 
-The static `times` method creates a new collection by invoking the given closure a specified number of times:
+靜態 `times` 方法會叫用指定的閉包指定次數，藉此建立新的集合：
 
 ```php
 $collection = Collection::times(10, function (int $number) {
@@ -3398,7 +3398,7 @@ $collection->all();
 <a name="method-toarray"></a>
 #### `toArray()` {.collection-method}
 
-The `toArray` method converts the collection into a plain PHP `array`. If the collection's values are [Eloquent](/docs/{{version}}/eloquent) models, the models will also be converted to arrays:
+`toArray` 方法會將集合轉換為純 PHP `array`。如果集合的值是 [Eloquent](/docs/{{version}}/eloquent) 模型，這些模型也會被轉換為陣列：
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 200]);
@@ -3409,12 +3409,12 @@ $collection->toArray();
 ```
 
 > [!WARNING]
-> `toArray` also converts all of the collection's nested objects that are an instance of `Arrayable` to an array. If you want to get the raw array underlying the collection, use the [all](#method-all) method instead.
+> `toArray` 也會將集合中所有屬於 `Arrayable` 實例的巢狀物件轉換為陣列。如果您想要取得集合底層的原始陣列，請改用 [all](#method-all) 方法。
 
 <a name="method-tojson"></a>
 #### `toJson()` {.collection-method}
 
-The `toJson` method converts the collection into a JSON serialized string:
+`toJson` 方法會將集合轉換為 JSON 序列化的字串：
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 200]);
@@ -3427,7 +3427,7 @@ $collection->toJson();
 <a name="method-to-pretty-json"></a>
 #### `toPrettyJson()` {.collection-method}
 
-The `toPrettyJson` method converts the collection into a formatted JSON string using the `JSON_PRETTY_PRINT` option:
+`toPrettyJson` 方法會使用 `JSON_PRETTY_PRINT` 選項，將集合轉換為格式化過的 JSON 字串：
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 200]);
@@ -3438,7 +3438,7 @@ $collection->toPrettyJson();
 <a name="method-transform"></a>
 #### `transform()` {.collection-method}
 
-The `transform` method iterates over the collection and calls the given callback with each item in the collection. The items in the collection will be replaced by the values returned by the callback:
+`transform` 方法會逐一迭代集合，並以集合中的每個項目呼叫指定的回呼。集合中的項目將會被回呼所回傳的值取代：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3453,12 +3453,12 @@ $collection->all();
 ```
 
 > [!WARNING]
-> Unlike most other collection methods, `transform` modifies the collection itself. If you wish to create a new collection instead, use the [map](#method-map) method.
+> 與大多數其他集合方法不同，`transform` 會修改集合本身。如果您想要改為建立新的集合，請使用 [map](#method-map) 方法。
 
 <a name="method-undot"></a>
 #### `undot()` {.collection-method}
 
-The `undot` method expands a single-dimensional collection that uses "dot" notation into a multi-dimensional collection:
+`undot` 方法會將使用「點」標記法的單維集合展開為多維集合：
 
 ```php
 $person = collect([
@@ -3495,7 +3495,7 @@ $person->toArray();
 <a name="method-union"></a>
 #### `union()` {.collection-method}
 
-The `union` method adds the given array to the collection. If the given array contains keys that are already in the original collection, the original collection's values will be preferred:
+`union` 方法會將指定的陣列加入集合。如果指定的陣列包含原始集合中已存在的鍵，則會優先採用原始集合的值：
 
 ```php
 $collection = collect([1 => ['a'], 2 => ['b']]);
@@ -3510,7 +3510,7 @@ $union->all();
 <a name="method-unique"></a>
 #### `unique()` {.collection-method}
 
-The `unique` method returns all of the unique items in the collection. The returned collection keeps the original array keys, so in the following example we will use the [values](#method-values) method to reset the keys to consecutively numbered indexes:
+`unique` 方法會回傳集合中所有不重複的項目。回傳的集合會保留原始的陣列鍵，因此在以下範例中，我們會使用 [values](#method-values) 方法將鍵重設為連續編號的索引：
 
 ```php
 $collection = collect([1, 1, 2, 2, 3, 4, 2]);
@@ -3522,7 +3522,7 @@ $unique->values()->all();
 // [1, 2, 3, 4]
 ```
 
-When dealing with nested arrays or objects, you may specify the key used to determine uniqueness:
+處理巢狀陣列或物件時，您可以指定用來判斷唯一性的鍵：
 
 ```php
 $collection = collect([
@@ -3545,7 +3545,7 @@ $unique->values()->all();
 */
 ```
 
-Finally, you may also pass your own closure to the `unique` method to specify which value should determine an item's uniqueness:
+最後，您也可以將自己的閉包傳給 `unique` 方法，以指定應該由哪個值來判斷項目的唯一性：
 
 ```php
 $unique = $collection->unique(function (array $item) {
@@ -3564,20 +3564,20 @@ $unique->values()->all();
 */
 ```
 
-The `unique` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value. Use the [uniqueStrict](#method-uniquestrict) method to filter using "strict" comparisons.
+`unique` 方法在檢查項目值時使用「寬鬆」比較，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [uniqueStrict](#method-uniquestrict) 方法。
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-unique).
+> 使用 [Eloquent 集合](/docs/{{version}}/eloquent-collections#method-unique) 時，此方法的行為會有所調整。
 
 <a name="method-uniquestrict"></a>
 #### `uniqueStrict()` {.collection-method}
 
-This method has the same signature as the [unique](#method-unique) method; however, all values are compared using "strict" comparisons.
+此方法與 [unique](#method-unique) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
 
 <a name="method-unless"></a>
 #### `unless()` {.collection-method}
 
-The `unless` method will execute the given callback unless the first argument given to the method evaluates to `true`. The collection instance and the first argument given to the `unless` method will be provided to the closure:
+`unless` 方法會執行指定的回呼，除非傳給此方法的第一個引數評估為 `true`。集合實例與傳給 `unless` 方法的第一個引數會提供給閉包：
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3595,7 +3595,7 @@ $collection->all();
 // [1, 2, 3, 5]
 ```
 
-A second callback may be passed to the `unless` method. The second callback will be executed when the first argument given to the `unless` method evaluates to `true`:
+您可以將第二個回呼傳給 `unless` 方法。當傳給 `unless` 方法的第一個引數評估為 `true` 時，就會執行第二個回呼：
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3611,22 +3611,22 @@ $collection->all();
 // [1, 2, 3, 5]
 ```
 
-For the inverse of `unless`, see the [when](#method-when) method.
+若要取得 `unless` 的反向結果，請參閱 [when](#method-when) 方法。
 
 <a name="method-unlessempty"></a>
 #### `unlessEmpty()` {.collection-method}
 
-Alias for the [whenNotEmpty](#method-whennotempty) method.
+這是 [whenNotEmpty](#method-whennotempty) 方法的別名。
 
 <a name="method-unlessnotempty"></a>
 #### `unlessNotEmpty()` {.collection-method}
 
-Alias for the [whenEmpty](#method-whenempty) method.
+這是 [whenEmpty](#method-whenempty) 方法的別名。
 
 <a name="method-unwrap"></a>
 #### `unwrap()` {.collection-method}
 
-The static `unwrap` method returns the collection's underlying items from the given value when applicable:
+靜態 `unwrap` 方法會在適用時，從指定的值回傳集合的底層項目：
 
 ```php
 Collection::unwrap(collect('John Doe'));
@@ -3645,7 +3645,7 @@ Collection::unwrap('John Doe');
 <a name="method-value"></a>
 #### `value()` {.collection-method}
 
-The `value` method retrieves a given value from the first element of the collection:
+`value` 方法會從集合的第一個元素擷取指定的值：
 
 ```php
 $collection = collect([
@@ -3661,7 +3661,7 @@ $value = $collection->value('price');
 <a name="method-values"></a>
 #### `values()` {.collection-method}
 
-The `values` method returns a new collection with the keys reset to consecutive integers:
+`values` 方法會回傳新的集合，並將鍵重設為連續的整數：
 
 ```php
 $collection = collect([
@@ -3684,7 +3684,7 @@ $values->all();
 <a name="method-when"></a>
 #### `when()` {.collection-method}
 
-The `when` method will execute the given callback when the first argument given to the method evaluates to `true`. The collection instance and the first argument given to the `when` method will be provided to the closure:
+當傳給該方法的第一個引數評估為 `true` 時，`when` 方法會執行指定的回呼。集合實例與傳給 `when` 方法的第一個引數會提供給閉包：
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3702,7 +3702,7 @@ $collection->all();
 // [1, 2, 3, 4]
 ```
 
-A second callback may be passed to the `when` method. The second callback will be executed when the first argument given to the `when` method evaluates to `false`:
+您可以將第二個回呼傳給 `when` 方法。當傳給 `when` 方法的第一個引數評估為 `false` 時，就會執行第二個回呼：
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3718,12 +3718,12 @@ $collection->all();
 // [1, 2, 3, 5]
 ```
 
-For the inverse of `when`, see the [unless](#method-unless) method.
+若要取得 `when` 的反向結果，請參閱 [unless](#method-unless) 方法。
 
 <a name="method-whenempty"></a>
 #### `whenEmpty()` {.collection-method}
 
-The `whenEmpty` method will execute the given callback when the collection is empty:
+當集合是空的時，`whenEmpty` 方法會執行指定的回呼：
 
 ```php
 $collection = collect(['Michael', 'Tom']);
@@ -3747,7 +3747,7 @@ $collection->all();
 // ['Adam']
 ```
 
-A second closure may be passed to the `whenEmpty` method that will be executed when the collection is not empty:
+您可以將第二個閉包傳給 `whenEmpty` 方法，當集合不是空的時就會執行：
 
 ```php
 $collection = collect(['Michael', 'Tom']);
@@ -3763,12 +3763,12 @@ $collection->all();
 // ['Michael', 'Tom', 'Taylor']
 ```
 
-For the inverse of `whenEmpty`, see the [whenNotEmpty](#method-whennotempty) method.
+若要取得 `whenEmpty` 的反向結果，請參閱 [whenNotEmpty](#method-whennotempty) 方法。
 
 <a name="method-whennotempty"></a>
 #### `whenNotEmpty()` {.collection-method}
 
-The `whenNotEmpty` method will execute the given callback when the collection is not empty:
+當集合不是空的時，`whenNotEmpty` 方法會執行指定的回呼：
 
 ```php
 $collection = collect(['Michael', 'Tom']);
@@ -3792,7 +3792,7 @@ $collection->all();
 // []
 ```
 
-A second closure may be passed to the `whenNotEmpty` method that will be executed when the collection is empty:
+您可以將第二個閉包傳給 `whenNotEmpty` 方法，當集合是空的時就會執行：
 
 ```php
 $collection = collect();
@@ -3808,12 +3808,12 @@ $collection->all();
 // ['Taylor']
 ```
 
-For the inverse of `whenNotEmpty`, see the [whenEmpty](#method-whenempty) method.
+若要取得 `whenNotEmpty` 的反向結果，請參閱 [whenEmpty](#method-whenempty) 方法。
 
 <a name="method-where"></a>
 #### `where()` {.collection-method}
 
-The `where` method filters the collection by a given key / value pair:
+`where` 方法會依指定的鍵 / 值對來篩選集合：
 
 ```php
 $collection = collect([
@@ -3835,9 +3835,9 @@ $filtered->all();
 */
 ```
 
-The `where` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value. Use the [whereStrict](#method-wherestrict) method to filter using "strict" comparisons, or the [whereNull](#method-wherenull) and [whereNotNull](#method-wherenotnull) methods to filter for `null` values.
+`where` 方法在檢查項目值時使用「寬鬆」比較，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [whereStrict](#method-wherestrict) 方法，或者使用 [whereNull](#method-wherenull) 與 [whereNotNull](#method-wherenotnull) 方法來篩選 `null` 值。
 
-Optionally, you may pass a comparison operator as the second parameter. Supported operators are: '===', '!==', '!=', '==', '=', '<>', '>', '<', '>=', and '<=':
+您也可以選擇性地將比較運算子作為第二個參數傳入。支援的運算子有：'==='、'!=='、'!='、'=='、'='、'<>'、'>'、'<'、'>=' 與 '<='：
 
 ```php
 $collection = collect([
@@ -3861,12 +3861,12 @@ $filtered->all();
 <a name="method-wherestrict"></a>
 #### `whereStrict()` {.collection-method}
 
-This method has the same signature as the [where](#method-where) method; however, all values are compared using "strict" comparisons.
+此方法與 [where](#method-where) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
 
 <a name="method-wherebetween"></a>
 #### `whereBetween()` {.collection-method}
 
-The `whereBetween` method filters the collection by determining if a specified item value is within a given range:
+`whereBetween` 方法會判斷指定的項目值是否在指定範圍內，藉此篩選集合：
 
 ```php
 $collection = collect([
@@ -3893,7 +3893,7 @@ $filtered->all();
 <a name="method-wherein"></a>
 #### `whereIn()` {.collection-method}
 
-The `whereIn` method removes elements from the collection that do not have a specified item value that is contained within the given array:
+`whereIn` 方法會從集合中移除指定項目值不存在於指定陣列中的元素：
 
 ```php
 $collection = collect([
@@ -3915,17 +3915,17 @@ $filtered->all();
 */
 ```
 
-The `whereIn` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value. Use the [whereInStrict](#method-whereinstrict) method to filter using "strict" comparisons.
+`whereIn` 方法在檢查項目值時使用「寬鬆」比較，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [whereInStrict](#method-whereinstrict) 方法。
 
 <a name="method-whereinstrict"></a>
 #### `whereInStrict()` {.collection-method}
 
-This method has the same signature as the [whereIn](#method-wherein) method; however, all values are compared using "strict" comparisons.
+此方法與 [whereIn](#method-wherein) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
 
 <a name="method-whereinstanceof"></a>
 #### `whereInstanceOf()` {.collection-method}
 
-The `whereInstanceOf` method filters the collection by a given class type:
+`whereInstanceOf` 方法會依指定的類別類型來篩選集合：
 
 ```php
 use App\Models\User;
@@ -3947,7 +3947,7 @@ $filtered->all();
 <a name="method-wherenotbetween"></a>
 #### `whereNotBetween()` {.collection-method}
 
-The `whereNotBetween` method filters the collection by determining if a specified item value is outside of a given range:
+`whereNotBetween` 方法會判斷指定的項目值是否在指定範圍之外，藉此篩選集合：
 
 ```php
 $collection = collect([
@@ -3973,7 +3973,7 @@ $filtered->all();
 <a name="method-wherenotin"></a>
 #### `whereNotIn()` {.collection-method}
 
-The `whereNotIn` method removes elements from the collection that have a specified item value that is contained within the given array:
+`whereNotIn` 方法會從集合中移除指定項目值存在於指定陣列中的元素：
 
 ```php
 $collection = collect([
@@ -3995,17 +3995,17 @@ $filtered->all();
 */
 ```
 
-The `whereNotIn` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value. Use the [whereNotInStrict](#method-wherenotinstrict) method to filter using "strict" comparisons.
+`whereNotIn` 方法在檢查項目值時使用「寬鬆」比較，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [whereNotInStrict](#method-wherenotinstrict) 方法。
 
 <a name="method-wherenotinstrict"></a>
 #### `whereNotInStrict()` {.collection-method}
 
-This method has the same signature as the [whereNotIn](#method-wherenotin) method; however, all values are compared using "strict" comparisons.
+此方法與 [whereNotIn](#method-wherenotin) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
 
 <a name="method-wherenotnull"></a>
 #### `whereNotNull()` {.collection-method}
 
-The `whereNotNull` method returns items from the collection where the given key is not `null`:
+`whereNotNull` 方法會從集合中回傳指定鍵不為 `null` 的項目：
 
 ```php
 $collection = collect([
@@ -4033,7 +4033,7 @@ $filtered->all();
 <a name="method-wherenull"></a>
 #### `whereNull()` {.collection-method}
 
-The `whereNull` method returns items from the collection where the given key is `null`:
+`whereNull` 方法會從集合中回傳指定鍵為 `null` 的項目：
 
 ```php
 $collection = collect([
@@ -4058,7 +4058,7 @@ $filtered->all();
 <a name="method-wrap"></a>
 #### `wrap()` {.collection-method}
 
-The static `wrap` method wraps the given value in a collection when applicable:
+靜態 `wrap` 方法會在適用時將指定的值包裝在集合中：
 
 ```php
 use Illuminate\Support\Collection;
@@ -4085,7 +4085,7 @@ $collection->all();
 <a name="method-zip"></a>
 #### `zip()` {.collection-method}
 
-The `zip` method merges together the values of the given array with the values of the original collection at their corresponding index:
+`zip` 方法會將指定陣列的值與原始集合的值依其對應索引合併在一起：
 
 ```php
 $collection = collect(['Chair', 'Desk']);
@@ -4098,11 +4098,11 @@ $zipped->all();
 ```
 
 <a name="higher-order-messages"></a>
-## Higher Order Messages
+## 高階訊息
 
-Collections also provide support for "higher order messages", which are short-cuts for performing common actions on collections. The collection methods that provide higher order messages are: [average](#method-average), [avg](#method-avg), [contains](#method-contains), [each](#method-each), [every](#method-every), [filter](#method-filter), [first](#method-first), [flatMap](#method-flatmap), [groupBy](#method-groupby), [keyBy](#method-keyby), [map](#method-map), [max](#method-max), [min](#method-min), [partition](#method-partition), [reject](#method-reject), [skipUntil](#method-skipuntil), [skipWhile](#method-skipwhile), [some](#method-some), [sortBy](#method-sortby), [sortByDesc](#method-sortbydesc), [sum](#method-sum), [takeUntil](#method-takeuntil), [takeWhile](#method-takewhile), and [unique](#method-unique).
+集合也支援「高階訊息」，這是對集合執行常見操作的捷徑。提供高階訊息的集合方法有：[average](#method-average)、[avg](#method-avg)、[contains](#method-contains)、[each](#method-each)、[every](#method-every)、[filter](#method-filter)、[first](#method-first)、[flatMap](#method-flatmap)、[groupBy](#method-groupby)、[keyBy](#method-keyby)、[map](#method-map)、[max](#method-max)、[min](#method-min)、[partition](#method-partition)、[reject](#method-reject)、[skipUntil](#method-skipuntil)、[skipWhile](#method-skipwhile)、[some](#method-some)、[sortBy](#method-sortby)、[sortByDesc](#method-sortbydesc)、[sum](#method-sum)、[takeUntil](#method-takeuntil)、[takeWhile](#method-takewhile) 以及 [unique](#method-unique)。
 
-Each higher order message can be accessed as a dynamic property on a collection instance. For instance, let's use the `each` higher order message to call a method on each object within a collection:
+每個高階訊息都可以作為集合實例上的動態屬性來存取。例如，讓我們使用 `each` 高階訊息來呼叫集合中每個物件上的方法：
 
 ```php
 use App\Models\User;
@@ -4112,7 +4112,7 @@ $users = User::where('votes', '>', 500)->get();
 $users->each->markAsVip();
 ```
 
-Likewise, we can use the `sum` higher order message to gather the total number of "votes" for a collection of users:
+同樣地，我們可以使用 `sum` 高階訊息來彙總一組使用者的「投票」總數：
 
 ```php
 $users = User::where('group', 'Development')->get();
@@ -4121,17 +4121,17 @@ return $users->sum->votes;
 ```
 
 <a name="lazy-collections"></a>
-## Lazy Collections
+## 延遲集合
 
 <a name="lazy-collection-introduction"></a>
-### Introduction
+### 簡介
 
 > [!NOTE]
-> Before learning more about Laravel's lazy collections, take some time to familiarize yourself with [PHP generators](https://www.php.net/manual/en/language.generators.overview.php).
+> 在深入瞭解 Laravel 的延遲集合之前，請先花點時間熟悉 [PHP 產生器](https://www.php.net/manual/en/language.generators.overview.php)。
 
-To supplement the already powerful `Collection` class, the `LazyCollection` class leverages PHP's [generators](https://www.php.net/manual/en/language.generators.overview.php) to allow you to work with very large datasets while keeping memory usage low.
+為了補強原本就已十分強大的 `Collection` 類別，`LazyCollection` 類別利用了 PHP 的[產生器](https://www.php.net/manual/en/language.generators.overview.php)，讓您能夠處理非常龐大的資料集，同時保持低記憶體用量。
 
-For example, imagine your application needs to process a multi-gigabyte log file while taking advantage of Laravel's collection methods to parse the logs. Instead of reading the entire file into memory at once, lazy collections may be used to keep only a small part of the file in memory at a given time:
+例如，假設您的應用程式需要在處理數 GB 的日誌檔時，利用 Laravel 的集合方法來解析日誌。延遲集合可以用來只在記憶體中保留檔案的一小部分，而不是一次將整個檔案讀入記憶體：
 
 ```php
 use App\Models\LogEntry;
@@ -4152,7 +4152,7 @@ LazyCollection::make(function () {
 });
 ```
 
-Or, imagine you need to iterate through 10,000 Eloquent models. When using traditional Laravel collections, all 10,000 Eloquent models must be loaded into memory at the same time:
+或者，假設您需要迭代 10,000 個 Eloquent 模型。使用傳統的 Laravel 集合時，全部 10,000 個 Eloquent 模型都必須同時載入記憶體：
 
 ```php
 use App\Models\User;
@@ -4162,7 +4162,7 @@ $users = User::all()->filter(function (User $user) {
 });
 ```
 
-However, the query builder's `cursor` method returns a `LazyCollection` instance. This allows you to still only run a single query against the database but also only keep one Eloquent model loaded in memory at a time. In this example, the `filter` callback is not executed until we actually iterate over each user individually, allowing for a drastic reduction in memory usage:
+然而，查詢產生器的 `cursor` 方法會回傳 `LazyCollection` 實例。這讓您仍然只需要對資料庫執行單一查詢，同時一次只在記憶體中保留一個 Eloquent 模型。在此範例中，`filter` 回呼要等到我們實際逐一迭代每個使用者時才會執行，因此能大幅減少記憶體用量：
 
 ```php
 use App\Models\User;
@@ -4177,9 +4177,9 @@ foreach ($users as $user) {
 ```
 
 <a name="creating-lazy-collections"></a>
-### Creating Lazy Collections
+### 建立延遲集合
 
-To create a lazy collection instance, you should pass a PHP generator function to the collection's `make` method:
+若要建立延遲集合實例，您應該將 PHP 產生器函式傳給集合的 `make` 方法：
 
 ```php
 use Illuminate\Support\LazyCollection;
@@ -4196,9 +4196,9 @@ LazyCollection::make(function () {
 ```
 
 <a name="the-enumerable-contract"></a>
-### The Enumerable Contract
+### Enumerable 契約
 
-Almost all methods available on the `Collection` class are also available on the `LazyCollection` class. Both of these classes implement the `Illuminate\Support\Enumerable` contract, which defines the following methods:
+`Collection` 類別上可用的幾乎所有方法，在 `LazyCollection` 類別上也都可以使用。這兩個類別都實作了 `Illuminate\Support\Enumerable` 契約，其中定義了以下方法：
 
 <style>
     .collection-method-list > p {
@@ -4357,17 +4357,17 @@ Almost all methods available on the `Collection` class are also available on the
 </div>
 
 > [!WARNING]
-> Methods that mutate the collection (such as `shift`, `pop`, `prepend` etc.) are **not** available on the `LazyCollection` class.
+> 會變更集合的方法（例如 `shift`、`pop`、`prepend` 等）**無法**在 `LazyCollection` 類別上使用。
 
 <a name="lazy-collection-methods"></a>
-### Lazy Collection Methods
+### 延遲集合方法
 
-In addition to the methods defined in the `Enumerable` contract, the `LazyCollection` class contains the following methods:
+除了 `Enumerable` 契約中定義的方法之外，`LazyCollection` 類別還包含以下方法：
 
 <a name="method-takeUntilTimeout"></a>
 #### `takeUntilTimeout()` {.collection-method}
 
-The `takeUntilTimeout` method returns a new lazy collection that will enumerate values until the specified time. After that time, the collection will then stop enumerating:
+`takeUntilTimeout` 方法會回傳新的延遲集合，它會列舉值直到指定的時間為止。過了該時間之後，集合就會停止列舉：
 
 ```php
 $lazyCollection = LazyCollection::times(INF)
@@ -4386,7 +4386,7 @@ $lazyCollection->each(function (int $number) {
 // 59
 ```
 
-To illustrate the usage of this method, imagine an application that submits invoices from the database using a cursor. You could define a [scheduled task](/docs/{{version}}/scheduling) that runs every 15 minutes and only processes invoices for a maximum of 14 minutes:
+為了說明此方法的用法，假設有一個應用程式使用游標從資料庫提交發票。您可以定義一個每 15 分鐘執行一次、且最多只處理發票 14 分鐘的[排程任務](/docs/{{version}}/scheduling)：
 
 ```php
 use App\Models\Invoice;
@@ -4402,7 +4402,7 @@ Invoice::pending()->cursor()
 <a name="method-tapEach"></a>
 #### `tapEach()` {.collection-method}
 
-While the `each` method calls the given callback for each item in the collection right away, the `tapEach` method only calls the given callback as the items are being pulled out of the list one by one:
+`each` 方法會立即為集合中的每個項目呼叫指定的回呼，而 `tapEach` 方法則只在項目被逐一從清單中取出時才呼叫指定的回呼：
 
 ```php
 // Nothing has been dumped so far...
@@ -4421,7 +4421,7 @@ $array = $lazyCollection->take(3)->all();
 <a name="method-throttle"></a>
 #### `throttle()` {.collection-method}
 
-The `throttle` method will throttle the lazy collection such that each value is returned after the specified number of seconds. This method is especially useful for situations where you may be interacting with external APIs that rate limit incoming requests:
+`throttle` 方法會對延遲集合進行節流，使每個值在指定的秒數之後才被回傳。當您需要與會對傳入請求進行速率限制的外部 API 互動時，此方法特別有用：
 
 ```php
 use App\Models\User;
@@ -4437,7 +4437,7 @@ User::where('vip', true)
 <a name="method-remember"></a>
 #### `remember()` {.collection-method}
 
-The `remember` method returns a new lazy collection that will remember any values that have already been enumerated and will not retrieve them again on subsequent collection enumerations:
+`remember` 方法會回傳新的延遲集合，它會記住任何已經列舉過的值，並在後續的集合列舉中不再重新擷取它們：
 
 ```php
 // No query has been executed yet...
@@ -4455,7 +4455,7 @@ $users->take(20)->all();
 <a name="method-with-heartbeat"></a>
 #### `withHeartbeat()` {.collection-method}
 
-The `withHeartbeat` method allows you to execute a callback at regular time intervals while a lazy collection is being enumerated. This is particularly useful for long-running operations that require periodic maintenance tasks, such as extending locks or sending progress updates:
+`withHeartbeat` 方法讓您能夠在列舉延遲集合的同時，以固定的時間間隔執行回呼。這對於需要定期維護任務的長時間執行操作特別有用，例如延長鎖定或傳送進度更新：
 
 ```php
 use Carbon\CarbonInterval;

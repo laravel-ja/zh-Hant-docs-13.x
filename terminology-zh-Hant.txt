@@ -16,3 +16,12 @@
 # 禁止表現の種（混同しやすい訳語）
 # 台湾以外の表記揺れ（「队列」ではなく「佇列」、「数据库」ではなく「資料庫」）。一人称は「您」を使う。
 #
+# 翻訳中に確定した用語（第1波・2026-12-22）
+# contract = 契約 / truth test = 真值測試 / macro = 巨集（macroable = 可巨集化的）
+# higher order messages = 高階訊息 / helper = 輔助函式 / callback = 回呼 / closure = 閉包
+# argument = 引數 / dumped = 傾印 / script = 指令碼 / chunk = 區塊 / slice = 片段
+# documentation = 說明文件 / transliterate = 轉寫 / title case = 標題大小寫 / callable = 可呼叫物件
+# diarization = 說話者分離（diarization） / tool factory = 工具工廠 / cast = 轉型 / turn = 輪次
+# prompt caching = 提示快取 / policy = 原則 / context = 情境 / locale = 地區設定 / log = 日誌
+# dot notation = 點記法 / scheme = 配置 / trait は英語のまま。Timebox・Sleep はクラス名なので英語のまま。
+#

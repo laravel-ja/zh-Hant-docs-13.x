@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 0/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 4/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -53,13 +53,13 @@
 | 29 | artisan.md | 1046 | 未訳 |
 | 30 | broadcasting.md | 2149 | 未訳 |
 | 31 | cache.md | 817 | 未訳 |
-| 32 | collections.md | 4479 | 未訳 |
+| 32 | collections.md | 4479 | 完了 |
 | 33 | concurrency.md | 112 | 未訳 |
 | 34 | context.md | 453 | 未訳 |
 | 35 | contracts.md | 159 | 未訳 |
 | 36 | events.md | 1362 | 未訳 |
 | 37 | filesystem.md | 968 | 未訳 |
-| 38 | helpers.md | 3816 | 未訳 |
+| 38 | helpers.md | 3816 | 完了 |
 | 39 | http-client.md | 991 | 未訳 |
 | 40 | images.md | 465 | 未訳 |
 | 41 | localization.md | 287 | 未訳 |
@@ -70,7 +70,7 @@
 | 46 | queues.md | 3698 | 未訳 |
 | 47 | rate-limiting.md | 152 | 未訳 |
 | 48 | search.md | 317 | 未訳 |
-| 49 | strings.md | 4118 | 未訳 |
+| 49 | strings.md | 4118 | 完了 |
 | 50 | scheduling.md | 670 | 未訳 |
 | 51 | authentication.md | 843 | 未訳 |
 | 52 | authorization.md | 869 | 未訳 |
@@ -93,7 +93,7 @@
 | 69 | eloquent-serialization.md | 249 | 未訳 |
 | 70 | eloquent-factories.md | 675 | 未訳 |
 | 71 | ai-getting-started.md | 37 | 未訳 |
-| 72 | ai-sdk.md | 3971 | 未訳 |
+| 72 | ai-sdk.md | 3971 | 完了 |
 | 73 | converse.md | 2995 | 未訳 |
 | 74 | mcp.md | 2561 | 未訳 |
 | 75 | boost.md | 497 | 未訳 |

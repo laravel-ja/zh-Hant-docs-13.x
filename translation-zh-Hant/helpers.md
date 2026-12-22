@@ -1,24 +1,24 @@
-# Helpers
+# 輔助函式
 
-- [Introduction](#introduction)
-- [Available Methods](#available-methods)
-- [Other Utilities](#other-utilities)
-    - [Benchmarking](#benchmarking)
-    - [Dates and Time](#dates)
-    - [Deferred Functions](#deferred-functions)
-    - [Lottery](#lottery)
-    - [Pipeline](#pipeline)
-    - [Sleep](#sleep)
-    - [Timebox](#timebox)
+- [簡介](#introduction)
+- [可用方法](#available-methods)
+- [其他工具](#other-utilities)
+    - [效能基準測試](#benchmarking)
+    - [日期與時間](#dates)
+    - [延遲函式](#deferred-functions)
+    - [樂透](#lottery)
+    - [管線](#pipeline)
+    - [睡眠](#sleep)
+    - [時間盒](#timebox)
     - [URI](#uri)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Laravel includes a variety of global "helper" PHP functions. Many of these functions are used by the framework itself; however, you are free to use them in your own applications if you find them convenient.
+Laravel 內含各式各樣的 PHP 全域「輔助」函式。這些函式中有許多是由框架本身所使用；不過，如果您覺得方便，也可以在自己的應用程式中自由使用它們。
 
 <a name="available-methods"></a>
-## Available Methods
+## 可用方法
 
 <style>
     .collection-method-list > p {
@@ -34,7 +34,7 @@ Laravel includes a variety of global "helper" PHP functions. Many of these funct
 </style>
 
 <a name="arrays-and-objects-method-list"></a>
-### Arrays & Objects
+### 陣列與物件
 
 <div class="collection-method-list" markdown="1">
 
@@ -104,7 +104,7 @@ Laravel includes a variety of global "helper" PHP functions. Many of these funct
 </div>
 
 <a name="numbers-method-list"></a>
-### Numbers
+### 數字
 
 <div class="collection-method-list" markdown="1">
 
@@ -133,7 +133,7 @@ Laravel includes a variety of global "helper" PHP functions. Many of these funct
 </div>
 
 <a name="paths-method-list"></a>
-### Paths
+### 路徑
 
 <div class="collection-method-list" markdown="1">
 
@@ -149,7 +149,7 @@ Laravel includes a variety of global "helper" PHP functions. Many of these funct
 </div>
 
 <a name="urls-method-list"></a>
-### URLs
+### URL
 
 <div class="collection-method-list" markdown="1">
 
@@ -166,7 +166,7 @@ Laravel includes a variety of global "helper" PHP functions. Many of these funct
 </div>
 
 <a name="miscellaneous-method-list"></a>
-### Miscellaneous
+### 雜項
 
 <div class="collection-method-list" markdown="1">
 
@@ -233,12 +233,12 @@ Laravel includes a variety of global "helper" PHP functions. Many of these funct
 </div>
 
 <a name="arrays"></a>
-## Arrays & Objects
+## 陣列與物件
 
 <a name="method-array-accessible"></a>
 #### `Arr::accessible()` {.collection-method .first-collection-method}
 
-The `Arr::accessible` method determines if the given value is array accessible:
+`Arr::accessible` 方法會判斷指定的值是否可透過陣列方式存取：
 
 ```php
 use Illuminate\Support\Arr;
@@ -264,7 +264,7 @@ $isAccessible = Arr::accessible(new stdClass);
 <a name="method-array-add"></a>
 #### `Arr::add()` {.collection-method}
 
-The `Arr::add` method adds a given key / value pair to an array if the given key doesn't already exist in the array or is set to `null`:
+`Arr::add` 方法會將指定的鍵 / 值配對新增至陣列，前提是該鍵尚未存在於陣列中，或該鍵的值為 `null`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -281,7 +281,7 @@ $array = Arr::add(['name' => 'Desk', 'price' => null], 'price', 100);
 <a name="method-array-array"></a>
 #### `Arr::array()` {.collection-method}
 
-The `Arr::array` method retrieves a value from a deeply nested array using "dot" notation (just as [Arr::get()](#method-array-get) does), but throws an `InvalidArgumentException` if the requested value is not an `array`:
+`Arr::array` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `array`，就會擲回 `InvalidArgumentException`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -300,7 +300,7 @@ $value = Arr::array($array, 'name');
 <a name="method-array-boolean"></a>
 #### `Arr::boolean()` {.collection-method}
 
-The `Arr::boolean` method retrieves a value from a deeply nested array using "dot" notation (just as [Arr::get()](#method-array-get) does), but throws an `InvalidArgumentException` if the requested value is not a `boolean`:
+`Arr::boolean` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `boolean`，就會擲回 `InvalidArgumentException`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -320,7 +320,7 @@ $value = Arr::boolean($array, 'name');
 <a name="method-array-collapse"></a>
 #### `Arr::collapse()` {.collection-method}
 
-The `Arr::collapse` method collapses an array of arrays or collections into a single array:
+`Arr::collapse` 方法會將由多個陣列或集合構成的陣列摺疊成單一陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -333,7 +333,7 @@ $array = Arr::collapse([[1, 2, 3], [4, 5, 6], [7, 8, 9]]);
 <a name="method-array-crossjoin"></a>
 #### `Arr::crossJoin()` {.collection-method}
 
-The `Arr::crossJoin` method cross joins the given arrays, returning a Cartesian product with all possible permutations:
+`Arr::crossJoin` 方法會對指定的陣列執行交叉聯結，傳回包含所有可能排列組合的笛卡兒積：
 
 ```php
 use Illuminate\Support\Arr;
@@ -368,7 +368,7 @@ $matrix = Arr::crossJoin([1, 2], ['a', 'b'], ['I', 'II']);
 <a name="method-array-divide"></a>
 #### `Arr::divide()` {.collection-method}
 
-The `Arr::divide` method returns two arrays: one containing the keys and the other containing the values of the given array:
+`Arr::divide` 方法會傳回兩個陣列：一個包含指定陣列的鍵，另一個包含指定陣列的值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -383,7 +383,7 @@ use Illuminate\Support\Arr;
 <a name="method-array-dot"></a>
 #### `Arr::dot()` {.collection-method}
 
-The `Arr::dot` method flattens a multi-dimensional array into a single level array that uses "dot" notation to indicate depth:
+`Arr::dot` 方法會將多維陣列攤平為單層陣列，並使用「點記法」來表示深度：
 
 ```php
 use Illuminate\Support\Arr;
@@ -398,7 +398,7 @@ $flattened = Arr::dot($array);
 <a name="method-array-every"></a>
 #### `Arr::every()` {.collection-method}
 
-The `Arr::every` method ensures that all values in the array pass a given truth test:
+`Arr::every` 方法會確保陣列中的所有值都通過指定的真值測試：
 
 ```php
 use Illuminate\Support\Arr;
@@ -417,7 +417,7 @@ Arr::every($array, fn ($i) => $i > 2);
 <a name="method-array-except"></a>
 #### `Arr::except()` {.collection-method}
 
-The `Arr::except` method removes the given key / value pairs from an array:
+`Arr::except` 方法會從陣列中移除指定的鍵 / 值配對：
 
 ```php
 use Illuminate\Support\Arr;
@@ -432,7 +432,7 @@ $filtered = Arr::except($array, ['price']);
 <a name="method-array-except-values"></a>
 #### `Arr::exceptValues()` {.collection-method}
 
-The `Arr::exceptValues` method removes the specified values from an array:
+`Arr::exceptValues` 方法會從陣列中移除指定的值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -444,7 +444,7 @@ $filtered = Arr::exceptValues($array, ['foo', 'baz']);
 // ['bar', 'qux']
 ```
 
-You may also pass `true` to the `strict` argument to use strict type comparisons when filtering:
+您也可以將 `true` 傳給 `strict` 引數，以便在篩選時使用嚴格的類型比較：
 
 ```php
 use Illuminate\Support\Arr;
@@ -459,7 +459,7 @@ $filtered = Arr::exceptValues($array, [1, 2], strict: true);
 <a name="method-array-exists"></a>
 #### `Arr::exists()` {.collection-method}
 
-The `Arr::exists` method checks that the given key exists in the provided array:
+`Arr::exists` 方法會檢查指定的鍵是否存在於提供的陣列中：
 
 ```php
 use Illuminate\Support\Arr;
@@ -478,7 +478,7 @@ $exists = Arr::exists($array, 'salary');
 <a name="method-array-first"></a>
 #### `Arr::first()` {.collection-method}
 
-The `Arr::first` method returns the first element of an array passing a given truth test:
+`Arr::first` 方法會傳回陣列中第一個通過指定真值測試的元素：
 
 ```php
 use Illuminate\Support\Arr;
@@ -492,7 +492,7 @@ $first = Arr::first($array, function (int $value, int $key) {
 // 200
 ```
 
-A default value may also be passed as the third parameter to the method. This value will be returned if no value passes the truth test:
+您也可以將預設值作為第三個參數傳入此方法。如果沒有任何值通過真值測試，就會傳回這個值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -503,7 +503,7 @@ $first = Arr::first($array, $callback, $default);
 <a name="method-array-flatten"></a>
 #### `Arr::flatten()` {.collection-method}
 
-The `Arr::flatten` method flattens a multi-dimensional array into a single level array:
+`Arr::flatten` 方法會將多維陣列攤平為單層陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -518,7 +518,7 @@ $flattened = Arr::flatten($array);
 <a name="method-array-float"></a>
 #### `Arr::float()` {.collection-method}
 
-The `Arr::float` method retrieves a value from a deeply nested array using "dot" notation (just as [Arr::get()](#method-array-get) does), but throws an `InvalidArgumentException` if the requested value is not a `float`:
+`Arr::float` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `float`，就會擲回 `InvalidArgumentException`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -537,7 +537,7 @@ $value = Arr::float($array, 'name');
 <a name="method-array-forget"></a>
 #### `Arr::forget()` {.collection-method}
 
-The `Arr::forget` method removes a given key / value pairs from a deeply nested array using "dot" notation:
+`Arr::forget` 方法使用「點記法」，從深層巢狀陣列中移除指定的鍵 / 值配對：
 
 ```php
 use Illuminate\Support\Arr;
@@ -552,7 +552,7 @@ Arr::forget($array, 'products.desk');
 <a name="method-array-from"></a>
 #### `Arr::from()` {.collection-method}
 
-The `Arr::from` method converts various input types into a plain PHP array. It supports a range of input types, including arrays, objects, and several common Laravel interfaces, such as `Arrayable`, `Enumerable`, `Jsonable`, and `JsonSerializable`. Additionally, it handles `Traversable` and `WeakMap` instances:
+`Arr::from` 方法會將各種輸入類型轉換成純 PHP 陣列。它支援一系列輸入類型，包括陣列、物件，以及數種常見的 Laravel 介面，例如 `Arrayable`、`Enumerable`、`Jsonable` 與 `JsonSerializable`。此外，它也能處理 `Traversable` 與 `WeakMap` 執行個體：
 
 ```php
 use Illuminate\Support\Arr;
@@ -573,7 +573,7 @@ Arr::from(new TestJsonableObject); // ['foo' => 'bar']
 <a name="method-array-get"></a>
 #### `Arr::get()` {.collection-method}
 
-The `Arr::get` method retrieves a value from a deeply nested array using "dot" notation:
+`Arr::get` 方法使用「點記法」從深層巢狀陣列中擷取值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -585,7 +585,7 @@ $price = Arr::get($array, 'products.desk.price');
 // 100
 ```
 
-The `Arr::get` method also accepts a default value, which will be returned if the specified key is not present in the array:
+`Arr::get` 方法也接受預設值，如果指定的鍵不存在於陣列中，就會傳回這個預設值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -598,7 +598,7 @@ $discount = Arr::get($array, 'products.desk.discount', 0);
 <a name="method-array-has"></a>
 #### `Arr::has()` {.collection-method}
 
-The `Arr::has` method checks whether a given item or items exists in an array using "dot" notation:
+`Arr::has` 方法使用「點記法」檢查指定的項目是否存在於陣列中：
 
 ```php
 use Illuminate\Support\Arr;
@@ -617,7 +617,7 @@ $contains = Arr::has($array, ['product.price', 'product.discount']);
 <a name="method-array-hasall"></a>
 #### `Arr::hasAll()` {.collection-method}
 
-The `Arr::hasAll` method determines if all of the specified keys exist in the given array using "dot" notation:
+`Arr::hasAll` 方法使用「點記法」判斷指定的所有鍵是否都存在於給定的陣列中：
 
 ```php
 use Illuminate\Support\Arr;
@@ -632,7 +632,7 @@ Arr::hasAll($array, ['name', 'IDE']); // false
 <a name="method-array-hasany"></a>
 #### `Arr::hasAny()` {.collection-method}
 
-The `Arr::hasAny` method checks whether any item in a given set exists in an array using "dot" notation:
+`Arr::hasAny` 方法使用「點記法」檢查指定集合中的任一個項目是否存在於陣列中：
 
 ```php
 use Illuminate\Support\Arr;
@@ -655,7 +655,7 @@ $contains = Arr::hasAny($array, ['category', 'product.discount']);
 <a name="method-array-integer"></a>
 #### `Arr::integer()` {.collection-method}
 
-The `Arr::integer` method retrieves a value from a deeply nested array using "dot" notation (just as [Arr::get()](#method-array-get) does), but throws an `InvalidArgumentException` if the requested value is not an `int`:
+`Arr::integer` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `int`，就會擲回 `InvalidArgumentException`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -674,7 +674,7 @@ $value = Arr::integer($array, 'name');
 <a name="method-array-isassoc"></a>
 #### `Arr::isAssoc()` {.collection-method}
 
-The `Arr::isAssoc` method returns `true` if the given array is an associative array. An array is considered "associative" if it doesn't have sequential numerical keys beginning with zero:
+如果指定的陣列是關聯式陣列，`Arr::isAssoc` 方法會傳回 `true`。若陣列不具備從零開始的連續數字鍵，就會被視為「關聯式」：
 
 ```php
 use Illuminate\Support\Arr;
@@ -691,7 +691,7 @@ $isAssoc = Arr::isAssoc([1, 2, 3]);
 <a name="method-array-islist"></a>
 #### `Arr::isList()` {.collection-method}
 
-The `Arr::isList` method returns `true` if the given array's keys are sequential integers beginning from zero:
+如果指定陣列的鍵是從零開始的連續整數，`Arr::isList` 方法會傳回 `true`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -708,7 +708,7 @@ $isList = Arr::isList(['product' => ['name' => 'Desk', 'price' => 100]]);
 <a name="method-array-join"></a>
 #### `Arr::join()` {.collection-method}
 
-The `Arr::join` method joins array elements with a string. Using this method's third argument, you may also specify the joining string for the final element of the array:
+`Arr::join` 方法會以字串串接陣列元素。您還可以使用此方法的第三個引數，指定用於陣列最後一個元素的串接字串：
 
 ```php
 use Illuminate\Support\Arr;
@@ -727,7 +727,7 @@ $joined = Arr::join($array, ', ', ', and ');
 <a name="method-array-keyby"></a>
 #### `Arr::keyBy()` {.collection-method}
 
-The `Arr::keyBy` method keys the array by the given key. If multiple items have the same key, only the last one will appear in the new array:
+`Arr::keyBy` 方法會以指定的鍵作為陣列的索引鍵。如果多個項目具有相同的鍵，則只有最後一個項目會出現在新陣列中：
 
 ```php
 use Illuminate\Support\Arr;
@@ -750,7 +750,7 @@ $keyed = Arr::keyBy($array, 'product_id');
 <a name="method-array-last"></a>
 #### `Arr::last()` {.collection-method}
 
-The `Arr::last` method returns the last element of an array passing a given truth test:
+`Arr::last` 方法會傳回陣列中最後一個通過指定真值測試的元素：
 
 ```php
 use Illuminate\Support\Arr;
@@ -764,7 +764,7 @@ $last = Arr::last($array, function (int $value, int $key) {
 // 300
 ```
 
-A default value may be passed as the third argument to the method. This value will be returned if no value passes the truth test:
+您可以將預設值作為第三個引數傳入此方法。如果沒有任何值通過真值測試，就會傳回這個值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -775,7 +775,7 @@ $last = Arr::last($array, $callback, $default);
 <a name="method-array-map"></a>
 #### `Arr::map()` {.collection-method}
 
-The `Arr::map` method iterates through the array and passes each value and key to the given callback. The array value is replaced by the value returned by the callback:
+`Arr::map` 方法會逐一走訪陣列，並將每個值和鍵傳遞給指定的回呼。陣列中的值會被回呼所傳回的值取代：
 
 ```php
 use Illuminate\Support\Arr;
@@ -792,7 +792,7 @@ $mapped = Arr::map($array, function (string $value, string $key) {
 <a name="method-array-map-spread"></a>
 #### `Arr::mapSpread()` {.collection-method}
 
-The `Arr::mapSpread` method iterates over the array, passing each nested item value into the given closure. The closure is free to modify the item and return it, thus forming a new array of modified items:
+`Arr::mapSpread` 方法會逐一走訪陣列，將每個巢狀項目的值傳入指定的閉包。閉包可以自由修改該項目並加以傳回，進而形成一個由修改後項目組成的新陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -817,7 +817,7 @@ $mapped = Arr::mapSpread($array, function (int $even, int $odd) {
 <a name="method-array-map-with-keys"></a>
 #### `Arr::mapWithKeys()` {.collection-method}
 
-The `Arr::mapWithKeys` method iterates through the array and passes each value to the given callback. The callback should return an associative array containing a single key / value pair:
+`Arr::mapWithKeys` 方法會逐一走訪陣列，並將每個值傳遞給指定的回呼。該回呼應傳回一個包含單一鍵 / 值配對的關聯式陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -850,7 +850,7 @@ $mapped = Arr::mapWithKeys($array, function (array $item, int $key) {
 <a name="method-array-only"></a>
 #### `Arr::only()` {.collection-method}
 
-The `Arr::only` method returns only the specified key / value pairs from the given array:
+`Arr::only` 方法只會從指定的陣列中傳回指定的鍵 / 值配對：
 
 ```php
 use Illuminate\Support\Arr;
@@ -865,7 +865,7 @@ $slice = Arr::only($array, ['name', 'price']);
 <a name="method-array-only-values"></a>
 #### `Arr::onlyValues()` {.collection-method}
 
-The `Arr::onlyValues` method returns only the specified values from an array:
+`Arr::onlyValues` 方法只會傳回陣列中指定的值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -877,7 +877,7 @@ $filtered = Arr::onlyValues($array, ['foo', 'baz']);
 // ['foo', 'baz']
 ```
 
-You may also pass `true` to the `strict` argument to use strict type comparisons when filtering:
+您也可以將 `true` 傳給 `strict` 引數，以便在篩選時使用嚴格的類型比較：
 
 ```php
 use Illuminate\Support\Arr;
@@ -892,7 +892,7 @@ $filtered = Arr::onlyValues($array, [1, 2], strict: true);
 <a name="method-array-partition"></a>
 #### `Arr::partition()` {.collection-method}
 
-The `Arr::partition` method may be combined with PHP array destructuring to separate elements that pass a given truth test from those that do not:
+`Arr::partition` 方法可與 PHP 的陣列解構搭配使用，將通過指定真值測試的元素與未通過的元素分開：
 
 ```php
 <?php
@@ -917,7 +917,7 @@ dump($equalOrAboveThree);
 <a name="method-array-pluck"></a>
 #### `Arr::pluck()` {.collection-method}
 
-The `Arr::pluck` method retrieves all of the values for a given key from an array:
+`Arr::pluck` 方法會從陣列中擷取指定鍵的所有值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -932,7 +932,7 @@ $names = Arr::pluck($array, 'developer.name');
 // ['Taylor', 'Abigail']
 ```
 
-You may also specify how you wish the resulting list to be keyed:
+您也可以指定希望產生的清單使用哪些值作為鍵：
 
 ```php
 use Illuminate\Support\Arr;
@@ -945,7 +945,7 @@ $names = Arr::pluck($array, 'developer.name', 'developer.id');
 <a name="method-array-prepend"></a>
 #### `Arr::prepend()` {.collection-method}
 
-The `Arr::prepend` method will push an item onto the beginning of an array:
+`Arr::prepend` 方法會將項目推入陣列的開頭：
 
 ```php
 use Illuminate\Support\Arr;
@@ -957,7 +957,7 @@ $array = Arr::prepend($array, 'zero');
 // ['zero', 'one', 'two', 'three', 'four']
 ```
 
-If needed, you may specify the key that should be used for the value:
+如有需要，您可以指定該值應使用的鍵：
 
 ```php
 use Illuminate\Support\Arr;
@@ -972,7 +972,7 @@ $array = Arr::prepend($array, 'Desk', 'name');
 <a name="method-array-prependkeyswith"></a>
 #### `Arr::prependKeysWith()` {.collection-method}
 
-The `Arr::prependKeysWith` prepends all key names of an associative array with the given prefix:
+`Arr::prependKeysWith` 會為關聯式陣列的所有鍵名加上指定的前置詞：
 
 ```php
 use Illuminate\Support\Arr;
@@ -995,7 +995,7 @@ $keyed = Arr::prependKeysWith($array, 'product.');
 <a name="method-array-pull"></a>
 #### `Arr::pull()` {.collection-method}
 
-The `Arr::pull` method returns and removes a key / value pair from an array:
+`Arr::pull` 方法會從陣列中傳回並移除一組鍵 / 值配對：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1009,7 +1009,7 @@ $name = Arr::pull($array, 'name');
 // $array: ['price' => 100]
 ```
 
-A default value may be passed as the third argument to the method. This value will be returned if the key doesn't exist:
+您可以將預設值作為第三個引數傳入此方法。如果鍵不存在，就會傳回這個值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1020,7 +1020,7 @@ $value = Arr::pull($array, $key, $default);
 <a name="method-array-push"></a>
 #### `Arr::push()` {.collection-method}
 
-The `Arr::push` method pushes an item into an array using "dot" notation. If an array does not exist at the given key, it will be created:
+`Arr::push` 方法使用「點記法」將項目推入陣列中。如果指定的鍵不存在該陣列，就會自動建立它：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1035,7 +1035,7 @@ Arr::push($array, 'office.furniture', 'Desk');
 <a name="method-array-query"></a>
 #### `Arr::query()` {.collection-method}
 
-The `Arr::query` method converts the array into a query string:
+`Arr::query` 方法會將陣列轉換成查詢字串：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1056,7 +1056,7 @@ Arr::query($array);
 <a name="method-array-random"></a>
 #### `Arr::random()` {.collection-method}
 
-The `Arr::random` method returns a random value from an array:
+`Arr::random` 方法會從陣列中傳回隨機的值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1068,7 +1068,7 @@ $random = Arr::random($array);
 // 4 - (retrieved randomly)
 ```
 
-You may also specify the number of items to return as an optional second argument. Note that providing this argument will return an array even if only one item is desired:
+您也可以將要傳回的項目數量作為選用的第二個引數傳入。請注意，一旦提供這個引數，即使只想要一個項目，也會傳回陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1081,7 +1081,7 @@ $items = Arr::random($array, 2);
 <a name="method-array-reject"></a>
 #### `Arr::reject()` {.collection-method}
 
-The `Arr::reject` method removes items from an array using the given closure:
+`Arr::reject` 方法會使用指定的閉包從陣列中移除項目：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1098,7 +1098,7 @@ $filtered = Arr::reject($array, function (string|int $value, int $key) {
 <a name="method-array-select"></a>
 #### `Arr::select()` {.collection-method}
 
-The `Arr::select` method selects an array of values from an array:
+`Arr::select` 方法會從陣列中選取一組值組成陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1117,7 +1117,7 @@ Arr::select($array, ['name', 'price']);
 <a name="method-array-set"></a>
 #### `Arr::set()` {.collection-method}
 
-The `Arr::set` method sets a value within a deeply nested array using "dot" notation:
+`Arr::set` 方法使用「點記法」在深層巢狀陣列中設定值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1132,7 +1132,7 @@ Arr::set($array, 'products.desk.price', 200);
 <a name="method-array-shuffle"></a>
 #### `Arr::shuffle()` {.collection-method}
 
-The `Arr::shuffle` method randomly shuffles the items in the array:
+`Arr::shuffle` 方法會隨機重新排列陣列中的項目：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1145,7 +1145,7 @@ $array = Arr::shuffle([1, 2, 3, 4, 5]);
 <a name="method-array-sole"></a>
 #### `Arr::sole()` {.collection-method}
 
-The `Arr::sole` method retrieves a single value from an array using the given closure. If more than one value within the array matches the given truth test, an `Illuminate\Support\MultipleItemsFoundException` exception will be thrown. If no values match the truth test, an `Illuminate\Support\ItemNotFoundException` exception will be thrown:
+`Arr::sole` 方法會使用指定的閉包從陣列中擷取單一值。如果陣列中有多個值符合指定的真值測試，就會擲回 `Illuminate\Support\MultipleItemsFoundException` 例外。如果沒有任何值符合真值測試，則會擲回 `Illuminate\Support\ItemNotFoundException` 例外：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1160,7 +1160,7 @@ $value = Arr::sole($array, fn (string $value) => $value === 'Desk');
 <a name="method-array-some"></a>
 #### `Arr::some()` {.collection-method}
 
-The `Arr::some` method ensures that at least one of the values in the array passes a given truth test:
+`Arr::some` 方法會確保陣列中至少有一個值通過指定的真值測試：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1175,7 +1175,7 @@ Arr::some($array, fn ($i) => $i > 2);
 <a name="method-array-sort"></a>
 #### `Arr::sort()` {.collection-method}
 
-The `Arr::sort` method sorts an array by its values:
+`Arr::sort` 方法會依陣列的值進行排序：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1187,7 +1187,7 @@ $sorted = Arr::sort($array);
 // ['Chair', 'Desk', 'Table']
 ```
 
-You may also sort the array by the results of a given closure:
+您也可以依指定閉包的執行結果來排序陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1214,7 +1214,7 @@ $sorted = array_values(Arr::sort($array, function (array $value) {
 <a name="method-array-sort-desc"></a>
 #### `Arr::sortDesc()` {.collection-method}
 
-The `Arr::sortDesc` method sorts an array in descending order by its values:
+`Arr::sortDesc` 方法會依陣列的值以遞減順序排序：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1226,7 +1226,7 @@ $sorted = Arr::sortDesc($array);
 // ['Table', 'Desk', 'Chair']
 ```
 
-You may also sort the array by the results of a given closure:
+您也可以依指定閉包的執行結果來排序陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1253,7 +1253,7 @@ $sorted = array_values(Arr::sortDesc($array, function (array $value) {
 <a name="method-array-sort-recursive"></a>
 #### `Arr::sortRecursive()` {.collection-method}
 
-The `Arr::sortRecursive` method recursively sorts an array using the `sort` function for numerically indexed sub-arrays and the `ksort` function for associative sub-arrays:
+`Arr::sortRecursive` 方法會遞迴地排序陣列：對以數字索引的子陣列使用 `sort` 函式，對關聯式子陣列使用 `ksort` 函式：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1275,7 +1275,7 @@ $sorted = Arr::sortRecursive($array);
 */
 ```
 
-If you would like the results sorted in descending order, you may use the `Arr::sortRecursiveDesc` method.
+如果您希望結果以遞減順序排序，可以使用 `Arr::sortRecursiveDesc` 方法。
 
 ```php
 $sorted = Arr::sortRecursiveDesc($array);
@@ -1284,7 +1284,7 @@ $sorted = Arr::sortRecursiveDesc($array);
 <a name="method-array-string"></a>
 #### `Arr::string()` {.collection-method}
 
-The `Arr::string` method retrieves a value from a deeply nested array using "dot" notation (just as [Arr::get()](#method-array-get) does), but throws an `InvalidArgumentException` if the requested value is not a `string`:
+`Arr::string` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `string`，就會擲回 `InvalidArgumentException`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1303,7 +1303,7 @@ $value = Arr::string($array, 'languages');
 <a name="method-array-take"></a>
 #### `Arr::take()` {.collection-method}
 
-The `Arr::take` method returns a new array with the specified number of items:
+`Arr::take` 方法會傳回包含指定數量項目的新陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1315,7 +1315,7 @@ $chunk = Arr::take($array, 3);
 // [0, 1, 2]
 ```
 
-You may also pass a negative integer to take the specified number of items from the end of the array:
+您也可以傳入負整數，從陣列的尾端取出指定數量的項目：
 
 ```php
 $array = [0, 1, 2, 3, 4, 5];
@@ -1328,7 +1328,7 @@ $chunk = Arr::take($array, -2);
 <a name="method-array-to-css-classes"></a>
 #### `Arr::toCssClasses()` {.collection-method}
 
-The `Arr::toCssClasses` method conditionally compiles a CSS class string. The method accepts an array of classes where the array key contains the class or classes you wish to add, while the value is a boolean expression. If the array element has a numeric key, it will always be included in the rendered class list:
+`Arr::toCssClasses` 方法會依條件編譯 CSS 類別字串。此方法接受一個類別陣列，其中陣列的鍵包含您想加入的類別（可為多個），而值則是布林運算式。如果陣列元素具有數字鍵，該類別一律會包含在產生的類別清單中：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1348,7 +1348,7 @@ $classes = Arr::toCssClasses($array);
 <a name="method-array-to-css-styles"></a>
 #### `Arr::toCssStyles()` {.collection-method}
 
-The `Arr::toCssStyles` method conditionally compiles a CSS style string. The method accepts an array of CSS declarations where the array key contains the CSS declaration you wish to add, while the value is a boolean expression. If the array element has a numeric key, it will always be included in the compiled CSS style string:
+`Arr::toCssStyles` 方法會依條件編譯 CSS 樣式字串。此方法接受一個 CSS 宣告陣列，其中陣列的鍵包含您想加入的 CSS 宣告，而值則是布林運算式。如果陣列元素具有數字鍵，該宣告一律會包含在編譯後的 CSS 樣式字串中：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1364,12 +1364,12 @@ $classes = Arr::toCssStyles($array);
 */
 ```
 
-This method powers Laravel's functionality allowing [merging classes with a Blade component's attribute bag](/docs/{{version}}/blade#conditionally-merge-classes) as well as the `@class` [Blade directive](/docs/{{version}}/blade#conditional-classes).
+此方法支撐了 Laravel 的下列功能：允許[將類別合併至 Blade 元件的屬性袋](/docs/{{version}}/blade#conditionally-merge-classes)，以及使用 `@class` [Blade 指令](/docs/{{version}}/blade#conditional-classes)。
 
 <a name="method-array-undot"></a>
 #### `Arr::undot()` {.collection-method}
 
-The `Arr::undot` method expands a single-dimensional array that uses "dot" notation into a multi-dimensional array:
+`Arr::undot` 方法會將使用「點記法」的單維陣列展開為多維陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1387,7 +1387,7 @@ $array = Arr::undot($array);
 <a name="method-array-where"></a>
 #### `Arr::where()` {.collection-method}
 
-The `Arr::where` method filters an array using the given closure:
+`Arr::where` 方法會使用指定的閉包篩選陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1404,7 +1404,7 @@ $filtered = Arr::where($array, function (string|int $value, int $key) {
 <a name="method-array-where-not-null"></a>
 #### `Arr::whereNotNull()` {.collection-method}
 
-The `Arr::whereNotNull` method removes all `null` values from the given array:
+`Arr::whereNotNull` 方法會從指定的陣列中移除所有 `null` 值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1419,7 +1419,7 @@ $filtered = Arr::whereNotNull($array);
 <a name="method-array-wrap"></a>
 #### `Arr::wrap()` {.collection-method}
 
-The `Arr::wrap` method wraps the given value in an array. If the given value is already an array it will be returned without modification:
+`Arr::wrap` 方法會將指定的值包裝在陣列中。如果指定的值已經是陣列，則會原樣傳回而不做修改：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1431,7 +1431,7 @@ $array = Arr::wrap($string);
 // ['Laravel']
 ```
 
-If the given value is `null`, an empty array will be returned:
+如果指定的值是 `null`，則會傳回空陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1444,7 +1444,7 @@ $array = Arr::wrap(null);
 <a name="method-data-fill"></a>
 #### `data_fill()` {.collection-method}
 
-The `data_fill` function sets a missing value within a nested array or object using "dot" notation:
+`data_fill` 函式使用「點記法」在巢狀陣列或物件中設定缺少的值：
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1458,7 +1458,7 @@ data_fill($data, 'products.desk.discount', 10);
 // ['products' => ['desk' => ['price' => 100, 'discount' => 10]]]
 ```
 
-This function also accepts asterisks as wildcards and will fill the target accordingly:
+此函式也接受星號作為萬用字元，並會據此填入目標：
 
 ```php
 $data = [
@@ -1483,7 +1483,7 @@ data_fill($data, 'products.*.price', 200);
 <a name="method-data-get"></a>
 #### `data_get()` {.collection-method}
 
-The `data_get` function retrieves a value from a nested array or object using "dot" notation:
+`data_get` 函式使用「點記法」從巢狀陣列或物件中擷取值：
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1493,7 +1493,7 @@ $price = data_get($data, 'products.desk.price');
 // 100
 ```
 
-The `data_get` function also accepts a default value, which will be returned if the specified key is not found:
+`data_get` 函式也接受預設值，如果找不到指定的鍵，就會傳回這個預設值：
 
 ```php
 $discount = data_get($data, 'products.desk.discount', 0);
@@ -1501,7 +1501,7 @@ $discount = data_get($data, 'products.desk.discount', 0);
 // 0
 ```
 
-The function also accepts wildcards using asterisks, which may target any key of the array or object:
+此函式也接受以星號表示的萬用字元，可指向陣列或物件中的任何鍵：
 
 ```php
 $data = [
@@ -1514,7 +1514,7 @@ data_get($data, '*.name');
 // ['Desk 1', 'Desk 2'];
 ```
 
-The `{first}` and `{last}` placeholders may be used to retrieve the first or last items in an array:
+您可以使用 `{first}` 與 `{last}` 預留位置來擷取陣列中的第一個或最後一個項目：
 
 ```php
 $flight = [
@@ -1532,7 +1532,7 @@ data_get($flight, 'segments.{first}.arrival');
 <a name="method-data-set"></a>
 #### `data_set()` {.collection-method}
 
-The `data_set` function sets a value within a nested array or object using "dot" notation:
+`data_set` 函式使用「點記法」在巢狀陣列或物件中設定值：
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1542,7 +1542,7 @@ data_set($data, 'products.desk.price', 200);
 // ['products' => ['desk' => ['price' => 200]]]
 ```
 
-This function also accepts wildcards using asterisks and will set values on the target accordingly:
+此函式也接受以星號表示的萬用字元，並會據此在目標上設定值：
 
 ```php
 $data = [
@@ -1564,7 +1564,7 @@ data_set($data, 'products.*.price', 200);
 */
 ```
 
-By default, any existing values are overwritten. If you wish to only set a value if it doesn't exist, you may pass `false` as the fourth argument to the function:
+依預設，任何已存在的值都會被覆寫。如果您只想在值不存在時才設定，可以將 `false` 作為第四個引數傳入此函式：
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1577,7 +1577,7 @@ data_set($data, 'products.desk.price', 200, overwrite: false);
 <a name="method-data-forget"></a>
 #### `data_forget()` {.collection-method}
 
-The `data_forget` function removes a value within a nested array or object using "dot" notation:
+`data_forget` 函式使用「點記法」移除巢狀陣列或物件中的值：
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1587,7 +1587,7 @@ data_forget($data, 'products.desk.price');
 // ['products' => ['desk' => []]]
 ```
 
-This function also accepts wildcards using asterisks and will remove values on the target accordingly:
+此函式也接受以星號表示的萬用字元，並會據此移除目標上的值：
 
 ```php
 $data = [
@@ -1612,7 +1612,7 @@ data_forget($data, 'products.*.price');
 <a name="method-head"></a>
 #### `head()` {.collection-method}
 
-The `head` function returns the first element in the given array. If the array is empty, `false` will be returned:
+`head` 函式會傳回指定陣列中的第一個元素。如果陣列是空的，則會傳回 `false`：
 
 ```php
 $array = [100, 200, 300];
@@ -1625,7 +1625,7 @@ $first = head($array);
 <a name="method-last"></a>
 #### `last()` {.collection-method}
 
-The `last` function returns the last element in the given array. If the array is empty, `false` will be returned:
+`last` 函式會傳回指定陣列中的最後一個元素。如果陣列是空的，則會傳回 `false`：
 
 ```php
 $array = [100, 200, 300];
@@ -1636,12 +1636,12 @@ $last = last($array);
 ```
 
 <a name="numbers"></a>
-## Numbers
+## 數字
 
 <a name="method-number-abbreviate"></a>
 #### `Number::abbreviate()` {.collection-method}
 
-The `Number::abbreviate` method returns the human-readable format of the provided numerical value, with an abbreviation for the units:
+`Number::abbreviate` 方法會傳回所提供數值的易讀格式，並以縮寫表示單位：
 
 ```php
 use Illuminate\Support\Number;
@@ -1662,7 +1662,7 @@ $number = Number::abbreviate(1230000, precision: 2);
 <a name="method-number-clamp"></a>
 #### `Number::clamp()` {.collection-method}
 
-The `Number::clamp` method ensures a given number stays within a specified range. If the number is lower than the minimum, the minimum value is returned. If the number is higher than the maximum, the maximum value is returned:
+`Number::clamp` 方法會確保指定的數字維持在指定範圍內。如果數字低於最小值，則傳回最小值。如果數字高於最大值，則傳回最大值：
 
 ```php
 use Illuminate\Support\Number;
@@ -1687,7 +1687,7 @@ $number = Number::clamp(20, min: 10, max: 100);
 <a name="method-number-currency"></a>
 #### `Number::currency()` {.collection-method}
 
-The `Number::currency` method returns the currency representation of the given value as a string:
+`Number::currency` 方法會以字串形式傳回指定值的貨幣表示法：
 
 ```php
 use Illuminate\Support\Number;
@@ -1712,7 +1712,7 @@ $currency = Number::currency(1000, in: 'EUR', locale: 'de', precision: 0);
 <a name="method-default-currency"></a>
 #### `Number::defaultCurrency()` {.collection-method}
 
-The `Number::defaultCurrency` method returns the default currency being used by the `Number` class:
+`Number::defaultCurrency` 方法會傳回 `Number` 類別目前使用的預設貨幣：
 
 ```php
 use Illuminate\Support\Number;
@@ -1725,7 +1725,7 @@ $currency = Number::defaultCurrency();
 <a name="method-default-locale"></a>
 #### `Number::defaultLocale()` {.collection-method}
 
-The `Number::defaultLocale` method returns the default locale being used by the `Number` class:
+`Number::defaultLocale` 方法會傳回 `Number` 類別目前使用的預設地區設定：
 
 ```php
 use Illuminate\Support\Number;
@@ -1738,7 +1738,7 @@ $locale = Number::defaultLocale();
 <a name="method-number-file-size"></a>
 #### `Number::fileSize()` {.collection-method}
 
-The `Number::fileSize` method returns the file size representation of the given byte value as a string:
+`Number::fileSize` 方法會以字串形式傳回指定位元組值的檔案大小表示法：
 
 ```php
 use Illuminate\Support\Number;
@@ -1759,7 +1759,7 @@ $size = Number::fileSize(1024, precision: 2);
 <a name="method-number-for-humans"></a>
 #### `Number::forHumans()` {.collection-method}
 
-The `Number::forHumans` method returns the human-readable format of the provided numerical value:
+`Number::forHumans` 方法會傳回所提供數值的易讀格式：
 
 ```php
 use Illuminate\Support\Number;
@@ -1780,7 +1780,7 @@ $number = Number::forHumans(1230000, precision: 2);
 <a name="method-number-format"></a>
 #### `Number::format()` {.collection-method}
 
-The `Number::format` method formats the given number into a locale specific string:
+`Number::format` 方法會將指定的數字格式化為符合地區設定的字串：
 
 ```php
 use Illuminate\Support\Number;
@@ -1805,7 +1805,7 @@ $number = Number::format(100000, locale: 'de');
 <a name="method-number-ordinal"></a>
 #### `Number::ordinal()` {.collection-method}
 
-The `Number::ordinal` method returns a number's ordinal representation:
+`Number::ordinal` 方法會傳回數字的序數表示法：
 
 ```php
 use Illuminate\Support\Number;
@@ -1826,7 +1826,7 @@ $number = Number::ordinal(21);
 <a name="method-number-pairs"></a>
 #### `Number::pairs()` {.collection-method}
 
-The `Number::pairs` method generates an array of number pairs (sub-ranges) based on a specified range and step value. This method can be useful for dividing a larger range of numbers into smaller, manageable sub-ranges for things like pagination or batching tasks. The `pairs` method returns an array of arrays, where each inner array represents a pair (sub-range) of numbers:
+`Number::pairs` 方法會根據指定的範圍與步進值，產生數字配對（子範圍）的陣列。此方法很適合用來將較大的數字範圍分割成較小、易於處理的子範圍，例如分頁或批次處理等工作。`pairs` 方法會傳回由陣列組成的陣列，其中每個內部陣列都代表一組數字配對（子範圍）：
 
 ```php
 use Illuminate\Support\Number;
@@ -1843,7 +1843,7 @@ $result = Number::pairs(25, 10, offset: 0);
 <a name="method-number-parse"></a>
 #### `Number::parse()` {.collection-method}
 
-The `Number::parse` method parses a localized numeric string using PHP's `NumberFormatter`:
+`Number::parse` 方法會使用 PHP 的 `NumberFormatter` 解析本地化的數字字串：
 
 ```php
 use Illuminate\Support\Number;
@@ -1860,7 +1860,7 @@ $result = Number::parse('10,123', locale: 'fr');
 <a name="method-number-parse-int"></a>
 #### `Number::parseInt()` {.collection-method}
 
-The `Number::parseInt` method parse a string into an integer according to the specified locale:
+`Number::parseInt` 方法會依據指定的地區設定，將字串解析為整數：
 
 ```php
 use Illuminate\Support\Number;
@@ -1877,7 +1877,7 @@ $result = Number::parseInt('10,123', locale: 'fr');
 <a name="method-number-parse-float"></a>
 #### `Number::parseFloat()` {.collection-method}
 
-The `Number::parseFloat` method parse a string into a float according to the specified locale:
+`Number::parseFloat` 方法會依據指定的地區設定，將字串解析為浮點數：
 
 ```php
 use Illuminate\Support\Number;
@@ -1894,7 +1894,7 @@ $result = Number::parseFloat('10', locale: 'fr');
 <a name="method-number-percentage"></a>
 #### `Number::percentage()` {.collection-method}
 
-The `Number::percentage` method returns the percentage representation of the given value as a string:
+`Number::percentage` 方法會以字串形式傳回指定值的百分比表示法：
 
 ```php
 use Illuminate\Support\Number;
@@ -1919,7 +1919,7 @@ $percentage = Number::percentage(10, precision: 2, locale: 'de');
 <a name="method-number-spell"></a>
 #### `Number::spell()` {.collection-method}
 
-The `Number::spell` method transforms the given number into a string of words:
+`Number::spell` 方法會將指定的數字轉換為以單字組成的字串：
 
 ```php
 use Illuminate\Support\Number;
@@ -1933,7 +1933,7 @@ $number = Number::spell(88, locale: 'fr');
 // quatre-vingt-huit
 ```
 
-The `after` argument allows you to specify a value after which all numbers should be spelled out:
+`after` 引數讓您指定一個值，在此值之後的所有數字都會以文字拼出：
 
 ```php
 $number = Number::spell(10, after: 10);
@@ -1945,7 +1945,7 @@ $number = Number::spell(11, after: 10);
 // eleven
 ```
 
-The `until` argument allows you to specify a value before which all numbers should be spelled out:
+`until` 引數讓您指定一個值，在此值之前的所有數字都會以文字拼出：
 
 ```php
 $number = Number::spell(5, until: 10);
@@ -1960,7 +1960,7 @@ $number = Number::spell(10, until: 10);
 <a name="method-number-spell-ordinal"></a>
 #### `Number::spellOrdinal()` {.collection-method}
 
-The `Number::spellOrdinal` method returns the number's ordinal representation as a string of words:
+`Number::spellOrdinal` 方法會以單字組成的字串傳回數字的序數表示法：
 
 ```php
 use Illuminate\Support\Number;
@@ -1981,7 +1981,7 @@ $number = Number::spellOrdinal(21);
 <a name="method-number-trim"></a>
 #### `Number::trim()` {.collection-method}
 
-The `Number::trim` method removes any trailing zero digits after the decimal point of the given number:
+`Number::trim` 方法會移除指定數字小數點後末尾的所有零：
 
 ```php
 use Illuminate\Support\Number;
@@ -1998,7 +1998,7 @@ $number = Number::trim(12.30);
 <a name="method-number-use-locale"></a>
 #### `Number::useLocale()` {.collection-method}
 
-The `Number::useLocale` method sets the default number locale globally, which affects how numbers and currency are formatted by subsequent invocations to the `Number` class's methods:
+`Number::useLocale` 方法會全域設定數字的預設地區設定，這會影響後續呼叫 `Number` 類別方法時數字與貨幣的格式：
 
 ```php
 use Illuminate\Support\Number;
@@ -2015,7 +2015,7 @@ public function boot(): void
 <a name="method-number-with-locale"></a>
 #### `Number::withLocale()` {.collection-method}
 
-The `Number::withLocale` method executes the given closure using the specified locale and then restores the original locale after the callback has executed:
+`Number::withLocale` 方法會使用指定的地區設定執行指定的閉包，並在回呼執行完畢後還原原始的地區設定：
 
 ```php
 use Illuminate\Support\Number;
@@ -2028,7 +2028,7 @@ $number = Number::withLocale('de', function () {
 <a name="method-number-use-currency"></a>
 #### `Number::useCurrency()` {.collection-method}
 
-The `Number::useCurrency` method sets the default number currency globally, which affects how the currency is formatted by subsequent invocations to the `Number` class's methods:
+`Number::useCurrency` 方法會全域設定數字的預設貨幣，這會影響後續呼叫 `Number` 類別方法時貨幣的格式：
 
 ```php
 use Illuminate\Support\Number;
@@ -2045,7 +2045,7 @@ public function boot(): void
 <a name="method-number-with-currency"></a>
 #### `Number::withCurrency()` {.collection-method}
 
-The `Number::withCurrency` method executes the given closure using the specified currency and then restores the original currency after the callback has executed:
+`Number::withCurrency` 方法會使用指定的貨幣執行指定的閉包，並在回呼執行完畢後還原原始的貨幣：
 
 ```php
 use Illuminate\Support\Number;
@@ -2056,12 +2056,12 @@ $number = Number::withCurrency('GBP', function () {
 ```
 
 <a name="paths"></a>
-## Paths
+## 路徑
 
 <a name="method-app-path"></a>
 #### `app_path()` {.collection-method}
 
-The `app_path` function returns the fully qualified path to your application's `app` directory. You may also use the `app_path` function to generate a fully qualified path to a file relative to the application directory:
+`app_path` 函式會傳回您應用程式 `app` 目錄的完整路徑。您也可以使用 `app_path` 函式，產生相對於應用程式目錄之檔案的完整路徑：
 
 ```php
 $path = app_path();
@@ -2072,7 +2072,7 @@ $path = app_path('Http/Controllers/Controller.php');
 <a name="method-base-path"></a>
 #### `base_path()` {.collection-method}
 
-The `base_path` function returns the fully qualified path to your application's root directory. You may also use the `base_path` function to generate a fully qualified path to a given file relative to the project root directory:
+`base_path` 函式會傳回您應用程式根目錄的完整路徑。您也可以使用 `base_path` 函式，產生相對於專案根目錄之指定檔案的完整路徑：
 
 ```php
 $path = base_path();
@@ -2083,7 +2083,7 @@ $path = base_path('vendor/bin');
 <a name="method-config-path"></a>
 #### `config_path()` {.collection-method}
 
-The `config_path` function returns the fully qualified path to your application's `config` directory. You may also use the `config_path` function to generate a fully qualified path to a given file within the application's configuration directory:
+`config_path` 函式會傳回您應用程式 `config` 目錄的完整路徑。您也可以使用 `config_path` 函式，產生應用程式設定目錄中指定檔案的完整路徑：
 
 ```php
 $path = config_path();
@@ -2094,7 +2094,7 @@ $path = config_path('app.php');
 <a name="method-database-path"></a>
 #### `database_path()` {.collection-method}
 
-The `database_path` function returns the fully qualified path to your application's `database` directory. You may also use the `database_path` function to generate a fully qualified path to a given file within the database directory:
+`database_path` 函式會傳回您應用程式 `database` 目錄的完整路徑。您也可以使用 `database_path` 函式，產生資料庫目錄中指定檔案的完整路徑：
 
 ```php
 $path = database_path();
@@ -2105,7 +2105,7 @@ $path = database_path('factories/UserFactory.php');
 <a name="method-lang-path"></a>
 #### `lang_path()` {.collection-method}
 
-The `lang_path` function returns the fully qualified path to your application's `lang` directory. You may also use the `lang_path` function to generate a fully qualified path to a given file within the directory:
+`lang_path` 函式會傳回您應用程式 `lang` 目錄的完整路徑。您也可以使用 `lang_path` 函式，產生該目錄中指定檔案的完整路徑：
 
 ```php
 $path = lang_path();
@@ -2114,12 +2114,12 @@ $path = lang_path('en/messages.php');
 ```
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> 依預設，Laravel 應用程式骨架不包含 `lang` 目錄。如果您想自訂 Laravel 的語言檔案，可以透過 `lang:publish` Artisan 指令發佈它們。
 
 <a name="method-public-path"></a>
 #### `public_path()` {.collection-method}
 
-The `public_path` function returns the fully qualified path to your application's `public` directory. You may also use the `public_path` function to generate a fully qualified path to a given file within the public directory:
+`public_path` 函式會傳回您應用程式 `public` 目錄的完整路徑。您也可以使用 `public_path` 函式，產生 public 目錄中指定檔案的完整路徑：
 
 ```php
 $path = public_path();
@@ -2130,7 +2130,7 @@ $path = public_path('css/app.css');
 <a name="method-resource-path"></a>
 #### `resource_path()` {.collection-method}
 
-The `resource_path` function returns the fully qualified path to your application's `resources` directory. You may also use the `resource_path` function to generate a fully qualified path to a given file within the resources directory:
+`resource_path` 函式會傳回您應用程式 `resources` 目錄的完整路徑。您也可以使用 `resource_path` 函式，產生 resources 目錄中指定檔案的完整路徑：
 
 ```php
 $path = resource_path();
@@ -2141,7 +2141,7 @@ $path = resource_path('sass/app.scss');
 <a name="method-storage-path"></a>
 #### `storage_path()` {.collection-method}
 
-The `storage_path` function returns the fully qualified path to your application's `storage` directory. You may also use the `storage_path` function to generate a fully qualified path to a given file within the storage directory:
+`storage_path` 函式會傳回您應用程式 `storage` 目錄的完整路徑。您也可以使用 `storage_path` 函式，產生 storage 目錄中指定檔案的完整路徑：
 
 ```php
 $path = storage_path();
@@ -2150,12 +2150,12 @@ $path = storage_path('app/file.txt');
 ```
 
 <a name="urls"></a>
-## URLs
+## URL
 
 <a name="method-action"></a>
 #### `action()` {.collection-method}
 
-The `action` function generates a URL for the given controller action:
+`action` 函式會為指定的控制器動作產生 URL：
 
 ```php
 use App\Http\Controllers\HomeController;
@@ -2163,7 +2163,7 @@ use App\Http\Controllers\HomeController;
 $url = action([HomeController::class, 'index']);
 ```
 
-If the method accepts route parameters, you may pass them as the second argument to the method:
+如果該方法接受路由參數，您可以將它們作為第二個引數傳入該方法：
 
 ```php
 $url = action([UserController::class, 'profile'], ['id' => 1]);
@@ -2172,13 +2172,13 @@ $url = action([UserController::class, 'profile'], ['id' => 1]);
 <a name="method-asset"></a>
 #### `asset()` {.collection-method}
 
-The `asset` function generates a URL for an asset using the current scheme of the request (HTTP or HTTPS):
+`asset` 函式會使用目前請求的配置（HTTP 或 HTTPS），為資源產生 URL：
 
 ```php
 $url = asset('img/photo.jpg');
 ```
 
-You can configure the asset URL host by setting the `ASSET_URL` variable in your `.env` file. This can be useful if you host your assets on an external service like Amazon S3 or another CDN:
+您可以透過在 `.env` 檔案中設定 `ASSET_URL` 變數來設定資源 URL 的主機。如果您將資源託管在 Amazon S3 或其他 CDN 等外部服務上，這會很有用：
 
 ```php
 // ASSET_URL=http://example.com/assets
@@ -2189,19 +2189,19 @@ $url = asset('img/photo.jpg'); // http://example.com/assets/img/photo.jpg
 <a name="method-route"></a>
 #### `route()` {.collection-method}
 
-The `route` function generates a URL for a given [named route](/docs/{{version}}/routing#named-routes):
+`route` 函式會為指定的[具名路由](/docs/{{version}}/routing#named-routes)產生 URL：
 
 ```php
 $url = route('route.name');
 ```
 
-If the route accepts parameters, you may pass them as the second argument to the function:
+如果路由接受參數，您可以將它們作為第二個引數傳入該函式：
 
 ```php
 $url = route('route.name', ['id' => 1]);
 ```
 
-By default, the `route` function generates an absolute URL. If you wish to generate a relative URL, you may pass `false` as the third argument to the function:
+依預設，`route` 函式會產生絕對 URL。如果您想產生相對 URL，可以將 `false` 作為第三個引數傳入該函式：
 
 ```php
 $url = route('route.name', ['id' => 1], false);
@@ -2210,7 +2210,7 @@ $url = route('route.name', ['id' => 1], false);
 <a name="method-secure-asset"></a>
 #### `secure_asset()` {.collection-method}
 
-The `secure_asset` function generates a URL for an asset using HTTPS:
+`secure_asset` 函式會使用 HTTPS 為資源產生 URL：
 
 ```php
 $url = secure_asset('img/photo.jpg');
@@ -2219,7 +2219,7 @@ $url = secure_asset('img/photo.jpg');
 <a name="method-secure-url"></a>
 #### `secure_url()` {.collection-method}
 
-The `secure_url` function generates a fully qualified HTTPS URL to the given path. Additional URL segments may be passed in the function's second argument:
+`secure_url` 函式會為指定的路徑產生完整的 HTTPS URL。您可以在該函式的第二個引數中傳入額外的 URL 區段：
 
 ```php
 $url = secure_url('user/profile');
@@ -2230,7 +2230,7 @@ $url = secure_url('user/profile', [1]);
 <a name="method-to-action"></a>
 #### `to_action()` {.collection-method}
 
-The `to_action` function generates a [redirect HTTP response](/docs/{{version}}/responses#redirects) for a given controller action:
+`to_action` 函式會為指定的控制器動作產生[重新導向的 HTTP 回應](/docs/{{version}}/responses#redirects)：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -2238,7 +2238,7 @@ use App\Http\Controllers\UserController;
 return to_action([UserController::class, 'show'], ['user' => 1]);
 ```
 
-If necessary, you may pass the HTTP status code that should be assigned to the redirect and any additional response headers as the third and fourth arguments to the `to_action` method:
+如有需要，您可以將應指派給該重新導向的 HTTP 狀態碼，以及任何額外的回應標頭，分別作為第三與第四個引數傳入 `to_action` 方法：
 
 ```php
 return to_action(
@@ -2252,13 +2252,13 @@ return to_action(
 <a name="method-to-route"></a>
 #### `to_route()` {.collection-method}
 
-The `to_route` function generates a [redirect HTTP response](/docs/{{version}}/responses#redirects) for a given [named route](/docs/{{version}}/routing#named-routes):
+`to_route` 函式會為指定的[具名路由](/docs/{{version}}/routing#named-routes)產生[重新導向的 HTTP 回應](/docs/{{version}}/responses#redirects)：
 
 ```php
 return to_route('users.show', ['user' => 1]);
 ```
 
-If necessary, you may pass the HTTP status code that should be assigned to the redirect and any additional response headers as the third and fourth arguments to the `to_route` method:
+如有需要，您可以將應指派給該重新導向的 HTTP 狀態碼，以及任何額外的回應標頭，分別作為第三與第四個引數傳入 `to_route` 方法：
 
 ```php
 return to_route('users.show', ['user' => 1], 302, ['X-Framework' => 'Laravel']);
@@ -2267,7 +2267,7 @@ return to_route('users.show', ['user' => 1], 302, ['X-Framework' => 'Laravel']);
 <a name="method-uri"></a>
 #### `uri()` {.collection-method}
 
-The `uri` function generates a [fluent URI instance](#uri) for the given URI:
+`uri` 函式會為指定的 URI 產生[流暢的 URI 執行個體](#uri)：
 
 ```php
 $uri = uri('https://example.com')
@@ -2275,7 +2275,7 @@ $uri = uri('https://example.com')
     ->withQuery(['page' => 1]);
 ```
 
-If the `uri` function is given an array containing a callable controller and method pair, the function will create a `Uri` instance for the controller method's route path:
+如果傳給 `uri` 函式的是包含可叫用的控制器與方法配對的陣列，該函式會為該控制器方法的路由路徑建立 `Uri` 執行個體：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -2283,7 +2283,7 @@ use App\Http\Controllers\UserController;
 $uri = uri([UserController::class, 'show'], ['user' => $user]);
 ```
 
-If the controller is invokable, you may simply provide the controller class name:
+如果控制器是可叫用的，您只需提供控制器類別名稱即可：
 
 ```php
 use App\Http\Controllers\UserIndexController;
@@ -2291,7 +2291,7 @@ use App\Http\Controllers\UserIndexController;
 $uri = uri(UserIndexController::class);
 ```
 
-If the value given to the `uri` function matches the name of a [named route](/docs/{{version}}/routing#named-routes), a `Uri` instance will be generated for that route's path:
+如果傳給 `uri` 函式的值符合某個[具名路由](/docs/{{version}}/routing#named-routes)的名稱，就會為該路由的路徑產生 `Uri` 執行個體：
 
 ```php
 $uri = uri('users.show', ['user' => $user]);
@@ -2300,7 +2300,7 @@ $uri = uri('users.show', ['user' => $user]);
 <a name="method-url"></a>
 #### `url()` {.collection-method}
 
-The `url` function generates a fully qualified URL to the given path:
+`url` 函式會為指定的路徑產生完整的 URL：
 
 ```php
 $url = url('user/profile');
@@ -2308,7 +2308,7 @@ $url = url('user/profile');
 $url = url('user/profile', [1]);
 ```
 
-If no path is provided, an `Illuminate\Routing\UrlGenerator` instance is returned:
+如果沒有提供路徑，則會傳回 `Illuminate\Routing\UrlGenerator` 執行個體：
 
 ```php
 $current = url()->current();
@@ -2318,21 +2318,21 @@ $full = url()->full();
 $previous = url()->previous();
 ```
 
-For more information on working with the `url` function, consult the [URL generation documentation](/docs/{{version}}/urls#generating-urls).
+如需更多有關使用 `url` 函式的資訊，請參閱[URL 產生相關文件](/docs/{{version}}/urls#generating-urls)。
 
 <a name="miscellaneous"></a>
-## Miscellaneous
+## 雜項
 
 <a name="method-abort"></a>
 #### `abort()` {.collection-method}
 
-The `abort` function throws [an HTTP exception](/docs/{{version}}/errors#http-exceptions) which will be rendered by the [exception handler](/docs/{{version}}/errors#handling-exceptions):
+`abort` 函式會擲回[HTTP 例外](/docs/{{version}}/errors#http-exceptions)，該例外會由[例外處理常式](/docs/{{version}}/errors#handling-exceptions)呈現：
 
 ```php
 abort(403);
 ```
 
-You may also provide the exception's message and custom HTTP response headers that should be sent to the browser:
+您也可以提供要傳送給瀏覽器的例外訊息以及自訂的 HTTP 回應標頭：
 
 ```php
 abort(403, 'Unauthorized.', $headers);
@@ -2341,35 +2341,35 @@ abort(403, 'Unauthorized.', $headers);
 <a name="method-abort-if"></a>
 #### `abort_if()` {.collection-method}
 
-The `abort_if` function throws an HTTP exception if a given boolean expression evaluates to `true`:
+如果有指定的布林運算式評估為 `true`，`abort_if` 函式就會擲回 HTTP 例外：
 
 ```php
 abort_if(! Auth::user()->isAdmin(), 403);
 ```
 
-Like the `abort` method, you may also provide the exception's response text as the third argument and an array of custom response headers as the fourth argument to the function.
+與 `abort` 方法相同，您也可以將該例外的回應文字作為第三個引數，以及自訂回應標頭的陣列作為第四個引數，傳入此函式。
 
 <a name="method-abort-unless"></a>
 #### `abort_unless()` {.collection-method}
 
-The `abort_unless` function throws an HTTP exception if a given boolean expression evaluates to `false`:
+如果有指定的布林運算式評估為 `false`，`abort_unless` 函式就會擲回 HTTP 例外：
 
 ```php
 abort_unless(Auth::user()->isAdmin(), 403);
 ```
 
-Like the `abort` method, you may also provide the exception's response text as the third argument and an array of custom response headers as the fourth argument to the function.
+與 `abort` 方法相同，您也可以將該例外的回應文字作為第三個引數，以及自訂回應標頭的陣列作為第四個引數，傳入此函式。
 
 <a name="method-app"></a>
 #### `app()` {.collection-method}
 
-The `app` function returns the [service container](/docs/{{version}}/container) instance:
+`app` 函式會傳回[服務容器](/docs/{{version}}/container)執行個體：
 
 ```php
 $container = app();
 ```
 
-You may pass a class or interface name to resolve it from the container:
+您可以傳入類別或介面名稱，將它從容器中解析出來：
 
 ```php
 $api = app('HelpSpot\API');
@@ -2378,13 +2378,13 @@ $api = app('HelpSpot\API');
 <a name="method-auth"></a>
 #### `auth()` {.collection-method}
 
-The `auth` function returns an [authenticator](/docs/{{version}}/authentication) instance. You may use it as an alternative to the `Auth` facade:
+`auth` 函式會傳回[驗證器](/docs/{{version}}/authentication)執行個體。您可以將它用作 `Auth` 門面的替代方案：
 
 ```php
 $user = auth()->user();
 ```
 
-If needed, you may specify which guard instance you would like to access:
+如有需要，您可以指定想存取哪個守衛執行個體：
 
 ```php
 $user = auth('admin')->user();
@@ -2393,7 +2393,7 @@ $user = auth('admin')->user();
 <a name="method-back"></a>
 #### `back()` {.collection-method}
 
-The `back` function generates a [redirect HTTP response](/docs/{{version}}/responses#redirects) to the user's previous location:
+`back` 函式會產生[重新導向的 HTTP 回應](/docs/{{version}}/responses#redirects)，將使用者帶回前一個位置：
 
 ```php
 return back($status = 302, $headers = [], $fallback = '/');
@@ -2404,7 +2404,7 @@ return back();
 <a name="method-bcrypt"></a>
 #### `bcrypt()` {.collection-method}
 
-The `bcrypt` function [hashes](/docs/{{version}}/hashing) the given value using Bcrypt. You may use this function as an alternative to the `Hash` facade:
+`bcrypt` 函式會使用 Bcrypt 對指定的值進行[雜湊](/docs/{{version}}/hashing)。您可以將此函式用作 `Hash` 門面的替代方案：
 
 ```php
 $password = bcrypt('my-secret-password');
@@ -2413,7 +2413,7 @@ $password = bcrypt('my-secret-password');
 <a name="method-blank"></a>
 #### `blank()` {.collection-method}
 
-The `blank` function determines whether the given value is "blank":
+`blank` 函式會判斷指定的值是否為「空白」：
 
 ```php
 blank('');
@@ -2430,12 +2430,12 @@ blank(false);
 // false
 ```
 
-For the inverse of `blank`, see the [filled](#method-filled) function.
+如需 `blank` 的反向操作，請參閱 [filled](#method-filled) 函式。
 
 <a name="method-broadcast"></a>
 #### `broadcast()` {.collection-method}
 
-The `broadcast` function [broadcasts](/docs/{{version}}/broadcasting) the given [event](/docs/{{version}}/events) to its listeners:
+`broadcast` 函式會將指定的[事件](/docs/{{version}}/events)[廣播](/docs/{{version}}/broadcasting)給它的監聽器：
 
 ```php
 broadcast(new UserRegistered($user));
@@ -2446,7 +2446,7 @@ broadcast(new UserRegistered($user))->toOthers();
 <a name="method-broadcast-if"></a>
 #### `broadcast_if()` {.collection-method}
 
-The `broadcast_if` function [broadcasts](/docs/{{version}}/broadcasting) the given [event](/docs/{{version}}/events) to its listeners if a given boolean expression evaluates to `true`:
+如果有指定的布林運算式評估為 `true`，`broadcast_if` 函式就會將指定的[事件](/docs/{{version}}/events)[廣播](/docs/{{version}}/broadcasting)給它的監聽器：
 
 ```php
 broadcast_if($user->isActive(), new UserRegistered($user));
@@ -2457,7 +2457,7 @@ broadcast_if($user->isActive(), new UserRegistered($user))->toOthers();
 <a name="method-broadcast-unless"></a>
 #### `broadcast_unless()` {.collection-method}
 
-The `broadcast_unless` function [broadcasts](/docs/{{version}}/broadcasting) the given [event](/docs/{{version}}/events) to its listeners if a given boolean expression evaluates to `false`:
+如果有指定的布林運算式評估為 `false`，`broadcast_unless` 函式就會將指定的[事件](/docs/{{version}}/events)[廣播](/docs/{{version}}/broadcasting)給它的監聽器：
 
 ```php
 broadcast_unless($user->isBanned(), new UserRegistered($user));
@@ -2468,7 +2468,7 @@ broadcast_unless($user->isBanned(), new UserRegistered($user))->toOthers();
 <a name="method-cache"></a>
 #### `cache()` {.collection-method}
 
-The `cache` function may be used to get values from the [cache](/docs/{{version}}/cache). If the given key does not exist in the cache, an optional default value will be returned:
+`cache` 函式可用來從[快取](/docs/{{version}}/cache)取得值。如果指定的鍵不存在於快取中，則會傳回選用的預設值：
 
 ```php
 $value = cache('key');
@@ -2476,7 +2476,7 @@ $value = cache('key');
 $value = cache('key', 'default');
 ```
 
-You may add items to the cache by passing an array of key / value pairs to the function. You should also pass the number of seconds or duration the cached value should be considered valid:
+您可以將鍵 / 值配對的陣列傳入該函式，以將項目加入快取。您也應傳入快取值應被視為有效的秒數或持續時間：
 
 ```php
 cache(['key' => 'value'], 300);
@@ -2487,7 +2487,7 @@ cache(['key' => 'value'], now()->plus(seconds: 10));
 <a name="method-class-uses-recursive"></a>
 #### `class_uses_recursive()` {.collection-method}
 
-The `class_uses_recursive` function returns all traits used by a class, including traits used by all of its parent classes:
+`class_uses_recursive` 函式會傳回類別所使用的所有 trait，包括其所有父類別所使用的 trait：
 
 ```php
 $traits = class_uses_recursive(App\Models\User::class);
@@ -2496,7 +2496,7 @@ $traits = class_uses_recursive(App\Models\User::class);
 <a name="method-collect"></a>
 #### `collect()` {.collection-method}
 
-The `collect` function creates a [collection](/docs/{{version}}/collections) instance from the given value:
+`collect` 函式會從指定的值建立[集合](/docs/{{version}}/collections)執行個體：
 
 ```php
 $collection = collect(['Taylor', 'Abigail']);
@@ -2505,7 +2505,7 @@ $collection = collect(['Taylor', 'Abigail']);
 <a name="method-config"></a>
 #### `config()` {.collection-method}
 
-The `config` function gets the value of a [configuration](/docs/{{version}}/configuration) variable. The configuration values may be accessed using "dot" syntax, which includes the name of the file and the option you wish to access. You may also provide a default value that will be returned if the configuration option does not exist:
+`config` 函式會取得[設定](/docs/{{version}}/configuration)變數的值。您可以使用「點」語法存取設定值，該語法包含檔案名稱以及您想存取的選項。您也可以提供預設值，如果該設定選項不存在，就會傳回這個預設值：
 
 ```php
 $value = config('app.timezone');
@@ -2513,7 +2513,7 @@ $value = config('app.timezone');
 $value = config('app.timezone', $default);
 ```
 
-You may set configuration variables at runtime by passing an array of key / value pairs. However, note that this function only affects the configuration value for the current request and does not update your actual configuration values:
+您可以透過傳入鍵 / 值配對的陣列，在執行階段變更設定變數。但請注意，此函式只會影響目前請求的設定值，並不會更新您實際的設定值：
 
 ```php
 config(['app.debug' => true]);
@@ -2522,7 +2522,7 @@ config(['app.debug' => true]);
 <a name="method-context"></a>
 #### `context()` {.collection-method}
 
-The `context` function gets the value from the current [context](/docs/{{version}}/context). You may also provide a default value that will be returned if the context key does not exist:
+`context` 函式會從目前的[情境](/docs/{{version}}/context)取得值。您也可以提供預設值，如果該情境鍵不存在，就會傳回這個預設值：
 
 ```php
 $value = context('trace_id');
@@ -2530,7 +2530,7 @@ $value = context('trace_id');
 $value = context('trace_id', $default);
 ```
 
-You may set context values by passing an array of key / value pairs:
+您可以透過傳入鍵 / 值配對的陣列來設定情境值：
 
 ```php
 use Illuminate\Support\Str;
@@ -2541,7 +2541,7 @@ context(['trace_id' => Str::uuid()->toString()]);
 <a name="method-cookie"></a>
 #### `cookie()` {.collection-method}
 
-The `cookie` function creates a new [cookie](/docs/{{version}}/requests#cookies) instance:
+`cookie` 函式會建立新的 [cookie](/docs/{{version}}/requests#cookies)執行個體：
 
 ```php
 $cookie = cookie('name', 'value', $minutes);
@@ -2550,7 +2550,7 @@ $cookie = cookie('name', 'value', $minutes);
 <a name="method-csrf-field"></a>
 #### `csrf_field()` {.collection-method}
 
-The `csrf_field` function generates an HTML `hidden` input field containing the value of the CSRF token. For example, using [Blade syntax](/docs/{{version}}/blade):
+`csrf_field` 函式會產生一個包含 CSRF 權杖值的 HTML `hidden` 輸入欄位。例如，使用 [Blade 語法](/docs/{{version}}/blade)：
 
 ```blade
 {{ csrf_field() }}
@@ -2559,7 +2559,7 @@ The `csrf_field` function generates an HTML `hidden` input field containing the 
 <a name="method-csrf-token"></a>
 #### `csrf_token()` {.collection-method}
 
-The `csrf_token` function retrieves the value of the current CSRF token:
+`csrf_token` 函式會擷取目前 CSRF 權杖的值：
 
 ```php
 $token = csrf_token();
@@ -2568,18 +2568,18 @@ $token = csrf_token();
 <a name="method-decrypt"></a>
 #### `decrypt()` {.collection-method}
 
-The `decrypt` function [decrypts](/docs/{{version}}/encryption) the given value. You may use this function as an alternative to the `Crypt` facade:
+`decrypt` 函式會[解密](/docs/{{version}}/encryption)指定的值。您可以將此函式用作 `Crypt` 門面的替代方案：
 
 ```php
 $password = decrypt($value);
 ```
 
-For the inverse of `decrypt`, see the [encrypt](#method-encrypt) function.
+如需 `decrypt` 的反向操作，請參閱 [encrypt](#method-encrypt) 函式。
 
 <a name="method-dd"></a>
 #### `dd()` {.collection-method}
 
-The `dd` function dumps the given variables and ends the execution of the script:
+`dd` 函式會傾印指定的變數並結束指令碼的執行：
 
 ```php
 dd($value);
@@ -2587,12 +2587,12 @@ dd($value);
 dd($value1, $value2, $value3, ...);
 ```
 
-If you do not want to halt the execution of your script, use the [dump](#method-dump) function instead.
+如果您不想中止指令碼的執行，請改用 [dump](#method-dump) 函式。
 
 <a name="method-dispatch"></a>
 #### `dispatch()` {.collection-method}
 
-The `dispatch` function pushes the given [job](/docs/{{version}}/queues#creating-jobs) onto the Laravel [job queue](/docs/{{version}}/queues):
+`dispatch` 函式會將指定的[任務](/docs/{{version}}/queues#creating-jobs)推入 Laravel 的[任務佇列](/docs/{{version}}/queues)：
 
 ```php
 dispatch(new App\Jobs\SendEmails);
@@ -2601,7 +2601,7 @@ dispatch(new App\Jobs\SendEmails);
 <a name="method-dispatch-sync"></a>
 #### `dispatch_sync()` {.collection-method}
 
-The `dispatch_sync` function pushes the given job to the [sync](/docs/{{version}}/queues#synchronous-dispatching) queue so that it is processed immediately:
+`dispatch_sync` 函式會將指定的任務推入[同步](/docs/{{version}}/queues#synchronous-dispatching)佇列，使其立即被處理：
 
 ```php
 dispatch_sync(new App\Jobs\SendEmails);
@@ -2610,7 +2610,7 @@ dispatch_sync(new App\Jobs\SendEmails);
 <a name="method-dump"></a>
 #### `dump()` {.collection-method}
 
-The `dump` function dumps the given variables:
+`dump` 函式會傾印指定的變數：
 
 ```php
 dump($value);
@@ -2618,23 +2618,23 @@ dump($value);
 dump($value1, $value2, $value3, ...);
 ```
 
-If you want to stop executing the script after dumping the variables, use the [dd](#method-dd) function instead.
+如果您想在傾印變數之後停止執行指令碼，請改用 [dd](#method-dd) 函式。
 
 <a name="method-encrypt"></a>
 #### `encrypt()` {.collection-method}
 
-The `encrypt` function [encrypts](/docs/{{version}}/encryption) the given value. You may use this function as an alternative to the `Crypt` facade:
+`encrypt` 函式會[加密](/docs/{{version}}/encryption)指定的值。您可以將此函式用作 `Crypt` 門面的替代方案：
 
 ```php
 $secret = encrypt('my-secret-value');
 ```
 
-For the inverse of `encrypt`, see the [decrypt](#method-decrypt) function.
+如需 `encrypt` 的反向操作，請參閱 [decrypt](#method-decrypt) 函式。
 
 <a name="method-env"></a>
 #### `env()` {.collection-method}
 
-The `env` function retrieves the value of an [environment variable](/docs/{{version}}/configuration#environment-configuration) or returns a default value:
+`env` 函式會擷取[環境變數](/docs/{{version}}/configuration#environment-configuration)的值，或傳回預設值：
 
 ```php
 $env = env('APP_ENV');
@@ -2643,12 +2643,12 @@ $env = env('APP_ENV', 'production');
 ```
 
 > [!WARNING]
-> If you execute the `config:cache` command during your deployment process, you should be sure that you are only calling the `env` function from within your configuration files. Once the configuration has been cached, the `.env` file will not be loaded and all calls to the `env` function will return external environment variables such as server-level or system-level environment variables or `null`.
+> 如果您在部署過程中執行 `config:cache` 指令，請確保只從設定檔內部呼叫 `env` 函式。一旦設定被快取，`.env` 檔案就不會被載入，而所有對 `env` 函式的呼叫都會傳回外部環境變數（例如伺服器層級或系統層級的環境變數）或 `null`。
 
 <a name="method-event"></a>
 #### `event()` {.collection-method}
 
-The `event` function dispatches the given [event](/docs/{{version}}/events) to its listeners:
+`event` 函式會將指定的[事件](/docs/{{version}}/events)分派給它的監聽器：
 
 ```php
 event(new UserRegistered($user));
@@ -2657,7 +2657,7 @@ event(new UserRegistered($user));
 <a name="method-fake"></a>
 #### `fake()` {.collection-method}
 
-The `fake` function resolves a [Faker](https://github.com/FakerPHP/Faker) singleton from the container, which can be useful when creating fake data in model factories, database seeding, tests, and prototyping views:
+`fake` 函式會從容器解析 [Faker](https://github.com/FakerPHP/Faker) 單例，這在模型工廠、資料庫種子資料、測試以及製作視圖原型時建立假資料很有用：
 
 ```blade
 @for ($i = 0; $i < 10; $i++)
@@ -2671,7 +2671,7 @@ The `fake` function resolves a [Faker](https://github.com/FakerPHP/Faker) single
 @endfor
 ```
 
-By default, the `fake` function will utilize the `app.faker_locale` configuration option in your `config/app.php` configuration. Typically, this configuration option is set via the `APP_FAKER_LOCALE` environment variable. You may also specify the locale by passing it to the `fake` function. Each locale will resolve an individual singleton:
+依預設，`fake` 函式會使用 `config/app.php` 設定中的 `app.faker_locale` 設定選項。通常，此設定選項是透過 `APP_FAKER_LOCALE` 環境變數來設定。您也可以將地區設定傳給 `fake` 函式來指定它。每個地區設定都會解析出各自獨立的單例：
 
 ```php
 fake('nl_NL')->name();
@@ -2680,7 +2680,7 @@ fake('nl_NL')->name();
 <a name="method-filled"></a>
 #### `filled()` {.collection-method}
 
-The `filled` function determines whether the given value is not "blank":
+`filled` 函式會判斷指定的值是否「非空白」：
 
 ```php
 filled(0);
@@ -2697,18 +2697,18 @@ filled(collect());
 // false
 ```
 
-For the inverse of `filled`, see the [blank](#method-blank) function.
+如需 `filled` 的反向操作，請參閱 [blank](#method-blank) 函式。
 
 <a name="method-info"></a>
 #### `info()` {.collection-method}
 
-The `info` function will write information to your application's [log](/docs/{{version}}/logging):
+`info` 函式會將資訊寫入您應用程式的[日誌](/docs/{{version}}/logging)：
 
 ```php
 info('Some helpful information!');
 ```
 
-An array of contextual data may also be passed to the function:
+您也可以將情境資料的陣列傳入此函式：
 
 ```php
 info('User login attempt failed.', ['id' => $user->id]);
@@ -2717,7 +2717,7 @@ info('User login attempt failed.', ['id' => $user->id]);
 <a name="method-literal"></a>
 #### `literal()` {.collection-method}
 
-The `literal` function creates a new [stdClass](https://www.php.net/manual/en/class.stdclass.php) instance with the given named arguments as properties:
+`literal` 函式會建立新的 [stdClass](https://www.php.net/manual/en/class.stdclass.php) 執行個體，並將指定的具名引數作為其屬性：
 
 ```php
 $obj = literal(
@@ -2732,19 +2732,19 @@ $obj->languages; // ['PHP', 'Ruby']
 <a name="method-logger"></a>
 #### `logger()` {.collection-method}
 
-The `logger` function can be used to write a `debug` level message to the [log](/docs/{{version}}/logging):
+`logger` 函式可用來將 `debug` 層級的訊息寫入[日誌](/docs/{{version}}/logging)：
 
 ```php
 logger('Debug message');
 ```
 
-An array of contextual data may also be passed to the function:
+您也可以將情境資料的陣列傳入此函式：
 
 ```php
 logger('User has logged in.', ['id' => $user->id]);
 ```
 
-A [logger](/docs/{{version}}/logging) instance will be returned if no value is passed to the function:
+如果沒有傳任何值給此函式，則會傳回 [logger](/docs/{{version}}/logging) 執行個體：
 
 ```php
 logger()->error('You are not allowed here.');
@@ -2753,7 +2753,7 @@ logger()->error('You are not allowed here.');
 <a name="method-method-field"></a>
 #### `method_field()` {.collection-method}
 
-The `method_field` function generates an HTML `hidden` input field containing the spoofed value of the form's HTTP verb. For example, using [Blade syntax](/docs/{{version}}/blade):
+`method_field` 函式會產生一個包含表單 HTTP 動詞偽造值的 HTML `hidden` 輸入欄位。例如，使用 [Blade 語法](/docs/{{version}}/blade)：
 
 ```blade
 <form method="POST">
@@ -2764,7 +2764,7 @@ The `method_field` function generates an HTML `hidden` input field containing th
 <a name="method-now"></a>
 #### `now()` {.collection-method}
 
-The `now` function creates a new `Illuminate\Support\Carbon` instance for the current time:
+`now` 函式會為目前時間建立新的 `Illuminate\Support\Carbon` 執行個體：
 
 ```php
 $now = now();
@@ -2773,7 +2773,7 @@ $now = now();
 <a name="method-old"></a>
 #### `old()` {.collection-method}
 
-The `old` function [retrieves](/docs/{{version}}/requests#retrieving-input) an [old input](/docs/{{version}}/requests#old-input) value flashed into the session:
+`old` 函式會[擷取](/docs/{{version}}/requests#retrieving-input)快閃至工作階段的[舊輸入](/docs/{{version}}/requests#old-input)值：
 
 ```php
 $value = old('value');
@@ -2781,7 +2781,7 @@ $value = old('value');
 $value = old('value', 'default');
 ```
 
-Since the "default value" provided as the second argument to the `old` function is often an attribute of an Eloquent model, Laravel allows you to simply pass the entire Eloquent model as the second argument to the `old` function. When doing so, Laravel will assume the first argument provided to the `old` function is the name of the Eloquent attribute that should be considered the "default value":
+由於提供給 `old` 函式作為第二個引數的「預設值」通常是 Eloquent 模型的屬性，Laravel 允許您直接將整個 Eloquent 模型作為第二個引數傳入 `old` 函式。這樣做時，Laravel 會假設提供給 `old` 函式的第一個引數是應被視為「預設值」的 Eloquent 屬性名稱：
 
 ```blade
 {{ old('name', $user->name) }}
@@ -2794,7 +2794,7 @@ Since the "default value" provided as the second argument to the `old` function 
 <a name="method-once"></a>
 #### `once()` {.collection-method}
 
-The `once` function executes the given callback and caches the result in memory for the duration of the request. Any subsequent calls to the `once` function with the same callback will return the previously cached result:
+`once` 函式會執行指定的回呼，並在請求期間將結果快取在記憶體中。之後任何以相同回呼呼叫 `once` 函式的動作，都會傳回先前快取的結果：
 
 ```php
 function random(): int
@@ -2809,7 +2809,7 @@ random(); // 123 (cached result)
 random(); // 123 (cached result)
 ```
 
-When the `once` function is executed from within an object instance, the cached result will be unique to that object instance:
+當 `once` 函式是從某個物件執行個體內部執行時，快取的結果會專屬於該物件執行個體：
 
 ```php
 <?php
@@ -2835,7 +2835,7 @@ $secondService->all(); // (cached result)
 <a name="method-optional"></a>
 #### `optional()` {.collection-method}
 
-The `optional` function accepts any argument and allows you to access properties or call methods on that object. If the given object is `null`, properties and methods will return `null` instead of causing an error:
+`optional` 函式接受任何引數，並允許您存取該物件的屬性或是呼叫它的方法。如果指定的物件是 `null`，屬性和方法會傳回 `null`，而不會造成錯誤：
 
 ```php
 return optional($user->address)->street;
@@ -2843,7 +2843,7 @@ return optional($user->address)->street;
 {!! old('name', optional($user)->name) !!}
 ```
 
-The `optional` function also accepts a closure as its second argument. The closure will be invoked if the value provided as the first argument is not null:
+`optional` 函式也接受閉包作為第二個引數。如果作為第一個引數提供的值不是 null，就會叫用該閉包：
 
 ```php
 return optional(User::find($id), function (User $user) {
@@ -2854,7 +2854,7 @@ return optional(User::find($id), function (User $user) {
 <a name="method-policy"></a>
 #### `policy()` {.collection-method}
 
-The `policy` method retrieves a [policy](/docs/{{version}}/authorization#creating-policies) instance for a given class:
+`policy` 方法會為指定的類別擷取[原則](/docs/{{version}}/authorization#creating-policies)執行個體：
 
 ```php
 $policy = policy(App\Models\User::class);
@@ -2863,7 +2863,7 @@ $policy = policy(App\Models\User::class);
 <a name="method-redirect"></a>
 #### `redirect()` {.collection-method}
 
-The `redirect` function returns a [redirect HTTP response](/docs/{{version}}/responses#redirects), or returns the redirector instance if called with no arguments:
+`redirect` 函式會傳回[重新導向的 HTTP 回應](/docs/{{version}}/responses#redirects)，或者，如果在沒有引數的情況下呼叫，則傳回重新導向器執行個體：
 
 ```php
 return redirect($to = null, $status = 302, $headers = [], $secure = null);
@@ -2876,13 +2876,13 @@ return redirect()->route('route.name');
 <a name="method-report"></a>
 #### `report()` {.collection-method}
 
-The `report` function will report an exception using your [exception handler](/docs/{{version}}/errors#handling-exceptions):
+`report` 函式會使用您的[例外處理常式](/docs/{{version}}/errors#handling-exceptions)來報告例外：
 
 ```php
 report($e);
 ```
 
-The `report` function also accepts a string as an argument. When a string is given to the function, the function will create an exception with the given string as its message:
+`report` 函式也接受字串作為引數。當傳入字串時，該函式會建立一個以該字串作為訊息的例外：
 
 ```php
 report('Something went wrong.');
@@ -2891,7 +2891,7 @@ report('Something went wrong.');
 <a name="method-report-if"></a>
 #### `report_if()` {.collection-method}
 
-The `report_if` function will report an exception using your [exception handler](/docs/{{version}}/errors#handling-exceptions) if a given boolean expression evaluates to `true`:
+如果有指定的布林運算式評估為 `true`，`report_if` 函式就會使用您的[例外處理常式](/docs/{{version}}/errors#handling-exceptions)來報告例外：
 
 ```php
 report_if($shouldReport, $e);
@@ -2902,7 +2902,7 @@ report_if($shouldReport, 'Something went wrong.');
 <a name="method-report-unless"></a>
 #### `report_unless()` {.collection-method}
 
-The `report_unless` function will report an exception using your [exception handler](/docs/{{version}}/errors#handling-exceptions) if a given boolean expression evaluates to `false`:
+如果有指定的布林運算式評估為 `false`，`report_unless` 函式就會使用您的[例外處理常式](/docs/{{version}}/errors#handling-exceptions)來報告例外：
 
 ```php
 report_unless($reportingDisabled, $e);
@@ -2913,7 +2913,7 @@ report_unless($reportingDisabled, 'Something went wrong.');
 <a name="method-request"></a>
 #### `request()` {.collection-method}
 
-The `request` function returns the current [request](/docs/{{version}}/requests) instance or obtains an input field's value from the current request:
+`request` 函式會傳回目前的[請求](/docs/{{version}}/requests)執行個體，或從目前的請求取得輸入欄位的值：
 
 ```php
 $request = request();
@@ -2924,7 +2924,7 @@ $value = request('key', $default);
 <a name="method-rescue"></a>
 #### `rescue()` {.collection-method}
 
-The `rescue` function executes the given closure and catches any exceptions that occur during its execution. All exceptions that are caught will be sent to your [exception handler](/docs/{{version}}/errors#handling-exceptions); however, the request will continue processing:
+`rescue` 函式會執行指定的閉包，並捕捉執行期間發生的任何例外。所有被捕捉到的例外都會送到您的[例外處理常式](/docs/{{version}}/errors#handling-exceptions)；不過，請求會繼續處理：
 
 ```php
 return rescue(function () {
@@ -2932,7 +2932,7 @@ return rescue(function () {
 });
 ```
 
-You may also pass a second argument to the `rescue` function. This argument will be the "default" value that should be returned if an exception occurs while executing the closure:
+您也可以將第二個引數傳入 `rescue` 函式。如果在執行閉包時發生例外，就會傳回此引數作為「預設」值：
 
 ```php
 return rescue(function () {
@@ -2946,7 +2946,7 @@ return rescue(function () {
 });
 ```
 
-A `report` argument may be provided to the `rescue` function to determine if the exception should be reported via the `report` function:
+您可以提供 `report` 引數給 `rescue` 函式，以決定是否應透過 `report` 函式來報告該例外：
 
 ```php
 return rescue(function () {
@@ -2959,7 +2959,7 @@ return rescue(function () {
 <a name="method-resolve"></a>
 #### `resolve()` {.collection-method}
 
-The `resolve` function resolves a given class or interface name to an instance using the [service container](/docs/{{version}}/container):
+`resolve` 函式會使用[服務容器](/docs/{{version}}/container)將指定的類別或介面名稱解析為執行個體：
 
 ```php
 $api = resolve('HelpSpot\API');
@@ -2968,7 +2968,7 @@ $api = resolve('HelpSpot\API');
 <a name="method-response"></a>
 #### `response()` {.collection-method}
 
-The `response` function creates a [response](/docs/{{version}}/responses) instance or obtains an instance of the response factory:
+`response` 函式會建立[回應](/docs/{{version}}/responses)執行個體，或取得回應工廠的執行個體：
 
 ```php
 return response('Hello World', 200, $headers);
@@ -2979,7 +2979,7 @@ return response()->json(['foo' => 'bar'], 200, $headers);
 <a name="method-retry"></a>
 #### `retry()` {.collection-method}
 
-The `retry` function attempts to execute the given callback until the given maximum attempt threshold is met. If the callback does not throw an exception, its return value will be returned. If the callback throws an exception, it will automatically be retried. If the maximum attempt count is exceeded, the exception will be thrown:
+`retry` 函式會嘗試執行指定的回呼，直到達到指定的最大嘗試次數為止。如果回呼沒有擲回例外，就會傳回它的傳回值。如果回呼擲回例外，就會自動重試。如果超過最大嘗試次數，就會擲回該例外：
 
 ```php
 return retry(5, function () {
@@ -2987,7 +2987,7 @@ return retry(5, function () {
 }, 100);
 ```
 
-The sleep duration also accepts a `CarbonInterval` instance:
+睡眠期間也接受 `CarbonInterval` 執行個體：
 
 ```php
 use function Illuminate\Support\seconds;
@@ -2997,7 +2997,7 @@ return retry(5, function () {
 }, seconds(5));
 ```
 
-If you would like to manually calculate the number of milliseconds to sleep between attempts, you may pass a closure as the third argument to the `retry` function:
+如果您想手動計算每次嘗試之間要睡眠的毫秒數，可以將閉包作為第三個引數傳入 `retry` 函式：
 
 ```php
 use Exception;
@@ -3009,7 +3009,7 @@ return retry(5, function () {
 });
 ```
 
-For convenience, you may provide an array as the first argument to the `retry` function. This array will be used to determine how many milliseconds to sleep between subsequent attempts:
+為了方便，您可以提供陣列作為 `retry` 函式的第一個引數。此陣列會用來決定後續每次嘗試之間要睡眠多少毫秒：
 
 ```php
 return retry([100, 200], function () {
@@ -3017,7 +3017,7 @@ return retry([100, 200], function () {
 });
 ```
 
-To only retry under specific conditions, you may pass a closure as the fourth argument to the `retry` function:
+若只想在特定條件下重試，您可以將閉包作為第四個引數傳入 `retry` 函式：
 
 ```php
 use App\Exceptions\TemporaryException;
@@ -3033,19 +3033,19 @@ return retry(5, function () {
 <a name="method-session"></a>
 #### `session()` {.collection-method}
 
-The `session` function may be used to get or set [session](/docs/{{version}}/session) values:
+`session` 函式可用來取得或設定[工作階段](/docs/{{version}}/session)值：
 
 ```php
 $value = session('key');
 ```
 
-You may set values by passing an array of key / value pairs to the function:
+您可以透過將鍵 / 值配對的陣列傳入該函式來設定值：
 
 ```php
 session(['chairs' => 7, 'instruments' => 3]);
 ```
 
-The session store will be returned if no value is passed to the function:
+如果沒有傳任何值給此函式，則會傳回工作階段存放區：
 
 ```php
 $value = session()->get('key');
@@ -3056,7 +3056,7 @@ session()->put('key', $value);
 <a name="method-tap"></a>
 #### `tap()` {.collection-method}
 
-The `tap` function accepts two arguments: an arbitrary `$value` and a closure. The `$value` will be passed to the closure and then be returned by the `tap` function. The return value of the closure is irrelevant:
+`tap` 函式接受兩個引數：任意的 `$value` 與一個閉包。`$value` 會被傳入該閉包，然後由 `tap` 函式傳回。閉包的傳回值並不重要：
 
 ```php
 $user = tap(User::first(), function (User $user) {
@@ -3066,7 +3066,7 @@ $user = tap(User::first(), function (User $user) {
 });
 ```
 
-If no closure is passed to the `tap` function, you may call any method on the given `$value`. The return value of the method you call will always be `$value`, regardless of what the method actually returns in its definition. For example, the Eloquent `update` method typically returns an integer. However, we can force the method to return the model itself by chaining the `update` method call through the `tap` function:
+如果沒有傳入閉包給 `tap` 函式，您可以對指定的 `$value` 呼叫任何方法。您所呼叫方法的傳回值一律是 `$value`，無論該方法在其定義中實際傳回什麼。例如，Eloquent 的 `update` 方法通常會傳回整數。不過，我們可以透過 `tap` 函式串接 `update` 方法的呼叫，強制該方法傳回模型本身：
 
 ```php
 $user = tap($user)->update([
@@ -3075,7 +3075,7 @@ $user = tap($user)->update([
 ]);
 ```
 
-To add a `tap` method to a class, you may add the `Illuminate\Support\Traits\Tappable` trait to the class. The `tap` method of this trait accepts a Closure as its only argument. The object instance itself will be passed to the Closure and then be returned by the `tap` method:
+若要為類別加入 `tap` 方法，您可以將 `Illuminate\Support\Traits\Tappable` trait 加到該類別。此 trait 的 `tap` 方法接受一個 Closure 作為唯一引數。物件執行個體本身會被傳入該 Closure，然後由 `tap` 方法傳回：
 
 ```php
 return $user->tap(function (User $user) {
@@ -3086,7 +3086,7 @@ return $user->tap(function (User $user) {
 <a name="method-throw-if"></a>
 #### `throw_if()` {.collection-method}
 
-The `throw_if` function throws the given exception if a given boolean expression evaluates to `true`:
+如果有指定的布林運算式評估為 `true`，`throw_if` 函式就會擲回指定的例外：
 
 ```php
 throw_if(! Auth::user()->isAdmin(), AuthorizationException::class);
@@ -3101,7 +3101,7 @@ throw_if(
 <a name="method-throw-unless"></a>
 #### `throw_unless()` {.collection-method}
 
-The `throw_unless` function throws the given exception if a given boolean expression evaluates to `false`:
+如果有指定的布林運算式評估為 `false`，`throw_unless` 函式就會擲回指定的例外：
 
 ```php
 throw_unless(Auth::user()->isAdmin(), AuthorizationException::class);
@@ -3116,7 +3116,7 @@ throw_unless(
 <a name="method-today"></a>
 #### `today()` {.collection-method}
 
-The `today` function creates a new `Illuminate\Support\Carbon` instance for the current date:
+`today` 函式會為目前日期建立新的 `Illuminate\Support\Carbon` 執行個體：
 
 ```php
 $today = today();
@@ -3125,7 +3125,7 @@ $today = today();
 <a name="method-trait-uses-recursive"></a>
 #### `trait_uses_recursive()` {.collection-method}
 
-The `trait_uses_recursive` function returns all traits used by a trait:
+`trait_uses_recursive` 函式會傳回某個 trait 所使用的所有 trait：
 
 ```php
 $traits = trait_uses_recursive(\Illuminate\Notifications\Notifiable::class);
@@ -3134,7 +3134,7 @@ $traits = trait_uses_recursive(\Illuminate\Notifications\Notifiable::class);
 <a name="method-transform"></a>
 #### `transform()` {.collection-method}
 
-The `transform` function executes a closure on a given value if the value is not [blank](#method-blank) and then returns the return value of the closure:
+如果指定的值不是[空白](#method-blank)，`transform` 函式就會對該值執行閉包，然後傳回該閉包的傳回值：
 
 ```php
 $callback = function (int $value) {
@@ -3146,7 +3146,7 @@ $result = transform(5, $callback);
 // 10
 ```
 
-A default value or closure may be passed as the third argument to the function. This value will be returned if the given value is blank:
+您可以將預設值或閉包作為第三個引數傳入此函式。如果指定的值是空白，就會傳回這個值：
 
 ```php
 $result = transform(null, $callback, 'The value is blank');
@@ -3157,7 +3157,7 @@ $result = transform(null, $callback, 'The value is blank');
 <a name="method-validator"></a>
 #### `validator()` {.collection-method}
 
-The `validator` function creates a new [validator](/docs/{{version}}/validation) instance with the given arguments. You may use it as an alternative to the `Validator` facade:
+`validator` 函式會以指定的引數建立新的[驗證器](/docs/{{version}}/validation)執行個體。您可以將它用作 `Validator` 門面的替代方案：
 
 ```php
 $validator = validator($data, $rules, $messages);
@@ -3166,7 +3166,7 @@ $validator = validator($data, $rules, $messages);
 <a name="method-value"></a>
 #### `value()` {.collection-method}
 
-The `value` function returns the value it is given. However, if you pass a closure to the function, the closure will be executed and its returned value will be returned:
+`value` 函式會傳回傳給它的值。不過，如果您傳入閉包給該函式，就會執行該閉包並傳回它的傳回值：
 
 ```php
 $result = value(true);
@@ -3180,7 +3180,7 @@ $result = value(function () {
 // false
 ```
 
-Additional arguments may be passed to the `value` function. If the first argument is a closure then the additional parameters will be passed to the closure as arguments, otherwise they will be ignored:
+您可以將額外的引數傳入 `value` 函式。如果第一個引數是閉包，則額外的參數會作為引數傳入該閉包，否則它們會被忽略：
 
 ```php
 $result = value(function (string $name) {
@@ -3193,7 +3193,7 @@ $result = value(function (string $name) {
 <a name="method-view"></a>
 #### `view()` {.collection-method}
 
-The `view` function retrieves a [view](/docs/{{version}}/views) instance:
+`view` 函式會擷取[視圖](/docs/{{version}}/views)執行個體：
 
 ```php
 return view('auth.login');
@@ -3202,7 +3202,7 @@ return view('auth.login');
 <a name="method-with"></a>
 #### `with()` {.collection-method}
 
-The `with` function returns the value it is given. If a closure is passed as the second argument to the function, the closure will be executed and its returned value will be returned:
+`with` 函式會傳回傳給它的值。如果將閉包作為第二個引數傳入該函式，就會執行該閉包並傳回它的傳回值：
 
 ```php
 $callback = function (mixed $value) {
@@ -3225,7 +3225,7 @@ $result = with(5, null);
 <a name="method-when"></a>
 #### `when()` {.collection-method}
 
-The `when` function returns the value it is given if a given condition evaluates to `true`. Otherwise, `null` is returned. If a closure is passed as the second argument to the function, the closure will be executed and its returned value will be returned:
+如果有指定的條件評估為 `true`，`when` 函式就會傳回傳給它的值。否則，會傳回 `null`。如果將閉包作為第二個引數傳入該函式，就會執行該閉包並傳回它的傳回值：
 
 ```php
 $value = when(true, 'Hello World');
@@ -3233,7 +3233,7 @@ $value = when(true, 'Hello World');
 $value = when(true, fn () => 'Hello World');
 ```
 
-The `when` function is primarily useful for conditionally rendering HTML attributes:
+`when` 函式主要用於依條件呈現 HTML 屬性：
 
 ```blade
 <div {!! when($condition, 'wire:poll="calculate"') !!}>
@@ -3242,12 +3242,12 @@ The `when` function is primarily useful for conditionally rendering HTML attribu
 ```
 
 <a name="other-utilities"></a>
-## Other Utilities
+## 其他工具
 
 <a name="benchmarking"></a>
-### Benchmarking
+### 效能基準測試
 
-Sometimes you may wish to quickly test the performance of certain parts of your application. On those occasions, you may utilize the `Benchmark` support class to measure the number of milliseconds it takes for the given callbacks to complete:
+有時您可能會想快速測試應用程式某些部分的效能。在這種情況下，您可以使用 `Benchmark` 支援類別來測量指定回呼完成所需的毫秒數：
 
 ```php
 <?php
@@ -3263,30 +3263,30 @@ Benchmark::dd([
 ]);
 ```
 
-By default, the given callbacks will be executed once (one iteration), and their duration will be displayed in the browser / console.
+依預設，指定的回呼會執行一次（一次迭代），其持續時間會顯示在瀏覽器 / 主控台中。
 
-To invoke a callback more than once, you may specify the number of iterations that the callback should be invoked as the second argument to the method. When executing a callback more than once, the `Benchmark` class will return the average number of milliseconds it took to execute the callback across all iterations:
+若要叫用回呼超過一次，您可以將回呼應叫用的迭代次數作為第二個引數傳入該方法。當回呼執行超過一次時，`Benchmark` 類別會傳回所有迭代中執行該回呼所需的平均毫秒數：
 
 ```php
 Benchmark::dd(fn () => User::count(), iterations: 10); // 0.5 ms
 ```
 
-Sometimes, you may want to benchmark the execution of a callback while still obtaining the value returned by the callback. The `value` method will return a tuple containing the value returned by the callback and the number of milliseconds it took to execute the callback:
+有時，您可能想對回呼的執行進行基準測試，同時仍取得該回呼的傳回值。`value` 方法會傳回一個元組，其中包含該回呼的傳回值以及執行該回呼所需的毫秒數：
 
 ```php
 [$count, $duration] = Benchmark::value(fn () => User::count());
 ```
 
 <a name="dates"></a>
-### Dates and Time
+### 日期與時間
 
-Laravel includes [Carbon](https://carbon.nesbot.com/guide/getting-started/introduction.html), a powerful date and time manipulation library. To create a new `Carbon` instance, you may invoke the `now` function. This function is globally available within your Laravel application:
+Laravel 內含 [Carbon](https://carbon.nesbot.com/guide/getting-started/introduction.html)，這是一個功能強大的日期與時間操作函式庫。若要建立新的 `Carbon` 執行個體，您可以叫用 `now` 函式。此函式在您的 Laravel 應用程式中是全域可用的：
 
 ```php
 $now = now();
 ```
 
-Or, you may create a new `Carbon` instance using the `Illuminate\Support\Carbon` class:
+或者，您也可以使用 `Illuminate\Support\Carbon` 類別建立新的 `Carbon` 執行個體：
 
 ```php
 use Illuminate\Support\Carbon;
@@ -3294,7 +3294,7 @@ use Illuminate\Support\Carbon;
 $now = Carbon::now();
 ```
 
-Laravel also augments `Carbon` instances with `plus` and `minus` methods, allowing easy manipulation of the instance's date and time:
+Laravel 還為 `Carbon` 執行個體加入了 `plus` 與 `minus` 方法，讓您能輕鬆操作執行個體的日期與時間：
 
 ```php
 return now()->plus(minutes: 5);
@@ -3306,12 +3306,12 @@ return now()->minus(hours: 8);
 return now()->minus(weeks: 4);
 ```
 
-For a thorough discussion of Carbon and its features, please consult the [official Carbon documentation](https://carbon.nesbot.com/guide/getting-started/introduction.html).
+如需 Carbon 及其功能的詳盡討論，請參閱 [Carbon 官方文件](https://carbon.nesbot.com/guide/getting-started/introduction.html)。
 
 <a name="interval-functions"></a>
-#### Interval Functions
+#### 間隔函式
 
-Laravel also offers `milliseconds`, `seconds`, `minutes`, `hours`, `days`, `weeks`, `months`, and `years` functions that return `CarbonInterval` instances, which extend PHP's [DateInterval](https://www.php.net/manual/en/class.dateinterval.php) class. These functions may be used anywhere that Laravel accepts a `DateInterval` instance:
+Laravel 也提供 `milliseconds`、`seconds`、`minutes`、`hours`、`days`、`weeks`、`months` 與 `years` 函式，這些函式會傳回繼承自 PHP [DateInterval](https://www.php.net/manual/en/class.dateinterval.php) 類別的 `CarbonInterval` 執行個體。凡是 Laravel 接受 `DateInterval` 執行個體的地方，都可以使用這些函式：
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -3322,11 +3322,11 @@ Cache::put('metrics', $metrics, minutes(10));
 ```
 
 <a name="deferred-functions"></a>
-### Deferred Functions
+### 延遲函式
 
-While Laravel's [queued jobs](/docs/{{version}}/queues) allow you to queue tasks for background processing, sometimes you may have simple tasks you would like to defer without configuring or maintaining a long-running queue worker.
+雖然 Laravel 的[佇列任務](/docs/{{version}}/queues)可讓您將工作排入佇列以在背景處理，但有時您可能有一些簡單的工作想延遲執行，而不想設定或維護長時間執行的佇列工作者。
 
-Deferred functions allow you to defer the execution of a closure until after the HTTP response has been sent to the user, keeping your application feeling fast and responsive. To defer the execution of a closure, simply pass the closure to the `Illuminate\Support\defer` function:
+延遲函式讓您可以將閉包的執行延後到 HTTP 回應傳送給使用者之後，使您的應用程式感覺快速且靈敏。若要延遲閉包的執行，只需將閉包傳給 `Illuminate\Support\defer` 函式：
 
 ```php
 use App\Services\Metrics;
@@ -3343,19 +3343,19 @@ Route::post('/orders', function (Request $request) {
 });
 ```
 
-By default, deferred functions will only be executed if the HTTP response, Artisan command, or queued job from which `Illuminate\Support\defer` is invoked completes successfully. This means that deferred functions will not be executed if a request results in a `4xx` or `5xx` HTTP response. If you would like a deferred function to always execute, you may chain the `always` method onto your deferred function:
+依預設，只有當叫用 `Illuminate\Support\defer` 的 HTTP 回應、Artisan 指令或佇列任務成功完成時，延遲函式才會執行。這表示如果請求產生 `4xx` 或 `5xx` 的 HTTP 回應，延遲函式就不會執行。如果您希望延遲函式一律執行，可以將 `always` 方法串接到您的延遲函式上：
 
 ```php
 defer(fn () => Metrics::reportOrder($order))->always();
 ```
 
 > [!WARNING]
-> If you have the [Swoole PHP extension](https://www.php.net/manual/en/book.swoole.php) installed, Laravel's `defer` function may conflict with Swoole's own global `defer` function, leading to web server errors. Make sure you call Laravel's `defer` helper by explicitly namespacing it: `use function Illuminate\Support\defer;`
+> 如果您安裝了 [Swoole PHP 擴充功能](https://www.php.net/manual/en/book.swoole.php)，Laravel 的 `defer` 函式可能會與 Swoole 自己的全域 `defer` 函式衝突，導致網頁伺服器錯誤。請務必透過明確指定命名空間的方式呼叫 Laravel 的 `defer` 輔助函式：`use function Illuminate\Support\defer;`
 
 <a name="cancelling-deferred-functions"></a>
-#### Cancelling Deferred Functions
+#### 取消延遲函式
 
-If you need to cancel a deferred function before it is executed, you can use the `forget` method to cancel the function by its name. To name a deferred function, provide a second argument to the `Illuminate\Support\defer` function:
+如果您需要在延遲函式執行前取消它，可以使用 `forget` 方法依名稱取消該函式。若要為延遲函式命名，請提供第二個引數給 `Illuminate\Support\defer` 函式：
 
 ```php
 defer(fn () => Metrics::report(), 'reportMetrics');
@@ -3364,9 +3364,9 @@ defer()->forget('reportMetrics');
 ```
 
 <a name="disabling-deferred-functions-in-tests"></a>
-#### Disabling Deferred Functions in Tests
+#### 在測試中停用延遲函式
 
-When writing tests, it may be useful to disable deferred functions. You may call `withoutDefer` in your test to instruct Laravel to invoke all deferred functions immediately:
+撰寫測試時，停用延遲函式可能會很有用。您可以在測試中呼叫 `withoutDefer`，指示 Laravel 立即叫用所有延遲函式：
 
 ```php tab=Pest
 test('without defer', function () {
@@ -3390,7 +3390,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-If you would like to disable deferred functions for all tests within a test case, you may call the `withoutDefer` method from the `setUp` method on your base `TestCase` class:
+如果您想為某個測試案例中的所有測試停用延遲函式，可以在基礎 `TestCase` 類別的 `setUp` 方法中呼叫 `withoutDefer` 方法：
 
 ```php
 <?php
@@ -3411,9 +3411,9 @@ abstract class TestCase extends BaseTestCase
 ```
 
 <a name="lottery"></a>
-### Lottery
+### 樂透
 
-Laravel's lottery class may be used to execute callbacks based on a set of given odds. This can be particularly useful when you only want to execute code for a percentage of your incoming requests:
+Laravel 的樂透類別可用來依指定的機率集合執行回呼。當您只想對一定比例的傳入請求執行程式碼時，這特別有用：
 
 ```php
 use Illuminate\Support\Lottery;
@@ -3424,7 +3424,7 @@ Lottery::odds(1, 20)
     ->choose();
 ```
 
-You may combine Laravel's lottery class with other Laravel features. For example, you may wish to only report a small percentage of slow queries to your exception handler. And, since the lottery class is callable, we may pass an instance of the class into any method that accepts callables:
+您可以將 Laravel 的樂透類別與其他 Laravel 功能結合使用。例如，您可能希望只將少部分慢查詢報告給您的例外處理常式。而且，由於樂透類別是可叫用的，我們可以將該類別的執行個體傳入任何接受可叫用對象的方法：
 
 ```php
 use Carbon\CarbonInterval;
@@ -3438,9 +3438,9 @@ DB::whenQueryingForLongerThan(
 ```
 
 <a name="testing-lotteries"></a>
-#### Testing Lotteries
+#### 測試樂透
 
-Laravel provides some simple methods to allow you to easily test your application's lottery invocations:
+Laravel 提供了一些簡單的方法，讓您能輕鬆測試應用程式的樂透叫用：
 
 ```php
 // Lottery will always win...
@@ -3457,9 +3457,9 @@ Lottery::determineResultsNormally();
 ```
 
 <a name="pipeline"></a>
-### Pipeline
+### 管線
 
-Laravel's `Pipeline` facade provides a convenient way to "pipe" a given input through a series of invokable classes, closures, or callables, giving each class the opportunity to inspect or modify the input and invoke the next callable in the pipeline:
+Laravel 的 `Pipeline` 門面提供了一種方便的方式，可將指定的輸入「管線化」通過一系列可叫用的類別、閉包或可叫用對象，讓每個類別都有機會檢視或修改輸入，並叫用管線中的下一個可叫用對象：
 
 ```php
 use Closure;
@@ -3482,11 +3482,11 @@ $user = Pipeline::send($user)
     ->then(fn (User $user) => $user);
 ```
 
-As you can see, each invokable class or closure in the pipeline is provided the input and a `$next` closure. Invoking the `$next` closure will invoke the next callable in the pipeline. As you may have noticed, this is very similar to [middleware](/docs/{{version}}/middleware).
+如您所見，管線中的每個可叫用類別或閉包都會收到輸入以及一個 `$next` 閉包。叫用 `$next` 閉包會叫用管線中的下一個可叫用對象。您可能已經注意到，這與[中介層](/docs/{{version}}/middleware)非常相似。
 
-When the last callable in the pipeline invokes the `$next` closure, the callable provided to the `then` method will be invoked. Typically, this callable will simply return the given input. For convenience, if you simply want to return the input after it has been processed, you may use the `thenReturn` method.
+當管線中的最後一個可叫用對象叫用 `$next` 閉包時，提供給 `then` 方法的可叫用對象就會被叫用。通常，這個可叫用對象只會傳回指定的輸入。為了方便，如果您只想在輸入處理完畢後將它傳回，可以使用 `thenReturn` 方法。
 
-Of course, as discussed previously, you are not limited to providing closures to your pipeline. You may also provide invokable classes. If a class name is provided, the class will be instantiated via Laravel's [service container](/docs/{{version}}/container), allowing dependencies to be injected into the invokable class:
+當然，如前所述，您並不限於只能將閉包提供給管線。您也可以提供可叫用的類別。如果提供的是類別名稱，該類別會透過 Laravel 的[服務容器](/docs/{{version}}/container)執行個體化，讓相依性可以被注入到該可叫用類別中：
 
 ```php
 $user = Pipeline::send($user)
@@ -3498,7 +3498,7 @@ $user = Pipeline::send($user)
     ->thenReturn();
 ```
 
-The `withinTransaction` method may be invoked on the pipeline to automatically wrap all steps of the pipeline within a single database transaction:
+可以在管線上叫用 `withinTransaction` 方法，自動將管線的所有步驟包裝在單一的資料庫交易中：
 
 ```php
 $user = Pipeline::send($user)
@@ -3512,9 +3512,9 @@ $user = Pipeline::send($user)
 ```
 
 <a name="sleep"></a>
-### Sleep
+### 睡眠
 
-Laravel's `Sleep` class is a light-weight wrapper around PHP's native `sleep` and `usleep` functions, offering greater testability while also exposing a developer friendly API for working with time:
+Laravel 的 `Sleep` 類別是 PHP 原生 `sleep` 與 `usleep` 函式的輕量包裝，除了提供更好的可測試性，也提供了對開發者友善的時間操作 API：
 
 ```php
 use Illuminate\Support\Sleep;
@@ -3528,7 +3528,7 @@ while ($waiting) {
 }
 ```
 
-The `Sleep` class offers a variety of methods that allow you to work with different units of time:
+`Sleep` 類別提供多種方法，讓您能使用不同的時間單位：
 
 ```php
 // Return a value after sleeping...
@@ -3559,16 +3559,16 @@ Sleep::sleep(2);
 Sleep::usleep(5000);
 ```
 
-To easily combine units of time, you may use the `and` method:
+若要輕鬆組合時間單位，您可以使用 `and` 方法：
 
 ```php
 Sleep::for(1)->second()->and(10)->milliseconds();
 ```
 
 <a name="testing-sleep"></a>
-#### Testing Sleep
+#### 測試睡眠
 
-When testing code that utilizes the `Sleep` class or PHP's native sleep functions, your test will pause execution. As you might expect, this makes your test suite significantly slower. For example, imagine you are testing the following code:
+當測試使用 `Sleep` 類別或 PHP 原生睡眠函式的程式碼時，您的測試會暫停執行。如您所預期，這會使您的測試套件明顯變慢。例如，假設您正在測試以下程式碼：
 
 ```php
 $waiting = /* ... */;
@@ -3582,7 +3582,7 @@ while ($waiting) {
 }
 ```
 
-Typically, testing this code would take _at least_ one second. Luckily, the `Sleep` class allows us to "fake" sleeping so that our test suite stays fast:
+通常，測試這段程式碼會花費*至少*一秒。幸運的是，`Sleep` 類別讓我們可以「偽造」睡眠，讓測試套件保持快速：
 
 ```php tab=Pest
 it('waits until ready', function () {
@@ -3601,9 +3601,9 @@ public function test_it_waits_until_ready()
 }
 ```
 
-When faking the `Sleep` class, the actual execution pause is bypassed, leading to a substantially faster test.
+當偽造 `Sleep` 類別時，實際的執行暫停會被略過，因此測試會快上許多。
 
-Once the `Sleep` class has been faked, it is possible to make assertions against the expected "sleeps" that should have occurred. To illustrate this, let's imagine we are testing code that pauses execution three times, with each pause increasing by a single second. Using the `assertSequence` method, we can assert that our code "slept" for the proper amount of time while keeping our test fast:
+`Sleep` 類別一旦被偽造，就能針對預期應發生的「睡眠」進行斷言。為了說明這點，假設我們正在測試一段會暫停執行三次的程式碼，且每次暫停都增加一秒。使用 `assertSequence` 方法，我們可以斷言程式碼「睡了」正確的時間，同時讓測試保持快速：
 
 ```php tab=Pest
 it('checks if ready three times', function () {
@@ -3634,7 +3634,7 @@ public function test_it_checks_if_ready_three_times()
 }
 ```
 
-Of course, the `Sleep` class offers a variety of other assertions you may use when testing:
+當然，`Sleep` 類別還提供各種其他斷言，供您在測試時使用：
 
 ```php
 use Carbon\CarbonInterval as Duration;
@@ -3655,7 +3655,7 @@ Sleep::assertNeverSlept();
 Sleep::assertInsomniac();
 ```
 
-Sometimes it may be useful to perform an action whenever a fake sleep occurs. To achieve this, you may provide a callback to the `whenFakingSleep` method. In the following example, we use Laravel's [time manipulation helpers](/docs/{{version}}/mocking#interacting-with-time) to instantly progress time by the duration of each sleep:
+有時，每當發生偽造睡眠時執行某個動作可能會很有用。為了達成這一點，您可以提供回呼給 `whenFakingSleep` 方法。在下列範例中，我們使用 Laravel 的[時間操作輔助函式](/docs/{{version}}/mocking#interacting-with-time)來依每次睡眠的持續時間立即推進時間：
 
 ```php
 use Carbon\CarbonInterval as Duration;
@@ -3670,7 +3670,7 @@ Sleep::whenFakingSleep(function (Duration $duration) {
 });
 ```
 
-As progressing time is a common requirement, the `fake` method accepts a `syncWithCarbon` argument to keep Carbon in sync when sleeping within a test:
+由於推進時間是常見的需求，`fake` 方法接受 `syncWithCarbon` 引數，以便在測試中睡眠時讓 Carbon 保持同步：
 
 ```php
 Sleep::fake(syncWithCarbon: true);
@@ -3682,16 +3682,16 @@ Sleep::for(1)->second();
 $start->diffForHumans(); // 1 second ago
 ```
 
-Laravel uses the `Sleep` class internally whenever it is pausing execution. For example, the [retry](#method-retry) helper uses the `Sleep` class when sleeping, allowing for improved testability when using that helper.
+每當 Laravel 暫停執行時，內部都會使用 `Sleep` 類別。例如，[retry](#method-retry) 輔助函式在睡眠時會使用 `Sleep` 類別，讓使用該輔助函式時能有更好的可測試性。
 
 <a name="timebox"></a>
-### Timebox
+### 時間盒
 
-Laravel's `Timebox` class ensures that the given callback always takes a fixed amount of time to execute, even if its actual execution completes sooner. This is particularly useful for cryptographic operations and user authentication checks, where attackers might exploit variations in execution time to infer sensitive information.
+Laravel 的 `Timebox` 類別會確保指定的回呼一律花費固定的時間執行，即使其實際執行較早完成也一樣。這對密碼學運算和使用者身分驗證檢查特別有用，因為攻擊者可能會利用執行時間的差異來推斷敏感資訊。
 
-If the execution exceeds the fixed duration, `Timebox` has no effect. It is up to the developer to choose a sufficiently long time as the fixed duration to account for worst-case scenarios.
+如果執行超過固定期間，`Timebox` 就沒有效果。開發人員應自行選擇足夠長的時間作為固定期間，以因應最壞的情況。
 
-The call method accepts a closure and a time limit in microseconds, and then executes the closure and waits until the time limit is reached:
+call 方法接受一個閉包與以微秒為單位的時間限制，然後執行該閉包並等待直到達到時間限制：
 
 ```php
 use Illuminate\Support\Timebox;
@@ -3701,14 +3701,14 @@ use Illuminate\Support\Timebox;
 }, microseconds: 10000);
 ```
 
-If an exception is thrown within the closure, this class will respect the defined delay and re-throw the exception after the delay.
+如果在閉包內擲回例外，此類別會遵守已定義的延遲，並在延遲之後重新擲回該例外。
 
 <a name="uri"></a>
 ### URI
 
-Laravel's `Uri` class provides a convenient and fluent interface for creating and manipulating URIs. This class wraps the functionality provided by the underlying League URI package and integrates seamlessly with Laravel's routing system.
+Laravel 的 `Uri` 類別提供了方便且流暢的介面，用來建立與操作 URI。此類別包裝了底層 League URI 套件所提供的功能，並與 Laravel 的路由系統無縫整合。
 
-You can create a `Uri` instance easily using static methods:
+您可以輕鬆地使用靜態方法建立 `Uri` 執行個體：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -3730,7 +3730,7 @@ $uri = Uri::action(InvokableController::class);
 $uri = $request->uri();
 ```
 
-Once you have a URI instance, you can fluently modify it:
+一旦取得 URI 執行個體，您就可以流暢地修改它：
 
 ```php
 $uri = Uri::of('https://example.com')
@@ -3743,9 +3743,9 @@ $uri = Uri::of('https://example.com')
 ```
 
 <a name="inspecting-uris"></a>
-#### Inspecting URIs
+#### 檢視 URI
 
-The `Uri` class also allows you to easily inspect the various components of the underlying URI:
+`Uri` 類別也讓您能輕鬆檢視底層 URI 的各個組成部分：
 
 ```php
 $origin = $uri->origin();
@@ -3760,42 +3760,42 @@ $fragment = $uri->fragment();
 ```
 
 <a name="manipulating-query-strings"></a>
-#### Manipulating Query Strings
+#### 操作查詢字串
 
-The `Uri` class offers several methods that may be used to manipulate a URI's query string. The `withQuery` method may be used to merge additional query string parameters into the existing query string:
+`Uri` 類別提供數個方法，可用來操作 URI 的查詢字串。`withQuery` 方法可用來將額外的查詢字串參數合併到現有的查詢字串中：
 
 ```php
 $uri = $uri->withQuery(['sort' => 'name']);
 ```
 
-The `withQueryIfMissing` method may be used to merge additional query string parameters into the existing query string if the given keys do not already exist in the query string:
+`withQueryIfMissing` 方法可用來在指定的鍵尚未存在於查詢字串中時，將額外的查詢字串參數合併到現有的查詢字串中：
 
 ```php
 $uri = $uri->withQueryIfMissing(['page' => 1]);
 ```
 
-The `replaceQuery` method may be used to complete replace the existing query string with a new one:
+`replaceQuery` 方法可用來完全以新的查詢字串取代現有的查詢字串：
 
 ```php
 $uri = $uri->replaceQuery(['page' => 1]);
 ```
 
-The `pushOntoQuery` method may be used to push additional parameters onto a query string parameter that has an array value:
+`pushOntoQuery` 方法可用來將額外的參數推入值為陣列的查詢字串參數中：
 
 ```php
 $uri = $uri->pushOntoQuery('filter', ['active', 'pending']);
 ```
 
-The `withoutQuery` method may be used to remove parameters from the query string:
+`withoutQuery` 方法可用來從查詢字串中移除參數：
 
 ```php
 $uri = $uri->withoutQuery(['page']);
 ```
 
 <a name="generating-responses-from-uris"></a>
-#### Generating Responses From URIs
+#### 從 URI 產生回應
 
-The `redirect` method may be used to generate a `RedirectResponse` instance to the given URI:
+`redirect` 方法可用來產生指向指定 URI 的 `RedirectResponse` 執行個體：
 
 ```php
 $uri = Uri::of('https://example.com');
@@ -3803,7 +3803,7 @@ $uri = Uri::of('https://example.com');
 return $uri->redirect();
 ```
 
-Or, you may simply return the `Uri` instance from a route or controller action, which will automatically generate a redirect response to the returned URI:
+或者，您也可以直接從路由或控制器動作傳回 `Uri` 執行個體，它會自動產生重新導向至所傳回 URI 的回應：
 
 ```php
 use Illuminate\Support\Facades\Route;
