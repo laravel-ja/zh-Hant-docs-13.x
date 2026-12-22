@@ -1,48 +1,48 @@
 # Laravel Head
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Quickstart](#quickstart)
-- [Resolution Precedence](#resolution-precedence)
-- [Defining Metadata](#defining-metadata)
-    - [Defaults](#defaults)
-    - [Route Metadata](#route-metadata)
-    - [Runtime Metadata](#runtime-metadata)
-    - [Error Pages](#error-pages)
+- [簡介](#introduction)
+- [安裝](#installation)
+- [快速入門](#quickstart)
+- [解析優先順序](#resolution-precedence)
+- [定義中繼資料](#defining-metadata)
+    - [預設值](#defaults)
+    - [路由中繼資料](#route-metadata)
+    - [執行階段中繼資料](#runtime-metadata)
+    - [錯誤頁面](#error-pages)
 - [Open Graph](#open-graph)
-    - [X / Twitter Cards](#twitter-cards)
-- [Theme Colors](#theme-colors)
-- [Application Metadata and Icons](#app-metadata-and-icons)
-- [Progressive Web Apps](#progressive-web-apps)
-- [Performance and Discovery](#performance-and-discovery)
-- [Custom Tags](#custom-tags)
-- [Schemas](#schemas)
-    - [Breadcrumbs](#breadcrumbs)
-    - [FAQs](#faqs)
-    - [Custom Schemas](#custom-schemas)
-- [Rendering](#rendering)
+    - [X / Twitter 卡片](#twitter-cards)
+- [主題色彩](#theme-colors)
+- [應用程式中繼資料與圖示](#app-metadata-and-icons)
+- [漸進式網頁應用程式](#progressive-web-apps)
+- [效能與探索](#performance-and-discovery)
+- [自訂標籤](#custom-tags)
+- [結構描述](#schemas)
+    - [麵包屑](#breadcrumbs)
+    - [常見問題](#faqs)
+    - [自訂結構描述](#custom-schemas)
+- [渲染](#rendering)
     - [Blade](#blade)
     - [Livewire](#livewire)
     - [Inertia](#inertia)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-[Laravel Head](https://github.com/laravel/head) provides a fluent API for managing your application's document `<head>` element, including title and meta tags, Open Graph metadata, canonical URLs, robots directives, performance hints, and structured data. It works with Blade, Livewire, and Inertia.
+[Laravel Head](https://github.com/laravel/head) 提供流暢的 API，用於管理應用程式的文件 `<head>` 元素，包括標題與 meta 標籤、Open Graph 中繼資料、標準 URL、robots 指令、效能提示與結構化資料。它可與 Blade、Livewire 和 Inertia 搭配運作。
 
 <a name="installation"></a>
-## Installation
+## 安裝
 
-You may install Laravel Head using the Composer package manager:
+您可以使用 Composer 套件管理員來安裝 Laravel Head：
 
 ```shell
 composer require laravel/head
 ```
 
 <a name="quickstart"></a>
-## Quickstart
+## 快速入門
 
-Register site-wide defaults in a service provider:
+在服務提供者中註冊全站預設值：
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -53,14 +53,14 @@ Head::defaults(fn (HeadBuilder $head) => $head
     ->description('Build something great.'));
 ```
 
-Set page-specific metadata at runtime:
+在執行階段設定頁面專屬的中繼資料：
 
 ```php
 Head::title($post->title)
     ->description($post->description);
 ```
 
-Render the resolved tags in your layout:
+在版面配置中渲染解析後的標籤：
 
 ```blade
 <head>
@@ -69,27 +69,27 @@ Render the resolved tags in your layout:
 ```
 
 <a name="resolution-precedence"></a>
-## Resolution Precedence
+## 解析優先順序
 
-Page metadata resolves from five layers, listed from lowest to highest priority:
+頁面中繼資料會依五個層級解析，以下按優先順序由低至高列出：
 
-1. Page defaults
-2. Route group metadata
-3. Route metadata
-4. Runtime metadata
-5. Error metadata
+1. 頁面預設值
+2. 路由群組中繼資料
+3. 路由中繼資料
+4. 執行階段中繼資料
+5. 錯誤中繼資料
 
-Higher layers replace lower layers field by field. For example, a runtime title replaces the route title without replacing the route description. The sections that follow describe how to set metadata at each layer. For information about rendering the resolved metadata in Blade, Livewire, and Inertia, see [Rendering](#rendering).
+較高的層級會逐欄位取代較低的層級。例如，執行階段的標題會取代路由標題，但不會取代路由的描述。後續各節將說明如何在每個層級設定中繼資料。關於在 Blade、Livewire 和 Inertia 中渲染解析後的中繼資料，請參閱[渲染](#rendering)。
 
 <a name="defining-metadata"></a>
-## Defining Metadata
+## 定義中繼資料
 
-Laravel Head allows you to define metadata using site-wide defaults, route metadata, runtime calls, and error page definitions.
+Laravel Head 可讓您使用全站預設值、路由中繼資料、執行階段呼叫與錯誤頁面定義來定義中繼資料。
 
 <a name="defaults"></a>
-### Defaults
+### 預設值
 
-Register page defaults in a service provider:
+在服務提供者中註冊頁面預設值：
 
 ```php
 use Laravel\Head\Enums\OgType;
@@ -107,21 +107,21 @@ Head::defaults(function (HeadBuilder $head) {
 });
 ```
 
-Defaults are the lowest-priority page metadata layer. If no route, runtime, or error metadata sets a title, `Laravel` renders as-is. When a higher layer sets a page title, the inherited suffix is applied, so `Head::title('About')` renders `About - Laravel`. Pass `exact: true` for titles that should ignore an inherited prefix or suffix.
+預設值是優先順序最低的頁面中繼資料層。如果沒有任何路由、執行階段或錯誤中繼資料設定標題，`Laravel` 會如原樣渲染。當較高層級設定頁面標題時，會套用繼承的後綴，因此 `Head::title('About')` 會渲染為 `About - Laravel`。若標題應忽略繼承的前綴或後綴，請傳入 `exact: true`。
 
-Calling `Head::canonical()` renders a canonical URL using the current request URL. To set an explicit URL, pass a string such as `Head::canonical('/about')`. Canonical URLs are normalized to `https` by default; pass `forceHttps: false` to preserve the request scheme.
+呼叫 `Head::canonical()` 會使用目前請求的 URL 渲染標準 URL。若要設定明確的 URL，請傳入字串，例如 `Head::canonical('/about')`。標準 URL 預設會正規化為 `https`；若要保留請求的配置，請傳入 `forceHttps: false`。
 
-Robots directives may be passed as a raw string, as `RobotsRule` enum cases, or as a list mixing both forms. Lists are rendered as comma-separated directives, so `Head::robots([RobotsRule::NoIndex, RobotsRule::NoFollow])` renders `noindex, nofollow`.
+robots 指令可以原始字串、`RobotsRule` 列舉成員，或混合兩者的清單形式傳入。清單會渲染為以逗號分隔的指令，因此 `Head::robots([RobotsRule::NoIndex, RobotsRule::NoFollow])` 會渲染為 `noindex, nofollow`。
 
-For convenience, the `searchableByRobots` method renders `all`, while the `hiddenFromRobots` method renders `none`.
+為方便起見，`searchableByRobots` 方法會渲染 `all`，而 `hiddenFromRobots` 方法會渲染 `none`。
 
 <a name="route-metadata"></a>
-### Route Metadata
+### 路由中繼資料
 
-You may define metadata directly on routes, which is especially useful for semi-static pages whose metadata is known ahead of time.
+您可以直接在路由上定義中繼資料，這對於中繼資料預先已知的半靜態頁面特別有用。
 
 <a name="routes-and-groups"></a>
-#### Routes and Groups
+#### 路由與群組
 
 ```php
 Route::view('/contact', 'contact')
@@ -132,7 +132,7 @@ Route::view('/contact', 'contact')
     );
 ```
 
-Shared route metadata may be applied to a group at any position in the chain:
+共用路由中繼資料可以在鏈中的任何位置套用至群組：
 
 ```php
 Route::withHead(robots: 'noindex, nofollow')
@@ -145,7 +145,7 @@ Route::withHead(robots: 'noindex, nofollow')
     });
 ```
 
-You may also define metadata for resource and singleton routes:
+您也可以為資源路由與單例路由定義中繼資料：
 
 ```php
 Route::resource('posts', PostController::class)->withHead(
@@ -157,9 +157,9 @@ Route::singleton('profile', ProfileController::class)->withHead(
 );
 ```
 
-The `withHead` method stores plain arrays through Laravel's native route metadata API. It is equivalent to calling the `metadata` method with the attributes nested under a `head` key, so the metadata remains compatible with cached routes.
+`withHead` 方法透過 Laravel 原生的路由中繼資料 API 儲存純陣列。它等同於呼叫 `metadata` 方法並將屬性巢狀放在 `head` 鍵之下，因此這些中繼資料仍與快取的路由相容。
 
-The named arguments are intentionally limited to Laravel Head's built-in route properties so editors and static analysis can catch misspelled names. Route attributes registered by custom tag builders may be passed through `extensions`:
+具名引數刻意僅限於 Laravel Head 內建的路由屬性，以便編輯器與靜態分析能捕捉拼錯的名稱。由自訂標籤建置器註冊的路由屬性可以透過 `extensions` 傳入：
 
 ```php
 Route::get('/article', ArticleController::class)->withHead(
@@ -169,28 +169,28 @@ Route::get('/article', ArticleController::class)->withHead(
 ```
 
 <a name="supported-properties"></a>
-#### Supported Properties
+#### 支援的屬性
 
-The supported route properties map to the same names as the fluent builder methods:
+支援的路由屬性對應到與流暢建置器方法相同的名稱：
 
-| Category | Properties |
+| 類別 | 屬性 |
 | --- | --- |
-| Document | `title`, `description`, `canonical`, `robots` |
-| Application metadata | `themeColor`, `applicationName`, `colorScheme`, `referrer`, `viewport`, `appleWebAppTitle`, `webAppCapable`, `appleWebAppStatusBarStyle` |
-| Social | `og`, `ogImage`, `ogVideo`, `ogAudio`, `twitter`, `twitterImage` |
-| Performance | `preload`, `prefetch`, `preconnect`, `dnsPrefetch` |
-| Discovery | `alternates`, `feed`, `icon`, `favicon`, `appleTouchIcon`, `appleTouchStartupImage`, `maskIcon`, `manifest` |
-| Structured data | `schema` |
-| Custom tags | `meta`, `link` |
+| 文件 | `title`, `description`, `canonical`, `robots` |
+| 應用程式中繼資料 | `themeColor`, `applicationName`, `colorScheme`, `referrer`, `viewport`, `appleWebAppTitle`, `webAppCapable`, `appleWebAppStatusBarStyle` |
+| 社群媒體 | `og`, `ogImage`, `ogVideo`, `ogAudio`, `twitter`, `twitterImage` |
+| 效能 | `preload`, `prefetch`, `preconnect`, `dnsPrefetch` |
+| 探索 | `alternates`, `feed`, `icon`, `favicon`, `appleTouchIcon`, `appleTouchStartupImage`, `maskIcon`, `manifest` |
+| 結構化資料 | `schema` |
+| 自訂標籤 | `meta`, `link` |
 
-Nested option names use the same `camelCase` naming as the fluent API, such as `forceHttps`, `siteName`, and `secureUrl`.
+巢狀選項名稱使用與流暢 API 相同的 `camelCase` 命名，例如 `forceHttps`、`siteName` 和 `secureUrl`。
 
-Repeatable properties, such as `ogImage`, `preload`, `feed`, `schema`, `icon`, and `appleTouchStartupImage`, accept either a single value or a list.
+可重複的屬性（例如 `ogImage`、`preload`、`feed`、`schema`、`icon` 和 `appleTouchStartupImage`）接受單一值或清單。
 
 <a name="runtime-metadata"></a>
-### Runtime Metadata
+### 執行階段中繼資料
 
-When a value isn't known until a request arrives, such as the title of a post being viewed, you may set it at runtime:
+當某個值直到請求抵達時才確定，例如正在檢視的文章標題，您可以在執行階段設定它：
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -203,7 +203,7 @@ public function __invoke(Post $post): Response
 }
 ```
 
-Runtime calls made via the `Head` facade override route metadata for request-dependent data. Controllers and actions are the most common places to make these calls:
+透過 `Head` 門面在執行階段進行的呼叫，會針對相依於請求的資料覆寫路由中繼資料。控制器與動作是最常進行這些呼叫的地方：
 
 ```php
 use App\Models\Post;
@@ -218,7 +218,7 @@ public function show(Post $post)
 }
 ```
 
-Multiple runtime calls are merged in the order they run. For single-value fields such as title, description, canonical URL, and robots directives, the later call takes precedence. Repeatable fields retain multiple entries, but adding the same key again updates the earlier entry. For the `ogImage` method, the URL is the key:
+多個執行階段呼叫會依執行順序合併。對於標題、描述、標準 URL 與 robots 指令等單值欄位，較晚的呼叫優先。可重複的欄位會保留多個項目，但再次加入相同的鍵會更新先前的項目。對於 `ogImage` 方法，URL 即為鍵：
 
 ```php
 Head::ogImage('/images/cover.jpg', alt: 'Draft cover')
@@ -235,9 +235,9 @@ Head::ogImage('/images/cover.jpg', alt: 'Draft cover')
 <meta property="og:image:alt" content="Gallery image">
 ```
 
-Open Graph media inherited from your defaults acts as a fallback. When route, runtime, or error metadata defines its own media of the same type, the default media is replaced instead of merged, so a page's `og:image` takes precedence over a site-wide default image.
+從預設值繼承的 Open Graph 媒體會作為備援。當路由、執行階段或錯誤中繼資料定義了相同類型的自有媒體時，預設媒體會被取代而非合併，因此頁面的 `og:image` 會優先於全站預設影像。
 
-You may fluently define conditional metadata using the `when` and `unless` methods:
+您可以使用 `when` 和 `unless` 方法以流暢的方式定義條件式中繼資料：
 
 ```php
 Head::title($post->title)
@@ -245,9 +245,9 @@ Head::title($post->title)
 ```
 
 <a name="error-pages"></a>
-### Error Pages
+### 錯誤頁面
 
-Typically, you should register error metadata within the `boot` method of your application's `AppServiceProvider` class:
+通常，您應該在應用程式 `AppServiceProvider` 類別的 `boot` 方法中註冊錯誤中繼資料：
 
 ```php
 use Laravel\Head\ErrorPages;
@@ -270,7 +270,7 @@ public function boot(): void
 }
 ```
 
-The `defaults` and `status` methods also accept the same fluent builder callback used by `Head::defaults()`:
+`defaults` 與 `status` 方法也接受與 `Head::defaults()` 相同的流暢建置器回呼：
 
 ```php
 use Laravel\Head\ErrorPages;
@@ -284,14 +284,14 @@ Head::errors(function (ErrorPages $errors) {
 });
 ```
 
-When a response is rendered for a registered error status, that metadata takes precedence over every other layer.
+當為已註冊的錯誤狀態渲染回應時，該中繼資料的優先順序高於其他所有層級。
 
-Laravel automatically detects the response status when rendering an error view or executing a respond-phase hook such as Inertia's `handleExceptionsUsing()` method. If you render an error response inside an `$exceptions->render()` callback, call `Head::status(404)` before rendering so the error metadata is applied.
+Laravel 在渲染錯誤視圖或執行回應階段的 hook（例如 Inertia 的 `handleExceptionsUsing()` 方法）時，會自動偵測回應狀態。如果您在 `$exceptions->render()` 回呼內渲染錯誤回應，請在渲染之前呼叫 `Head::status(404)`，以便套用錯誤中繼資料。
 
 <a name="open-graph"></a>
 ## Open Graph
 
-You may set Open Graph properties using the `og` method. Repeatable media may be added using the top-level methods, which accept named arguments directly:
+您可以使用 `og` 方法設定 Open Graph 屬性。可重複的媒體可以使用頂層方法加入，這些方法直接接受具名引數：
 
 ```php
 use Laravel\Head\Enums\ImageType;
@@ -308,11 +308,11 @@ Head::og(type: OgType::Article, title: $post->title)
     );
 ```
 
-The `ogImage`, `ogVideo`, and `ogAudio` methods accept a URL as their first argument, along with optional named arguments such as `alt`, `width`, `height`, `type`, and `secureUrl` where supported by the Open Graph specification.
+`ogImage`、`ogVideo` 與 `ogAudio` 方法接受 URL 作為第一個引數，以及 Open Graph 規格所支援的選填具名引數，例如 `alt`、`width`、`height`、`type` 與 `secureUrl`。
 
-You may pass image MIME types as `ImageType` enum cases anywhere the API accepts an image `type`, such as `ImageType::Svg`, `ImageType::Png`, `ImageType::Jpeg`, and `ImageType::Webp`.
+凡 API 接受影像 `type` 的地方，您都可以將影像 MIME 類型以 `ImageType` 列舉成員傳入，例如 `ImageType::Svg`、`ImageType::Png`、`ImageType::Jpeg` 與 `ImageType::Webp`。
 
-For a single Open Graph image with no other attributes, you may pass the `image` named argument to the `og` method:
+對於沒有其他屬性的單一 Open Graph 影像，您可以將 `image` 具名引數傳給 `og` 方法：
 
 ```php
 Head::og(
@@ -323,12 +323,12 @@ Head::og(
 );
 ```
 
-The `og(image: ...)` and `ogImage(...)` calls write to the same underlying image list, so you may use whichever is more expressive at the call site. You may use the [`meta`](#custom-tags) method for custom Open Graph extensions such as product or article properties.
+`og(image: ...)` 與 `ogImage(...)` 呼叫會寫入同一個底層影像清單，因此您可以在呼叫端使用表達力較佳的那一個。您可以使用 [`meta`](#custom-tags) 方法來處理自訂的 Open Graph 擴充，例如產品或文章屬性。
 
 > [!NOTE]
-> Document `title` and `description` automatically fill missing `og:title` and `og:description` values.
+> 文件的 `title` 與 `description` 會自動填入缺少的 `og:title` 與 `og:description` 值。
 
-When a page renders Open Graph tags without a `url`, Laravel Head uses the page's [canonical URL](#defaults) as the `og:url` value. Since the canonical URL is resolved for each request, you may register both in your defaults:
+當頁面渲染沒有 `url` 的 Open Graph 標籤時，Laravel Head 會使用頁面的[標準 URL](#defaults)作為 `og:url` 值。由於標準 URL 是針對每個請求解析，您可以在預設值中同時註冊兩者：
 
 ```php
 use Laravel\Head\Enums\OgType;
@@ -340,7 +340,7 @@ Head::defaults(fn (HeadBuilder $head) => $head
     ->og(siteName: 'Laravel', type: OgType::Website));
 ```
 
-For a request to `/pricing`, this renders:
+對於 `/pricing` 的請求，這會渲染：
 
 ```html
 <link rel="canonical" href="https://example.com/pricing">
@@ -349,12 +349,12 @@ For a request to `/pricing`, this renders:
 <meta property="og:url" content="https://example.com/pricing">
 ```
 
-If no canonical URL is set, `og:url` is omitted. An explicit `url` passed to the `og` method always takes precedence over the canonical URL.
+如果未設定標準 URL，則會省略 `og:url`。傳遞給 `og` 方法的明確 `url` 一律優先於標準 URL。
 
 <a name="twitter-cards"></a>
-### X / Twitter Cards
+### X / Twitter 卡片
 
-To render X / Twitter cards from the same title, description, and image used by Open Graph, register `twitter()` in your defaults:
+若要使用 Open Graph 所使用的相同標題、描述與影像來渲染 X / Twitter 卡片，請在預設值中註冊 `twitter()`：
 
 ```php
 use Laravel\Head\Enums\TwitterCard;
@@ -366,7 +366,7 @@ Head::defaults(fn (HeadBuilder $head) => $head->twitter(
 ));
 ```
 
-Then set page-level metadata:
+然後設定頁面層級的中繼資料：
 
 ```php
 Head::title('Introducing Laravel Head')
@@ -374,7 +374,7 @@ Head::title('Introducing Laravel Head')
     ->ogImage('https://example.com/social.jpg', alt: 'Introducing Laravel Head');
 ```
 
-This renders matching Twitter tags:
+這會渲染對應的 Twitter 標籤：
 
 ```html
 <meta name="twitter:card" content="summary_large_image">
@@ -384,25 +384,25 @@ This renders matching Twitter tags:
 <meta name="twitter:image:alt" content="Introducing Laravel Head">
 ```
 
-You may customize individual pages with explicit Twitter values:
+您可以使用明確的 Twitter 值來自訂個別頁面：
 
 ```php
 Head::twitter(title: $post->social_title)
     ->twitterImage($post->social_image_url, alt: $post->title);
 ```
 
-Route metadata accepts `twitter` and `twitterImage`.
+路由中繼資料接受 `twitter` 與 `twitterImage`。
 
 <a name="theme-colors"></a>
-## Theme Colors
+## 主題色彩
 
-You may set theme colors globally, per route, or at runtime:
+您可以全域設定主題色彩、依路由設定，或在執行階段設定：
 
 ```php
 Head::themeColor('#0f172a');
 ```
 
-This renders a `<meta name="theme-color">` tag. For media-specific theme colors, you may use the `Media` enum:
+這會渲染 `<meta name="theme-color">` 標籤。若需要針對媒體的主題色彩，您可以使用 `Media` 列舉：
 
 ```php
 use Laravel\Head\Enums\Media;
@@ -411,9 +411,9 @@ Head::themeColor('#ffffff', media: Media::Light)
     ->themeColor('#111827', media: Media::Dark);
 ```
 
-The `Media` enum also includes `Portrait` and `Landscape`. The `media` argument also accepts a custom media query string.
+`Media` 列舉還包含 `Portrait` 與 `Landscape`。`media` 引數也接受自訂的媒體查詢字串。
 
-Route metadata supports a single theme color through the same `camelCase` key:
+路由中繼資料透過相同的 `camelCase` 鍵支援單一主題色彩：
 
 ```php
 Route::view('/dashboard', 'dashboard')->withHead(
@@ -422,9 +422,9 @@ Route::view('/dashboard', 'dashboard')->withHead(
 ```
 
 <a name="app-metadata-and-icons"></a>
-## Application Metadata and Icons
+## 應用程式中繼資料與圖示
 
-Laravel Head includes methods for common browser and application metadata:
+Laravel Head 包含用於常見瀏覽器與應用程式中繼資料的方法：
 
 ```php
 use Laravel\Head\Enums\ImageType;
@@ -445,9 +445,9 @@ Head::applicationName('Laravel')
     ->manifest('/site.webmanifest');
 ```
 
-The `favicon` method is an alias for the `icon` method and accepts the same `type`, `sizes`, and `media` arguments.
+`favicon` 方法是 `icon` 方法的別名，並接受相同的 `type`、`sizes` 與 `media` 引數。
 
-Route metadata uses the same names:
+路由中繼資料使用相同的名稱：
 
 ```php
 use Laravel\Head\Enums\ImageType;
@@ -470,9 +470,9 @@ Route::view('/dashboard', 'dashboard')->withHead(
 ```
 
 <a name="progressive-web-apps"></a>
-## Progressive Web Apps
+## 漸進式網頁應用程式
 
-The `pwa` method configures the common document `<head>` tags needed for an installable web app:
+`pwa` 方法會設定可安裝的網頁應用程式所需的常見文件 `<head>` 標籤：
 
 ```php
 Head::pwa(
@@ -484,14 +484,14 @@ Head::pwa(
 );
 ```
 
-This renders the application name, web application manifest link, and iOS standalone metadata. If provided, the theme color, Apple status bar style, and Apple touch icon are also rendered. Creating the web application manifest and registering a service worker remain your application's responsibility.
+這會渲染應用程式名稱、網頁應用程式資訊清單連結與 iOS 獨立模式中繼資料。若有提供，也會渲染主題色彩、Apple 狀態列樣式與 Apple 觸控圖示。建立網頁應用程式資訊清單與註冊 service worker 仍是您應用程式的責任。
 
-You may use the `pwa` method in defaults or runtime metadata. Route metadata supports the individual properties shown above.
+您可以在預設值或執行階段中繼資料中使用 `pwa` 方法。路由中繼資料支援上方顯示的個別屬性。
 
 <a name="performance-and-discovery"></a>
-## Performance and Discovery
+## 效能與探索
 
-Laravel Head renders performance hints, pagination links, locale alternates, and feed discovery:
+Laravel Head 會渲染效能提示、分頁連結、語系替代連結與資訊來源探索：
 
 ```php
 Head::preload(asset('fonts/inter.woff2'), as: 'font', crossorigin: true)
@@ -508,7 +508,7 @@ Head::preload(asset('fonts/inter.woff2'), as: 'font', crossorigin: true)
     ->feed('/feed.atom', type: 'atom', title: 'Laravel Atom');
 ```
 
-For local assets, `preloadAsset()` and `prefetchAsset()` resolve the URL through the `asset()` helper and detect the `as` attribute from the file extension. Font preloads automatically include `crossorigin`, which the preload specification requires even for same-origin fonts:
+對於本地資源，`preloadAsset()` 與 `prefetchAsset()` 會透過 `asset()` 輔助函式解析 URL，並從副檔名偵測 `as` 屬性。字型預載會自動包含 `crossorigin`，這是預載規格的要求，即使是同源字型也一樣：
 
 ```php
 Head::preloadAsset('fonts/inter.woff2')
@@ -520,12 +520,12 @@ Head::preloadAsset('fonts/inter.woff2')
 <link rel="prefetch" href="https://example.com/images/next.webp" as="image">
 ```
 
-You may pass `as` explicitly to override detection. The `preloadAsset` method will throw an exception when the `as` attribute cannot be detected from the extension because browsers ignore preloads without this attribute; the `prefetchAsset` method will simply omit it.
+您可以明確傳入 `as` 以覆寫偵測結果。當無法從副檔名偵測到 `as` 屬性時，`preloadAsset` 方法會擲出例外，因為瀏覽器會忽略沒有此屬性的預載；`prefetchAsset` 方法則會直接省略它。
 
 <a name="custom-tags"></a>
-## Custom Tags
+## 自訂標籤
 
-For tags without a dedicated method, use `meta()` and `link()`:
+對於沒有專屬方法的標籤，請使用 `meta()` 與 `link()`：
 
 ```php
 Head::meta('format-detection', 'telephone=no')
@@ -537,7 +537,7 @@ Head::meta('format-detection', 'telephone=no')
     ->link('me', 'https://social.example.com/@laravel');
 ```
 
-You may include a media query on a meta tag when the browser should only apply the tag under matching conditions:
+當瀏覽器只應在符合條件時套用標籤，您可以在 meta 標籤上包含媒體查詢：
 
 ```php
 use Laravel\Head\Enums\Media;
@@ -546,7 +546,7 @@ Head::meta('theme-color', '#ffffff', media: Media::Light)
     ->meta('theme-color', '#111827', media: Media::Dark);
 ```
 
-The `meta` method uses the `name` attribute for regular meta tags. For keys that typically use the `property` attribute, such as Open Graph (`og:`) or article metadata (`article:`), the method switches automatically:
+`meta` 方法會對一般 meta 標籤使用 `name` 屬性。對於通常使用 `property` 屬性的鍵（例如 Open Graph（`og:`）或文章中繼資料（`article:`）），該方法會自動切換：
 
 ```php
 Head::meta('description', 'About Laravel')
@@ -558,12 +558,12 @@ Head::meta('description', 'About Laravel')
 <meta property="og:title" content="About Laravel">
 ```
 
-You may pass `property: true` or `property: false` to explicitly select either attribute.
+您可以傳入 `property: true` 或 `property: false` 來明確選取任一屬性。
 
 <a name="schemas"></a>
-## Schemas
+## 結構描述
 
-Built-in schema builders cover the common JSON-LD types:
+內建的結構描述建置器涵蓋常見的 JSON-LD 類型：
 
 ```php
 use Laravel\Head\Enums\OfferAvailability;
@@ -581,14 +581,14 @@ Head::schema(
 );
 ```
 
-The built-in factory methods are `article`, `blogPosting`, `product`, `offer`, `brand`, `breadcrumbs`, `faq`, `organization`, `person`, `webPage`, and `webSite`. Unknown factory methods create a generic schema object, so you can still express custom schema.org types.
+內建的工廠方法包括 `article`、`blogPosting`、`product`、`offer`、`brand`、`breadcrumbs`、`faq`、`organization`、`person`、`webPage` 與 `webSite`。未知的工廠方法會建立通用的結構描述物件，因此您仍可表達自訂的 schema.org 類型。
 
-When JSON-LD schema data is invalid, Laravel Head throws an exception in non-production environments and logs a warning in production.
+當 JSON-LD 結構描述資料無效時，Laravel Head 會在非正式環境中擲出例外，並在正式環境中記錄警告。
 
 <a name="breadcrumbs"></a>
-### Breadcrumbs
+### 麵包屑
 
-Breadcrumb items may be added one at a time or in bulk. Positions are assigned automatically in the order the items are added:
+麵包屑項目可以一次加入一個，也可以批次加入。位置會依加入項目的順序自動指派：
 
 ```php
 Head::schema(
@@ -600,7 +600,7 @@ Head::schema(
 );
 ```
 
-You may use the `item` method to append a single breadcrumb item:
+您可以使用 `item` 方法附加單一麵包屑項目：
 
 ```php
 Schema::breadcrumbs()
@@ -609,9 +609,9 @@ Schema::breadcrumbs()
 ```
 
 <a name="faqs"></a>
-### FAQs
+### 常見問題
 
-FAQ entries follow the same pattern. You may add them one at a time using the `question` method or in bulk using the `questions` method:
+FAQ 項目遵循相同的模式。您可以使用 `question` 方法一次加入一個，或使用 `questions` 方法批次加入：
 
 ```php
 Head::schema(
@@ -623,9 +623,9 @@ Head::schema(
 ```
 
 <a name="custom-schemas"></a>
-### Custom Schemas
+### 自訂結構描述
 
-You may explicitly register custom schema types:
+您可以明確註冊自訂的結構描述類型：
 
 ```php
 use DateTimeInterface;
@@ -657,16 +657,16 @@ Head::schema(
 ```
 
 <a name="rendering"></a>
-## Rendering
+## 渲染
 
-Laravel Head resolves page metadata into tags for the current response. How these tags are rendered depends on your application stack.
+Laravel Head 會將頁面中繼資料解析為目前回應的標籤。這些標籤的渲染方式取決於您的應用程式技術堆疊。
 
-The HTML renderer powers the `@head` directive and the rendered elements that Laravel Head shares with Inertia via the `head` prop. The array renderer powers `Head::toArray()` for applications that need the resolved metadata as structured data.
+HTML 渲染器會驅動 `@head` 指令，以及 Laravel Head 透過 `head` prop 與 Inertia 共享的已渲染元素。陣列渲染器會驅動 `Head::toArray()`，供需要將解析後中繼資料作為結構化資料的應用程式使用。
 
 <a name="blade"></a>
 ### Blade
 
-Render the accumulated tags in your layout's `<head>` with the `@head` directive:
+使用 `@head` 指令在版面配置的 `<head>` 中渲染累積的標籤：
 
 ```blade
 <head>
@@ -675,12 +675,12 @@ Render the accumulated tags in your layout's `<head>` with the `@head` directive
 </head>
 ```
 
-The `@head` directive renders synchronously, so you should define page metadata before the layout is rendered.
+`@head` 指令會同步渲染，因此您應在渲染版面配置之前定義頁面中繼資料。
 
 <a name="livewire"></a>
 ### Livewire
 
-Livewire applications use the same `@head` directive in their document layout:
+Livewire 應用程式在其文件版面配置中使用相同的 `@head` 指令：
 
 ```blade
 <head>
@@ -694,12 +694,12 @@ Livewire applications use the same `@head` directive in their document layout:
 </body>
 ```
 
-No Livewire-specific configuration is required. Laravel Head metadata is resolved per request, and the resolver is request-scoped. Therefore, each `wire:navigate` visit fetches a fresh document whose `@head` output reflects the destination route's metadata. Pages visited using `wire:navigate` receive the appropriate route, runtime, and error metadata without requiring component-level head code.
+不需要任何 Livewire 特定的設定。Laravel Head 中繼資料是依請求解析，而解析器是請求範圍的。因此，每次 `wire:navigate` 造訪都會取得一份全新的文件，其 `@head` 輸出會反映目的路由的中繼資料。使用 `wire:navigate` 造訪的頁面會收到適當的路由、執行階段與錯誤中繼資料，而不需要元件層級的 head 程式碼。
 
 <a name="inertia"></a>
 ### Inertia
 
-Use the same `@head` directive in your Inertia root template, alongside Inertia's own components:
+在您的 Inertia 根範本中，與 Inertia 自己的元件並用相同的 `@head` 指令：
 
 ```blade
 <html>
@@ -717,7 +717,7 @@ Use the same `@head` directive in your Inertia root template, alongside Inertia'
 </html>
 ```
 
-When Inertia is installed, Laravel Head automatically shares the page-managed head as an array of rendered element strings under a `head` prop on every page object:
+安裝 Inertia 後，Laravel Head 會自動將由頁面管理的 head 以已渲染元素字串的陣列形式，共享到每個頁面物件的 `head` prop 之下：
 
 ```json
 {
@@ -730,7 +730,7 @@ When Inertia is installed, Laravel Head automatically shares the page-managed he
 }
 ```
 
-Enable Inertia's `serverHead` option wherever your application calls `createInertiaApp()`. The option is available in Inertia 3.5 and later:
+在應用程式呼叫 `createInertiaApp()` 的每個地方啟用 Inertia 的 `serverHead` 選項。此選項自 Inertia 3.5 起提供：
 
 ```js
 createInertiaApp({
@@ -739,14 +739,14 @@ createInertiaApp({
 });
 ```
 
-Each page-managed element has a stable `data-inertia` key. The `@head` directive renders the initial document, after which Inertia adopts those elements and keeps them synchronized during standard visits, [instant visits](https://inertiajs.com/docs/v3/the-basics/instant-visits), and back and forward navigation. The elements are present in the initial HTML response, so crawlers and link-preview bots can read them without executing JavaScript. No client-side `<Head>` component is required.
+每個由頁面管理的元素都有一個穩定的 `data-inertia` 鍵。`@head` 指令會渲染初始文件，之後 Inertia 會接手這些元素，並在標準造訪、[即時造訪](https://inertiajs.com/docs/v3/the-basics/instant-visits)及向前／向後導覽期間讓它們保持同步。這些元素會出現在初始 HTML 回應中，因此網路爬蟲與連結預覽機器人無需執行 JavaScript 即可讀取。不需要用戶端 `<Head>` 元件。
 
-This works with or without [server-side rendering (SSR)](https://inertiajs.com/docs/v3/advanced/server-side-rendering). If your application has a separate SSR entry point, enable `serverHead` there too. Laravel Head automatically deduplicates page-managed elements between `@head` and `<x-inertia::head />`, regardless of their order, while preserving other head elements produced by JavaScript SSR.
+這在有或沒有[伺服器端渲染（SSR）](https://inertiajs.com/docs/v3/advanced/server-side-rendering)的情況下都能運作。如果您的應用程式有獨立的 SSR 進入點，請也在那裡啟用 `serverHead`。Laravel Head 會自動對 `@head` 與 `<x-inertia::head />` 之間由頁面管理的元素去除重複，無論其順序為何，同時保留 JavaScript SSR 產生的其他 head 元素。
 
 > [!NOTE]
-> When adding Laravel Head to an existing Inertia application, remove any title callbacks from `resources/js/app.tsx` and `resources/js/ssr.tsx` so Laravel Head can manage the final document title, and move tags managed by Inertia's [`<Head>` component](https://inertiajs.com/docs/v3/the-basics/title-and-meta) into Laravel Head so the two never define the same element.
+> 將 Laravel Head 新增至現有的 Inertia 應用程式時，請從 `resources/js/app.tsx` 與 `resources/js/ssr.tsx` 移除任何標題回呼，讓 Laravel Head 能管理最終的文件標題，並將由 Inertia 的 [`<Head>` 元件](https://inertiajs.com/docs/v3/the-basics/title-and-meta)所管理的標籤移入 Laravel Head，使兩者永遠不會定義相同的元素。
 
-The `head` prop is omitted from partial reload responses, so Inertia retains the last full page's head. Instant visits likewise retain the current head until the background response arrives. If your application already uses the `head` prop, change its name in a service provider:
+`head` prop 會從部分重新載入的回應中省略，因此 Inertia 會保留上一次完整頁面的 head。即時造訪同樣會保留目前的 head，直到背景回應抵達。如果您的應用程式已經使用 `head` prop，請在服務提供者中變更其名稱：
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -757,14 +757,14 @@ public function boot(): void
 }
 ```
 
-Then point Inertia at the same prop with `serverHead: '_head'`.
+然後使用 `serverHead: '_head'` 讓 Inertia 指向同一個 prop。
 
 <a name="static-inertia-tags"></a>
-#### Static Inertia Tags
+#### 靜態 Inertia 標籤
 
-Most tags should live in defaults, route metadata, or runtime metadata so Laravel Head can resolve the right value for each page. Use Inertia globals only for document tags rendered in the first HTML response and left unchanged by Inertia for the rest of the session.
+大多數標籤應放在預設值、路由中繼資料或執行階段中繼資料中，以便 Laravel Head 為每個頁面解析出正確的值。僅對在第一次 HTML 回應中渲染、且在該工作階段其餘時間由 Inertia 保持不變的文件標籤使用 Inertia 全域項目。
 
-Register them in a service provider with `Head::inertiaGlobals()`:
+在服務提供者中使用 `Head::inertiaGlobals()` 註冊它們：
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -780,6 +780,6 @@ Head::inertiaGlobals(function (HeadBuilder $head) {
 });
 ```
 
-Inertia globals are excluded from the `head` prop, rendered without `data-inertia` ownership attributes, and never updated after the first response. These globals are suitable for stable browser hints such as viewport, color scheme, favicons, touch icons, and manifests. If a tag is page-specific, SEO-relevant, or may be overridden later, put it in `defaults`, route metadata, or runtime metadata instead.
+Inertia 全域項目會從 `head` prop 中排除，渲染時不帶 `data-inertia` 擁有權屬性，且在第一次回應之後絕不更新。這些全域項目適用於穩定的瀏覽器提示，例如視埠、色彩配置、網站圖示、觸控圖示與資訊清單。如果標籤是頁面專屬、與 SEO 相關，或之後可能被覆寫，請改放在 `defaults`、路由中繼資料或執行階段中繼資料中。
 
-Applications that need the resolved metadata as structured data instead of rendered tags may call `Head::toArray()`. The returned data includes titles, Open Graph values, JSON-LD schemas, and other resolved metadata.
+需要將解析後中繼資料作為結構化資料而非已渲染標籤的應用程式，可以呼叫 `Head::toArray()`。傳回的資料包括標題、Open Graph 值、JSON-LD 結構描述與其他解析後的中繼資料。

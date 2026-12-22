@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 40/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 44/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -33,13 +33,13 @@
 | 9 | starter-kits.md | 607 | 未訳 |
 | 10 | deployment.md | 255 | 未訳 |
 | 11 | lifecycle.md | 74 | 未訳 |
-| 12 | container.md | 815 | 未訳 |
+| 12 | container.md | 815 | 完了 |
 | 13 | providers.md | 218 | 未訳 |
 | 14 | facades.md | 366 | 未訳 |
 | 15 | routing.md | 1070 | 完了 |
 | 16 | middleware.md | 549 | 未訳 |
 | 17 | csrf.md | 147 | 未訳 |
-| 18 | controllers.md | 811 | 未訳 |
+| 18 | controllers.md | 811 | 完了 |
 | 19 | requests.md | 973 | 完了 |
 | 20 | responses.md | 1106 | 完了 |
 | 21 | views.md | 300 | 未訳 |
@@ -107,9 +107,9 @@
 | 83 | billing.md | 2650 | 完了 |
 | 84 | cashier-paddle.md | 1583 | 完了 |
 | 85 | envoy.md | 332 | 未訳 |
-| 86 | fortify.md | 753 | 未訳 |
+| 86 | fortify.md | 753 | 完了 |
 | 87 | folio.md | 341 | 未訳 |
-| 88 | head.md | 785 | 未訳 |
+| 88 | head.md | 785 | 完了 |
 | 89 | homestead.md | 854 | 完了 |
 | 90 | horizon.md | 821 | 完了 |
 | 91 | mix.md | 23 | 未訳 |

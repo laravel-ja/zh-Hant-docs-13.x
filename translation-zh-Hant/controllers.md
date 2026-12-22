@@ -1,42 +1,42 @@
-# Controllers
+# 控制器
 
-- [Introduction](#introduction)
-- [Writing Controllers](#writing-controllers)
-    - [Basic Controllers](#basic-controllers)
-    - [Single Action Controllers](#single-action-controllers)
-- [Controller Middleware](#controller-middleware)
-    - [Middleware Attributes](#middleware-attributes)
-    - [Authorization Attributes](#authorization-attributes)
-- [Resource Controllers](#resource-controllers)
-    - [Partial Resource Routes](#restful-partial-resource-routes)
-    - [Nested Resources](#restful-nested-resources)
-    - [Naming Resource Routes](#restful-naming-resource-routes)
-    - [Naming Resource Route Parameters](#restful-naming-resource-route-parameters)
-    - [Scoping Resource Routes](#restful-scoping-resource-routes)
-    - [Localizing Resource URIs](#restful-localizing-resource-uris)
-    - [Supplementing Resource Controllers](#restful-supplementing-resource-controllers)
-    - [Singleton Resource Controllers](#singleton-resource-controllers)
-    - [Middleware and Resource Controllers](#middleware-and-resource-controllers)
-- [Dependency Injection and Controllers](#dependency-injection-and-controllers)
+- [簡介](#introduction)
+- [撰寫控制器](#writing-controllers)
+    - [基本控制器](#basic-controllers)
+    - [單一動作控制器](#single-action-controllers)
+- [控制器中介層](#controller-middleware)
+    - [中介層屬性](#middleware-attributes)
+    - [授權屬性](#authorization-attributes)
+- [資源控制器](#resource-controllers)
+    - [部分資源路由](#restful-partial-resource-routes)
+    - [巢狀資源](#restful-nested-resources)
+    - [命名資源路由](#restful-naming-resource-routes)
+    - [命名資源路由參數](#restful-naming-resource-route-parameters)
+    - [範圍限制資源路由](#restful-scoping-resource-routes)
+    - [本地化資源 URI](#restful-localizing-resource-uris)
+    - [補充資源控制器](#restful-supplementing-resource-controllers)
+    - [單例資源控制器](#singleton-resource-controllers)
+    - [中介層與資源控制器](#middleware-and-resource-controllers)
+- [依賴注入與控制器](#dependency-injection-and-controllers)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Instead of defining all of your request handling logic as closures in your route files, you may wish to organize this behavior using "controller" classes. Controllers can group related request handling logic into a single class. For example, a `UserController` class might handle all incoming requests related to users, including showing, creating, updating, and deleting users. By default, controllers are stored in the `app/Http/Controllers` directory.
+您不必將所有請求處理邏輯定義為路由檔案中的閉包，而是可以使用「控制器」類別來組織這些行為。控制器可將相關的請求處理邏輯群組到單一類別中。例如，`UserController` 類別可以處理所有與使用者相關的傳入請求，包括顯示、建立、更新與刪除使用者。依照預設，控制器存放於 `app/Http/Controllers` 目錄。
 
 <a name="writing-controllers"></a>
-## Writing Controllers
+## 撰寫控制器
 
 <a name="basic-controllers"></a>
-### Basic Controllers
+### 基本控制器
 
-To quickly generate a new controller, you may run the `make:controller` Artisan command. By default, all of the controllers for your application are stored in the `app/Http/Controllers` directory:
+若要快速產生新的控制器，您可以執行 `make:controller` Artisan 指令。依照預設，您應用程式的所有控制器都存放於 `app/Http/Controllers` 目錄：
 
 ```shell
 php artisan make:controller UserController
 ```
 
-Let's take a look at an example of a basic controller. A controller may have any number of public methods which will respond to incoming HTTP requests:
+讓我們來看一個基本控制器的範例。控制器可以有任意數量的公用方法，用來回應傳入的 HTTP 請求：
 
 ```php
 <?php
@@ -60,7 +60,7 @@ class UserController extends Controller
 }
 ```
 
-Once you have written a controller class and method, you may define a route to the controller method like so:
+撰寫好控制器類別與方法後，您可以像這樣定義指向該控制器方法的路由：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -68,15 +68,15 @@ use App\Http\Controllers\UserController;
 Route::get('/user/{id}', [UserController::class, 'show']);
 ```
 
-When an incoming request matches the specified route URI, the `show` method on the `App\Http\Controllers\UserController` class will be invoked and the route parameters will be passed to the method.
+當傳入的請求符合指定的路由 URI 時，會叫用 `App\Http\Controllers\UserController` 類別上的 `show` 方法，並將路由參數傳遞給該方法。
 
 > [!NOTE]
-> Controllers are not **required** to extend a base class. However, it is sometimes convenient to extend a base controller class that contains methods that should be shared across all of your controllers.
+> 控制器並非**必須**繼承基底類別。不過，有時繼承一個包含應在所有控制器之間共用方法的基底控制器類別會比較方便。
 
 <a name="single-action-controllers"></a>
-### Single Action Controllers
+### 單一動作控制器
 
-If a controller action is particularly complex, you might find it convenient to dedicate an entire controller class to that single action. To accomplish this, you may define a single `__invoke` method within the controller:
+如果某個控制器動作特別複雜，您可能會覺得將整個控制器類別專門用於該單一動作比較方便。若要達成此目的，您可以在控制器內定義單一 `__invoke` 方法：
 
 ```php
 <?php
@@ -95,7 +95,7 @@ class ProvisionServer extends Controller
 }
 ```
 
-When registering routes for single action controllers, you do not need to specify a controller method. Instead, you may simply pass the name of the controller to the router:
+為單一動作控制器註冊路由時，您不需要指定控制器方法。相反地，您只需將控制器的名稱傳遞給路由器即可：
 
 ```php
 use App\Http\Controllers\ProvisionServer;
@@ -103,25 +103,25 @@ use App\Http\Controllers\ProvisionServer;
 Route::post('/server', ProvisionServer::class);
 ```
 
-You may generate an invokable controller by using the `--invokable` option of the `make:controller` Artisan command:
+您可以使用 `make:controller` Artisan 指令的 `--invokable` 選項來產生可叫用的控制器：
 
 ```shell
 php artisan make:controller ProvisionServer --invokable
 ```
 
 > [!NOTE]
-> Controller stubs may be customized using [stub publishing](/docs/{{version}}/artisan#stub-customization).
+> 控制器存根可以使用[存根發佈](/docs/{{version}}/artisan#stub-customization)來自訂。
 
 <a name="controller-middleware"></a>
-## Controller Middleware
+## 控制器中介層
 
-[Middleware](/docs/{{version}}/middleware) may be assigned to the controller's routes in your route files:
+[中介層](/docs/{{version}}/middleware)可以在您的路由檔案中指派給控制器的路由：
 
 ```php
 Route::get('/profile', [UserController::class, 'show'])->middleware('auth');
 ```
 
-Or, you may find it convenient to specify middleware within your controller class. To do so, your controller should implement the `HasMiddleware` interface, which dictates that the controller should have a static `middleware` method. From this method, you may return an array of middleware that should be applied to the controller's actions:
+或者，您可能會覺得在控制器類別內指定中介層比較方便。若要這麼做，您的控制器應該實作 `HasMiddleware` 介面，該介面要求控制器必須具有靜態 `middleware` 方法。您可以從此方法傳回應套用至控制器動作的中介層陣列：
 
 ```php
 <?php
@@ -149,7 +149,7 @@ class UserController implements HasMiddleware
 }
 ```
 
-You may also define controller middleware as closures, which provides a convenient way to define an inline middleware without writing an entire middleware class:
+您也可以將控制器中介層定義為閉包，這樣提供了一種方便的方式來定義內嵌中介層，而不需要撰寫整個中介層類別：
 
 ```php
 use Closure;
@@ -169,9 +169,9 @@ public static function middleware(): array
 ```
 
 <a name="middleware-attributes"></a>
-### Middleware Attributes
+### 中介層屬性
 
-You may also assign middleware to controllers using PHP attributes:
+您也可以使用 PHP 屬性將中介層指派給控制器：
 
 ```php
 <?php
@@ -189,7 +189,7 @@ class UserController
 }
 ```
 
-You may place middleware attributes on individual controller methods as well. Middleware assigned to methods will be merged with middleware assigned at the class level:
+您也可以將中介層屬性放在個別的控制器方法上。指派給方法的中介層會與在類別層級指派的中介層合併：
 
 ```php
 <?php
@@ -222,7 +222,7 @@ class UserController
 }
 ```
 
-To exclude middleware from a controller or individual controller methods, use the `WithoutMiddleware` attribute. You may use the `only` and `except` arguments to limit a class-level attribute to particular controller methods:
+若要從控制器或個別控制器方法中排除中介層，請使用 `WithoutMiddleware` 屬性。您可以使用 `only` 與 `except` 引數，將類別層級的屬性限制在特定的控制器方法：
 
 ```php
 <?php
@@ -248,12 +248,12 @@ class UserController
 }
 ```
 
-Class-level `WithoutMiddleware` attributes are inherited by child controllers. The attribute can only remove route middleware and does not apply to [global middleware](/docs/{{version}}/middleware#global-middleware).
+類別層級的 `WithoutMiddleware` 屬性會由子控制器繼承。此屬性只能移除路由中介層，不適用於[全域中介層](/docs/{{version}}/middleware#global-middleware)。
 
 <a name="authorization-attributes"></a>
-### Authorization Attributes
+### 授權屬性
 
-If you are authorizing controller actions via policies, you may use the `Authorize` attribute as a convenient shortcut for the `can` middleware:
+如果您透過原則來授權控制器動作，您可以使用 `Authorize` 屬性作為 `can` 中介層的便利捷徑：
 
 ```php
 <?php
@@ -280,20 +280,20 @@ class CommentController
 }
 ```
 
-The first argument is the ability you wish to authorize. The second argument is the model class, route parameter, or parameters that should be passed to the policy.
+第一個引數是您希望授權的能力。第二個引數是應傳遞給原則的模型類別、路由參數或參數。
 
 <a name="resource-controllers"></a>
-## Resource Controllers
+## 資源控制器
 
-If you think of each Eloquent model in your application as a "resource", it is typical to perform the same sets of actions against each resource in your application. For example, imagine your application contains a `Photo` model and a `Movie` model. It is likely that users can create, read, update, or delete these resources.
+如果您將應用程式中的每個 Eloquent 模型視為一項「資源」，通常會對應用程式中的每項資源執行相同的動作集。例如，假設您的應用程式包含 `Photo` 模型與 `Movie` 模型，使用者很可能可以建立、讀取、更新或刪除這些資源。
 
-Because of this common use case, Laravel resource routing assigns the typical create, read, update, and delete ("CRUD") routes to a controller with a single line of code. To get started, we can use the `make:controller` Artisan command's `--resource` option to quickly create a controller to handle these actions:
+由於這是常見的使用情境，Laravel 資源路由只需一行程式碼，就能將典型的建立、讀取、更新與刪除（「CRUD」）路由指派給控制器。若要開始使用，我們可以使用 `make:controller` Artisan 指令的 `--resource` 選項，快速建立處理這些動作的控制器：
 
 ```shell
 php artisan make:controller PhotoController --resource
 ```
 
-This command will generate a controller at `app/Http/Controllers/PhotoController.php`. The controller will contain a method for each of the available resource operations. Next, you may register a resource route that points to the controller:
+此指令會在 `app/Http/Controllers/PhotoController.php` 產生控制器。該控制器會包含每個可用資源操作對應的方法。接下來，您可以註冊指向該控制器的資源路由：
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -301,9 +301,9 @@ use App\Http\Controllers\PhotoController;
 Route::resource('photos', PhotoController::class);
 ```
 
-This single route declaration creates multiple routes to handle a variety of actions on the resource. The generated controller will already have methods stubbed for each of these actions. Remember, you can always get a quick overview of your application's routes by running the `route:list` Artisan command.
+這單一路由宣告會建立多個路由，以處理資源上的各種動作。產生的控制器會已經為這些動作分別存根好方法。請記住，您可以隨時執行 `route:list` Artisan 指令，快速概覽應用程式的路由。
 
-You may even register many resource controllers at once by passing an array to the `resources` method:
+您甚至可以將陣列傳遞給 `resources` 方法，一次註冊多個資源控制器：
 
 ```php
 Route::resources([
@@ -312,7 +312,7 @@ Route::resources([
 ]);
 ```
 
-The `softDeletableResources` method registers many resources controllers that all use the `withTrashed` method:
+`softDeletableResources` 方法會註冊多個全部使用 `withTrashed` 方法的資源控制器：
 
 ```php
 Route::softDeletableResources([
@@ -322,11 +322,11 @@ Route::softDeletableResources([
 ```
 
 <a name="actions-handled-by-resource-controllers"></a>
-#### Actions Handled by Resource Controllers
+#### 資源控制器處理的動作
 
 <div class="overflow-auto">
 
-| Verb      | URI                    | Action  | Route Name     |
+| 動詞      | URI                    | 動作    | 路由名稱        |
 | --------- | ---------------------- | ------- | -------------- |
 | GET       | `/photos`              | index   | photos.index   |
 | GET       | `/photos/create`       | create  | photos.create  |
@@ -339,9 +339,9 @@ Route::softDeletableResources([
 </div>
 
 <a name="customizing-missing-model-behavior"></a>
-#### Customizing Missing Model Behavior
+#### 自訂找不到模型時的行為
 
-Typically, a 404 HTTP response will be generated if an implicitly bound resource model is not found. However, you may customize this behavior by calling the `missing` method when defining your resource route. The `missing` method accepts a closure that will be invoked if an implicitly bound model cannot be found for any of the resource's routes:
+一般而言，如果找不到隱式繫結的資源模型，會產生 404 HTTP 回應。不過，您可以在定義資源路由時呼叫 `missing` 方法來自訂此行為。`missing` 方法接受一個閉包，當資源的任何路由找不到隱式繫結的模型時，便會叫用該閉包：
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -355,9 +355,9 @@ Route::resource('photos', PhotoController::class)
 ```
 
 <a name="soft-deleted-models"></a>
-#### Soft Deleted Models
+#### 軟刪除的模型
 
-Typically, implicit model binding will not retrieve models that have been [soft deleted](/docs/{{version}}/eloquent#soft-deleting), and will instead return a 404 HTTP response. However, you can instruct the framework to allow soft deleted models by invoking the `withTrashed` method when defining your resource route:
+一般而言，隱式模型繫結不會擷取已被[軟刪除](/docs/{{version}}/eloquent#soft-deleting)的模型，而是傳回 404 HTTP 回應。不過，您可以在定義資源路由時叫用 `withTrashed` 方法，指示框架允許軟刪除的模型：
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -365,34 +365,34 @@ use App\Http\Controllers\PhotoController;
 Route::resource('photos', PhotoController::class)->withTrashed();
 ```
 
-Calling `withTrashed` with no arguments will allow soft deleted models for the `show`, `edit`, and `update` resource routes. You may specify a subset of these routes by passing an array to the `withTrashed` method:
+呼叫 `withTrashed` 時不傳入任何引數，會允許 `show`、`edit` 與 `update` 資源路由使用軟刪除的模型。您可以將陣列傳遞給 `withTrashed` 方法，指定這些路由的子集：
 
 ```php
 Route::resource('photos', PhotoController::class)->withTrashed(['show']);
 ```
 
 <a name="specifying-the-resource-model"></a>
-#### Specifying the Resource Model
+#### 指定資源模型
 
-If you are using [route model binding](/docs/{{version}}/routing#route-model-binding) and would like the resource controller's methods to type-hint a model instance, you may use the `--model` option when generating the controller:
+如果您使用[路由模型繫結](/docs/{{version}}/routing#route-model-binding)，並希望資源控制器的方法以型別提示接受模型執行個體，您可以在產生控制器時使用 `--model` 選項：
 
 ```shell
 php artisan make:controller PhotoController --model=Photo --resource
 ```
 
 <a name="generating-form-requests"></a>
-#### Generating Form Requests
+#### 產生表單請求
 
-You may provide the `--requests` option when generating a resource controller to instruct Artisan to generate [form request classes](/docs/{{version}}/validation#form-request-validation) for the controller's storage and update methods:
+您可以在產生資源控制器時提供 `--requests` 選項，指示 Artisan 為控制器的儲存與更新方法產生[表單請求類別](/docs/{{version}}/validation#form-request-validation)：
 
 ```shell
 php artisan make:controller PhotoController --model=Photo --resource --requests
 ```
 
 <a name="restful-partial-resource-routes"></a>
-### Partial Resource Routes
+### 部分資源路由
 
-When declaring a resource route, you may specify a subset of actions the controller should handle instead of the full set of default actions:
+宣告資源路由時，您可以指定控制器應處理的動作子集，而不是完整的預設動作集：
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -407,9 +407,9 @@ Route::resource('photos', PhotoController::class)->except([
 ```
 
 <a name="api-resource-routes"></a>
-#### API Resource Routes
+#### API 資源路由
 
-When declaring resource routes that will be consumed by APIs, you will commonly want to exclude routes that present HTML templates such as `create` and `edit`. For convenience, you may use the `apiResource` method to automatically exclude these two routes:
+當宣告將由 API 使用的資源路由時，您通常會想要排除會呈現 HTML 樣板的 `create` 與 `edit` 路由。為了方便，您可以使用 `apiResource` 方法自動排除這兩個路由：
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -417,7 +417,7 @@ use App\Http\Controllers\PhotoController;
 Route::apiResource('photos', PhotoController::class);
 ```
 
-You may register many API resource controllers at once by passing an array to the `apiResources` method:
+您可以將陣列傳遞給 `apiResources` 方法，一次註冊多個 API 資源控制器：
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -429,16 +429,16 @@ Route::apiResources([
 ]);
 ```
 
-To quickly generate an API resource controller that does not include the `create` or `edit` methods, use the `--api` switch when executing the `make:controller` command:
+若要快速產生不包含 `create` 或 `edit` 方法的 API 資源控制器，請在執行 `make:controller` 指令時使用 `--api` 選項：
 
 ```shell
 php artisan make:controller PhotoController --api
 ```
 
 <a name="restful-nested-resources"></a>
-### Nested Resources
+### 巢狀資源
 
-Sometimes you may need to define routes to a nested resource. For example, a photo resource may have multiple comments that may be attached to the photo. To nest the resource controllers, you may use "dot" notation in your route declaration:
+有時您可能需要定義指向巢狀資源的路由。例如，相片資源可能有多則附加至該相片的留言。若要巢狀資源控制器，您可以在路由宣告中使用「點」記法：
 
 ```php
 use App\Http\Controllers\PhotoCommentController;
@@ -446,21 +446,21 @@ use App\Http\Controllers\PhotoCommentController;
 Route::resource('photos.comments', PhotoCommentController::class);
 ```
 
-This route will register a nested resource that may be accessed with URIs like the following:
+此路由會註冊一個巢狀資源，可以使用像下列的 URI 來存取：
 
 ```text
 /photos/{photo}/comments/{comment}
 ```
 
 <a name="scoping-nested-resources"></a>
-#### Scoping Nested Resources
+#### 巢狀資源的範圍限制
 
-Laravel's [implicit model binding](/docs/{{version}}/routing#implicit-model-binding-scoping) feature can automatically scope nested bindings such that the resolved child model is confirmed to belong to the parent model. By using the `scoped` method when defining your nested resource, you may enable automatic scoping as well as instruct Laravel which field the child resource should be retrieved by. For more information on how to accomplish this, please see the documentation on [scoping resource routes](#restful-scoping-resource-routes).
+Laravel 的[隱式模型繫結](/docs/{{version}}/routing#implicit-model-binding-scoping)功能可以自動限制巢狀繫結的範圍，確保解析出的子模型確實屬於父模型。在定義巢狀資源時使用 `scoped` 方法，您可以啟用自動範圍限制，並指示 Laravel 應依哪個欄位擷取子資源。如需有關如何達成此目的的詳細資訊，請參閱[範圍限制資源路由](#restful-scoping-resource-routes)的說明文件。
 
 <a name="shallow-nesting"></a>
-#### Shallow Nesting
+#### 淺層巢狀
 
-Often, it is not entirely necessary to have both the parent and the child IDs within a URI since the child ID is already a unique identifier. When using unique identifiers such as auto-incrementing primary keys to identify your models in URI segments, you may choose to use "shallow nesting":
+通常，並不一定需要在 URI 中同時包含父系與子系 ID，因為子系 ID 本身已經是唯一識別碼。當使用自動遞增主鍵等唯一識別碼在 URI 區段中識別模型時，您可以選擇使用「淺層巢狀」：
 
 ```php
 use App\Http\Controllers\CommentController;
@@ -468,11 +468,11 @@ use App\Http\Controllers\CommentController;
 Route::resource('photos.comments', CommentController::class)->shallow();
 ```
 
-This route definition will define the following routes:
+此路由定義會定義下列路由：
 
 <div class="overflow-auto">
 
-| Verb      | URI                               | Action  | Route Name             |
+| 動詞      | URI                               | 動作    | 路由名稱                |
 | --------- | --------------------------------- | ------- | ---------------------- |
 | GET       | `/photos/{photo}/comments`        | index   | photos.comments.index  |
 | GET       | `/photos/{photo}/comments/create` | create  | photos.comments.create |
@@ -485,9 +485,9 @@ This route definition will define the following routes:
 </div>
 
 <a name="restful-naming-resource-routes"></a>
-### Naming Resource Routes
+### 命名資源路由
 
-By default, all resource controller actions have a route name; however, you can override these names by passing a `names` array with your desired route names:
+依照預設，所有資源控制器動作都有路由名稱；不過，您可以傳遞包含所需路由名稱的 `names` 陣列來覆寫這些名稱：
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -498,9 +498,9 @@ Route::resource('photos', PhotoController::class)->names([
 ```
 
 <a name="restful-naming-resource-route-parameters"></a>
-### Naming Resource Route Parameters
+### 命名資源路由參數
 
-By default, `Route::resource` will create the route parameters for your resource routes based on the "singularized" version of the resource name. You can easily override this on a per resource basis using the `parameters` method. The array passed into the `parameters` method should be an associative array of resource names and parameter names:
+依照預設，`Route::resource` 會根據資源名稱的「單數化」版本，為您的資源路由建立路由參數。您可以使用 `parameters` 方法，以個別資源為基礎輕鬆覆寫此設定。傳入 `parameters` 方法的陣列應該是資源名稱與參數名稱的關聯式陣列：
 
 ```php
 use App\Http\Controllers\AdminUserController;
@@ -510,16 +510,16 @@ Route::resource('users', AdminUserController::class)->parameters([
 ]);
 ```
 
-The example above generates the following URI for the resource's `show` route:
+上述範例會為資源的 `show` 路由產生下列 URI：
 
 ```text
 /users/{admin_user}
 ```
 
 <a name="restful-scoping-resource-routes"></a>
-### Scoping Resource Routes
+### 範圍限制資源路由
 
-Laravel's [scoped implicit model binding](/docs/{{version}}/routing#implicit-model-binding-scoping) feature can automatically scope nested bindings such that the resolved child model is confirmed to belong to the parent model. By using the `scoped` method when defining your nested resource, you may enable automatic scoping as well as instruct Laravel which field the child resource should be retrieved by:
+Laravel 的[範圍限制隱式模型繫結](/docs/{{version}}/routing#implicit-model-binding-scoping)功能可以自動限制巢狀繫結的範圍，確保解析出的子模型確實屬於父模型。在定義巢狀資源時使用 `scoped` 方法，您可以啟用自動範圍限制，並指示 Laravel 應依哪個欄位擷取子資源：
 
 ```php
 use App\Http\Controllers\PhotoCommentController;
@@ -529,18 +529,18 @@ Route::resource('photos.comments', PhotoCommentController::class)->scoped([
 ]);
 ```
 
-This route will register a scoped nested resource that may be accessed with URIs like the following:
+此路由會註冊一個範圍受限制的巢狀資源，可以使用像下列的 URI 來存取：
 
 ```text
 /photos/{photo}/comments/{comment:slug}
 ```
 
-When using a custom keyed implicit binding as a nested route parameter, Laravel will automatically scope the query to retrieve the nested model by its parent using conventions to guess the relationship name on the parent. In this case, it will be assumed that the `Photo` model has a relationship named `comments` (the plural of the route parameter name) which can be used to retrieve the `Comment` model.
+當使用自訂索引鍵的隱式繫結作為巢狀路由參數時，Laravel 會使用慣例猜測父模型上的關聯名稱，自動限制查詢範圍，以透過其父模型擷取巢狀模型。在此情況下，會假設 `Photo` 模型具有名為 `comments` 的關聯（即路由參數名稱的複數形），可用來擷取 `Comment` 模型。
 
 <a name="restful-localizing-resource-uris"></a>
-### Localizing Resource URIs
+### 本地化資源 URI
 
-By default, `Route::resource` will create resource URIs using English verbs and plural rules. If you need to localize the `create` and `edit` action verbs, you may use the `Route::resourceVerbs` method. This may be done at the beginning of the `boot` method within your application's `App\Providers\AppServiceProvider`:
+依照預設，`Route::resource` 會使用英文動詞與複數規則來建立資源 URI。如果您需要本地化 `create` 與 `edit` 動作動詞，您可以使用 `Route::resourceVerbs` 方法。這可以在應用程式的 `App\Providers\AppServiceProvider` 中 `boot` 方法的開頭執行：
 
 ```php
 /**
@@ -555,7 +555,7 @@ public function boot(): void
 }
 ```
 
-Laravel's pluralizer supports [several different languages which you may configure based on your needs](/docs/{{version}}/localization#pluralization-language). Once the verbs and pluralization language have been customized, a resource route registration such as `Route::resource('publicacion', PublicacionController::class)` will produce the following URIs:
+Laravel 的複數化工具支援[多種不同的語言，您可以根據需求進行設定](/docs/{{version}}/localization#pluralization-language)。自訂動詞與複數化語言後，像是 `Route::resource('publicacion', PublicacionController::class)` 這樣的資源路由註冊會產生下列 URI：
 
 ```text
 /publicacion/crear
@@ -564,9 +564,9 @@ Laravel's pluralizer supports [several different languages which you may configu
 ```
 
 <a name="restful-supplementing-resource-controllers"></a>
-### Supplementing Resource Controllers
+### 補充資源控制器
 
-If you need to add additional routes to a resource controller beyond the default set of resource routes, you should define those routes before your call to the `Route::resource` method; otherwise, the routes defined by the `resource` method may unintentionally take precedence over your supplemental routes:
+如果您需要在預設的資源路由集之外，為資源控制器新增額外的路由，您應該在呼叫 `Route::resource` 方法之前定義這些路由；否則，`resource` 方法定義的路由可能會非預期地優先於您的補充路由：
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -576,12 +576,12 @@ Route::resource('photos', PhotoController::class);
 ```
 
 > [!NOTE]
-> Remember to keep your controllers focused. If you find yourself routinely needing methods outside of the typical set of resource actions, consider splitting your controller into two, smaller controllers.
+> 請記住讓您的控制器保持專注。如果您發現自己經常需要典型資源動作集以外的方法，請考慮將控制器拆分成兩個較小的控制器。
 
 <a name="singleton-resource-controllers"></a>
-### Singleton Resource Controllers
+### 單例資源控制器
 
-Sometimes, your application will have resources that may only have a single instance. For example, a user's "profile" can be edited or updated, but a user may not have more than one "profile". Likewise, an image may have a single "thumbnail". These resources are called "singleton resources", meaning one and only one instance of the resource may exist. In these scenarios, you may register a "singleton" resource controller:
+有時，您的應用程式會有只能有單一執行個體的資源。例如，使用者的「個人檔案」可以編輯或更新，但一位使用者不能擁有多個「個人檔案」。同樣地，一張圖片可能只有一個「縮圖」。這些資源稱為「單例資源」，表示該資源只能存在唯一一個執行個體。在這些情境中，您可以註冊「單例」資源控制器：
 
 ```php
 use App\Http\Controllers\ProfileController;
@@ -590,11 +590,11 @@ use Illuminate\Support\Facades\Route;
 Route::singleton('profile', ProfileController::class);
 ```
 
-The singleton resource definition above will register the following routes. As you can see, "creation" routes are not registered for singleton resources, and the registered routes do not accept an identifier since only one instance of the resource may exist:
+上述單例資源定義會註冊下列路由。如您所見，單例資源不會註冊「建立」路由，且已註冊的路由不接受識別碼，因為該資源只能存在一個執行個體：
 
 <div class="overflow-auto">
 
-| Verb      | URI             | Action | Route Name     |
+| 動詞      | URI             | 動作   | 路由名稱       |
 | --------- | --------------- | ------ | -------------- |
 | GET       | `/profile`      | show   | profile.show   |
 | GET       | `/profile/edit` | edit   | profile.edit   |
@@ -602,17 +602,17 @@ The singleton resource definition above will register the following routes. As y
 
 </div>
 
-Singleton resources may also be nested within a standard resource:
+單例資源也可以巢狀在標準資源中：
 
 ```php
 Route::singleton('photos.thumbnail', ThumbnailController::class);
 ```
 
-In this example, the `photos` resource would receive all of the [standard resource routes](#actions-handled-by-resource-controllers); however, the `thumbnail` resource would be a singleton resource with the following routes:
+在此範例中，`photos` 資源會接收所有[標準資源路由](#actions-handled-by-resource-controllers)；不過，`thumbnail` 資源會是單例資源，其路由如下：
 
 <div class="overflow-auto">
 
-| Verb      | URI                              | Action | Route Name              |
+| 動詞      | URI                              | 動作   | 路由名稱                |
 | --------- | -------------------------------- | ------ | ----------------------- |
 | GET       | `/photos/{photo}/thumbnail`      | show   | photos.thumbnail.show   |
 | GET       | `/photos/{photo}/thumbnail/edit` | edit   | photos.thumbnail.edit   |
@@ -621,19 +621,19 @@ In this example, the `photos` resource would receive all of the [standard resour
 </div>
 
 <a name="creatable-singleton-resources"></a>
-#### Creatable Singleton Resources
+#### 可建立的單例資源
 
-Occasionally, you may want to define creation and storage routes for a singleton resource. To accomplish this, you may invoke the `creatable` method when registering the singleton resource route:
+有時，您可能會想為單例資源定義建立與儲存路由。若要達成此目的，您可以在註冊單例資源路由時叫用 `creatable` 方法：
 
 ```php
 Route::singleton('photos.thumbnail', ThumbnailController::class)->creatable();
 ```
 
-In this example, the following routes will be registered. As you can see, a `DELETE` route will also be registered for creatable singleton resources:
+在此範例中，會註冊下列路由。如您所見，可建立的單例資源也會註冊 `DELETE` 路由：
 
 <div class="overflow-auto">
 
-| Verb      | URI                                | Action  | Route Name               |
+| 動詞      | URI                                | 動作    | 路由名稱                 |
 | --------- | ---------------------------------- | ------- | ------------------------ |
 | GET       | `/photos/{photo}/thumbnail/create` | create  | photos.thumbnail.create  |
 | POST      | `/photos/{photo}/thumbnail`        | store   | photos.thumbnail.store   |
@@ -644,34 +644,34 @@ In this example, the following routes will be registered. As you can see, a `DEL
 
 </div>
 
-If you would like Laravel to register the `DELETE` route for a singleton resource but not register the creation or storage routes, you may utilize the `destroyable` method:
+如果您希望 Laravel 為單例資源註冊 `DELETE` 路由，但不註冊建立或儲存路由，您可以使用 `destroyable` 方法：
 
 ```php
 Route::singleton(...)->destroyable();
 ```
 
 <a name="api-singleton-resources"></a>
-#### API Singleton Resources
+#### API 單例資源
 
-The `apiSingleton` method may be used to register a singleton resource that will be manipulated via an API, thus rendering the `create` and `edit` routes unnecessary:
+`apiSingleton` 方法可用來註冊將透過 API 操作的單例資源，因此不需要 `create` 與 `edit` 路由：
 
 ```php
 Route::apiSingleton('profile', ProfileController::class);
 ```
 
-Of course, API singleton resources may also be `creatable`, which will register `store` and `destroy` routes for the resource:
+當然，API 單例資源也可以是 `creatable`，這會為該資源註冊 `store` 與 `destroy` 路由：
 
 ```php
 Route::apiSingleton('photos.thumbnail', ProfileController::class)->creatable();
 ```
 <a name="middleware-and-resource-controllers"></a>
-### Middleware and Resource Controllers
+### 中介層與資源控制器
 
-Laravel allows you to assign middleware to all, or only specific, methods of resource routes using the `middleware`, `middlewareFor`, and `withoutMiddlewareFor` methods. These methods provide fine-grained control over which middleware is applied to each resource action.
+Laravel 可讓您使用 `middleware`、`middlewareFor` 與 `withoutMiddlewareFor` 方法，將中介層指派給資源路由的所有方法或僅特定方法。這些方法可精細控制每個資源動作套用哪些中介層。
 
-#### Applying Middleware to all Methods
+#### 將中介層套用至所有方法
 
-You may use the `middleware` method to assign middleware to all routes generated by a resource or singleton resource route:
+您可以使用 `middleware` 方法，將中介層指派給資源或單例資源路由所產生的所有路由：
 
 ```php
 Route::resource('users', UserController::class)
@@ -681,9 +681,9 @@ Route::singleton('profile', ProfileController::class)
     ->middleware('auth');
 ```
 
-#### Applying Middleware to Specific Methods
+#### 將中介層套用至特定方法
 
-You may use the `middlewareFor` method to assign middleware to one or more specific methods of a given resource controller:
+您可以使用 `middlewareFor` 方法，將中介層指派給指定資源控制器的特定一個或多個方法：
 
 ```php
 Route::resource('users', UserController::class)
@@ -700,7 +700,7 @@ Route::apiResource('users', UserController::class)
     ->middlewareFor(['show', 'update'], ['auth', 'verified']);
 ```
 
-The `middlewareFor` method may also be used in conjunction with singleton and API singleton resource controllers:
+`middlewareFor` 方法也可以搭配單例與 API 單例資源控制器使用：
 
 ```php
 Route::singleton('profile', ProfileController::class)
@@ -710,9 +710,9 @@ Route::apiSingleton('profile', ProfileController::class)
     ->middlewareFor(['show', 'update'], 'auth');
 ```
 
-#### Excluding Middleware from Specific Methods
+#### 從特定方法排除中介層
 
-You may use the `withoutMiddlewareFor` method to exclude middleware from specific methods of a resource controller:
+您可以使用 `withoutMiddlewareFor` 方法，從資源控制器的特定方法中排除中介層：
 
 ```php
 Route::middleware(['auth', 'verified', 'subscribed'])->group(function () {
@@ -724,12 +724,12 @@ Route::middleware(['auth', 'verified', 'subscribed'])->group(function () {
 ```
 
 <a name="dependency-injection-and-controllers"></a>
-## Dependency Injection and Controllers
+## 依賴注入與控制器
 
 <a name="constructor-injection"></a>
-#### Constructor Injection
+#### 建構函式注入
 
-The Laravel [service container](/docs/{{version}}/container) is used to resolve all Laravel controllers. As a result, you are able to type-hint any dependencies your controller may need in its constructor. The declared dependencies will automatically be resolved and injected into the controller instance:
+Laravel 的[服務容器](/docs/{{version}}/container)會用來解析所有 Laravel 控制器。因此，您可以在控制器的建構函式中以型別提示宣告控制器可能需要的任何依賴。宣告的依賴會自動解析並注入至控制器執行個體：
 
 ```php
 <?php
@@ -750,9 +750,9 @@ class UserController extends Controller
 ```
 
 <a name="method-injection"></a>
-#### Method Injection
+#### 方法注入
 
-In addition to constructor injection, you may also type-hint dependencies on your controller's methods. A common use-case for method injection is injecting the `Illuminate\Http\Request` instance into your controller methods:
+除了建構函式注入外，您也可以在控制器的方法上以型別提示宣告依賴。方法注入的常見使用情境是將 `Illuminate\Http\Request` 執行個體注入至控制器方法：
 
 ```php
 <?php
@@ -778,7 +778,7 @@ class UserController extends Controller
 }
 ```
 
-If your controller method is also expecting input from a route parameter, list your route arguments after your other dependencies. For example, if your route is defined like so:
+如果您的控制器方法也預期接收路由參數的輸入，請將路由引數列在其他依賴之後。例如，如果您的路由定義如下：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -786,7 +786,7 @@ use App\Http\Controllers\UserController;
 Route::put('/user/{id}', [UserController::class, 'update']);
 ```
 
-You may still type-hint the `Illuminate\Http\Request` and access your `id` parameter by defining your controller method as follows:
+您仍然可以將控制器方法定義如下，以型別提示宣告 `Illuminate\Http\Request` 並存取您的 `id` 參數：
 
 ```php
 <?php

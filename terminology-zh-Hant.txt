@@ -113,3 +113,12 @@
 # memoization = 快取記憶化 / stale-while-revalidate = 先提供過期資料再重新驗證
 # partition key = 分割索引鍵 / warm は英語のまま
 #
+# 翻訳中に確定した用語（第11波・2026-12-22）
+# binding = 繫結 / scoped = 限定範圍 / primitive = 基本項目 / variadic = 可變參數 / tagging = 標籤
+# singleton = 單例 / pluralizer = 複數化工具 / shallow nesting = 淺層巢狀 / stub publishing = 存根發佈
+# canonical URL = 標準 URL / Breadcrumbs = 麵包屑 / Progressive Web Apps = 漸進式網頁應用程式
+# enum cases = 列舉成員 / feed discovery = 資訊來源探索 / favicon = 網站圖示 / viewport = 視埠
+# Inertia globals = Inertia 全域項目 / standalone = 獨立模式 / hook・prop・service worker は英語のまま
+# passkey = 通行密鑰 / two-factor authentication = 雙因素驗證 / recovery code = 復原碼
+# headless = 無頭 / invokable class = 可叫用的類別 / configured = 設定
+#
