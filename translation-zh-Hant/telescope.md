@@ -1,54 +1,54 @@
 # Laravel Telescope
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Local Only Installation](#local-only-installation)
-    - [Configuration](#configuration)
-    - [Data Pruning](#data-pruning)
-    - [Dashboard Authorization](#dashboard-authorization)
-- [Upgrading Telescope](#upgrading-telescope)
-- [Filtering](#filtering)
-    - [Entries](#filtering-entries)
-    - [Batches](#filtering-batches)
-- [Tagging](#tagging)
-- [Available Watchers](#available-watchers)
-    - [Batch Watcher](#batch-watcher)
-    - [Cache Watcher](#cache-watcher)
-    - [Command Watcher](#command-watcher)
-    - [Dump Watcher](#dump-watcher)
-    - [Event Watcher](#event-watcher)
-    - [Exception Watcher](#exception-watcher)
-    - [Gate Watcher](#gate-watcher)
-    - [HTTP Client Watcher](#http-client-watcher)
-    - [Job Watcher](#job-watcher)
-    - [Log Watcher](#log-watcher)
-    - [Mail Watcher](#mail-watcher)
-    - [Model Watcher](#model-watcher)
-    - [Notification Watcher](#notification-watcher)
-    - [Query Watcher](#query-watcher)
-    - [Redis Watcher](#redis-watcher)
-    - [Request Watcher](#request-watcher)
-    - [Schedule Watcher](#schedule-watcher)
-    - [View Watcher](#view-watcher)
-- [Displaying User Avatars](#displaying-user-avatars)
+- [簡介](#introduction)
+- [安裝](#installation)
+    - [僅限本地安裝](#local-only-installation)
+    - [設定](#configuration)
+    - [資料修剪](#data-pruning)
+    - [儀表板授權](#dashboard-authorization)
+- [升級 Telescope](#upgrading-telescope)
+- [篩選](#filtering)
+    - [項目](#filtering-entries)
+    - [批次](#filtering-batches)
+- [標籤](#tagging)
+- [可用的監視器](#available-watchers)
+    - [批次監視器](#batch-watcher)
+    - [快取監視器](#cache-watcher)
+    - [指令監視器](#command-watcher)
+    - [傾印監視器](#dump-watcher)
+    - [事件監視器](#event-watcher)
+    - [例外監視器](#exception-watcher)
+    - [閘道監視器](#gate-watcher)
+    - [HTTP 用戶端監視器](#http-client-watcher)
+    - [任務監視器](#job-watcher)
+    - [日誌監視器](#log-watcher)
+    - [郵件監視器](#mail-watcher)
+    - [模型監視器](#model-watcher)
+    - [通知監視器](#notification-watcher)
+    - [查詢監視器](#query-watcher)
+    - [Redis 監視器](#redis-watcher)
+    - [請求監視器](#request-watcher)
+    - [排程監視器](#schedule-watcher)
+    - [視圖監視器](#view-watcher)
+- [顯示使用者頭像](#displaying-user-avatars)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-[Laravel Telescope](https://github.com/laravel/telescope) makes a wonderful companion to your local Laravel development environment. Telescope provides insight into the requests coming into your application, exceptions, log entries, database queries, queued jobs, mail, notifications, cache operations, scheduled tasks, variable dumps, and more.
+[Laravel Telescope](https://github.com/laravel/telescope) 是您本地 Laravel 開發環境的絕佳良伴。Telescope 可深入洞察進入您應用程式的請求、例外、日誌項目、資料庫查詢、佇列中的任務、郵件、通知、快取操作、排程任務、變數傾印，以及更多內容。
 
 <img src="https://laravel.com/img/docs/telescope-example.png">
 
 <a name="installation"></a>
-## Installation
+## 安裝
 
-You may use the Composer package manager to install Telescope into your Laravel project:
+您可以使用 Composer 套件管理員將 Telescope 安裝到您的 Laravel 專案中：
 
 ```shell
 composer require laravel/telescope
 ```
 
-After installing Telescope, publish its assets and migrations using the `telescope:install` Artisan command. After installing Telescope, you should also run the `migrate` command in order to create the tables needed to store Telescope's data:
+安裝 Telescope 後，請使用 `telescope:install` Artisan 指令發佈其資源與遷移。安裝 Telescope 後，您還應執行 `migrate` 指令，以建立儲存 Telescope 資料所需的資料表：
 
 ```shell
 php artisan telescope:install
@@ -56,12 +56,12 @@ php artisan telescope:install
 php artisan migrate
 ```
 
-Finally, you may access the Telescope dashboard via the `/telescope` route.
+最後，您可以透過 `/telescope` 路由存取 Telescope 儀表板。
 
 <a name="local-only-installation"></a>
-### Local Only Installation
+### 僅限本地安裝
 
-If you plan to only use Telescope to assist your local development, you may install Telescope using the `--dev` flag:
+如果您打算僅使用 Telescope 來協助本地開發，可以使用 `--dev` 旗標安裝 Telescope：
 
 ```shell
 composer require laravel/telescope --dev
@@ -71,7 +71,7 @@ php artisan telescope:install
 php artisan migrate
 ```
 
-After running `telescope:install`, you should remove the `TelescopeServiceProvider` service provider registration from your application's `bootstrap/providers.php` configuration file. Instead, manually register Telescope's service providers in the `register` method of your `App\Providers\AppServiceProvider` class. We will ensure the current environment is `local` before registering the providers:
+執行 `telescope:install` 後，您應從應用程式的 `bootstrap/providers.php` 設定檔中移除 `TelescopeServiceProvider` 服務提供者的註冊。取而代之的是，在 `App\Providers\AppServiceProvider` 類別的 `register` 方法中手動註冊 Telescope 的服務提供者。我們會在註冊這些服務提供者之前，確保目前的環境為 `local`：
 
 ```php
 /**
@@ -86,7 +86,7 @@ public function register(): void
 }
 ```
 
-Finally, you should also prevent the Telescope package from being [auto-discovered](/docs/{{version}}/packages#package-discovery) by adding the following to your `composer.json` file:
+最後，您還應透過在 `composer.json` 檔案中加入以下內容，防止 Telescope 套件被[自動探索](/docs/{{version}}/packages#package-discovery)：
 
 ```json
 "extra": {
@@ -99,20 +99,20 @@ Finally, you should also prevent the Telescope package from being [auto-discover
 ```
 
 <a name="configuration"></a>
-### Configuration
+### 設定
 
-After publishing Telescope's assets, its primary configuration file will be located at `config/telescope.php`. This configuration file allows you to configure your [watcher options](#available-watchers). Each configuration option includes a description of its purpose, so be sure to thoroughly explore this file.
+發佈 Telescope 的資源後，其主要設定檔將位於 `config/telescope.php`。此設定檔可讓您設定[監視器選項](#available-watchers)。每個設定選項都包含其用途的說明，因此請務必詳細瀏覽此檔案。
 
-If desired, you may disable Telescope's data collection entirely using the `enabled` configuration option:
+如有需要，您可以使用 `enabled` 設定選項完全停用 Telescope 的資料收集：
 
 ```php
 'enabled' => env('TELESCOPE_ENABLED', true),
 ```
 
 <a name="content-security-policy-csp-nonce"></a>
-#### Content Security Policy (CSP) Nonce
+#### 內容安全政策 (CSP) Nonce
 
-If you would like to use a [nonce attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce) on the script and style tags used in Telescope views as part of your [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP), you may use the `Telescope::cspNonce` method to specify the nonce to use. This method should typically be invoked within middleware so that a new nonce is assigned for each request:
+如果您想在 Telescope 視圖所使用的 script 與 style 標籤上，使用 [nonce 屬性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce) 作為[內容安全政策](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)的一部分，您可以使用 `Telescope::cspNonce` 方法來指定要使用的 nonce。此方法通常應在中介層中叫用，以便為每個請求指派新的 nonce：
 
 ```php
 use Closure;
@@ -128,7 +128,7 @@ public function handle(Request $request, Closure $next): Response
 }
 ```
 
-You may add this middleware to the `middleware` option in your application's `config/telescope.php` configuration file:
+您可以將此中介層加入應用程式 `config/telescope.php` 設定檔的 `middleware` 選項中：
 
 ```php
 'middleware' => [
@@ -139,9 +139,9 @@ You may add this middleware to the `middleware` option in your application's `co
 ```
 
 <a name="data-pruning"></a>
-### Data Pruning
+### 資料修剪
 
-Without pruning, the `telescope_entries` table can accumulate records very quickly. To mitigate this, you should [schedule](/docs/{{version}}/scheduling) the `telescope:prune` Artisan command to run daily:
+若未進行修剪，`telescope_entries` 資料表可能會非常快速地累積記錄。為緩解此問題，您應[排程](/docs/{{version}}/scheduling) `telescope:prune` Artisan 指令每天執行：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -149,7 +149,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('telescope:prune')->daily();
 ```
 
-By default, all entries older than 24 hours will be pruned. You may use the `hours` option when calling the command to determine how long to retain Telescope data. For example, the following command will delete all records created over 48 hours ago:
+根據預設，所有超過 24 小時的項目都會被修剪。您可以在呼叫指令時使用 `hours` 選項，以決定要保留 Telescope 資料多久。例如，以下指令會刪除所有在 48 小時前建立的記錄：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -158,9 +158,9 @@ Schedule::command('telescope:prune --hours=48')->daily();
 ```
 
 <a name="dashboard-authorization"></a>
-### Dashboard Authorization
+### 儀表板授權
 
-The Telescope dashboard may be accessed via the `/telescope` route. By default, you will only be able to access this dashboard in the `local` environment. Within your `app/Providers/TelescopeServiceProvider.php` file, there is an [authorization gate](/docs/{{version}}/authorization#gates) definition. This authorization gate controls access to Telescope in **non-local** environments. You are free to modify this gate as needed to restrict access to your Telescope installation:
+Telescope 儀表板可透過 `/telescope` 路由存取。根據預設，您只能在 `local` 環境中存取此儀表板。在您的 `app/Providers/TelescopeServiceProvider.php` 檔案中，有一個[授權閘道](/docs/{{version}}/authorization#gates)的定義。此授權閘道控制**非本地**環境中對 Telescope 的存取。您可以自由修改此閘道以限制對您 Telescope 安裝的存取：
 
 ```php
 use App\Models\User;
@@ -181,20 +181,20 @@ protected function gate(): void
 ```
 
 > [!WARNING]
-> You should ensure you change your `APP_ENV` environment variable to `production` in your production environment. Otherwise, your Telescope installation will be publicly available.
+> 您應確保在正式環境中將 `APP_ENV` 環境變數變更為 `production`。否則，您的 Telescope 安裝將會公開可用。
 
 <a name="upgrading-telescope"></a>
-## Upgrading Telescope
+## 升級 Telescope
 
-When upgrading to a new major version of Telescope, it's important that you carefully review [the upgrade guide](https://github.com/laravel/telescope/blob/master/UPGRADE.md).
+升級到新的 Telescope 大版本時，請務必仔細檢閱[升級指南](https://github.com/laravel/telescope/blob/master/UPGRADE.md)。
 
-In addition, when upgrading to any new Telescope version, you should re-publish Telescope's assets:
+此外，升級到任何新的 Telescope 版本時，您應重新發佈 Telescope 的資源：
 
 ```shell
 php artisan telescope:publish
 ```
 
-To keep the assets up-to-date and avoid issues in future updates, you may add the `vendor:publish --tag=laravel-assets` command to the `post-update-cmd` scripts in your application's `composer.json` file:
+為了讓資源保持最新狀態並避免未來更新時發生問題，您可以將 `vendor:publish --tag=laravel-assets` 指令加入應用程式 `composer.json` 檔案中的 `post-update-cmd` 指令碼：
 
 ```json
 {
@@ -207,12 +207,12 @@ To keep the assets up-to-date and avoid issues in future updates, you may add th
 ```
 
 <a name="filtering"></a>
-## Filtering
+## 篩選
 
 <a name="filtering-entries"></a>
-### Entries
+### 項目
 
-You may filter the data that is recorded by Telescope via the `filter` closure that is defined in your `App\Providers\TelescopeServiceProvider` class. By default, this closure records all data in the `local` environment and exceptions, failed jobs, scheduled tasks, and data with monitored tags in all other environments:
+您可以透過 `App\Providers\TelescopeServiceProvider` 類別中定義的 `filter` 閉包，篩選 Telescope 所記錄的資料。此閉包預設會記錄 `local` 環境中的所有資料，以及所有其他環境中的例外、失敗的任務、排程任務與具有受監控標籤的資料：
 
 ```php
 use Laravel\Telescope\IncomingEntry;
@@ -240,9 +240,9 @@ public function register(): void
 ```
 
 <a name="filtering-batches"></a>
-### Batches
+### 批次
 
-While the `filter` closure filters data for individual entries, you may use the `filterBatch` method to register a closure that filters all data for a given request or console command. If the closure returns `true`, all of the entries are recorded by Telescope:
+`filter` 閉包會針對個別項目篩選資料，而您可以使用 `filterBatch` 方法註冊一個閉包，以篩選指定請求或主控台指令的所有資料。如果該閉包傳回 `true`，則所有項目都會被 Telescope 記錄：
 
 ```php
 use Illuminate\Support\Collection;
@@ -273,9 +273,9 @@ public function register(): void
 ```
 
 <a name="tagging"></a>
-## Tagging
+## 標籤
 
-Telescope allows you to search entries by "tag". Often, tags are Eloquent model class names or authenticated user IDs which Telescope automatically adds to entries. Occasionally, you may want to attach your own custom tags to entries. To accomplish this, you may use the `Telescope::tag` method. The `tag` method accepts a closure which should return an array of tags. The tags returned by the closure will be merged with any tags Telescope would automatically attach to the entry. Typically, you should call the `tag` method within the `register` method of your `App\Providers\TelescopeServiceProvider` class:
+Telescope 可讓您依「標籤」搜尋項目。通常，標籤是 Eloquent 模型類別名稱或已驗證的使用者 ID，Telescope 會自動將它們加入項目中。有時，您可能想要將自訂標籤附加到項目上。若要達成此目的，您可以使用 `Telescope::tag` 方法。`tag` 方法接受一個閉包，該閉包應傳回標籤的陣列。閉包傳回的標籤會與 Telescope 自動附加到項目的任何標籤合併。通常，您應在 `App\Providers\TelescopeServiceProvider` 類別的 `register` 方法中呼叫 `tag` 方法：
 
 ```php
 use Laravel\Telescope\EntryType;
@@ -298,9 +298,9 @@ public function register(): void
 ```
 
 <a name="available-watchers"></a>
-## Available Watchers
+## 可用的監視器
 
-Telescope "watchers" gather application data when a request or console command is executed. You may customize the list of watchers that you would like to enable within your `config/telescope.php` configuration file:
+Telescope「監視器」會在執行請求或主控台指令時收集應用程式資料。您可以在 `config/telescope.php` 設定檔中自訂您想要啟用的監視器清單：
 
 ```php
 'watchers' => [
@@ -310,7 +310,7 @@ Telescope "watchers" gather application data when a request or console command i
 ],
 ```
 
-Some watchers also allow you to provide additional customization options:
+某些監視器還允許您提供其他自訂選項：
 
 ```php
 'watchers' => [
@@ -323,19 +323,19 @@ Some watchers also allow you to provide additional customization options:
 ```
 
 <a name="batch-watcher"></a>
-### Batch Watcher
+### 批次監視器
 
-The batch watcher records information about queued [batches](/docs/{{version}}/queues#job-batching), including the job and connection information.
+批次監視器會記錄佇列[批次](/docs/{{version}}/queues#job-batching)的相關資訊，包括任務與連線資訊。
 
 <a name="cache-watcher"></a>
-### Cache Watcher
+### 快取監視器
 
-The cache watcher records data when a cache key is hit, missed, updated and forgotten.
+快取監視器會在快取鍵被命中、未命中、更新與遺忘時記錄資料。
 
 <a name="command-watcher"></a>
-### Command Watcher
+### 指令監視器
 
-The command watcher records the arguments, options, exit code, and output whenever an Artisan command is executed. If you would like to exclude certain commands from being recorded by the watcher, you may specify the command in the `ignore` option within your `config/telescope.php` file:
+指令監視器會在每次執行 Artisan 指令時記錄其引數、選項、結束代碼與輸出。如果您想讓該監視器排除某些指令不被記錄，可以在 `config/telescope.php` 檔案的 `ignore` 選項中指定該指令：
 
 ```php
 'watchers' => [
@@ -348,24 +348,24 @@ The command watcher records the arguments, options, exit code, and output whenev
 ```
 
 <a name="dump-watcher"></a>
-### Dump Watcher
+### 傾印監視器
 
-The dump watcher records and displays your variable dumps in Telescope. When using Laravel, variables may be dumped using the global `dump` function. The dump watcher tab must be open in a browser for the dump to be recorded, otherwise, the dumps will be ignored by the watcher.
+傾印監視器會記錄並在 Telescope 中顯示您的變數傾印。使用 Laravel 時，可以使用全域 `dump` 函式傾印變數。傾印監視器分頁必須在瀏覽器中保持開啟，否則傾印會被此監視器忽略。
 
 <a name="event-watcher"></a>
-### Event Watcher
+### 事件監視器
 
-The event watcher records the payload, listeners, and broadcast data for any [events](/docs/{{version}}/events) dispatched by your application. The Laravel framework's internal events are ignored by the Event watcher.
+事件監視器會記錄應用程式派送的[事件](/docs/{{version}}/events)的酬載、監聽器與廣播資料。Laravel 框架的內部事件會被事件監視器忽略。
 
 <a name="exception-watcher"></a>
-### Exception Watcher
+### 例外監視器
 
-The exception watcher records the data and stack trace for any reportable exceptions that are thrown by your application.
+例外監視器會記錄應用程式擲出的任何可報告例外的資料與堆疊追蹤。
 
 <a name="gate-watcher"></a>
-### Gate Watcher
+### 閘道監視器
 
-The gate watcher records the data and result of [gate and policy](/docs/{{version}}/authorization) checks by your application. If you would like to exclude certain abilities from being recorded by the watcher, you may specify those in the `ignore_abilities` option in your `config/telescope.php` file:
+閘道監視器會記錄應用程式[閘道與原則](/docs/{{version}}/authorization)檢查的資料與結果。如果您想讓該監視器排除某些能力不被記錄，可以在 `config/telescope.php` 檔案的 `ignore_abilities` 選項中指定它們：
 
 ```php
 'watchers' => [
@@ -378,21 +378,21 @@ The gate watcher records the data and result of [gate and policy](/docs/{{versio
 ```
 
 <a name="http-client-watcher"></a>
-### HTTP Client Watcher
+### HTTP 用戶端監視器
 
-The HTTP client watcher records outgoing [HTTP client requests](/docs/{{version}}/http-client) made by your application.
+HTTP 用戶端監視器會記錄應用程式發出的[HTTP 用戶端請求](/docs/{{version}}/http-client)。
 
 <a name="job-watcher"></a>
-### Job Watcher
+### 任務監視器
 
-The job watcher records the data and status of any [jobs](/docs/{{version}}/queues) dispatched by your application.
+任務監視器會記錄應用程式派送的任何[任務](/docs/{{version}}/queues)的資料與狀態。
 
 <a name="log-watcher"></a>
-### Log Watcher
+### 日誌監視器
 
-The log watcher records the [log data](/docs/{{version}}/logging) for any logs written by your application.
+日誌監視器會記錄應用程式寫入的任何日誌的[日誌資料](/docs/{{version}}/logging)。
 
-By default, Telescope will only record logs at the `error` level and above. However, you can modify the `level` option in your application's `config/telescope.php` configuration file to modify this behavior:
+根據預設，Telescope 只會記錄 `error` 等級及以上的日誌。不過，您可以修改應用程式 `config/telescope.php` 設定檔中的 `level` 選項來變更此行為：
 
 ```php
 'watchers' => [
@@ -406,14 +406,14 @@ By default, Telescope will only record logs at the `error` level and above. Howe
 ```
 
 <a name="mail-watcher"></a>
-### Mail Watcher
+### 郵件監視器
 
-The mail watcher allows you to view an in-browser preview of [emails](/docs/{{version}}/mail) sent by your application along with their associated data. You may also download the email as an `.eml` file.
+郵件監視器可讓您在瀏覽器中預覽應用程式寄出的[電子郵件](/docs/{{version}}/mail)及其相關資料。您也可以將該電子郵件下載為 `.eml` 檔案。
 
 <a name="model-watcher"></a>
-### Model Watcher
+### 模型監視器
 
-The model watcher records model changes whenever an Eloquent [model event](/docs/{{version}}/eloquent#events) is dispatched. You may specify which model events should be recorded via the watcher's `events` option:
+模型監視器會在 Eloquent [模型事件](/docs/{{version}}/eloquent#events)派送時記錄模型變更。您可以透過該監視器的 `events` 選項指定應記錄哪些模型事件：
 
 ```php
 'watchers' => [
@@ -425,7 +425,7 @@ The model watcher records model changes whenever an Eloquent [model event](/docs
 ],
 ```
 
-If you would like to record the number of models hydrated during a given request, enable the `hydrations` option:
+如果您想記錄指定請求期間填入的模型數量，請啟用 `hydrations` 選項：
 
 ```php
 'watchers' => [
@@ -439,14 +439,14 @@ If you would like to record the number of models hydrated during a given request
 ```
 
 <a name="notification-watcher"></a>
-### Notification Watcher
+### 通知監視器
 
-The notification watcher records all [notifications](/docs/{{version}}/notifications) sent by your application. If the notification triggers an email and you have the mail watcher enabled, the email will also be available for preview on the mail watcher screen.
+通知監視器會記錄應用程式傳送的所有[通知](/docs/{{version}}/notifications)。如果通知觸發了電子郵件，且您已啟用郵件監視器，該電子郵件也會可在郵件監視器畫面上預覽。
 
 <a name="query-watcher"></a>
-### Query Watcher
+### 查詢監視器
 
-The query watcher records the raw SQL, bindings, and execution time for all queries that are executed by your application. The watcher also tags any queries slower than 100 milliseconds as `slow`. You may customize the slow query threshold using the watcher's `slow` option:
+查詢監視器會記錄應用程式執行的所有查詢的原始 SQL、繫結與執行時間。該監視器也會將執行時間超過 100 毫秒的查詢標記為 `slow`。您可以使用該監視器的 `slow` 選項自訂慢速查詢的臨界值：
 
 ```php
 'watchers' => [
@@ -459,14 +459,14 @@ The query watcher records the raw SQL, bindings, and execution time for all quer
 ```
 
 <a name="redis-watcher"></a>
-### Redis Watcher
+### Redis 監視器
 
-The Redis watcher records all [Redis](/docs/{{version}}/redis) commands executed by your application. If you are using Redis for caching, cache commands will also be recorded by the Redis watcher.
+Redis 監視器會記錄應用程式執行的所有 [Redis](/docs/{{version}}/redis) 指令。如果您使用 Redis 進行快取，快取指令也會被 Redis 監視器記錄。
 
 <a name="request-watcher"></a>
-### Request Watcher
+### 請求監視器
 
-The request watcher records the request, headers, session, and response data associated with any requests handled by the application. You may limit your recorded response data via the `size_limit` (in kilobytes) option:
+請求監視器會記錄與應用程式處理的任何請求相關聯的請求、標頭、工作階段及回應資料。您可以透過 `size_limit` 選項（以千位元組為單位）限制記錄的回應資料：
 
 ```php
 'watchers' => [
@@ -479,19 +479,19 @@ The request watcher records the request, headers, session, and response data ass
 ```
 
 <a name="schedule-watcher"></a>
-### Schedule Watcher
+### 排程監視器
 
-The schedule watcher records the command and output of any [scheduled tasks](/docs/{{version}}/scheduling) run by your application.
+排程監視器會記錄應用程式執行之任何[排程任務](/docs/{{version}}/scheduling)的指令與輸出。
 
 <a name="view-watcher"></a>
-### View Watcher
+### 視圖監視器
 
-The view watcher records the [view](/docs/{{version}}/views) name, path, data, and "composers" used when rendering views.
+視圖監視器會記錄渲染視圖時使用的[視圖](/docs/{{version}}/views)名稱、路徑、資料與「composers」。
 
 <a name="displaying-user-avatars"></a>
-## Displaying User Avatars
+## 顯示使用者頭像
 
-The Telescope dashboard displays the user avatar for the user that was authenticated when a given entry was saved. By default, Telescope will retrieve avatars using the Gravatar web service. However, you may customize the avatar URL by registering a callback in your `App\Providers\TelescopeServiceProvider` class. The callback will receive the user's ID and email address and should return the user's avatar image URL:
+Telescope 儀表板會顯示在儲存給定項目時已驗證之使用者的頭像。根據預設，Telescope 會使用 Gravatar 網路服務擷取頭像。不過，您可以透過在 `App\Providers\TelescopeServiceProvider` 類別中註冊回呼來自訂頭像 URL。該回呼會接收使用者的 ID 與電子郵件地址，並應傳回使用者的頭像圖片 URL：
 
 ```php
 use App\Models\User;

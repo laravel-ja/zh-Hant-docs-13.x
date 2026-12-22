@@ -1,62 +1,62 @@
 # Laravel Boost
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Set Up Your Agents](#set-up-your-agents)
-    - [Keeping Boost Resources Updated](#keeping-boost-resources-updated)
-- [MCP Server](#mcp-server)
-    - [Available MCP Tools](#available-mcp-tools)
-    - [Manually Registering the MCP Server](#manually-registering-the-mcp-server)
-- [AI Guidelines](#ai-guidelines)
-    - [Available AI Guidelines](#available-ai-guidelines)
-    - [Adding Custom AI Guidelines](#adding-custom-ai-guidelines)
-    - [Overriding Boost AI Guidelines](#overriding-boost-ai-guidelines)
-    - [Third-Party Package AI Guidelines](#third-party-package-ai-guidelines)
-- [Agent Skills](#agent-skills)
-    - [Available Skills](#available-skills)
-    - [Custom Skills](#custom-skills)
-    - [Overriding Skills](#overriding-skills)
-    - [Third-Party Package Skills](#third-party-package-skills)
-- [Guidelines vs. Skills](#guidelines-vs-skills)
-- [Project Rules](#project-rules)
-    - [Recording Rules](#recording-rules)
-    - [Inferring Your Application's Conventions](#inferring-your-applications-conventions)
-    - [Disabling Project Rules](#disabling-project-rules)
-- [Documentation API](#documentation-api)
-- [Extending Boost](#extending-boost)
-    - [Adding Support for Other IDEs / AI Agents](#adding-support-for-other-ides-ai-agents)
+- [簡介](#introduction)
+- [安裝](#installation)
+    - [設定您的代理](#set-up-your-agents)
+    - [保持 Boost 資源更新](#keeping-boost-resources-updated)
+- [MCP 伺服器](#mcp-server)
+    - [可用的 MCP 工具](#available-mcp-tools)
+    - [手動註冊 MCP 伺服器](#manually-registering-the-mcp-server)
+- [AI 指南](#ai-guidelines)
+    - [可用的 AI 指南](#available-ai-guidelines)
+    - [新增自訂 AI 指南](#adding-custom-ai-guidelines)
+    - [覆寫 Boost AI 指南](#overriding-boost-ai-guidelines)
+    - [第三方套件 AI 指南](#third-party-package-ai-guidelines)
+- [代理技能](#agent-skills)
+    - [可用技能](#available-skills)
+    - [自訂技能](#custom-skills)
+    - [覆寫技能](#overriding-skills)
+    - [第三方套件技能](#third-party-package-skills)
+- [指南與技能](#guidelines-vs-skills)
+- [專案規則](#project-rules)
+    - [記錄規則](#recording-rules)
+    - [推斷應用程式的慣例](#inferring-your-applications-conventions)
+    - [停用專案規則](#disabling-project-rules)
+- [說明文件 API](#documentation-api)
+- [擴充 Boost](#extending-boost)
+    - [新增對其他 IDE／AI 代理的支援](#adding-support-for-other-ides-ai-agents)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Laravel Boost accelerates AI-assisted development by providing the essential guidelines and agent skills that help AI agents write high-quality Laravel applications that adhere to Laravel best practices.
+Laravel Boost 透過提供必要的指南與代理技能，加速 AI 輔助開發，協助 AI 代理撰寫遵循 Laravel 最佳實務的高品質 Laravel 應用程式。
 
-Boost also provides a powerful Laravel ecosystem documentation API that combines a built-in MCP tool with an extensive knowledge base containing over 17,000 pieces of Laravel-specific information, all enhanced by semantic search capabilities using embeddings for precise, context-aware results. Boost instructs AI agents like Claude Code and Cursor to use this API to learn about the latest Laravel features and best practices.
+Boost 也提供強大的 Laravel 生態系統說明文件 API，結合內建的 MCP 工具與包含超過 17,000 筆 Laravel 專屬資訊的廣大知識庫，並透過使用嵌入的語意搜尋功能加以強化，以提供精確且符合情境的結果。Boost 會指示 Claude Code 與 Cursor 等 AI 代理使用此 API，以瞭解最新的 Laravel 功能與最佳實務。
 
 <a name="installation"></a>
-## Installation
+## 安裝
 
-Laravel Boost can be installed via Composer:
+Laravel Boost 可透過 Composer 安裝：
 
 ```shell
 composer require laravel/boost --dev
 ```
 
-Next, install the MCP server and coding guidelines:
+接著，安裝 MCP 伺服器與編碼指南：
 
 ```shell
 php artisan boost:install
 ```
 
-The `boost:install` command will generate the relevant agent guideline and skill files for the coding agents you selected during the installation process. If a guideline file such as `CLAUDE.md` or `AGENTS.md` already exists, Boost only replaces the content inside its `<laravel-boost-guidelines>` block, so anything you have written outside of that block is preserved.
+`boost:install` 指令會為您在安裝過程中選取的編碼代理產生相關的代理指南與技能檔案。如果 `CLAUDE.md` 或 `AGENTS.md` 等指南檔案已經存在，Boost 只會取代其 `<laravel-boost-guidelines>` 區塊內的內容，因此您在該區塊之外撰寫的任何內容都會被保留。
 
-Once Laravel Boost has been installed, you're ready to start coding with Cursor, Claude Code, or your AI agent of choice.
+安裝 Laravel Boost 之後，您就可以開始使用 Cursor、Claude Code 或您偏好的 AI 代理來撰寫程式碼。
 
 > [!NOTE]
-> Feel free to add the generated MCP configuration file (`.mcp.json`), guideline files (`CLAUDE.md`, `AGENTS.md`, `junie/`, etc.), and the `boost.json` configuration file to your application's `.gitignore`, as these files are automatically regenerated when running `boost:install` and `boost:update`.
+> 歡迎將產生的 MCP 設定檔（`.mcp.json`）、指南檔案（`CLAUDE.md`、`AGENTS.md`、`junie/` 等）以及 `boost.json` 設定檔加入應用程式的 `.gitignore`，因為執行 `boost:install` 與 `boost:update` 時會自動重新產生這些檔案。
 
 <a name="set-up-your-agents"></a>
-### Set Up Your Agents
+### 設定您的代理
 
 ```text tab=Cursor
 1. Open the command palette (`Cmd+Shift+P` or `Ctrl+Shift+P`)
@@ -91,15 +91,15 @@ codex mcp add laravel-boost -- php "artisan" "boost:mcp"
 ```
 
 <a name="keeping-boost-resources-updated"></a>
-### Keeping Boost Resources Updated
+### 保持 Boost 資源更新
 
-You may want to periodically update your local Boost resources (AI guidelines and skills) to ensure they reflect the latest versions of the Laravel ecosystem packages you have installed. To do so, you can use the `boost:update` Artisan command.
+您可能會想定期更新本機的 Boost 資源（AI 指南與技能），以確保它們反映您已安裝的 Laravel 生態系統套件的最新版本。若要這麼做，您可以使用 `boost:update` Artisan 指令。
 
 ```shell
 php artisan boost:update
 ```
 
-You may also automate this process by adding it to your Composer "post-update-cmd" scripts:
+您也可以將此流程加入 Composer 的 "post-update-cmd" 指令碼來自動化：
 
 ```json
 {
@@ -111,47 +111,47 @@ You may also automate this process by adding it to your Composer "post-update-cm
 }
 ```
 
-By default, the `boost:update` command will also scan your application for any newly installed packages and offer to publish their corresponding guidelines and skills. This prompt is skipped when the command runs non-interactively, such as from a Composer script. If you would like Boost to only update the existing Boost resources already published within your application, you may use the `--no-discover` option:
+根據預設，`boost:update` 指令也會掃描您的應用程式是否有新安裝的套件，並詢問是否要發佈它們對應的指南與技能。當指令以非互動方式執行時（例如從 Composer 指令碼執行），會略過此提示。如果您希望 Boost 只更新應用程式中已發佈的既有 Boost 資源，可以使用 `--no-discover` 選項：
 
 ```shell
 php artisan boost:update --no-discover
 ```
 
 <a name="mcp-server"></a>
-## MCP Server
+## MCP 伺服器
 
-Laravel Boost provides an MCP (Model Context Protocol) server that exposes tools for AI agents to interact with your Laravel application. These tools give agents the ability to inspect your application's structure, query the database, execute code, and more.
+Laravel Boost 提供 MCP（Model Context Protocol）伺服器，公開工具供 AI 代理與您的 Laravel 應用程式互動。這些工具讓代理能夠檢查應用程式的結構、查詢資料庫、執行程式碼，以及更多功能。
 
 <a name="available-mcp-tools"></a>
-### Available MCP Tools
+### 可用的 MCP 工具
 
 <div class="overflow-auto">
 
-| Name                 | Notes                                                                                                       |
+| 名稱                 | 備註                                                                                                       |
 | -------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Browser Logs         | Read logs and errors from the browser                                                                       |
-| Database Connections | Inspect available database connections, including the default connection                                    |
-| Database Query       | Execute a query against the database                                                                        |
-| Database Schema      | Read the database schema                                                                                    |
-| Get Absolute URL     | Convert relative path URIs to absolute so agents generate valid URLs                                        |
-| Last Error           | Read the last error from the application's log files                                                        |
-| Read Log Entries     | Read the last N log entries                                                                                 |
-| Record Rule          | Record a durable [project rule](#project-rules) into `.ai/rules` so future agents inherit it                |
-| Search Docs          | Query the Laravel hosted documentation API service to retrieve documentation based on installed packages    |
+| Browser Logs         | 從瀏覽器讀取日誌與錯誤                                                                                       |
+| Database Connections | 檢查可用的資料庫連線，包括預設連線                                                                          |
+| Database Query       | 對資料庫執行查詢                                                                                             |
+| Database Schema      | 讀取資料庫結構描述                                                                                           |
+| Get Absolute URL     | 將相對路徑 URI 轉換為絕對路徑，讓代理產生有效的 URL                                                         |
+| Last Error           | 從應用程式的日誌檔案讀取最後一則錯誤                                                                          |
+| Read Log Entries     | 讀取最後 N 筆日誌項目                                                                                        |
+| Record Rule          | 將持久的[專案規則](#project-rules)記錄到 `.ai/rules`，讓未來的代理繼承                                         |
+| Search Docs          | 查詢 Laravel 託管的說明文件 API 服務，依照已安裝的套件擷取說明文件                                           |
 
 </div>
 
 <a name="manually-registering-the-mcp-server"></a>
-### Manually Registering the MCP Server
+### 手動註冊 MCP 伺服器
 
-Sometimes you may need to manually register the Laravel Boost MCP server with your editor of choice. You should register the MCP server using the following details:
+有時您可能需要手動向您選擇的編輯器註冊 Laravel Boost MCP 伺服器。您應該使用下列詳細資料註冊 MCP 伺服器：
 
 <table>
 <tr><td><strong>Command</strong></td><td><code>php</code></td></tr>
 <tr><td><strong>Args</strong></td><td><code>artisan boost:mcp</code></td></tr>
 </table>
 
-JSON example:
+JSON 範例：
 
 ```json
 {
@@ -165,18 +165,18 @@ JSON example:
 ```
 
 <a name="ai-guidelines"></a>
-## AI Guidelines
+## AI 指南
 
-AI guidelines are composable instruction files that are loaded upfront to provide AI agents with essential context about Laravel ecosystem packages. These guidelines contain core conventions, best practices, and framework-specific patterns that help agents generate consistent, high-quality code.
+AI 指南是可組合的指令檔案，會在開始時預先載入，為 AI 代理提供 Laravel 生態系統套件的重要情境資訊。這些指南包含核心慣例、最佳實務與框架專屬模式，協助代理產生一致且高品質的程式碼。
 
 <a name="available-ai-guidelines"></a>
-### Available AI Guidelines
+### 可用的 AI 指南
 
-Laravel Boost includes AI guidelines for the following packages and frameworks. The `core` guidelines provide generic, generalized advice to the AI for the given package that is applicable across all versions.
+Laravel Boost 包含下列套件與框架的 AI 指南。`core` 指南針對特定套件提供給 AI 通用、概括的建議，適用於所有版本。
 
 <div class="overflow-auto">
 
-| Package           | Versions Supported     |
+| 套件              | 支援的版本             |
 | ----------------- | ---------------------- |
 | Core & Boost      | core                   |
 | Laravel Framework | core, 10.x, 11.x, 12.x, 13.x |
@@ -201,26 +201,26 @@ Laravel Boost includes AI guidelines for the following packages and frameworks. 
 
 </div>
 
-> **Note:** To keep your AI guidelines up-to-date, see the [Keeping Boost Resources Updated](#keeping-boost-resources-updated) section.
+> **注意：** 若要讓您的 AI 指南保持最新，請參閱[保持 Boost 資源更新](#keeping-boost-resources-updated)一節。
 
 <a name="adding-custom-ai-guidelines"></a>
-### Adding Custom AI Guidelines
+### 新增自訂 AI 指南
 
-To augment Laravel Boost with your own custom AI guidelines, add `.blade.php` or `.md` files to your application's `.ai/guidelines/*` directory. These files will automatically be included with Laravel Boost's guidelines when you run `boost:install`.
+若要使用您自己的自訂 AI 指南擴充 Laravel Boost，請將 `.blade.php` 或 `.md` 檔案加入應用程式的 `.ai/guidelines/*` 目錄。當您執行 `boost:install` 時，這些檔案會自動包含在 Laravel Boost 的指南中。
 
 <a name="overriding-boost-ai-guidelines"></a>
-### Overriding Boost AI Guidelines
+### 覆寫 Boost AI 指南
 
-You can override Boost's built-in AI guidelines by creating your own custom guidelines with matching file paths. When you create a custom guideline that matches an existing Boost guideline path, Boost will use your custom version instead of the built-in one.
+您可以建立路徑相符的自訂指南，藉此覆寫 Boost 內建的 AI 指南。當您建立與現有 Boost 指南路徑相符的自訂指南時，Boost 會使用您的自訂版本來取代內建版本。
 
-For example, to override Boost's "Inertia React v2 Form Guidance" guidelines, create a file at `.ai/guidelines/inertia-react/2/forms.blade.php`. When you run `boost:install`, Boost will include your custom guideline instead of the default one.
+例如，若要覆寫 Boost 的 "Inertia React v2 Form Guidance" 指南，請在 `.ai/guidelines/inertia-react/2/forms.blade.php` 建立檔案。當您執行 `boost:install` 時，Boost 會包含您的自訂指南，而不是預設指南。
 
 <a name="third-party-package-ai-guidelines"></a>
-### Third-Party Package AI Guidelines
+### 第三方套件 AI 指南
 
-If you maintain a third-party package and would like Boost to include AI guidelines for it, you can do so by adding a `resources/boost/guidelines/core.blade.php` file to your package. When users of your package run `php artisan boost:install`, Boost will automatically load your guidelines.
+如果您維護第三方套件，並希望 Boost 包含其 AI 指南，可以在套件中加入 `resources/boost/guidelines/core.blade.php` 檔案。當套件使用者執行 `php artisan boost:install` 時，Boost 會自動載入您的指南。
 
-AI guidelines should provide a short overview of what your package does, outline any required file structure or conventions, and explain how to create or use its main features (with example commands or code snippets). Keep them concise, actionable, and focused on best practices so AI can generate correct code for your users. Here is an example:
+AI 指南應提供套件功能的簡要概覽、概述任何必要的檔案結構或慣例，並說明如何建立或使用其主要功能（附範例指令或程式碼片段）。請讓內容簡潔、可執行且專注於最佳實務，讓 AI 能為您的使用者產生正確的程式碼。以下是一個範例：
 
 ```markdown
 ## Package Name
@@ -240,18 +240,18 @@ $result = PackageName::featureTwo($param1, $param2);
 ```
 
 <a name="agent-skills"></a>
-## Agent Skills
+## 代理技能
 
-[Agent Skills](https://agentskills.io/home) are lightweight, targeted knowledge modules that agents can activate on-demand when working on specific domains. Unlike guidelines, which are loaded upfront, skills allow detailed patterns and best practices to be loaded only when relevant, reducing context bloat and improving the relevance of AI-generated code.
+[Agent Skills](https://agentskills.io/home) 是輕量、針對性的知識模組，代理可以在處理特定領域時隨選啟用。指南會在開始時預先載入，相較之下，技能讓詳細模式與最佳實務只在相關時才載入，減少情境膨脹並提升 AI 產生程式碼的相關性。
 
-When you run `boost:install` and select skills as a feature, skills are automatically installed based on the packages detected in your `composer.json`. For example, if your project includes `livewire/livewire`, the `livewire-development` skill will be installed automatically. Skills included with Boost, such as `infer-conventions`, are installed regardless of which packages you have.
+當您執行 `boost:install` 並選擇將技能作為功能時，技能會根據 `composer.json` 中偵測到的套件自動安裝。例如，如果您的專案包含 `livewire/livewire`，`livewire-development` 技能就會自動安裝。Boost 內附的技能（例如 `infer-conventions`）則無論您安裝了哪些套件都會安裝。
 
 <a name="available-skills"></a>
-### Available Skills
+### 可用技能
 
 <div class="overflow-auto">
 
-| Skill                      | Package        |
+| 技能                       | 套件           |
 | -------------------------- | -------------- |
 | fluxui-development         | Flux UI        |
 | folio-routing              | Folio          |
@@ -269,34 +269,34 @@ When you run `boost:install` and select skills as a feature, skills are automati
 
 </div>
 
-> **Note:** To keep your skills up-to-date, see the [Keeping Boost Resources Updated](#keeping-boost-resources-updated) section.
+> **注意：** 若要讓您的技能保持最新，請參閱[保持 Boost 資源更新](#keeping-boost-resources-updated)一節。
 
 <a name="custom-skills"></a>
-### Custom Skills
+### 自訂技能
 
-To create your own custom skills, add a `SKILL.md` file to your application's `.ai/skills/{skill-name}/` directory. When you run `boost:update`, your custom skills will be installed alongside Boost's built-in skills.
+若要建立自己的自訂技能，請將 `SKILL.md` 檔案加入應用程式的 `.ai/skills/{skill-name}/` 目錄。當您執行 `boost:update` 時，您的自訂技能會與 Boost 內建的技能一起安裝。
 
-For example, to create a custom skill for your application's domain logic:
+例如，若要為應用程式的領域邏輯建立自訂技能：
 
 ```
 .ai/skills/creating-invoices/SKILL.md
 ```
 
 <a name="overriding-skills"></a>
-### Overriding Skills
+### 覆寫技能
 
-You can override Boost's built-in skills by creating your own custom skills with matching names. When you create a custom skill that matches an existing Boost skill name, Boost will use your custom version instead of the built-in one.
+您可以建立名稱相符的自訂技能，藉此覆寫 Boost 內建的技能。當您建立與現有 Boost 技能名稱相符的自訂技能時，Boost 會使用您的自訂版本來取代內建版本。
 
-For example, to override Boost's `livewire-development` skill, create a file at `.ai/skills/livewire-development/SKILL.md`. When you run `boost:update`, Boost will include your custom skill instead of the default one.
+例如，若要覆寫 Boost 的 `livewire-development` 技能，請在 `.ai/skills/livewire-development/SKILL.md` 建立檔案。當您執行 `boost:update` 時，Boost 會包含您的自訂技能，而不是預設技能。
 
 <a name="third-party-package-skills"></a>
-### Third-Party Package Skills
+### 第三方套件技能
 
-If you maintain a third-party package and would like Boost to include skills for it, you can do so by adding a `resources/boost/skills/{skill-name}/SKILL.md` file to your package. When users of your package run `php artisan boost:install`, Boost will automatically install your skills based on user preference.
+如果您維護第三方套件，並希望 Boost 包含其技能，可以在套件中加入 `resources/boost/skills/{skill-name}/SKILL.md` 檔案。當套件使用者執行 `php artisan boost:install` 時，Boost 會依照使用者的偏好自動安裝您的技能。
 
-Boost Skills support the [Agent Skills format](https://agentskills.io/what-are-skills) and should be structured as a folder containing a `SKILL.md` file with YAML frontmatter and Markdown instructions. The `SKILL.md` file must include required frontmatter (`name` and `description`) and can optionally include scripts, templates, and reference materials.
+Boost 技能支援 [Agent Skills 格式](https://agentskills.io/what-are-skills)，應結構化為包含 `SKILL.md` 檔案的資料夾，其中含有 YAML frontmatter 與 Markdown 指示。`SKILL.md` 檔案必須包含必要的 frontmatter（`name` 與 `description`），並可選擇性地包含指令碼、範本與參考資料。
 
-Skills should outline any required file structure or conventions, and explain how to create or use its main features (with example commands or code snippets). Keep them concise, actionable, and focused on best practices so AI can generate correct code for your users:
+技能應概述任何必要的檔案結構或慣例，並說明如何建立或使用其主要功能（附範例指令或程式碼片段）。請讓內容簡潔、可執行且專注於最佳實務，讓 AI 能為您的使用者產生正確的程式碼：
 
 ```markdown
 ---
@@ -318,42 +318,42 @@ $result = PackageName::featureTwo($param1, $param2);
 ```
 
 <a name="guidelines-vs-skills"></a>
-## Guidelines vs. Skills
+## 指南與技能
 
-Laravel Boost provides two distinct ways to give AI agents context about your application: **guidelines** and **skills**.
+Laravel Boost 提供兩種截然不同的方式，為 AI 代理提供應用程式的情境資訊：**指南**與**技能**。
 
-**Guidelines** are loaded upfront when the AI agent starts, providing essential context about Laravel conventions and best practices that apply broadly across your codebase.
+**指南**會在 AI 代理啟動時預先載入，提供 Laravel 慣例與最佳實務的重要情境資訊，廣泛適用於您的程式碼庫。
 
-**Skills** are activated on-demand when working on specific tasks, containing detailed patterns for particular domains (like Livewire components or Pest tests). Loading skills only when relevant reduces context bloat and improves code quality.
+**技能**會在處理特定任務時隨選啟用，包含特定領域的詳細模式（例如 Livewire 元件或 Pest 測試）。只在相關時載入技能可減少情境膨脹並提升程式碼品質。
 
 <div class="overflow-auto">
 
-| Aspect      | Guidelines                        | Skills                           |
+| 面向     | 指南                          | 技能                           |
 | ----------- | --------------------------------- | -------------------------------- |
-| **Loaded**  | Upfront, always present           | On-demand, when relevant         |
-| **Scope**   | Broad, foundational               | Focused, task-specific           |
-| **Purpose** | Core conventions & best practices | Detailed implementation patterns |
+| **載入時機**  | 預先載入，一律存在                | 隨選，於相關時載入               |
+| **範圍**   | 廣泛、基礎                        | 聚焦、特定任務                   |
+| **用途** | 核心慣例與最佳實務                | 詳細實作模式                     |
 
 </div>
 
-Both guidelines and skills describe the Laravel ecosystem. To capture the conventions of your own application, you should use [project rules](#project-rules).
+指南與技能都用來描述 Laravel 生態系統。若要擷取您自己應用程式的慣例，您應該使用[專案規則](#project-rules)。
 
 <a name="project-rules"></a>
-## Project Rules
+## 專案規則
 
-While guidelines and skills teach agents how to write Laravel, project rules teach them how to write your application. A rule is anything you would otherwise need to explain again in every new session:
+指南與技能教導代理如何撰寫 Laravel，而專案規則則教導它們如何撰寫您的應用程式。規則是任何您原本需要在每個新工作階段中重新解釋的內容：
 
 <div class="content-list" markdown="1">
 
-- Decisions made along the way by you, your agents, or your teammates.
-- Style guidelines and preferences that are difficult to get an agent to follow.
-- Traps and constraints that can't be inferred from the surrounding code.
+- 您、您的代理或您的團隊成員在過程中做出的決策。
+- 難以讓代理遵循的樣式指南與偏好。
+- 無法從周遭程式碼推斷的陷阱與限制條件。
 
 </div>
 
-Rules are stored as Markdown files within your application's `.ai/rules` directory and should be committed to source control. Unlike an agent's own memory, which is personal and session-scoped, your rules are shared with your team and with every agent that works on your application.
+規則以 Markdown 檔案儲存於應用程式的 `.ai/rules` 目錄中，並應提交至版本控制。代理自身的記憶是個人的且僅限於該工作階段，相較之下，您的規則會與團隊及每位在您的應用程式上工作的代理共用。
 
-Each rule file declares the file globs it applies to within its frontmatter:
+每個規則檔案會在其 frontmatter 中宣告其適用的檔案 glob：
 
 ```markdown
 ---
@@ -370,7 +370,7 @@ current tenant's query scope. Extending Laravel's base controller directly will 
 data across tenants.
 ```
 
-In addition, Boost maintains an `.ai/rules/index.md` file which maps globs to their rule files. Agents are instructed to consult this index before planning or editing any file, so a rule is only loaded when it is relevant:
+此外，Boost 會維護一個 `.ai/rules/index.md` 檔案，將 glob 對應到其規則檔案。代理會被指示在規劃或編輯任何檔案之前先查閱此索引，因此規則只會在相關時才載入：
 
 ```markdown
 # Project Rules Index
@@ -384,53 +384,53 @@ Before planning or editing, find the row whose globs match the file's path and r
 ```
 
 > [!NOTE]
-> Unlike the `.mcp.json` and generated guideline files, the `.ai/rules` directory should be committed to source control so that your rules are shared with your team.
+> 有別於 `.mcp.json` 與產生的指南檔案，`.ai/rules` 目錄應提交至版本控制，讓您的規則與團隊共用。
 
 <a name="recording-rules"></a>
-### Recording Rules
+### 記錄規則
 
-To record a rule, you may simply ask your agent to remember it:
+若要記錄規則，您可以直接請代理記住它：
 
 ```text
 Remember that all money values are stored as integer cents, never as floats.
 ```
 
-The agent will invoke Boost's `record-rule` MCP tool with a `glob`, a short `title`, and a `note`. Boost will then file the rule under the matching area, creating the rule file if needed, and update the index.
+代理會使用 `glob`、簡短的 `title` 與 `note` 呼叫 Boost 的 `record-rule` MCP 工具。接著 Boost 會將規則歸檔到相符的區域、視需要建立規則檔案，並更新索引。
 
-You should always record rules using the `record-rule` tool rather than creating rule files by hand. Boost regenerates `.ai/rules/index.md` as part of recording a rule, and agents rely on that index to discover which rules apply to the file they are working on. A rule file that is added manually will not be discovered until the index is next regenerated.
+您應該一律使用 `record-rule` 工具來記錄規則，而不是手動建立規則檔案。Boost 會在記錄規則時一併重新產生 `.ai/rules/index.md`，而代理仰賴該索引來探索哪些規則適用於它們正在處理的檔案。手動新增的規則檔案在下次重新產生索引之前不會被發現。
 
 <a name="inferring-your-applications-conventions"></a>
-### Inferring Your Application's Conventions
+### 推斷應用程式的慣例
 
-Recording rules one at a time works well going forward; however, an existing application already contains years of conventions. The `infer-conventions` skill will bootstrap your rules from the code you have already written. To get started, ask your agent to use the skill:
+一次記錄一條規則對未來而言很有效；然而，既有的應用程式已經包含了多年的慣例。`infer-conventions` 技能會根據您已撰寫的程式碼，為您的規則進行初步建置。若要開始，請要求您的代理使用該技能：
 
 ```text
 Use the infer-conventions skill
 ```
 
-The skill will sweep your application across a checklist of Laravel convention dimensions, including validation, controllers, authorization, models, architecture, testing, frontend, database, and console, followed by an open-ended pass for patterns such as base classes, shared traits, and module layouts.
+該技能會依照 Laravel 慣例面向的清單掃描您的應用程式，包括驗證、控制器、授權、模型、架構、測試、前端、資料庫與主控台，接著再進行一輪開放式的檢查，尋找基底類別、共用的 trait 與模組配置等模式。
 
-The skill documents what your code actually does rather than what it should do. It records only well-supported, non-default conventions, skips framework defaults and anything Pint or Rector already enforces, and reports genuinely mixed patterns instead of recording them. Before writing any rules, the skill will present each convention it discovered, along with its supporting evidence, for your approval. If you would like the skill to record all discovered conventions without confirmation, you may tell it to "yolo".
+該技能記載的是您的程式碼實際的做法，而不是它應該怎麼做。它只會記錄有充分支持、非預設的慣例，略過框架預設值以及 Pint 或 Rector 已經強制執行的任何內容，並回報真正混雜的模式，而不是將它們記錄下來。在寫入任何規則之前，該技能會呈現它發現的每項慣例及其支持證據，供您核准。如果您希望該技能在未經確認的情況下記錄所有發現的慣例，可以告訴它「yolo」。
 
 <a name="disabling-project-rules"></a>
-### Disabling Project Rules
+### 停用專案規則
 
-Project rules are enabled by default. To disable them entirely, define the following environment variable. This removes the `record-rule` MCP tool and stops Boost from managing the `.ai/rules` directory:
+專案規則預設為啟用。若要完全停用它們，請定義下列環境變數。這會移除 `record-rule` MCP 工具，並讓 Boost 停止管理 `.ai/rules` 目錄：
 
 ```ini
 BOOST_RULES_ENABLED=false
 ```
 
 <a name="documentation-api"></a>
-## Documentation API
+## 說明文件 API
 
-Laravel Boost includes a Documentation API that provides AI agents with access to an extensive knowledge base containing over 17,000 pieces of Laravel-specific information. The API uses semantic search with embeddings to deliver precise, context-aware results.
+Laravel Boost 包含說明文件 API，為 AI 代理提供存取廣大知識庫的權限，其中包含超過 17,000 筆 Laravel 專屬資訊。此 API 使用搭配嵌入的語意搜尋，提供精確且符合情境的結果。
 
-The `Search Docs` MCP tool allows agents to query the Laravel hosted documentation API service to retrieve documentation based on your installed packages. Boost's AI guidelines and skills will automatically instruct your coding agent to use this API.
+`Search Docs` MCP 工具讓代理查詢 Laravel 託管的說明文件 API 服務，依照您已安裝的套件擷取說明文件。Boost 的 AI 指南與技能會自動指示您的編碼代理使用此 API。
 
 <div class="overflow-auto">
 
-| Package           | Versions Supported |
+| 套件              | 支援的版本         |
 | ----------------- | ------------------ |
 | Laravel Framework | 10.x, 11.x, 12.x, 13.x |
 | Filament          | 2.x, 3.x, 4.x, 5.x |
@@ -444,21 +444,21 @@ The `Search Docs` MCP tool allows agents to query the Laravel hosted documentati
 </div>
 
 <a name="extending-boost"></a>
-## Extending Boost
+## 擴充 Boost
 
-Boost works with many popular IDEs and AI agents out of the box. If your coding tool isn't supported yet, you can create your own agent and integrate it with Boost.
+Boost 開箱即支援許多熱門的 IDE 與 AI 代理。如果您的編碼工具尚未受到支援，您可以建立自己的代理並將其與 Boost 整合。
 
 <a name="adding-support-for-other-ides-ai-agents"></a>
-### Adding Support for Other IDEs / AI Agents
+### 新增對其他 IDE／AI 代理的支援
 
-To add support for a new IDE or AI agent, create a class that extends `Laravel\Boost\Install\Agents\Agent` and implement one or more of the following contracts depending on what you need:
+若要為新的 IDE 或 AI 代理新增支援，請建立一個繼承 `Laravel\Boost\Install\Agents\Agent` 的類別，並依您的需求實作下列一或多個契約：
 
-- `Laravel\Boost\Contracts\SupportsGuidelines` - Adds support for AI guidelines.
-- `Laravel\Boost\Contracts\SupportsMcp` - Adds support for MCP.
-- `Laravel\Boost\Contracts\SupportsSkills` - Adds support for Agent Skills.
+- `Laravel\Boost\Contracts\SupportsGuidelines` - 新增對 AI 指南的支援。
+- `Laravel\Boost\Contracts\SupportsMcp` - 新增對 MCP 的支援。
+- `Laravel\Boost\Contracts\SupportsSkills` - 新增對代理技能的支援。
 
 <a name="writing-the-agent"></a>
-#### Writing the Agent
+#### 撰寫代理
 
 ```php
 <?php
@@ -478,12 +478,12 @@ class CustomAgent extends Agent implements SupportsGuidelines, SupportsMcp, Supp
 }
 ```
 
-For an example implementation, see [ClaudeCode.php](https://github.com/laravel/boost/blob/main/src/Install/Agents/ClaudeCode.php).
+如需範例實作，請參閱 [ClaudeCode.php](https://github.com/laravel/boost/blob/main/src/Install/Agents/ClaudeCode.php)。
 
 <a name="registering-the-agent"></a>
-#### Registering the Agent
+#### 註冊代理
 
-Register your custom agent in the `boot` method of your application's `App\Providers\AppServiceProvider`:
+在應用程式的 `App\Providers\AppServiceProvider` 的 `boot` 方法中註冊您的自訂代理：
 
 ```php
 use Laravel\Boost\Boost;
@@ -494,4 +494,4 @@ public function boot(): void
 }
 ```
 
-Once registered, your agent will be available for selection when running `php artisan boost:install`.
+註冊之後，執行 `php artisan boost:install` 時就可以選取您的代理。

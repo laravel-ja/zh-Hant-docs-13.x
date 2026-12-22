@@ -18,12 +18,12 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 56/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 60/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
 | 1 | releases.md | 185 | 未訳 |
-| 2 | upgrade.md | 515 | 未訳 |
+| 2 | upgrade.md | 515 | 完了 |
 | 3 | contributions.md | 178 | 未訳 |
 | 4 | installation.md | 337 | 未訳 |
 | 5 | configuration.md | 416 | 未訳 |
@@ -83,7 +83,7 @@
 | 59 | pagination.md | 416 | 未訳 |
 | 60 | migrations.md | 1664 | 完了 |
 | 61 | seeding.md | 156 | 未訳 |
-| 62 | redis.md | 519 | 未訳 |
+| 62 | redis.md | 519 | 完了 |
 | 63 | mongodb.md | 107 | 未訳 |
 | 64 | eloquent.md | 2030 | 完了 |
 | 65 | eloquent-relationships.md | 2652 | 完了 |
@@ -96,7 +96,7 @@
 | 72 | ai-sdk.md | 3971 | 完了 |
 | 73 | converse.md | 2995 | 完了 |
 | 74 | mcp.md | 2561 | 完了 |
-| 75 | boost.md | 497 | 未訳 |
+| 75 | boost.md | 497 | 完了 |
 | 76 | agent-kit.md | 409 | 未訳 |
 | 77 | testing.md | 280 | 未訳 |
 | 78 | http-tests.md | 2239 | 完了 |
@@ -125,7 +125,7 @@
 | 101 | sanctum.md | 524 | 完了 |
 | 102 | scout.md | 1450 | 完了 |
 | 103 | socialite.md | 302 | 未訳 |
-| 104 | telescope.md | 513 | 未訳 |
+| 104 | telescope.md | 513 | 完了 |
 | 105 | valet.md | 560 | 完了 |
 | 106 | documentation.md | 118 | 未訳 |
 | 107 | license.md | 20 | 原文維持 |

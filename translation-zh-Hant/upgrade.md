@@ -1,106 +1,106 @@
-# Upgrade Guide
+# 升級指南
 
-- [Upgrading To 13.0 From 12.x](#upgrade-13.0)
-    - [Upgrading Using AI](#upgrading-using-ai)
+- [從 12.x 升級至 13.0](#upgrade-13.0)
+    - [使用 AI 升級](#upgrading-using-ai)
 
 <a name="high-impact-changes"></a>
-## High Impact Changes
+## 高影響變更
 
 <div class="content-list" markdown="1">
 
-- [Updating Dependencies](#updating-dependencies)
-- [Updating the Laravel Installer](#updating-the-laravel-installer)
-- [Request Forgery Protection](#request-forgery-protection)
+- [更新相依套件](#updating-dependencies)
+- [更新 Laravel 安裝程式](#updating-the-laravel-installer)
+- [請求偽造防護](#request-forgery-protection)
 
 </div>
 
 <a name="medium-impact-changes"></a>
-## Medium Impact Changes
+## 中等影響變更
 
 <div class="content-list" markdown="1">
 
-- [Cache `serializable_classes` Configuration](#cache-serializable_classes-configuration)
-- [Database `upsert` With MySQL or MariaDB](#database-upsert-mariadb-mysql)
+- [快取 `serializable_classes` 設定](#cache-serializable_classes-configuration)
+- [MySQL 或 MariaDB 的資料庫 `upsert`](#database-upsert-mariadb-mysql)
 
 </div>
 
 <a name="low-impact-changes"></a>
-## Low Impact Changes
+## 低影響變更
 
 <div class="content-list" markdown="1">
 
-- [Cache Prefixes and Session Cookie Names](#cache-prefixes-and-session-cookie-names)
-- [Collection Model Serialization Restores Eager-Loaded Relations](#collection-model-serialization-restores-eager-loaded-relations)
-- [`Container::call` and Nullable Class Defaults](#containercall-and-nullable-class-defaults)
-- [Domain Route Registration Precedence](#domain-route-registration-precedence)
-- [Global Scope Removal in Nested Where Conditions](#global-scope-removal-in-nested-where-conditions)
-- [`JobAttempted` Event Exception Payload](#jobattempted-event-exception-payload)
-- [Manager `extend` Callback Binding](#manager-extend-callback-binding)
-- [MySQL `DELETE` Queries With `JOIN`, `ORDER BY`, and `LIMIT`](#mysql-delete-queries-with-join-order-by-and-limit)
-- [Pagination Bootstrap View Names](#pagination-bootstrap-view-names)
-- [Polymorphic Pivot Table Name Generation](#polymorphic-pivot-table-name-generation)
-- [`QueueBusy` Event Property Rename](#queuebusy-event-property-rename)
-- [Session `serialization` Configuration](#session-serialization-configuration)
-- [`Str` Factories Reset Between Tests](#str-factories-reset-between-tests)
+- [快取前綴與工作階段 Cookie 名稱](#cache-prefixes-and-session-cookie-names)
+- [集合模型序列化還原預先載入的關聯](#collection-model-serialization-restores-eager-loaded-relations)
+- [`Container::call` 與可為 null 的類別預設值](#containercall-and-nullable-class-defaults)
+- [網域路由註冊優先順序](#domain-route-registration-precedence)
+- [巢狀 where 條件中的全域範圍移除](#global-scope-removal-in-nested-where-conditions)
+- [`JobAttempted` 事件的例外酬載](#jobattempted-event-exception-payload)
+- [管理器 `extend` 回呼繫結](#manager-extend-callback-binding)
+- [搭配 `JOIN`、`ORDER BY` 與 `LIMIT` 的 MySQL `DELETE` 查詢](#mysql-delete-queries-with-join-order-by-and-limit)
+- [分頁 Bootstrap 視圖名稱](#pagination-bootstrap-view-names)
+- [多型中介表名稱產生](#polymorphic-pivot-table-name-generation)
+- [`QueueBusy` 事件屬性重新命名](#queuebusy-event-property-rename)
+- [工作階段 `serialization` 設定](#session-serialization-configuration)
+- [在測試之間重設 `Str` 工廠](#str-factories-reset-between-tests)
 
 </div>
 
 <a name="upgrade-13.0"></a>
-## Upgrading To 13.0 From 12.x
+## 從 12.x 升級至 13.0
 
-#### Estimated Upgrade Time: 10 Minutes
+#### 預估升級時間：10 分鐘
 
 > [!NOTE]
-> We attempt to document every possible breaking change. Since some of these breaking changes are in obscure parts of the framework only a portion of these changes may actually affect your application. To save time, you may use [Shift](https://laravelshift.com). Shift is a community-maintained service that automates Laravel upgrades.
+> 我們會嘗試記錄所有可能的破壞性變更。由於其中一些破壞性變更位於框架較隱晦的部分，這些變更實際上可能只有一部分會影響您的應用程式。為節省時間，您可以使用 [Shift](https://laravelshift.com)。Shift 是由社群維護的服務，可自動化 Laravel 升級。
 
 <a name="upgrading-using-ai"></a>
-### Upgrading Using AI
+### 使用 AI 升級
 
-You can automate your upgrade using [Laravel Boost](https://github.com/laravel/boost). Boost is a first-party MCP server that provides your AI assistant with guided upgrade prompts — once installed in any Laravel 12 application, use the `/upgrade-laravel-v13` slash command in Claude Code, Cursor, OpenCode, Gemini, or VS Code to begin the upgrade to Laravel 13. This command requires Laravel Boost `^2.0`.
+您可以使用 [Laravel Boost](https://github.com/laravel/boost) 自動化升級。Boost 是第一方 MCP 伺服器，可為您的 AI 助理提供引導式升級提示。只要將其安裝在任何 Laravel 12 應用程式中，即可在 Claude Code、Cursor、OpenCode、Gemini 或 VS Code 中使用 `/upgrade-laravel-v13` 斜線指令，開始升級至 Laravel 13。此指令需要 Laravel Boost `^2.0`。
 
 <a name="updating-dependencies"></a>
-### Updating Dependencies
+### 更新相依套件
 
-**Likelihood Of Impact: High**
+**影響可能性：高**
 
-You should update the following dependencies in your application's `composer.json` file:
+您應該更新應用程式 `composer.json` 檔案中的下列相依套件：
 
 <div class="content-list" markdown="1">
 
-- `laravel/framework` to `^13.0`
-- `laravel/boost` to `^2.0`
-- `laravel/tinker` to `^3.0`
-- `phpunit/phpunit` to `^12.0`
-- `pestphp/pest` to `^4.0`
+- `laravel/framework` 更新至 `^13.0`
+- `laravel/boost` 更新至 `^2.0`
+- `laravel/tinker` 更新至 `^3.0`
+- `phpunit/phpunit` 更新至 `^12.0`
+- `pestphp/pest` 更新至 `^4.0`
 
 </div>
 
 <a name="updating-the-laravel-installer"></a>
-### Updating the Laravel Installer
+### 更新 Laravel 安裝程式
 
-If you are using the Laravel installer CLI tool to create new Laravel applications, you should update your installer installation for Laravel 13.x compatibility.
+如果您使用 Laravel 安裝程式 CLI 工具來建立新的 Laravel 應用程式，您應該更新您的安裝程式，以與 Laravel 13.x 相容。
 
-If you installed the Laravel installer via `composer global require`, you may update the installer using `composer global update`:
+如果您是透過 `composer global require` 安裝 Laravel 安裝程式，您可以使用 `composer global update` 來更新安裝程式：
 
 ```shell
 composer global update laravel/installer
 ```
 
-Or, if you are using [Laravel Herd's](https://herd.laravel.com) bundled copy of the Laravel installer, you should update your Herd installation to the latest release.
+或者，如果您使用 [Laravel Herd](https://herd.laravel.com) 內附的 Laravel 安裝程式，您應該將 Herd 安裝更新至最新版本。
 
 <a name="cache"></a>
-### Cache
+### 快取
 
 <a name="cache-prefixes-and-session-cookie-names"></a>
-#### Cache Prefixes and Session Cookie Names
+#### 快取前綴與工作階段 Cookie 名稱
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-Laravel's default cache and Redis key prefixes now use hyphenated suffixes.
+Laravel 預設的快取與 Redis 鍵前綴現在使用以連字號分隔的後綴。
 
-In most applications, this change will not apply because application-level configuration files already define these values. This primarily affects applications that rely on framework-level fallback configuration when corresponding application config values are not present.
+在大多數應用程式中，這項變更不會造成影響，因為應用程式層級的設定檔已經定義了這些值。這主要影響在應用程式設定值不存在時，依賴框架層級備援設定的應用程式。
 
-If your application relies on these generated defaults, cache keys and session cookie names may change after upgrading:
+如果您的應用程式依賴這些產生的預設值，升級後快取鍵與工作階段 Cookie 名稱可能會變更：
 
 ```php
 // Laravel <= 12.x
@@ -114,14 +114,14 @@ Str::slug((string) env('APP_NAME', 'laravel')).'-database-';
 Str::slug((string) env('APP_NAME', 'laravel')).'-session';
 ```
 
-To retain previous behavior, explicitly configure `CACHE_PREFIX`, `REDIS_PREFIX`, and `SESSION_COOKIE` in your environment.
+若要保留先前的行為，請在您的環境中明確設定 `CACHE_PREFIX`、`REDIS_PREFIX` 與 `SESSION_COOKIE`。
 
 <a name="store-and-repository-contracts-touch"></a>
-#### `Store` and `Repository` Contracts: `touch`
+#### `Store` 與 `Repository` 契約：`touch`
 
-**Likelihood Of Impact: Very Low**
+**影響可能性：極低**
 
-The cache contracts now include a `touch` method for extending item TTLs. If you maintain custom cache store implementations, you should add this method:
+快取契約現在包含 `touch` 方法，用於延長項目的 TTL。如果您維護自訂的快取存放區實作，您應該加入此方法：
 
 ```php
 // Illuminate\Contracts\Cache\Store
@@ -129,11 +129,11 @@ public function touch($key, $seconds);
 ```
 
 <a name="cache-serializable_classes-configuration"></a>
-#### Cache `serializable_classes` Configuration
+#### 快取 `serializable_classes` 設定
 
-**Likelihood Of Impact: Medium**
+**影響可能性：中**
 
-The default application `cache` configuration now includes a `serializable_classes` option set to `false`. This hardens cache unserialization behavior to help prevent PHP deserialization gadget chain attacks if your application's `APP_KEY` is leaked. If your application intentionally stores PHP objects in cache, you should explicitly list the classes that may be unserialized:
+應用程式預設的 `cache` 設定現在包含設為 `false` 的 `serializable_classes` 選項。這會強化快取的反序列化行為，以協助防止在您的應用程式的 `APP_KEY` 外洩時發生 PHP 反序列化 gadget 鏈攻擊。如果您的應用程式刻意將 PHP 物件儲存在快取中，您應該明確列出可以反序列化的類別：
 
 ```php
 'serializable_classes' => [
@@ -142,17 +142,17 @@ The default application `cache` configuration now includes a `serializable_class
 ],
 ```
 
-If your application previously relied on unserializing arbitrary cached objects, you will need to migrate that usage to explicit class allow-lists or to non-object cache payloads (such as arrays).
+如果您的應用程式先前依賴反序列化任意的快取物件，您必須將該用法遷移為明確的類別允許清單，或改用非物件的快取酬載（例如陣列）。
 
 <a name="container"></a>
-### Container
+### 容器
 
 <a name="containercall-and-nullable-class-defaults"></a>
-#### `Container::call` and Nullable Class Defaults
+#### `Container::call` 與可為 null 的類別預設值
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-`Container::call` now respects nullable class parameter defaults when no binding exists, matching constructor injection behavior introduced in Laravel 12:
+`Container::call` 現在會在沒有繫結存在時，尊重可為 null 的類別參數預設值，與 Laravel 12 導入的建構函式注入行為一致：
 
 ```php
 $container->call(function (?Carbon $date = null) {
@@ -163,70 +163,70 @@ $container->call(function (?Carbon $date = null) {
 // Laravel >= 13.x: null
 ```
 
-If your method-call injection logic depended on the previous behavior, you may need to update it.
+如果您的方法呼叫注入邏輯依賴先前的行為，您可能需要更新它。
 
 <a name="contracts"></a>
-### Contracts
+### 契約
 
 <a name="dispatcher-contract-dispatchafterresponse"></a>
-#### `Dispatcher` Contract: `dispatchAfterResponse`
+#### `Dispatcher` 契約：`dispatchAfterResponse`
 
-**Likelihood Of Impact: Very Low**
+**影響可能性：極低**
 
-The `Illuminate\Contracts\Bus\Dispatcher` contract now includes the `dispatchAfterResponse($command, $handler = null)` method.
+`Illuminate\Contracts\Bus\Dispatcher` 契約現在包含 `dispatchAfterResponse($command, $handler = null)` 方法。
 
-If you maintain a custom dispatcher implementation, add this method to your class.
+如果您維護自訂的派送器實作，請將此方法加入您的類別。
 
 <a name="responsefactory-contract-eventstream"></a>
-#### `ResponseFactory` Contract: `eventStream`
+#### `ResponseFactory` 契約：`eventStream`
 
-**Likelihood Of Impact: Very Low**
+**影響可能性：極低**
 
-The `Illuminate\Contracts\Routing\ResponseFactory` contract now includes an `eventStream` signature.
+`Illuminate\Contracts\Routing\ResponseFactory` 契約現在包含 `eventStream` 簽章。
 
-If you maintain a custom implementation of this contract, you should add this method.
+如果您維護此契約的自訂實作，您應該加入此方法。
 
 <a name="mustverifyemail-contract-markemailasunverified"></a>
-#### `MustVerifyEmail` Contract: `markEmailAsUnverified`
+#### `MustVerifyEmail` 契約：`markEmailAsUnverified`
 
-**Likelihood Of Impact: Very Low**
+**影響可能性：極低**
 
-The `Illuminate\Contracts\Auth\MustVerifyEmail` contract now includes `markEmailAsUnverified()`.
+`Illuminate\Contracts\Auth\MustVerifyEmail` 契約現在包含 `markEmailAsUnverified()`。
 
-If you provide a custom implementation of this contract, add this method to remain compatible.
+如果您提供此契約的自訂實作，請加入此方法以維持相容。
 
 <a name="database"></a>
-### Database
+### 資料庫
 
 <a name="database-upsert-mariadb-mysql"></a>
-#### Database `upsert` With MySQL or MariaDB
+#### MySQL 或 MariaDB 的資料庫 `upsert`
 
-**Likelihood Of Impact: Medium**
+**影響可能性：中**
 
-Laravel now validates that the caller provides a non-empty value for `uniqueBy`, and will throw an `InvalidArgumentException` instead of generating invalid SQL.
+Laravel 現在會驗證呼叫端是否為 `uniqueBy` 提供非空的值，並會擲出 `InvalidArgumentException`，而不是產生無效的 SQL。
 
-Although the MariaDB and MySQL database drivers ignore the `uniqueBy` value and always use the table's primary and unique indexes to detect existing records, the validation still applies. An `InvalidArgumentException` will be thrown if `uniqueBy` is empty.
+儘管 MariaDB 與 MySQL 資料庫驅動程式會忽略 `uniqueBy` 的值，並一律使用資料表的主要與唯一索引來偵測既有的記錄，此驗證仍然適用。如果 `uniqueBy` 為空，將會擲出 `InvalidArgumentException`。
 
 <a name="mysql-delete-queries-with-join-order-by-and-limit"></a>
-#### MySQL `DELETE` Queries With `JOIN`, `ORDER BY`, and `LIMIT`
+#### 搭配 `JOIN`、`ORDER BY` 與 `LIMIT` 的 MySQL `DELETE` 查詢
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-Laravel now compiles full `DELETE ... JOIN` queries including `ORDER BY` and `LIMIT` for MySQL grammar.
+Laravel 現在會針對 MySQL 文法編譯完整的 `DELETE ... JOIN` 查詢，包含 `ORDER BY` 與 `LIMIT`。
 
-In previous versions, `ORDER BY` / `LIMIT` clauses could be silently ignored on joined deletes. In Laravel 13, these clauses are included in the generated SQL. As a result, database engines that do not support this syntax (MySQL, and MariaDB before 11.8.1) may now throw a `QueryException` instead of executing an unbounded delete.
+在先前的版本中，`ORDER BY` / `LIMIT` 子句在聯結的刪除查詢上可能會被默默忽略。在 Laravel 13 中，這些子句會包含在產生的 SQL 中。因此，不支援此語法的資料庫引擎（MySQL，以及 11.8.1 之前的 MariaDB）現在可能會擲出 `QueryException`，而不是執行不受限制的刪除。
 
 <a name="eloquent"></a>
 ### Eloquent
 
 <a name="model-booting-and-nested-instantiation"></a>
-#### Model Booting and Nested Instantiation
+#### 模型啟動與巢狀執行個體化
 
-**Likelihood Of Impact: Very Low**
+**影響可能性：極低**
 
-Creating a new model instance while that model is still booting is now disallowed and throws a `LogicException`.
+現在不允許在模型仍在啟動時建立新的模型執行個體，且會擲出 `LogicException`。
 
-This affects code that instantiates models from inside model `boot` methods or trait `boot*` methods:
+這會影響在模型的 `boot` 方法或 trait 的 `boot*` 方法內執行個體化模型的程式碼：
 
 ```php
 protected static function boot()
@@ -238,52 +238,52 @@ protected static function boot()
 }
 ```
 
-Move this logic outside the boot cycle to avoid nested booting.
+請將此邏輯移到啟動週期之外，以避免巢狀啟動。
 
 <a name="polymorphic-pivot-table-name-generation"></a>
-#### Polymorphic Pivot Table Name Generation
+#### 多型中介表名稱產生
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-When table names are inferred for polymorphic pivot models using custom pivot model classes, Laravel now generates pluralized names.
+當使用自訂 pivot 模型類別為多型 pivot 模型推斷資料表名稱時，Laravel 現在會產生複數化的名稱。
 
-If your application depended on the previous singular inferred names for morph pivot tables and used custom pivot classes, you should explicitly define the table name on your pivot model.
+如果您的應用程式依賴先前為 morph pivot 表推斷的單數名稱，且使用了自訂 pivot 類別，您應該在您的 pivot 模型上明確定義資料表名稱。
 
 <a name="collection-model-serialization-restores-eager-loaded-relations"></a>
-#### Collection Model Serialization Restores Eager-Loaded Relations
+#### 集合模型序列化還原預先載入的關聯
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-When Eloquent model collections are serialized and restored (such as in queued jobs), eager-loaded relations are now restored for the collection's models.
+當 Eloquent 模型集合被序列化並還原時（例如在佇列任務中），現在會為集合中的模型還原預先載入的關聯。
 
-If your code depended on relations not being present after deserialization, you may need to adjust that logic.
+如果您的程式碼依賴反序列化後關聯不存在，您可能需要調整該邏輯。
 
 <a name="http-client"></a>
-### HTTP Client
+### HTTP 用戶端
 
 <a name="http-client-response-throw-and-throwif-signatures"></a>
-#### HTTP Client `Response::throw` and `throwIf` Signatures
+#### HTTP 用戶端 `Response::throw` 與 `throwIf` 簽章
 
-**Likelihood Of Impact: Very Low**
+**影響可能性：極低**
 
-The HTTP client response methods now declare their callback parameters in the method signatures:
+HTTP 用戶端回應方法現在會在方法簽章中宣告其回呼參數：
 
 ```php
 public function throw($callback = null);
 public function throwIf($condition, $callback = null);
 ```
 
-If you override these methods in custom response classes, ensure your method signatures are compatible.
+如果您在自訂回應類別中覆寫這些方法，請確保您的方法簽章相容。
 
 <a name="notifications"></a>
-### Notifications
+### 通知
 
 <a name="default-password-reset-subject"></a>
-#### Default Password Reset Subject
+#### 預設密碼重設主旨
 
-**Likelihood Of Impact: Very Low**
+**影響可能性：極低**
 
-Laravel's default password reset mail subject has changed:
+Laravel 預設的密碼重設郵件主旨已變更：
 
 ```text
 // Laravel <= 12.x
@@ -293,26 +293,26 @@ Reset Password Notification
 Reset your password
 ```
 
-If your tests, assertions, or translation overrides depend on the previous default string, update them accordingly.
+如果您的測試、斷言或翻譯覆寫依賴先前的預設字串，請相應地更新它們。
 
 <a name="queued-notifications-and-missing-models"></a>
-#### Queued Notifications and Missing Models
+#### 佇列通知與遺失的模型
 
-**Likelihood Of Impact: Very Low**
+**影響可能性：極低**
 
-Queued notifications now respect the `#[DeleteWhenMissingModels]` attribute and `$deleteWhenMissingModels` property defined on the notification class.
+佇列通知現在會遵循通知類別上定義的 `#[DeleteWhenMissingModels]` 屬性與 `$deleteWhenMissingModels` 屬性。
 
-In previous versions, missing models could still cause queued notification jobs to fail in cases where you expected them to be deleted.
+在先前的版本中，當您預期模型會被刪除時，遺失的模型仍可能導致佇列通知任務失敗。
 
 <a name="queue"></a>
-### Queue
+### 佇列
 
 <a name="jobattempted-event-exception-payload"></a>
-#### `JobAttempted` Event Exception Payload
+#### `JobAttempted` 事件的例外酬載
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-The `Illuminate\Queue\Events\JobAttempted` event now exposes the exception object (or `null`) via `$exception`, replacing the previous boolean `$exceptionOccurred` property:
+`Illuminate\Queue\Events\JobAttempted` 事件現在透過 `$exception` 公開例外物件（或 `null`），取代先前布林值的 `$exceptionOccurred` 屬性：
 
 ```php
 // Laravel <= 12.x
@@ -322,25 +322,25 @@ $event->exceptionOccurred;
 $event->exception;
 ```
 
-If you listen for this event, update your listener code accordingly.
+如果您監聽此事件，請相應地更新您的監聽器程式碼。
 
 <a name="queuebusy-event-property-rename"></a>
-#### `QueueBusy` Event Property Rename
+#### `QueueBusy` 事件屬性重新命名
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-The `Illuminate\Queue\Events\QueueBusy` event property `$connection` has been renamed to `$connectionName` for consistency with other queue events.
+`Illuminate\Queue\Events\QueueBusy` 事件的 `$connection` 屬性已重新命名為 `$connectionName`，以與其他佇列事件保持一致。
 
-If your listeners reference `$connection`, update them to `$connectionName`.
+如果您的監聽器參照 `$connection`，請將其更新為 `$connectionName`。
 
 <a name="queue-contract-method-additions"></a>
-#### `Queue` Contract Method Additions
+#### `Queue` 契約方法新增
 
-**Likelihood Of Impact: Very Low**
+**影響可能性：極低**
 
-The `Illuminate\Contracts\Queue\Queue` contract now includes queue size inspection methods that were previously only declared in docblocks.
+`Illuminate\Contracts\Queue\Queue` 契約現在包含先前僅在 docblock 中宣告的佇列大小檢查方法。
 
-If you maintain custom queue driver implementations of this contract, add implementations for:
+如果您維護此契約的自訂佇列驅動程式實作，請加入以下項目的實作：
 
 <div class="content-list" markdown="1">
 
@@ -352,54 +352,54 @@ If you maintain custom queue driver implementations of this contract, add implem
 </div>
 
 <a name="routing"></a>
-### Routing
+### 路由
 
 <a name="domain-route-registration-precedence"></a>
-#### Domain Route Registration Precedence
+#### 網域路由註冊優先順序
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-Routes with an explicit domain are now prioritized before non-domain routes in route matching.
+具有明確網域的路由現在在路由比對中會優先於非網域路由。
 
-This allows catch-all subdomain routes to behave consistently even when non-domain routes are registered earlier. If your application relied on previous registration precedence between domain and non-domain routes, review route matching behavior.
+這可讓萬用子網域路由的行為保持一致，即使非網域路由較早註冊。如果您的應用程式依賴先前網域路由與非網域路由之間的註冊優先順序，請檢閱路由比對行為。
 
 <a name="session"></a>
-### Session
+### 工作階段
 
 <a name="session-serialization-configuration"></a>
-#### Session `serialization` Configuration
+#### 工作階段 `serialization` 設定
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-To help prevent PHP deserialization gadget chain attacks, the default application skeleton now sets the session `serialization` option to `json` in the `config/session.php` file.
+為協助防止 PHP 反序列化 gadget 鏈攻擊，應用程式預設骨架現在會將 `config/session.php` 檔案中的工作階段 `serialization` 選項設為 `json`。
 
-If you are upgrading an existing application and syncing your configuration files with the Laravel 13 skeleton, updating this value from `php` to `json` will invalidate all active user sessions.
+如果您正在升級現有的應用程式，並將設定檔與 Laravel 13 骨架同步，將此值從 `php` 更新為 `json` 會使所有作用中的使用者工作階段失效。
 
-If you wish to seamlessly maintain active sessions during your upgrade, you should ensure this value remains set to `php`. However, if your application does not store PHP objects in the session and you are comfortable requiring your users to re-authenticate, we recommend updating this value to `json` for improved security.
+如果您希望在升級期間無縫維持作用中的工作階段，您應該確保此值保持設為 `php`。然而，如果您的應用程式不在工作階段中儲存 PHP 物件，且您能接受要求使用者重新驗證，我們建議將此值更新為 `json`，以提升安全性。
 
 <a name="scheduling"></a>
-### Scheduling
+### 排程
 
 <a name="withscheduling-registration-timing"></a>
-#### `withScheduling` Registration Timing
+#### `withScheduling` 註冊時機
 
-**Likelihood Of Impact: Very Low**
+**影響可能性：極低**
 
-Schedules registered via `ApplicationBuilder::withScheduling()` are now deferred until `Schedule` is resolved.
+透過 `ApplicationBuilder::withScheduling()` 註冊的排程現在會延後，直到 `Schedule` 被解析。
 
-If your application relied on immediate schedule registration timing during bootstrap, you may need to adjust that logic.
+如果您的應用程式依賴啟動期間立即註冊排程的時機，您可能需要調整該邏輯。
 
 <a name="security"></a>
-### Security
+### 安全性
 
 <a name="request-forgery-protection"></a>
-#### Request Forgery Protection
+#### 請求偽造防護
 
-**Likelihood Of Impact: High**
+**影響可能性：高**
 
-Laravel's CSRF middleware has been renamed from `VerifyCsrfToken` to `PreventRequestForgery`, and now includes request-origin verification using the `Sec-Fetch-Site` header.
+Laravel 的 CSRF 中介層已從 `VerifyCsrfToken` 重新命名為 `PreventRequestForgery`，且現在包含使用 `Sec-Fetch-Site` 標頭的請求來源驗證。
 
-`VerifyCsrfToken` and `ValidateCsrfToken` remain as deprecated aliases, but direct references should be updated to `PreventRequestForgery`, especially when excluding middleware in tests or route definitions:
+`VerifyCsrfToken` 與 `ValidateCsrfToken` 仍保留為已棄用的別名，但直接參照應更新為 `PreventRequestForgery`，尤其是在測試或路由定義中排除中介層時：
 
 ```php
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -412,51 +412,51 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 ->withoutMiddleware([PreventRequestForgery::class]);
 ```
 
-The middleware configuration API now also provides `preventRequestForgery(...)`.
+中介層設定 API 現在也提供 `preventRequestForgery(...)`。
 
 <a name="support"></a>
-### Support
+### 支援
 
 <a name="manager-extend-callback-binding"></a>
-#### Manager `extend` Callback Binding
+#### 管理器 `extend` 回呼繫結
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-Custom driver closures registered via manager `extend` methods are now bound to the manager instance.
+透過管理器 `extend` 方法註冊的自訂驅動程式閉包，現在會繫結至管理器執行個體。
 
-If you previously relied on another bound object (such as a service provider instance) as `$this` inside these callbacks, you should move those values into closure captures using `use (...)`.
+如果您先前依賴其他已繫結的物件（例如服務提供者執行個體）作為這些回呼內的 `$this`，您應該使用 `use (...)` 將這些值帶入閉包中。
 
 <a name="str-factories-reset-between-tests"></a>
-#### `Str` Factories Reset Between Tests
+#### 在測試之間重設 `Str` 工廠
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-Laravel now resets custom `Str` factories during test teardown.
+Laravel 現在會在測試收尾期間重設自訂的 `Str` 工廠。
 
-If your tests depended on custom UUID / ULID / random string factories persisting between test methods, you should set them in each relevant test or setup hook.
+如果您的測試依賴自訂的 UUID / ULID / 隨機字串工廠在測試方法之間持續存在，您應該在每個相關的測試或 setup hook 中設定它們。
 
 <a name="jsfrom-uses-unescaped-unicode-by-default"></a>
-#### `Js::from` Uses Unescaped Unicode By Default
+#### `Js::from` 預設使用未跳脫的 Unicode
 
-**Likelihood Of Impact: Very Low**
+**影響可能性：極低**
 
-`Illuminate\Support\Js::from` now uses `JSON_UNESCAPED_UNICODE` by default.
+`Illuminate\Support\Js::from` 現在預設使用 `JSON_UNESCAPED_UNICODE`。
 
-If your tests or frontend output comparisons depended on escaped Unicode sequences (for example `\u00e8`), update your expectations.
+如果您的測試或前端輸出比較依賴跳脫的 Unicode 序列（例如 `\u00e8`），請更新您的預期。
 
 <a name="utilities"></a>
-### Utilities
+### 公用程式
 
 <a name="symfony-polyfill"></a>
-#### Symfony PHP 8.5 Polyfill and Global Function Conflicts
+#### Symfony PHP 8.5 Polyfill 與全域函式衝突
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-Laravel 13 introduces a dependency on `symfony/polyfill-php85`. On PHP versions below 8.5, this polyfill defines global functions such as `array_first()` and `array_last()` unless they have already been defined earlier during bootstrap.
+Laravel 13 導入了對 `symfony/polyfill-php85` 的相依性。在低於 8.5 的 PHP 版本上，此 polyfill 會定義全域函式，例如 `array_first()` 與 `array_last()`，除非它們在啟動期間較早時已經被定義。
 
-These functions may conflict with legacy helper packages like `laravel/helpers` or custom global helpers using the same names. For example, the historical `array_first()` helper accepted a callback to return the first matching element, while the polyfilled version only returns the first element of the array.
+這些函式可能會與舊有的輔助套件（例如 `laravel/helpers`）或使用相同名稱的自訂全域輔助函式衝突。例如，早期的 `array_first()` 輔助函式接受回呼以傳回第一個符合的元素，而 polyfill 版本只會傳回陣列的第一個元素。
 
-To avoid conflicts and ensure consistent behavior across PHP versions, you should prefer the `Illuminate\Support\Arr` methods:
+為避免衝突並確保在各種 PHP 版本間的行為一致，您應該優先使用 `Illuminate\Support\Arr` 方法：
 
 ```php
 use Illuminate\Support\Arr;
@@ -467,14 +467,14 @@ Arr::first($array, function ($value) {
 ```
 
 <a name="views"></a>
-### Views
+### 視圖
 
 <a name="pagination-bootstrap-view-names"></a>
-#### Pagination Bootstrap View Names
+#### 分頁 Bootstrap 視圖名稱
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-The internal pagination view names for Bootstrap 3 defaults are now explicit:
+Bootstrap 3 預設的內部分頁視圖名稱現在已明確指定：
 
 ```text
 // Laravel <= 12.x
@@ -486,17 +486,17 @@ pagination::bootstrap-3
 pagination::simple-bootstrap-3
 ```
 
-If your application references the old pagination view names directly, update those references.
+如果您的應用程式直接參照舊的分頁視圖名稱，請更新那些參照。
 
 <a name="eloquent-global-scopes"></a>
-### Eloquent Global Scopes
+### Eloquent 全域範圍
 
 <a name="global-scope-removal-in-nested-where-conditions"></a>
-#### Global Scope Removal in Nested Where Conditions
+#### 巢狀 where 條件中的全域範圍移除
 
-**Likelihood Of Impact: Low**
+**影響可能性：低**
 
-Global scopes removed inside a nested `where` closure now apply to the whole query. In previous versions, Laravel silently ignored them and still applied the scope to the outer query. This affects closures passed to `where`, `orWhere`, `whereNot`, and `orWhereNot` that call `withoutGlobalScope`, `withoutGlobalScopes`, or a local scope that removes a global scope, such as `onlyTrashed`:
+在巢狀的 `where` 閉包內移除的全域範圍現在會套用至整個查詢。在先前的版本中，Laravel 會默默忽略它們，並仍將範圍套用至外部查詢。這會影響傳遞至 `where`、`orWhere`、`whereNot` 與 `orWhereNot` 的閉包，而這些閉包會呼叫 `withoutGlobalScope`、`withoutGlobalScopes`，或會移除全域範圍的本地範圍（例如 `onlyTrashed`）：
 
 ```php
 User::where(function ($query) {
@@ -507,9 +507,9 @@ User::where(function ($query) {
 // Laravel >= 13.x: the "active" scope is removed from the entire query
 ```
 
-Because the scope is no longer applied to the outer query, these queries may now return records they previously excluded. If your application relied on the old behavior, remove the scope removal from the nested closure. If you meant to remove the scope, call it on the outer builder instead, for example `User::withoutGlobalScope('active')->where(...)`.
+由於範圍不再套用至外部查詢，這些查詢現在可能會傳回先前被排除的記錄。如果您的應用程式依賴舊的行為，請改為不要在巢狀閉包中移除範圍。如果您確實打算移除範圍，請改為在外部建構器上呼叫它，例如 `User::withoutGlobalScope('active')->where(...)`。
 
 <a name="miscellaneous"></a>
-### Miscellaneous
+### 雜項
 
-We also encourage you to view the changes in the `laravel/laravel` [GitHub repository](https://github.com/laravel/laravel). While many of these changes are not required, you may wish to keep these files in sync with your application. Some of these changes will be covered in this upgrade guide, but others, such as changes to configuration files or comments, will not be. You can easily view the changes with the [GitHub comparison tool](https://github.com/laravel/laravel/compare/12.x...13.x) and choose which updates are important to you.
+我們也建議您查看 `laravel/laravel` [GitHub 儲存庫](https://github.com/laravel/laravel)中的變更。雖然這些變更中有許多並非必要，您可能仍希望將這些檔案與您的應用程式保持同步。部分變更會在本升級指南中涵蓋，但其他變更（例如設定檔或註解的變更）則不會。您可以透過 [GitHub 比較工具](https://github.com/laravel/laravel/compare/12.x...13.x)輕鬆檢視這些變更，並選擇對您重要的更新。

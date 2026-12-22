@@ -145,3 +145,12 @@
 # socket = 通訊端 / site = 網站 / stateful = 具狀態（stateful domain = 具狀態網域）
 # personal access token = 個人存取權杖 / authorizer はコード表記のまま英語
 #
+# 翻訳中に確定した用語（第15波・2026-12-22）
+# user-land = 使用者空間 / client-side sharding = 用戶端分片 / sorted sets = 有序集合
+# connection scheme = 連線配置 / wildcard = 萬用字元 / hash = 雜湊
+# Likelihood Of Impact = 影響可能性 / Manager = 管理器 / Utilities = 公用程式
+# verification = 驗證（既存訳の多数派。第8波の「確認」より変更）/ test teardown = 測試收尾
+# catch-all subdomain routes = 萬用子網域路由 / watcher = 監視器 / avatar = 頭像 / stack trace = 堆疊追蹤
+# guidelines = 指南 / Agent Skills は英語のまま / skills = 技能 / coding agents = 編碼代理
+# project rules = 專案規則 / conditional = 條件式 / codebase = 程式碼庫 / frontmatter は英語のまま
+#
