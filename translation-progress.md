@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 68/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 72/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -35,7 +35,7 @@
 | 11 | lifecycle.md | 74 | 未訳 |
 | 12 | container.md | 815 | 完了 |
 | 13 | providers.md | 218 | 未訳 |
-| 14 | facades.md | 366 | 未訳 |
+| 14 | facades.md | 366 | 完了 |
 | 15 | routing.md | 1070 | 完了 |
 | 16 | middleware.md | 549 | 完了 |
 | 17 | csrf.md | 147 | 未訳 |
@@ -45,7 +45,7 @@
 | 21 | views.md | 300 | 未訳 |
 | 22 | blade.md | 2109 | 完了 |
 | 23 | vite.md | 1180 | 完了 |
-| 24 | urls.md | 368 | 未訳 |
+| 24 | urls.md | 368 | 完了 |
 | 25 | session.md | 409 | 完了 |
 | 26 | validation.md | 3325 | 完了 |
 | 27 | errors.md | 497 | 完了 |
@@ -87,7 +87,7 @@
 | 63 | mongodb.md | 107 | 未訳 |
 | 64 | eloquent.md | 2030 | 完了 |
 | 65 | eloquent-relationships.md | 2652 | 完了 |
-| 66 | eloquent-collections.md | 391 | 未訳 |
+| 66 | eloquent-collections.md | 391 | 完了 |
 | 67 | eloquent-mutators.md | 1150 | 完了 |
 | 68 | eloquent-resources.md | 1308 | 完了 |
 | 69 | eloquent-serialization.md | 249 | 未訳 |
@@ -120,7 +120,7 @@
 | 96 | precognition.md | 704 | 完了 |
 | 97 | prompts.md | 1604 | 完了 |
 | 98 | pulse.md | 834 | 完了 |
-| 99 | reverb.md | 346 | 未訳 |
+| 99 | reverb.md | 346 | 完了 |
 | 100 | sail.md | 582 | 完了 |
 | 101 | sanctum.md | 524 | 完了 |
 | 102 | scout.md | 1450 | 完了 |

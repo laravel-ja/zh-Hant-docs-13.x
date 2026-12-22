@@ -167,3 +167,9 @@
 # paginator = 分頁器 / eval = 評估 / Pest expectation = 預期
 # credentials = 認證資料（authentication）／憑證（converse・agent-kit の既訳。表記揺れ・見直し対象）
 #
+# 翻訳中に確定した用語（第18波・2026-12-22）
+# appended attributes = 附加的屬性 / visible attributes = 可見的屬性 / hidden attributes = 隱藏的屬性
+# iterator = 迭代器 / route key = 路由索引鍵 / host = 主機
+# real-time facades = 即時門面 / scope creep = 範圍蔓延 / mock = 模擬 / facade root = 門面根物件
+# Base Class = 基底類別 / origin = 來源 / scaling = 擴充／水平擴充
+#
