@@ -190,3 +190,8 @@
 # helper methods = 輔助方法 / password broker = 密碼代理程式 / slug = 代稱（slug）
 # localization = 本地化（validation）／在地化（mail・passwords の既訳。表記揺れ・見直し対象）
 #
+# 翻訳中に確定した用語（第22波・2026-12-22）
+# health route = 健康狀態路由 / health check route = 健康檢查路由 / uptime monitor = 運作時間監視器
+# orchestration system = 協調系統 / process monitor = 處理程序監視器 / gracefully reloading = 優雅重新載入
+# bootstrap = 啟動
+#

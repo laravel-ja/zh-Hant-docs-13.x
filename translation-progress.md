@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 84/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 88/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -31,10 +31,10 @@
 | 7 | structure.md | 177 | 未訳 |
 | 8 | frontend.md | 175 | 未訳 |
 | 9 | starter-kits.md | 607 | 完了 |
-| 10 | deployment.md | 255 | 未訳 |
+| 10 | deployment.md | 255 | 完了 |
 | 11 | lifecycle.md | 74 | 未訳 |
 | 12 | container.md | 815 | 完了 |
-| 13 | providers.md | 218 | 未訳 |
+| 13 | providers.md | 218 | 完了 |
 | 14 | facades.md | 366 | 完了 |
 | 15 | routing.md | 1070 | 完了 |
 | 16 | middleware.md | 549 | 完了 |
@@ -90,7 +90,7 @@
 | 66 | eloquent-collections.md | 391 | 完了 |
 | 67 | eloquent-mutators.md | 1150 | 完了 |
 | 68 | eloquent-resources.md | 1308 | 完了 |
-| 69 | eloquent-serialization.md | 249 | 未訳 |
+| 69 | eloquent-serialization.md | 249 | 完了 |
 | 70 | eloquent-factories.md | 675 | 完了 |
 | 71 | ai-getting-started.md | 37 | 未訳 |
 | 72 | ai-sdk.md | 3971 | 完了 |
@@ -100,7 +100,7 @@
 | 76 | agent-kit.md | 409 | 完了 |
 | 77 | testing.md | 280 | 完了 |
 | 78 | http-tests.md | 2239 | 完了 |
-| 79 | console-tests.md | 225 | 未訳 |
+| 79 | console-tests.md | 225 | 完了 |
 | 80 | dusk.md | 2687 | 完了 |
 | 81 | database-testing.md | 304 | 完了 |
 | 82 | mocking.md | 297 | 完了 |

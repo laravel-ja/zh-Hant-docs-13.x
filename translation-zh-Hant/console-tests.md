@@ -1,19 +1,19 @@
-# Console Tests
+# 主控台測試
 
-- [Introduction](#introduction)
-- [Success / Failure Expectations](#success-failure-expectations)
-- [Input / Output Expectations](#input-output-expectations)
-- [Console Events](#console-events)
+- [簡介](#introduction)
+- [成功 / 失敗預期](#success-failure-expectations)
+- [輸入 / 輸出預期](#input-output-expectations)
+- [主控台事件](#console-events)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-In addition to simplifying HTTP testing, Laravel provides a simple API for testing your application's [custom console commands](/docs/{{version}}/artisan).
+除了簡化 HTTP 測試之外，Laravel 還提供了簡單的 API，可用於測試應用程式的[自訂主控台指令](/docs/{{version}}/artisan)。
 
 <a name="success-failure-expectations"></a>
-## Success / Failure Expectations
+## 成功 / 失敗預期
 
-To get started, let's explore how to make assertions regarding an Artisan command's exit code. To accomplish this, we will use the `artisan` method to invoke an Artisan command from our test. Then, we will use the `assertExitCode` method to assert that the command completed with a given exit code:
+首先，讓我們探討如何針對 Artisan 指令的結束代碼進行斷言。為了達成這一點，我們將使用 `artisan` 方法從測試中叫用 Artisan 指令。接著，我們將使用 `assertExitCode` 方法來斷言該指令以指定的結束代碼完成：
 
 ```php tab=Pest
 test('console command', function () {
@@ -31,13 +31,13 @@ public function test_console_command(): void
 }
 ```
 
-You may use the `assertNotExitCode` method to assert that the command did not exit with a given exit code:
+您可以使用 `assertNotExitCode` 方法來斷言該指令未以指定的結束代碼結束：
 
 ```php
 $this->artisan('inspire')->assertNotExitCode(1);
 ```
 
-Of course, all terminal commands typically exit with a status code of `0` when they are successful and a non-zero exit code when they are not successful. Therefore, for convenience, you may utilize the `assertSuccessful` and `assertFailed` assertions to assert that a given command exited with a successful exit code or not:
+當然，所有終端機指令通常在成功時會以狀態碼 `0` 結束，而在不成功時則以非零的結束代碼結束。因此，為了方便起見，您可以使用 `assertSuccessful` 和 `assertFailed` 斷言來斷言指定指令是否以成功的結束代碼結束：
 
 ```php
 $this->artisan('inspire')->assertSuccessful();
@@ -46,9 +46,9 @@ $this->artisan('inspire')->assertFailed();
 ```
 
 <a name="input-output-expectations"></a>
-## Input / Output Expectations
+## 輸入 / 輸出預期
 
-Laravel allows you to easily "mock" user input for your console commands using the `expectsQuestion` method. In addition, you may specify the exit code and text that you expect to be output by the console command using the `assertExitCode` and `expectsOutput` methods. For example, consider the following console command:
+Laravel 可讓您使用 `expectsQuestion` 方法輕鬆「模擬」主控台指令的使用者輸入。此外，您還可以使用 `assertExitCode` 和 `expectsOutput` 方法來指定您預期主控台指令輸出的結束代碼與文字。例如，請考慮以下的主控台指令：
 
 ```php
 Artisan::command('question', function () {
@@ -64,7 +64,7 @@ Artisan::command('question', function () {
 });
 ```
 
-You may test this command with the following test:
+您可以使用以下測試來測試此指令：
 
 ```php tab=Pest
 test('console command', function () {
@@ -92,7 +92,7 @@ public function test_console_command(): void
 }
 ```
 
-If you are utilizing the `search` or `multisearch` functions provided by [Laravel Prompts](/docs/{{version}}/prompts), you may use the `expectsSearch` assertion to mock the user's input, search results, and selection:
+如果您使用 [Laravel Prompts](/docs/{{version}}/prompts) 提供的 `search` 或 `multisearch` 函式，您可以使用 `expectsSearch` 斷言來模擬使用者的輸入、搜尋結果與選擇：
 
 ```php tab=Pest
 test('console command', function () {
@@ -122,7 +122,7 @@ public function test_console_command(): void
 }
 ```
 
-You may also assert that a console command does not generate any output using the `doesntExpectOutput` method:
+您也可以使用 `doesntExpectOutput` 方法來斷言主控台指令不會產生任何輸出：
 
 ```php tab=Pest
 test('console command', function () {
@@ -144,7 +144,7 @@ public function test_console_command(): void
 }
 ```
 
-The `expectsOutputToContain` and `doesntExpectOutputToContain` methods may be used to make assertions against a portion of the output:
+您可以使用 `expectsOutputToContain` 和 `doesntExpectOutputToContain` 方法來針對輸出的某個部分進行斷言：
 
 ```php tab=Pest
 test('console command', function () {
@@ -167,9 +167,9 @@ public function test_console_command(): void
 ```
 
 <a name="confirmation-expectations"></a>
-#### Confirmation Expectations
+#### 確認預期
 
-When writing a command which expects confirmation in the form of a "yes" or "no" answer, you may utilize the `expectsConfirmation` method:
+當撰寫的指令預期以「是」或「否」回答的形式進行確認時，您可以使用 `expectsConfirmation` 方法：
 
 ```php
 $this->artisan('module:import')
@@ -178,9 +178,9 @@ $this->artisan('module:import')
 ```
 
 <a name="table-expectations"></a>
-#### Table Expectations
+#### 表格預期
 
-If your command displays a table of information using Artisan's `table` method, it can be cumbersome to write output expectations for the entire table. Instead, you may use the `expectsTable` method. This method accepts the table's headers as its first argument and the table's data as its second argument:
+如果您的指令使用 Artisan 的 `table` 方法顯示資訊表格，要為整個表格撰寫輸出預期可能會很繁瑣。取而代之的是，您可以使用 `expectsTable` 方法。此方法接受表格的標頭作為第一個引數，並接受表格的資料作為第二個引數：
 
 ```php
 $this->artisan('users:all')
@@ -194,9 +194,9 @@ $this->artisan('users:all')
 ```
 
 <a name="console-events"></a>
-## Console Events
+## 主控台事件
 
-By default, the `Illuminate\Console\Events\CommandStarting` and `Illuminate\Console\Events\CommandFinished` events are not dispatched while running your application's tests. However, you can enable these events for a given test class by adding the `Illuminate\Foundation\Testing\WithConsoleEvents` trait to the class:
+預設情況下，執行應用程式的測試時，不會派送 `Illuminate\Console\Events\CommandStarting` 和 `Illuminate\Console\Events\CommandFinished` 事件。然而，您可以將 `Illuminate\Foundation\Testing\WithConsoleEvents` trait 加入指定的測試類別，來為該類別啟用這些事件：
 
 ```php tab=Pest
 <?php
