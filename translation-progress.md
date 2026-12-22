@@ -18,14 +18,14 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 72/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 76/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
 | 1 | releases.md | 185 | 未訳 |
 | 2 | upgrade.md | 515 | 完了 |
 | 3 | contributions.md | 178 | 未訳 |
-| 4 | installation.md | 337 | 未訳 |
+| 4 | installation.md | 337 | 完了 |
 | 5 | configuration.md | 416 | 完了 |
 | 6 | ai.md | 109 | 未訳 |
 | 7 | structure.md | 177 | 未訳 |
@@ -69,7 +69,7 @@
 | 45 | processes.md | 687 | 完了 |
 | 46 | queues.md | 3698 | 完了 |
 | 47 | rate-limiting.md | 152 | 未訳 |
-| 48 | search.md | 317 | 未訳 |
+| 48 | search.md | 317 | 完了 |
 | 49 | strings.md | 4118 | 完了 |
 | 50 | scheduling.md | 670 | 完了 |
 | 51 | authentication.md | 843 | 完了 |
@@ -106,9 +106,9 @@
 | 82 | mocking.md | 297 | 未訳 |
 | 83 | billing.md | 2650 | 完了 |
 | 84 | cashier-paddle.md | 1583 | 完了 |
-| 85 | envoy.md | 332 | 未訳 |
+| 85 | envoy.md | 332 | 完了 |
 | 86 | fortify.md | 753 | 完了 |
-| 87 | folio.md | 341 | 未訳 |
+| 87 | folio.md | 341 | 完了 |
 | 88 | head.md | 785 | 完了 |
 | 89 | homestead.md | 854 | 完了 |
 | 90 | horizon.md | 821 | 完了 |

@@ -173,3 +173,9 @@
 # real-time facades = 即時門面 / scope creep = 範圍蔓延 / mock = 模擬 / facade root = 門面根物件
 # Base Class = 基底類別 / origin = 來源 / scaling = 擴充／水平擴充
 #
+# 翻訳中に確定した用語（第19波・2026-12-22）
+# Render Hooks = 渲染 Hook / camel case は英語のまま / profile = 個人檔案
+# agentic development = 代理式開發 / An Agent Ready Framework = 代理就緒的框架
+# story = 故事 / setup = 初始設定 / channel（Slack 等）= 頻道 / script = 指令碼
+# threshold = 臨界值（queries.md の「閾值」は表記揺れ・見直し対象）
+#
