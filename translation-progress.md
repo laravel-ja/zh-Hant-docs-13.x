@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 92/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 96/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -56,7 +56,7 @@
 | 32 | collections.md | 4479 | 完了 |
 | 33 | concurrency.md | 112 | 未訳 |
 | 34 | context.md | 453 | 完了 |
-| 35 | contracts.md | 159 | 未訳 |
+| 35 | contracts.md | 159 | 完了 |
 | 36 | events.md | 1362 | 完了 |
 | 37 | filesystem.md | 968 | 完了 |
 | 38 | helpers.md | 3816 | 完了 |
@@ -68,13 +68,13 @@
 | 44 | packages.md | 477 | 完了 |
 | 45 | processes.md | 687 | 完了 |
 | 46 | queues.md | 3698 | 完了 |
-| 47 | rate-limiting.md | 152 | 未訳 |
+| 47 | rate-limiting.md | 152 | 完了 |
 | 48 | search.md | 317 | 完了 |
 | 49 | strings.md | 4118 | 完了 |
 | 50 | scheduling.md | 670 | 完了 |
 | 51 | authentication.md | 843 | 完了 |
 | 52 | authorization.md | 869 | 完了 |
-| 53 | verification.md | 167 | 未訳 |
+| 53 | verification.md | 167 | 完了 |
 | 54 | encryption.md | 81 | 未訳 |
 | 55 | hashing.md | 122 | 未訳 |
 | 56 | passwords.md | 256 | 完了 |
@@ -82,7 +82,7 @@
 | 58 | queries.md | 1776 | 完了 |
 | 59 | pagination.md | 416 | 完了 |
 | 60 | migrations.md | 1664 | 完了 |
-| 61 | seeding.md | 156 | 未訳 |
+| 61 | seeding.md | 156 | 完了 |
 | 62 | redis.md | 519 | 完了 |
 | 63 | mongodb.md | 107 | 未訳 |
 | 64 | eloquent.md | 2030 | 完了 |

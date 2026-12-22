@@ -202,3 +202,7 @@
 # seeds = 種子資料 / Mail objects = 郵件物件 / full-stack = 全端 / data hydration = 資料填入
 # dialog window = 對話方塊視窗
 #
+# 翻訳中に確定した用語（第24波・2026-12-22）
+# middleware alias = 中介層別名 / signed = 簽章 / production = 正式環境
+# decay rate = 衰減率 / cache store = 快取存放區
+#

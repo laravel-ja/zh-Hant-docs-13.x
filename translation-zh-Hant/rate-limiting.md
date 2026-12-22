@@ -1,23 +1,23 @@
-# Rate Limiting
+# 速率限制
 
-- [Introduction](#introduction)
-    - [Cache Configuration](#cache-configuration)
-- [Basic Usage](#basic-usage)
-    - [Manually Incrementing Attempts](#manually-incrementing-attempts)
-    - [Clearing Attempts](#clearing-attempts)
+- [簡介](#introduction)
+    - [快取設定](#cache-configuration)
+- [基本用法](#basic-usage)
+    - [手動遞增嘗試次數](#manually-incrementing-attempts)
+    - [清除嘗試次數](#clearing-attempts)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Laravel includes a simple to use rate limiting abstraction which, in conjunction with your application's [cache](cache), provides an easy way to limit any action during a specified window of time.
+Laravel 內含簡單易用的速率限制抽象機制，搭配您應用程式的 [快取](cache)，提供了一種簡單的方式來限制任何動作在指定時間範圍內的執行次數。
 
 > [!NOTE]
-> If you are interested in rate limiting incoming HTTP requests, please consult the [rate limiter middleware documentation](/docs/{{version}}/routing#rate-limiting).
+> 如果您有興趣的是限制傳入 HTTP 請求的速率，請參閱[速率限制器中間層說明文件](/docs/{{version}}/routing#rate-limiting)。
 
 <a name="cache-configuration"></a>
-### Cache Configuration
+### 快取設定
 
-Typically, the rate limiter utilizes your default application cache as defined by the `default` key within your application's `cache` configuration file. However, you may specify which cache driver the rate limiter should use by defining a `limiter` key within your application's `cache` configuration file:
+一般而言，速率限制器會使用您應用程式 `cache` 設定檔中 `default` 索引鍵所定義的預設應用程式快取。不過，您可以藉由在應用程式 `cache` 設定檔中定義 `limiter` 索引鍵，來指定速率限制器應使用哪一個快取驅動程式：
 
 ```php
 'default' => env('CACHE_STORE', 'database'),
@@ -26,11 +26,11 @@ Typically, the rate limiter utilizes your default application cache as defined b
 ```
 
 <a name="basic-usage"></a>
-## Basic Usage
+## 基本用法
 
-The `Illuminate\Support\Facades\RateLimiter` facade may be used to interact with the rate limiter. The simplest method offered by the rate limiter is the `attempt` method, which rate limits a given callback for a given number of seconds.
+您可以使用 `Illuminate\Support\Facades\RateLimiter` 門面與速率限制器互動。速率限制器所提供最簡單的方法為 `attempt` 方法，它會針對指定的回呼，在指定的秒數內進行速率限制。
 
-The `attempt` method returns `false` when the callback has no remaining attempts available; otherwise, the `attempt` method will return the callback's result or `true`. The first argument accepted by the `attempt` method is a rate limiter "key", which may be any string of your choosing that represents the action being rate limited:
+當回呼已無可用的嘗試次數時，`attempt` 方法會傳回 `false`；否則，`attempt` 方法會傳回回呼的結果或 `true`。`attempt` 方法接受的第一個引數是速率限制器的「索引鍵」，它可以是您選擇的任何字串，用來代表正在進行速率限制的動作：
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -48,7 +48,7 @@ if (! $executed) {
 }
 ```
 
-If necessary, you may provide a fourth argument to the `attempt` method, which is the "decay rate", or the number of seconds until the available attempts are reset. For example, we can modify the example above to allow five attempts every two minutes:
+如有需要，您可以為 `attempt` 方法提供第四個引數，即「衰減率」，也就是可用嘗試次數重設之前所經過的秒數。例如，我們可以修改上述範例，允許每兩分鐘嘗試五次：
 
 ```php
 $executed = RateLimiter::attempt(
@@ -62,9 +62,9 @@ $executed = RateLimiter::attempt(
 ```
 
 <a name="manually-incrementing-attempts"></a>
-### Manually Incrementing Attempts
+### 手動遞增嘗試次數
 
-If you would like to manually interact with the rate limiter, a variety of other methods are available. For example, you may invoke the `tooManyAttempts` method to determine if a given rate limiter key has exceeded its maximum number of allowed attempts per minute:
+如果您想要手動與速率限制器互動，還有其他各種方法可用。例如，您可以呼叫 `tooManyAttempts` 方法，判斷指定的速率限制器索引鍵是否已超過每分鐘允許的最大嘗試次數：
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -78,7 +78,7 @@ RateLimiter::increment('send-message:'.$user->id);
 // Send message...
 ```
 
-When rate limiting an endpoint that may receive many simultaneous requests, you may wish to check the value returned by the `increment` method instead of using `tooManyAttempts` and `increment` as separate operations. When using the `redis`, `memcached`, or `database` cache stores, this value is incremented atomically, ensuring each concurrent request receives a unique count:
+當您對可能同時收到許多請求的端點進行速率限制時，您可能會想檢查 `increment` 方法傳回的值，而不是將 `tooManyAttempts` 與 `increment` 當作兩個獨立操作來使用。使用 `redis`、`memcached` 或 `database` 快取存放區時，這個值會以原子方式遞增，確保每個並行請求都取得唯一的計數：
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -92,7 +92,7 @@ if (RateLimiter::increment('send-message:'.$user->id) > $perMinute) {
 // Send message...
 ```
 
-Alternatively, you may use the `remaining` method to retrieve the number of attempts remaining for a given key. If a given key has retries remaining, you may invoke the `increment` method to increment the number of total attempts:
+或者，您可以使用 `remaining` 方法來取得指定索引鍵剩餘的嘗試次數。如果指定的索引鍵還有剩餘的重試次數，您可以呼叫 `increment` 方法來遞增嘗試總數：
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -104,16 +104,16 @@ if (RateLimiter::remaining('send-message:'.$user->id, $perMinute = 5)) {
 }
 ```
 
-If you would like to increment the value for a given rate limiter key by more than one, you may provide the desired amount to the `increment` method:
+如果您想將特定速率限制器索引鍵的值遞增多於一，您可以將所需數量提供給 `increment` 方法：
 
 ```php
 RateLimiter::increment('send-message:'.$user->id, amount: 5);
 ```
 
 <a name="determining-limiter-availability"></a>
-#### Determining Limiter Availability
+#### 判斷限制器的可用性
 
-When a key has no more attempts left, the `availableIn` method returns the number of seconds remaining until more attempts will be available:
+當索引鍵已無剩餘嘗試次數時，`availableIn` 方法會傳回距離有更多嘗試次數可用還剩多少秒：
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -130,9 +130,9 @@ RateLimiter::increment('send-message:'.$user->id);
 ```
 
 <a name="clearing-attempts"></a>
-### Clearing Attempts
+### 清除嘗試次數
 
-You may reset the number of attempts for a given rate limiter key using the `clear` method. For example, you may reset the number of attempts when a given message is read by the receiver:
+您可以使用 `clear` 方法來重設指定速率限制器索引鍵的嘗試次數。例如，您可以在收件者讀取特定訊息時重設嘗試次數：
 
 ```php
 use App\Models\Message;
