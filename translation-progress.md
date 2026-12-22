@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 76/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 80/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -42,7 +42,7 @@
 | 18 | controllers.md | 811 | 完了 |
 | 19 | requests.md | 973 | 完了 |
 | 20 | responses.md | 1106 | 完了 |
-| 21 | views.md | 300 | 未訳 |
+| 21 | views.md | 300 | 完了 |
 | 22 | blade.md | 2109 | 完了 |
 | 23 | vite.md | 1180 | 完了 |
 | 24 | urls.md | 368 | 完了 |
@@ -102,8 +102,8 @@
 | 78 | http-tests.md | 2239 | 完了 |
 | 79 | console-tests.md | 225 | 未訳 |
 | 80 | dusk.md | 2687 | 完了 |
-| 81 | database-testing.md | 304 | 未訳 |
-| 82 | mocking.md | 297 | 未訳 |
+| 81 | database-testing.md | 304 | 完了 |
+| 82 | mocking.md | 297 | 完了 |
 | 83 | billing.md | 2650 | 完了 |
 | 84 | cashier-paddle.md | 1583 | 完了 |
 | 85 | envoy.md | 332 | 完了 |
@@ -124,7 +124,7 @@
 | 100 | sail.md | 582 | 完了 |
 | 101 | sanctum.md | 524 | 完了 |
 | 102 | scout.md | 1450 | 完了 |
-| 103 | socialite.md | 302 | 未訳 |
+| 103 | socialite.md | 302 | 完了 |
 | 104 | telescope.md | 513 | 完了 |
 | 105 | valet.md | 560 | 完了 |
 | 106 | documentation.md | 118 | 未訳 |

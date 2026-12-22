@@ -179,3 +179,8 @@
 # story = 故事 / setup = 初始設定 / channel（Slack 等）= 頻道 / script = 指令碼
 # threshold = 臨界值（queries.md の「閾值」は表記揺れ・見直し対象）
 #
+# 翻訳中に確定した用語（第20波・2026-12-22）
+# prefix = 前置詞 / social authentication = 社群身分驗證 / view composer = 視圖合成器
+# view creator = 視圖建立者 / compiled on demand = 視需要編譯
+# spy = 間諜（コード表記は英語のまま）/ time travel = 時間旅行 / feature test class = 基底功能測試類別
+#

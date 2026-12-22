@@ -1,46 +1,46 @@
 # Laravel Socialite
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Upgrading Socialite](#upgrading-socialite)
-- [Configuration](#configuration)
-- [Authentication](#authentication)
-    - [Routing](#routing)
-    - [Authentication and Storage](#authentication-and-storage)
-    - [Access Scopes](#access-scopes)
-    - [Slack Bot Scopes](#slack-bot-scopes)
-    - [Optional Parameters](#optional-parameters)
-- [Retrieving User Details](#retrieving-user-details)
-- [Testing](#testing)
+- [簡介](#introduction)
+- [安裝](#installation)
+- [升級 Socialite](#upgrading-socialite)
+- [設定](#configuration)
+- [身分驗證](#authentication)
+    - [路由](#routing)
+    - [身分驗證與儲存](#authentication-and-storage)
+    - [存取範圍](#access-scopes)
+    - [Slack 機器人範圍](#slack-bot-scopes)
+    - [選擇性參數](#optional-parameters)
+- [取得使用者詳細資料](#retrieving-user-details)
+- [測試](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-In addition to typical, form based authentication, Laravel also provides a simple, convenient way to authenticate with OAuth providers using [Laravel Socialite](https://github.com/laravel/socialite). Socialite currently supports authentication via Facebook, X, LinkedIn, Google, GitHub, GitLab, Bitbucket, and Slack.
+除了典型的表單式身分驗證之外，Laravel 還提供了一種簡單、便利的方式，可使用 [Laravel Socialite](https://github.com/laravel/socialite) 透過 OAuth 服務提供者進行身分驗證。Socialite 目前支援透過 Facebook、X、LinkedIn、Google、GitHub、GitLab、Bitbucket 與 Slack 進行身分驗證。
 
 > [!NOTE]
-> Adapters for other platforms are available via the community driven [Socialite Providers](https://socialiteproviders.com/) website.
+> 其他平台的介面卡可透過社群驅動的 [Socialite Providers](https://socialiteproviders.com/) 網站取得。
 
 <a name="installation"></a>
-## Installation
+## 安裝
 
-To get started with Socialite, use the Composer package manager to add the package to your project's dependencies:
+若要開始使用 Socialite，請使用 Composer 套件管理員將此套件新增至專案的相依套件中：
 
 ```shell
 composer require laravel/socialite
 ```
 
 <a name="upgrading-socialite"></a>
-## Upgrading Socialite
+## 升級 Socialite
 
-When upgrading to a new major version of Socialite, it's important that you carefully review [the upgrade guide](https://github.com/laravel/socialite/blob/master/UPGRADE.md).
+當您升級至 Socialite 的新主版本時，請務必仔細閱讀[升級指南](https://github.com/laravel/socialite/blob/master/UPGRADE.md)。
 
 <a name="configuration"></a>
-## Configuration
+## 設定
 
-Before using Socialite, you will need to add credentials for the OAuth providers your application utilizes. Typically, these credentials may be retrieved by creating a "developer application" within the dashboard of the service you will be authenticating with.
+在使用 Socialite 之前，您需要為應用程式所使用的 OAuth 服務提供者新增認證資料。一般而言，這些認證資料可以透過在您要進行身分驗證的服務之儀表板中建立「開發者應用程式」來取得。
 
-These credentials should be placed in your application's `config/services.php` configuration file, and should use the key `facebook`, `x`, `linkedin-openid`, `google`, `github`, `gitlab`, `bitbucket`, `slack`, or `slack-openid`, depending on the providers your application requires:
+這些認證資料應放在應用程式的 `config/services.php` 設定檔中，並依據應用程式所需的服務提供者，使用 `facebook`、`x`、`linkedin-openid`、`google`、`github`、`gitlab`、`bitbucket`、`slack` 或 `slack-openid` 鍵：
 
 ```php
 'github' => [
@@ -51,15 +51,15 @@ These credentials should be placed in your application's `config/services.php` c
 ```
 
 > [!NOTE]
-> If the `redirect` option contains a relative path, it will automatically be resolved to a fully qualified URL.
+> 如果 `redirect` 選項包含相對路徑，它會自動解析為完整限定 URL。
 
 <a name="authentication"></a>
-## Authentication
+## 身分驗證
 
 <a name="routing"></a>
-### Routing
+### 路由
 
-To authenticate users using an OAuth provider, you will need two routes: one for redirecting the user to the OAuth provider, and another for receiving the callback from the provider after authentication. The example routes below demonstrate the implementation of both routes:
+若要使用 OAuth 服務提供者驗證使用者，您需要兩個路由：一個用於將使用者重新導向至 OAuth 服務提供者，另一個用於在身分驗證之後接收來自服務提供者的回呼。下列範例路由示範了這兩個路由的實作：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -75,12 +75,12 @@ Route::get('/auth/callback', function () {
 });
 ```
 
-The `redirect` method provided by the `Socialite` facade takes care of redirecting the user to the OAuth provider, while the `user` method will examine the incoming request and retrieve the user's information from the provider after they have approved the authentication request.
+`Socialite` 門面所提供的 `redirect` 方法會負責將使用者重新導向至 OAuth 服務提供者，而 `user` 方法則會檢查傳入的請求，並在使用者核准身分驗證請求之後，從服務提供者取得使用者的資訊。
 
 <a name="authentication-and-storage"></a>
-### Authentication and Storage
+### 身分驗證與儲存
 
-Once the user has been retrieved from the OAuth provider, you may determine if the user exists in your application's database and [authenticate the user](/docs/{{version}}/authentication#authenticate-a-user-instance). If the user does not exist in your application's database, you will typically create a new record in your database to represent the user:
+從 OAuth 服務提供者取得使用者之後，您可以判斷該使用者是否存在於應用程式的資料庫中，並[驗證該使用者](/docs/{{version}}/authentication#authenticate-a-user-instance)。如果使用者不存在於應用程式的資料庫中，您通常會在資料庫中建立一筆新記錄來代表該使用者：
 
 ```php
 use App\Models\User;
@@ -106,12 +106,12 @@ Route::get('/auth/callback', function () {
 ```
 
 > [!NOTE]
-> For more information regarding what user information is available from specific OAuth providers, please consult the documentation on [retrieving user details](#retrieving-user-details).
+> 如需深入了解特定 OAuth 服務提供者提供哪些使用者資訊，請參閱[取得使用者詳細資料](#retrieving-user-details)的說明文件。
 
 <a name="access-scopes"></a>
-### Access Scopes
+### 存取範圍
 
-Before redirecting the user, you may use the `scopes` method to specify the "scopes" that should be included in the authentication request. This method will merge all previously specified scopes with the scopes that you specify:
+在重新導向使用者之前，您可以使用 `scopes` 方法指定應包含在身分驗證請求中的「範圍」。此方法會將先前指定的所有範圍與您指定的範圍合併：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -121,7 +121,7 @@ return Socialite::driver('github')
     ->redirect();
 ```
 
-You can overwrite all existing scopes on the authentication request using the `setScopes` method:
+您可以使用 `setScopes` 方法覆寫身分驗證請求上所有現有的範圍：
 
 ```php
 return Socialite::driver('github')
@@ -130,20 +130,20 @@ return Socialite::driver('github')
 ```
 
 <a name="slack-bot-scopes"></a>
-### Slack Bot Scopes
+### Slack 機器人範圍
 
-Slack's API provides [different types of access tokens](https://api.slack.com/authentication/token-types), each with their own set of [permission scopes](https://api.slack.com/scopes). Socialite is compatible with both of the following Slack access tokens types:
+Slack 的 API 提供[不同類型的存取權杖](https://api.slack.com/authentication/token-types)，每種類型都有各自的一組[權限範圍](https://api.slack.com/scopes)。Socialite 與下列兩種 Slack 存取權杖類型都相容：
 
 <div class="content-list" markdown="1">
 
-- Bot (prefixed with `xoxb-`)
-- User (prefixed with `xoxp-`)
+- 機器人（前置詞為 `xoxb-`）
+- 使用者（前置詞為 `xoxp-`）
 
 </div>
 
-By default, the `slack` driver will generate a `user` token and invoking the driver's `user` method will return the user's details.
+根據預設，`slack` 驅動程式會產生 `user` 權杖，而叫用該驅動程式的 `user` 方法會傳回使用者的詳細資料。
 
-Bot tokens are primarily useful if your application will be sending notifications to external Slack workspaces that are owned by your application's users. To generate a bot token, invoke the `asBotUser` method before redirecting the user to Slack for authentication:
+如果您應用程式將傳送通知至由應用程式使用者所擁有的外部 Slack 工作區，機器人權杖主要就派得上用場。若要產生機器人權杖，請在將使用者重新導向至 Slack 進行身分驗證之前叫用 `asBotUser` 方法：
 
 ```php
 return Socialite::driver('slack')
@@ -152,18 +152,18 @@ return Socialite::driver('slack')
     ->redirect();
 ```
 
-In addition, you must invoke the `asBotUser` method before invoking the `user` method after Slack redirects the user back to your application after authentication:
+此外，在 Slack 於身分驗證後將使用者重新導向回您的應用程式之後，您必須在叫用 `user` 方法之前先叫用 `asBotUser` 方法：
 
 ```php
 $user = Socialite::driver('slack')->asBotUser()->user();
 ```
 
-When generating a bot token, the `user` method will still return a `Laravel\Socialite\Two\User` instance; however, only the `token` property will be hydrated. This token may be stored in order to [send notifications to the authenticated user's Slack workspaces](/docs/{{version}}/notifications#notifying-external-slack-workspaces).
+產生機器人權杖時，`user` 方法仍會傳回 `Laravel\Socialite\Two\User` 執行個體；不過，只有 `token` 屬性會被填入。此權杖可以儲存起來，以便[傳送通知至已驗證使用者的 Slack 工作區](/docs/{{version}}/notifications#notifying-external-slack-workspaces)。
 
 <a name="optional-parameters"></a>
-### Optional Parameters
+### 選擇性參數
 
-A number of OAuth providers support other optional parameters on the redirect request. To include any optional parameters in the request, call the `with` method with an associative array:
+許多 OAuth 服務提供者支援在重新導向請求上使用其他選擇性參數。若要將任何選擇性參數包含在請求中，請以關聯式陣列呼叫 `with` 方法：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -174,14 +174,14 @@ return Socialite::driver('google')
 ```
 
 > [!WARNING]
-> When using the `with` method, be careful not to pass any reserved keywords such as `state` or `response_type`.
+> 使用 `with` 方法時，請注意不要傳入任何保留關鍵字，例如 `state` 或 `response_type`。
 
 <a name="retrieving-user-details"></a>
-## Retrieving User Details
+## 取得使用者詳細資料
 
-After the user is redirected back to your application's authentication callback route, you may retrieve the user's details using Socialite's `user` method. The user object returned by the `user` method provides a variety of properties and methods you may use to store information about the user in your own database.
+在使用者被重新導向回應用程式的身分驗證回呼路由之後，您可以使用 Socialite 的 `user` 方法取得使用者的詳細資料。`user` 方法傳回的使用者物件提供各種屬性與方法，您可以用來將使用者的資訊儲存在自己的資料庫中。
 
-Differing properties and methods may be available on this object depending on whether the OAuth provider you are authenticating with supports OAuth 1.0 or OAuth 2.0:
+視您進行身分驗證的 OAuth 服務提供者是支援 OAuth 1.0 還是 OAuth 2.0 而定，此物件上可能提供不同的屬性與方法：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -208,9 +208,9 @@ Route::get('/auth/callback', function () {
 ```
 
 <a name="retrieving-user-details-from-a-token-oauth2"></a>
-#### Retrieving User Details From a Token
+#### 從權杖取得使用者詳細資料
 
-If you already have a valid access token for a user, you can retrieve their user details using Socialite's `userFromToken` method:
+如果您已經擁有某位使用者的有效存取權杖，您可以使用 Socialite 的 `userFromToken` 方法取得該使用者的詳細資料：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -218,16 +218,16 @@ use Laravel\Socialite\Socialite;
 $user = Socialite::driver('github')->userFromToken($token);
 ```
 
-If you are using Facebook Limited Login via an iOS application, Facebook will return an OIDC token instead of an access token. To retrieve user details from the OIDC token, provide the nonce used to initiate the login to the `userFromToken` method:
+如果您透過 iOS 應用程式使用 Facebook Limited Login，Facebook 會傳回 OIDC 權杖而非存取權杖。若要從 OIDC 權杖取得使用者詳細資料，請將用於啟動登入的 nonce 提供給 `userFromToken` 方法：
 
 ```php
 $user = Socialite::driver('facebook')->userFromToken($token, $nonce);
 ```
 
 <a name="stateless-authentication"></a>
-#### Stateless Authentication
+#### 無狀態身分驗證
 
-The `stateless` method may be used to disable session state verification. This is useful when adding social authentication to a stateless API that does not utilize cookie based sessions:
+`stateless` 方法可用於停用工作階段狀態驗證。當您要在未使用以 Cookie 為基礎之工作階段的無狀態 API 中新增社群身分驗證時，這相當實用：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -236,14 +236,14 @@ return Socialite::driver('google')->stateless()->user();
 ```
 
 <a name="testing"></a>
-## Testing
+## 測試
 
-Laravel Socialite provides a convenient way to test OAuth authentication flows without making actual requests to OAuth providers. The `fake` method allows you to mock the OAuth provider's behavior and define the user data that should be returned.
+Laravel Socialite 提供了便利的方式，可在不向 OAuth 服務提供者發出實際請求的情況下測試 OAuth 身分驗證流程。`fake` 方法可讓您模擬 OAuth 服務提供者的行為，並定義應傳回的使用者資料。
 
 <a name="faking-the-redirect"></a>
-#### Faking the Redirect
+#### 模擬重新導向
 
-To test that your application correctly redirects users to an OAuth provider, you may invoke the `fake` method before making a request to your redirect route. This will cause Socialite to return a redirect to a fake authorization URL instead of redirecting to the actual OAuth provider:
+若要測試您的應用程式是否正確地將使用者重新導向至 OAuth 服務提供者，您可以在向重新導向路由發出請求之前叫用 `fake` 方法。這會讓 Socialite 傳回重新導向至模擬授權 URL 的回應，而不是重新導向至實際的 OAuth 服務提供者：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -258,9 +258,9 @@ test('user is redirected to github', function () {
 ```
 
 <a name="faking-the-callback"></a>
-#### Faking the Callback
+#### 模擬回呼
 
-To test your application's callback route, you may invoke the `fake` method and provide a `User` instance that should be returned when your application requests the user's details from the provider. The `User` instance may be created using the `fake` method:
+若要測試應用程式的回呼路由，您可以叫用 `fake` 方法，並提供當應用程式向服務提供者請求使用者詳細資料時應傳回的 `User` 執行個體。`User` 執行個體可以使用 `fake` 方法建立：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -285,7 +285,7 @@ test('user can login with github', function () {
 });
 ```
 
-By default, the `User` instance will include fake OAuth token values. If needed, you may override these values by passing additional attributes to the `fake` method:
+根據預設，`User` 執行個體會包含模擬的 OAuth 權杖值。如有需要，您可以將其他屬性傳遞給 `fake` 方法來覆寫這些值：
 
 ```php
 $fakeUser = User::fake([
@@ -299,4 +299,4 @@ $fakeUser = User::fake([
 ]);
 ```
 
-OAuth 1 users may be faked using the `Laravel\Socialite\One\User` class.
+OAuth 1 的使用者可以使用 `Laravel\Socialite\One\User` 類別來模擬。
