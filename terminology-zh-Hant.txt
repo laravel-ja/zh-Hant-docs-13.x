@@ -154,3 +154,10 @@
 # guidelines = 指南 / Agent Skills は英語のまま / skills = 技能 / coding agents = 編碼代理
 # project rules = 專案規則 / conditional = 條件式 / codebase = 程式碼庫 / frontmatter は英語のまま
 #
+# 翻訳中に確定した用語（第16波・2026-12-22）
+# logging stack = 日誌堆疊 / log context = 日誌情境 / rate limit key = 速率限制索引鍵
+# deduplicating = 去除重複 / publish = 發佈 / type-hint = 型別提示 / reportable = 可回報 / renderable = 可渲染
+# workbench application = 工作台應用程式 / Public Assets = 公用資源 / translation line = 翻譯字串
+# opting out = 選擇不參與 / Storage Files = 儲存空間中的檔案 / dominant color = 主要色彩 / transformation = 轉換
+# dehydrating・dehydrated = 脫水（hydrate = 填入 の対義語）/ tuple = 元組 / repository = 儲存庫
+#

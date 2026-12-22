@@ -1,28 +1,28 @@
-# Image Manipulation
+# 圖片處理
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Configuration](#configuration)
-- [Reading Images](#reading-images)
-    - [Uploaded Files](#uploaded-files)
-    - [Storage Files](#storage-files)
-    - [Other Sources](#other-sources)
-- [Manipulating Images](#manipulating-images)
-    - [Resizing Images](#resizing-images)
-    - [Other Transformations](#other-transformations)
-- [Encoding Images](#encoding-images)
-- [Storing Images](#storing-images)
-- [Inspecting Images](#inspecting-images)
-- [Image Drivers](#image-drivers)
-    - [Custom Image Drivers](#custom-image-drivers)
-    - [Custom Transformations](#custom-transformations)
+- [簡介](#introduction)
+- [安裝](#installation)
+    - [設定](#configuration)
+- [讀取圖片](#reading-images)
+    - [上傳的檔案](#uploaded-files)
+    - [儲存空間中的檔案](#storage-files)
+    - [其他來源](#other-sources)
+- [操作圖片](#manipulating-images)
+    - [調整圖片大小](#resizing-images)
+    - [其他轉換](#other-transformations)
+- [編碼圖片](#encoding-images)
+- [儲存圖片](#storing-images)
+- [檢查圖片](#inspecting-images)
+- [圖片驅動程式](#image-drivers)
+    - [自訂圖片驅動程式](#custom-image-drivers)
+    - [自訂轉換](#custom-transformations)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Laravel provides a fluent image manipulation API that allows you to resize, crop, encode, and store images using the same expressive conventions found throughout the framework. Laravel's image features are powered by [Intervention Image](https://image.intervention.io/) and support the GD and Imagick PHP extensions.
+Laravel 提供流暢的圖片處理 API，讓您可以使用貫穿整個框架的相同富表達力慣例來調整圖片大小、裁剪、編碼與儲存圖片。Laravel 的圖片功能由 [Intervention Image](https://image.intervention.io/) 提供，並支援 GD 與 Imagick PHP 擴充功能。
 
-The image API is useful when working with uploaded files, files stored on Laravel [filesystem disks](/docs/{{version}}/filesystem), local files, remote URLs, or raw image bytes:
+當您處理上傳的檔案、儲存在 Laravel [檔案系統磁碟](/docs/{{version}}/filesystem)上的檔案、本機檔案、遠端 URL 或原始圖片位元組時，圖片 API 非常實用：
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -35,43 +35,43 @@ $path = Image::fromStorage('avatars/photo.jpg', 'public')
 ```
 
 > [!NOTE]
-> Image manipulation can be CPU and memory-intensive. Consider performing large image processing workloads on a [queued job](/docs/{{version}}/queues) instead of during the HTTP request that receives the upload.
+> 圖片處理可能相當耗費 CPU 與記憶體。請考慮在[排入佇列的任務](/docs/{{version}}/queues)上執行大量圖片處理工作負載，而不要在接受上傳的 HTTP 請求期間執行。
 
 <a name="installation"></a>
-## Installation
+## 安裝
 
-Before using Laravel's image manipulation features, install the Intervention Image package via Composer:
+在使用 Laravel 的圖片處理功能之前，請透過 Composer 安裝 Intervention Image 套件：
 
 ```shell
 composer require intervention/image:^4.0
 ```
 
-You should also ensure your PHP installation has either the GD or Imagick extension installed, depending on which driver your application will use.
+您也應確保您的 PHP 安裝已安裝 GD 或 Imagick 擴充功能，視您的應用程式將使用哪個驅動程式而定。
 
 <a name="configuration"></a>
-### Configuration
+### 設定
 
-Laravel's image configuration file is located at `config/images.php`. If your application does not have an `images` configuration file, you may publish it using the `config:publish` Artisan command:
+Laravel 的圖片設定檔位於 `config/images.php`。如果您的應用程式沒有 `images` 設定檔，您可以使用 `config:publish` Artisan 指令來發佈它：
 
 ```shell
 php artisan config:publish images
 ```
 
-The image configuration file allows you to specify your application's default image driver. You may also specify the default driver using the `IMAGE_DRIVER` environment variable. The supported drivers are `gd` and `imagick`:
+圖片設定檔可讓您指定應用程式的預設圖片驅動程式。您也可以使用 `IMAGE_DRIVER` 環境變數來指定預設驅動程式。支援的驅動程式為 `gd` 與 `imagick`：
 
 ```ini
 IMAGE_DRIVER=imagick
 ```
 
 <a name="reading-images"></a>
-## Reading Images
+## 讀取圖片
 
-The `Image` facade provides several methods for reading images from common sources. Image contents are loaded lazily, so the source is typically not read until the image is processed or its bytes are requested.
+`Image` 門面提供了數個方法，可從常見的來源讀取圖片。圖片內容會延遲載入，因此通常要到處理圖片或要求其位元組時，才會讀取來源。
 
 <a name="uploaded-files"></a>
-### Uploaded Files
+### 上傳的檔案
 
-You may retrieve an uploaded image from an incoming request using the `image` method. This method returns an `Illuminate\Image\Image` instance for the uploaded file, or `null` if the file is not present:
+您可以使用 `image` 方法從傳入的請求取得上傳的圖片。此方法會傳回所上傳檔案的 `Illuminate\Image\Image` 執行個體；若檔案不存在，則傳回 `null`：
 
 ```php
 use Illuminate\Http\Request;
@@ -88,7 +88,7 @@ Route::post('/avatar', function (Request $request) {
 });
 ```
 
-Alternatively, you may create an image instance from an `Illuminate\Http\UploadedFile` instance using the `fromUpload` method:
+或者，您可以使用 `fromUpload` 方法從 `Illuminate\Http\UploadedFile` 執行個體建立圖片執行個體：
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -96,16 +96,16 @@ use Illuminate\Support\Facades\Image;
 $image = Image::fromUpload($request->file('avatar'));
 ```
 
-When an image is created from an uploaded file, you may retrieve the underlying uploaded file using the `file` method:
+當圖片是從上傳的檔案建立時，您可以使用 `file` 方法取得其底層的上傳檔案：
 
 ```php
 $file = $image->file();
 ```
 
 <a name="storage-files"></a>
-### Storage Files
+### 儲存空間中的檔案
 
-You may create an image instance from a file stored on one of your application's [filesystem disks](/docs/{{version}}/filesystem) using the `fromStorage` method. The first argument is the path to the file, while the second argument is the disk name:
+您可以使用 `fromStorage` 方法，從儲存在應用程式其中一個[檔案系統磁碟](/docs/{{version}}/filesystem)上的檔案建立圖片執行個體。第一個引數是檔案路徑，第二個引數則是磁碟名稱：
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -113,7 +113,7 @@ use Illuminate\Support\Facades\Image;
 $image = Image::fromStorage('avatars/photo.jpg', disk: 'public');
 ```
 
-You may also create image instances directly from a filesystem disk instance using the `image` method:
+您也可以使用 `image` 方法，直接從檔案系統磁碟執行個體建立圖片執行個體：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -122,9 +122,9 @@ $image = Storage::disk('public')->image('avatars/photo.jpg');
 ```
 
 <a name="other-sources"></a>
-### Other Sources
+### 其他來源
 
-The `Image` facade also includes methods for creating image instances from raw bytes, local file paths, remote URLs, and Base64 encoded strings:
+`Image` 門面也包含可從原始位元組、本機檔案路徑、遠端 URL 與 Base64 編碼字串建立圖片執行個體的方法：
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -136,9 +136,9 @@ $image = Image::fromUrl('https://example.com/photo.jpg');
 ```
 
 <a name="manipulating-images"></a>
-## Manipulating Images
+## 操作圖片
 
-Image instances are immutable. Each manipulation method returns a new image instance with the transformation appended to its processing pipeline, allowing methods to be chained fluently:
+圖片執行個體是不可變的。每個操作圖片的方法都會傳回新的圖片執行個體，並將該轉換附加到其處理管線，讓您能夠流暢地串接方法：
 
 ```php
 $image = $request->image('avatar')
@@ -147,12 +147,12 @@ $image = $request->image('avatar')
     ->sharpen(10);
 ```
 
-Transformations are processed in the order they are added to the image pipeline and the image is only encoded once at the end.
+轉換會依加入圖片管線的順序處理，而圖片僅會在最後編碼一次。
 
 <a name="resizing-images"></a>
-### Resizing Images
+### 調整圖片大小
 
-The `resize` method resizes an image to the given dimensions. You may provide both a width and height, or provide only one dimension using named arguments:
+`resize` 方法會將圖片調整為指定的尺寸。您可以同時提供寬度與高度，或使用具名引數僅提供其中一個尺寸：
 
 ```php
 $image = $image->resize(800, 600);
@@ -160,7 +160,7 @@ $image = $image->resize(width: 800);
 $image = $image->resize(height: 600);
 ```
 
-The `scale` method proportionally scales an image down so that it fits within the given dimensions. This method will never increase the size of an image:
+`scale` 方法會按比例縮小圖片，使其符合指定的尺寸。此方法絕不會放大圖片的尺寸：
 
 ```php
 $image = $image->scale(800, 600);
@@ -168,13 +168,13 @@ $image = $image->scale(width: 800);
 $image = $image->scale(height: 600);
 ```
 
-The `cover` method resizes and crops an image to completely cover the given dimensions:
+`cover` 方法會調整並裁剪圖片，使圖片完全覆蓋指定的尺寸：
 
 ```php
 $image = $image->cover(400, 400);
 ```
 
-The `contain` method resizes an image to fit within the given dimensions while preserving the entire image. If necessary, empty space will be filled using the optional background color:
+`contain` 方法會調整圖片大小，使其符合指定尺寸，同時保留整張圖片。如有需要，空白區域會使用選填的背景色彩填滿：
 
 ```php
 $image = $image->contain(400, 400);
@@ -182,9 +182,9 @@ $image = $image->contain(400, 400, '#ffffff');
 $image = $image->contain(400, 400, 'dominant');
 ```
 
-You may specify `dominant` as the background color to fill empty space using the image's dominant color.
+您可以將 `dominant` 指定為背景色彩，以便使用圖片的主要色彩填滿空白區域。
 
-You may crop an image using the `crop` method. The first two arguments are the desired width and height, and the optional third and fourth arguments specify the crop's `x` and `y` coordinates:
+您可以使用 `crop` 方法裁剪圖片。前兩個引數是所需的寬度與高度，而選填的第三與第四個引數則指定裁剪的 `x` 與 `y` 座標：
 
 ```php
 $image = $image->crop(300, 200);
@@ -192,9 +192,9 @@ $image = $image->crop(300, 200, x: 50, y: 25);
 ```
 
 <a name="other-transformations"></a>
-### Other Transformations
+### 其他轉換
 
-Laravel also provides a variety of additional image transformation methods:
+Laravel 也提供各種其他的圖片轉換方法：
 
 ```php
 $image = $image->orient();
@@ -208,12 +208,12 @@ $image = $image->flipVertically();
 $image = $image->flipHorizontally();
 ```
 
-The `orient` method rotates the image according to its EXIF orientation data. The `rotate` method rotates the image clockwise by the given angle and accepts an optional background color. The `blur` and `sharpen` methods accept values between `0` and `100`.
+`orient` 方法會依據圖片的 EXIF 方向資料旋轉圖片。`rotate` 方法會將圖片順時針旋轉指定的角度，並接受選填的背景色彩。`blur` 與 `sharpen` 方法接受 `0` 到 `100` 之間的值。
 
 <a name="conditional-transformations"></a>
-#### Conditional Transformations
+#### 條件式轉換
 
-Image instances support Laravel's `Conditionable` trait, allowing you to conditionally apply transformations using the `when` and `unless` methods:
+圖片執行個體支援 Laravel 的 `Conditionable` trait，讓您可以使用 `when` 與 `unless` 方法有條件地套用轉換：
 
 ```php
 $image = $request->image('avatar')
@@ -222,9 +222,9 @@ $image = $request->image('avatar')
 ```
 
 <a name="encoding-images"></a>
-## Encoding Images
+## 編碼圖片
 
-By default, processed images are encoded using their original format. However, you may convert the image to another supported format before retrieving or storing it:
+根據預設，處理過的圖片會以其原始格式編碼。然而，您可以在取得或儲存圖片之前，將其轉換為其他支援的格式：
 
 ```php
 $image = $image->toWebp();
@@ -236,13 +236,13 @@ $image = $image->toAvif();
 $image = $image->toBmp();
 ```
 
-You may use the `quality` method to set the output quality. The quality will be clamped between `1` and `100`:
+您可以使用 `quality` 方法設定輸出品質。品質會被限制在 `1` 到 `100` 之間：
 
 ```php
 $image = $image->toWebp()->quality(80);
 ```
 
-The `optimize` method is a convenient shortcut for converting the image to a given format and setting its quality. By default, images are optimized as WebP images with a quality of `70`:
+`optimize` 方法是將圖片轉換為指定格式並設定其品質的便利捷徑。根據預設，圖片會以品質 `70` 最佳化為 WebP 圖片：
 
 ```php
 $image = $image->optimize();
@@ -250,7 +250,7 @@ $image = $image->optimize();
 $image = $image->optimize(format: 'jpg', quality: 85);
 ```
 
-You may retrieve the processed image contents as a string of bytes, base64 encoded string, or data URI:
+您可以將處理過的圖片內容取得為位元組字串、Base64 編碼字串或 data URI：
 
 ```php
 $bytes = $image->toBytes();
@@ -258,16 +258,16 @@ $base64 = $image->toBase64();
 $dataUri = $image->toDataUri();
 ```
 
-An image instance may also be cast to a string to retrieve a data URI:
+圖片執行個體也可以轉型為字串，以取得 data URI：
 
 ```php
 $dataUri = (string) $image;
 ```
 
 <a name="storing-images"></a>
-## Storing Images
+## 儲存圖片
 
-The `store` method stores the processed image on one of your application's filesystem disks. Like uploaded files, Laravel will generate a unique filename and return the stored path. The second argument may be used to specify the disk:
+`store` 方法會將處理過的圖片儲存在應用程式的其中一個檔案系統磁碟上。與上傳的檔案相同，Laravel 會產生唯一的檔名並傳回儲存的路徑。第二個引數可用來指定磁碟：
 
 ```php
 $path = $request->image('avatar')
@@ -279,7 +279,7 @@ $path = $request->image('avatar')
     ->store(path: 'avatars', disk: 's3');
 ```
 
-You may use the `storeAs` method to specify the stored filename:
+您可以使用 `storeAs` 方法指定儲存的檔名：
 
 ```php
 $path = $request->image('avatar')
@@ -287,7 +287,7 @@ $path = $request->image('avatar')
     ->storeAs(path: 'avatars', name: 'avatar.jpg', disk: 'public');
 ```
 
-The `storePublicly` and `storePubliclyAs` methods store the image with `public` visibility:
+`storePublicly` 與 `storePubliclyAs` 方法會以 `public` 可見性儲存圖片：
 
 ```php
 $path = $request->image('avatar')
@@ -299,12 +299,12 @@ $path = $request->image('avatar')
     ->storePubliclyAs(path: 'avatars', name: 'avatar.webp', disk: 'public');
 ```
 
-If the image could not be stored, the storage methods return `false`.
+如果無法儲存圖片，儲存方法會傳回 `false`。
 
 <a name="inspecting-images"></a>
-## Inspecting Images
+## 檢查圖片
 
-You may retrieve the image's MIME type, extension, dimensions, width, height, and dominant color using the following methods:
+您可以使用下列方法取得圖片的 MIME 類型、副檔名、尺寸、寬度、高度與主要色彩：
 
 ```php
 $mimeType = $image->mimeType();
@@ -317,17 +317,17 @@ $height = $image->height();
 $dominantColor = $image->dominantColor();
 ```
 
-These methods operate on the processed image. For example, calling `width` after `cover(400, 400)` will return `400`.
+這些方法會作用於處理過的圖片。例如，在 `cover(400, 400)` 之後呼叫 `width` 會傳回 `400`。
 
 <a name="image-drivers"></a>
-## Image Drivers
+## 圖片驅動程式
 
 <a name="custom-image-drivers"></a>
-### Custom Image Drivers
+### 自訂圖片驅動程式
 
-Laravel's image manager extends Laravel's base `Illuminate\Support\Manager` class. This means you may register custom image drivers using the `extend` method available on the image manager and `Image` facade.
+Laravel 的圖片管理器延伸了 Laravel 基礎的 `Illuminate\Support\Manager` 類別。這表示您可以使用圖片管理器與 `Image` 門面上提供的 `extend` 方法來註冊自訂圖片驅動程式。
 
-Custom image drivers should implement the `Illuminate\Contracts\Image\Driver` interface. The `process` method receives the original image contents and the ordered `Illuminate\Image\ImagePipeline` that should be applied to the image, and should return the processed image bytes. The `dimensions` method should return the image's width and height, while the `dominantColor` method should return the image's average color as a hex string:
+自訂圖片驅動程式應實作 `Illuminate\Contracts\Image\Driver` 介面。`process` 方法會接收原始圖片內容，以及應套用至圖片的有序 `Illuminate\Image\ImagePipeline`，並應傳回處理過的圖片位元組。`dimensions` 方法應傳回圖片的寬度與高度，而 `dominantColor` 方法則應以十六進位字串傳回圖片的平均色彩：
 
 ```php
 <?php
@@ -381,7 +381,7 @@ class VipsDriver implements Driver
 }
 ```
 
-Once you have implemented your custom driver, you may register it using the `Image` facade's `extend` method. Typically, this should be done in the `boot` method of a service provider. If your application uses queue workers, register custom drivers with `Image::resolved()` so they are re-applied after scoped instances are flushed between jobs:
+實作自訂驅動程式之後，您可以使用 `Image` 門面的 `extend` 方法來註冊它。通常，這應在服務提供者的 `boot` 方法中完成。如果您的應用程式使用佇列工作者，請使用 `Image::resolved()` 註冊自訂驅動程式，以便在任務之間清除限定範圍的執行個體後重新套用它們：
 
 
 ```php
@@ -403,7 +403,7 @@ public function boot(): void
 }
 ```
 
-After registering the driver, you may use it for a specific image using the `using` method:
+註冊驅動程式之後，您可以使用 `using` 方法為特定圖片選用該驅動程式：
 
 ```php
 $image = $request->image('avatar')
@@ -411,16 +411,16 @@ $image = $request->image('avatar')
     ->cover(400, 400);
 ```
 
-You may also configure a custom driver as your application's default image driver using the `default` option in your application's `config/images.php` configuration file or the `IMAGE_DRIVER` environment variable:
+您也可以在應用程式的 `config/images.php` 設定檔中使用 `default` 選項，或使用 `IMAGE_DRIVER` 環境變數，將自訂驅動程式設定為應用程式的預設圖片驅動程式：
 
 ```ini
 IMAGE_DRIVER=vips
 ```
 
 <a name="custom-transformations"></a>
-### Custom Transformations
+### 自訂轉換
 
-Applications and packages may define custom transformations by creating a class that implements the `Illuminate\Contracts\Image\Transformation` contract. Custom transformations can then be added to an image pipeline using the `transform` method:
+應用程式與套件可以透過建立實作 `Illuminate\Contracts\Image\Transformation` 契約的類別來定義自訂轉換。接著，您可以使用 `transform` 方法將自訂轉換加入圖片管線：
 
 ```php
 <?php
@@ -439,7 +439,7 @@ class Pixelate implements Transformation
 }
 ```
 
-Next, register a handler for the transformation and driver using the `Image` facade's `transformUsing` method. Typically, this should be done in the `boot` method of a service provider. If your application uses queue workers, register transformation handlers with `Image::resolved()` so they are re-applied after scoped instances are flushed between jobs:
+接著，使用 `Image` 門面的 `transformUsing` 方法為該轉換與驅動程式註冊處理常式。通常，這應在服務提供者的 `boot` 方法中完成。如果您的應用程式使用佇列工作者，請使用 `Image::resolved()` 註冊轉換處理常式，以便在任務之間清除限定範圍的執行個體後重新套用它們：
 
 ```php
 use App\Images\Transformations\Pixelate;
@@ -454,7 +454,7 @@ Image::resolved(function (ImageManager $images) {
 });
 ```
 
-Once the transformation handler has been registered, you may apply the transformation to an image:
+註冊轉換處理常式之後，您就可以將該轉換套用至圖片：
 
 ```php
 use App\Images\Transformations\Pixelate;
