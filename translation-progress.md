@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 104/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 107/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -92,7 +92,7 @@
 | 68 | eloquent-resources.md | 1308 | 完了 |
 | 69 | eloquent-serialization.md | 249 | 完了 |
 | 70 | eloquent-factories.md | 675 | 完了 |
-| 71 | ai-getting-started.md | 37 | 未訳 |
+| 71 | ai-getting-started.md | 37 | 完了 |
 | 72 | ai-sdk.md | 3971 | 完了 |
 | 73 | converse.md | 2995 | 完了 |
 | 74 | mcp.md | 2561 | 完了 |
@@ -112,7 +112,7 @@
 | 88 | head.md | 785 | 完了 |
 | 89 | homestead.md | 854 | 完了 |
 | 90 | horizon.md | 821 | 完了 |
-| 91 | mix.md | 23 | 未訳 |
+| 91 | mix.md | 23 | 完了 |
 | 92 | octane.md | 711 | 完了 |
 | 93 | passport.md | 1431 | 完了 |
 | 94 | pennant.md | 1210 | 完了 |
@@ -129,4 +129,4 @@
 | 105 | valet.md | 560 | 完了 |
 | 106 | documentation.md | 118 | 完了 |
 | 107 | license.md | 20 | 原文維持 |
-| 108 | readme.md | 7 | 未訳 |
+| 108 | readme.md | 7 | 完了 |
