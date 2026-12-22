@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 28/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 32/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -36,12 +36,12 @@
 | 12 | container.md | 815 | 未訳 |
 | 13 | providers.md | 218 | 未訳 |
 | 14 | facades.md | 366 | 未訳 |
-| 15 | routing.md | 1070 | 未訳 |
+| 15 | routing.md | 1070 | 完了 |
 | 16 | middleware.md | 549 | 未訳 |
 | 17 | csrf.md | 147 | 未訳 |
 | 18 | controllers.md | 811 | 未訳 |
 | 19 | requests.md | 973 | 未訳 |
-| 20 | responses.md | 1106 | 未訳 |
+| 20 | responses.md | 1106 | 完了 |
 | 21 | views.md | 300 | 未訳 |
 | 22 | blade.md | 2109 | 完了 |
 | 23 | vite.md | 1180 | 完了 |
@@ -50,7 +50,7 @@
 | 26 | validation.md | 3325 | 完了 |
 | 27 | errors.md | 497 | 未訳 |
 | 28 | logging.md | 592 | 未訳 |
-| 29 | artisan.md | 1046 | 未訳 |
+| 29 | artisan.md | 1046 | 完了 |
 | 30 | broadcasting.md | 2149 | 完了 |
 | 31 | cache.md | 817 | 未訳 |
 | 32 | collections.md | 4479 | 完了 |
@@ -60,7 +60,7 @@
 | 36 | events.md | 1362 | 完了 |
 | 37 | filesystem.md | 968 | 未訳 |
 | 38 | helpers.md | 3816 | 完了 |
-| 39 | http-client.md | 991 | 未訳 |
+| 39 | http-client.md | 991 | 完了 |
 | 40 | images.md | 465 | 未訳 |
 | 41 | localization.md | 287 | 未訳 |
 | 42 | mail.md | 1656 | 完了 |

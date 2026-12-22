@@ -87,3 +87,14 @@
 # Castables・castable は英語のまま / offset（陣列）= 個別項目 / key rotation = 金鑰輪替
 # deserialize = 反序列化 / enum = 列舉
 #
+# 翻訳中に確定した用語（第8波・2026-12-22）
+# flash（セッション）= 閃存 / yield（PHP キーワード）= 讓出 / snake case = 蛇形命名法（snake case）
+# chainable = 可串接的 / consuming = 取用 / verification = 確認 / signed = 簽章 / Cookie は英語のまま
+# router = 路由器 / string-backed Enum = 字串支援的列舉 / Segmenting Rate Limits = 區分速率限制
+# Encoded Forward Slashes = 編碼的正斜線 / scoping = 範圍限制
+# console = 主控台（Artisan 主控台）/ exit code = 結束代碼 / exit status code = 結束狀態碼 / option = 選項
+# stub:publish = 自訂存根 / allow list = 允許清單 / log tailing = 日誌追蹤 / autocompletion = 自動補全
+# signal = 訊號 / isolate = 隔離 / command signature = 指令簽章
+# stray request = 未預期的請求 / request pool = 請求集區 / pool = 集區 / concurrent = 並行
+# exception = 例外 / throw = 擲出 / instance = 執行個體 / bearer token = Bearer 權杖 / macro = 巨集
+#
