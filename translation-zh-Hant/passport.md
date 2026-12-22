@@ -1,80 +1,80 @@
 # Laravel Passport
 
-- [Introduction](#introduction)
-    - [Passport or Sanctum?](#passport-or-sanctum)
-- [Installation](#installation)
-    - [Deploying Passport](#deploying-passport)
-    - [Upgrading Passport](#upgrading-passport)
-- [Configuration](#configuration)
-    - [Token Lifetimes](#token-lifetimes)
-    - [Overriding Default Models](#overriding-default-models)
-    - [Overriding Routes](#overriding-routes)
-- [Authorization Code Grant](#authorization-code-grant)
-    - [Managing Clients](#managing-clients)
-    - [Requesting Tokens](#requesting-tokens)
-    - [Managing Tokens](#managing-tokens)
-    - [Refreshing Tokens](#refreshing-tokens)
-    - [Revoking Tokens](#revoking-tokens)
-    - [Purging Tokens](#purging-tokens)
-- [Authorization Code Grant With PKCE](#code-grant-pkce)
-    - [Creating the Client](#creating-a-auth-pkce-grant-client)
-    - [Requesting Tokens](#requesting-auth-pkce-grant-tokens)
-- [Device Authorization Grant](#device-authorization-grant)
-    - [Creating a Device Authorization Grant Client](#creating-a-device-authorization-grant-client)
-    - [Requesting Tokens](#requesting-device-authorization-grant-tokens)
-- [Password Grant](#password-grant)
-    - [Creating a Password Grant Client](#creating-a-password-grant-client)
-    - [Requesting Tokens](#requesting-password-grant-tokens)
-    - [Requesting All Scopes](#requesting-all-scopes)
-    - [Customizing the User Provider](#customizing-the-user-provider)
-    - [Customizing the Username Field](#customizing-the-username-field)
-    - [Customizing the Password Validation](#customizing-the-password-validation)
-- [Implicit Grant](#implicit-grant)
-- [Client Credentials Grant](#client-credentials-grant)
-    - [Retrieving Tokens](#retrieving-tokens)
-- [Personal Access Tokens](#personal-access-tokens)
-    - [Creating a Personal Access Client](#creating-a-personal-access-client)
-    - [Customizing the User Provider](#customizing-the-user-provider-for-pat)
-    - [Managing Personal Access Tokens](#managing-personal-access-tokens)
-- [Protecting Routes](#protecting-routes)
-    - [Via Middleware](#via-middleware)
-    - [Passing the Access Token](#passing-the-access-token)
-- [Token Scopes](#token-scopes)
-    - [Defining Scopes](#defining-scopes)
-    - [Default Scope](#default-scope)
-    - [Assigning Scopes to Tokens](#assigning-scopes-to-tokens)
-    - [Checking Scopes](#checking-scopes)
-- [SPA Authentication](#spa-authentication)
-- [Events](#events)
-- [Testing](#testing)
+- [簡介](#introduction)
+    - [Passport 還是 Sanctum？](#passport-or-sanctum)
+- [安裝](#installation)
+    - [部署 Passport](#deploying-passport)
+    - [升級 Passport](#upgrading-passport)
+- [設定](#configuration)
+    - [權杖存續時間](#token-lifetimes)
+    - [覆寫預設模型](#overriding-default-models)
+    - [覆寫路由](#overriding-routes)
+- [授權碼授予](#authorization-code-grant)
+    - [管理用戶端](#managing-clients)
+    - [請求權杖](#requesting-tokens)
+    - [管理權杖](#managing-tokens)
+    - [更新權杖](#refreshing-tokens)
+    - [撤銷權杖](#revoking-tokens)
+    - [清除權杖](#purging-tokens)
+- [使用 PKCE 的授權碼授予](#code-grant-pkce)
+    - [建立用戶端](#creating-a-auth-pkce-grant-client)
+    - [請求權杖](#requesting-auth-pkce-grant-tokens)
+- [裝置授權授予](#device-authorization-grant)
+    - [建立裝置授權授予用戶端](#creating-a-device-authorization-grant-client)
+    - [請求權杖](#requesting-device-authorization-grant-tokens)
+- [密碼授予](#password-grant)
+    - [建立密碼授予用戶端](#creating-a-password-grant-client)
+    - [請求權杖](#requesting-password-grant-tokens)
+    - [請求所有範圍](#requesting-all-scopes)
+    - [自訂使用者服務提供者](#customizing-the-user-provider)
+    - [自訂使用者名稱欄位](#customizing-the-username-field)
+    - [自訂密碼驗證](#customizing-the-password-validation)
+- [隱式授予](#implicit-grant)
+- [用戶端憑證授予](#client-credentials-grant)
+    - [取得權杖](#retrieving-tokens)
+- [個人存取權杖](#personal-access-tokens)
+    - [建立個人存取用戶端](#creating-a-personal-access-client)
+    - [自訂使用者服務提供者](#customizing-the-user-provider-for-pat)
+    - [管理個人存取權杖](#managing-personal-access-tokens)
+- [保護路由](#protecting-routes)
+    - [透過中介層](#via-middleware)
+    - [傳送存取權杖](#passing-the-access-token)
+- [權杖範圍](#token-scopes)
+    - [定義範圍](#defining-scopes)
+    - [預設範圍](#default-scope)
+    - [將範圍指派給權杖](#assigning-scopes-to-tokens)
+    - [檢查範圍](#checking-scopes)
+- [SPA 身分驗證](#spa-authentication)
+- [事件](#events)
+- [測試](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-[Laravel Passport](https://github.com/laravel/passport) provides a full OAuth2 server implementation for your Laravel application in a matter of minutes. Passport is built on top of the [League OAuth2 server](https://github.com/thephpleague/oauth2-server) that is maintained by Andy Millington and Simon Hamp.
+[Laravel Passport](https://github.com/laravel/passport) 可在幾分鐘內為您的 Laravel 應用程式提供完整的 OAuth2 伺服器實作。Passport 建構於 [League OAuth2 server](https://github.com/thephpleague/oauth2-server) 之上，該專案由 Andy Millington 與 Simon Hamp 維護。
 
 > [!NOTE]
-> This documentation assumes you are already familiar with OAuth2. If you do not know anything about OAuth2, consider familiarizing yourself with the general [terminology](https://oauth2.thephpleague.com/terminology/) and features of OAuth2 before continuing.
+> 本說明文件假設您已經熟悉 OAuth2。如果您完全不了解 OAuth2，建議在繼續之前先熟悉 OAuth2 的一般[術語](https://oauth2.thephpleague.com/terminology/)與功能。
 
 <a name="passport-or-sanctum"></a>
-### Passport or Sanctum?
+### Passport 還是 Sanctum？
 
-Before getting started, you may wish to determine if your application would be better served by Laravel Passport or [Laravel Sanctum](/docs/{{version}}/sanctum). If your application absolutely needs to support OAuth2, then you should use Laravel Passport.
+在開始之前，建議您先判斷您的應用程式使用 Laravel Passport 還是 [Laravel Sanctum](/docs/{{version}}/sanctum) 會更合適。如果您的應用程式絕對需要支援 OAuth2，就應該使用 Laravel Passport。
 
-However, if you are attempting to authenticate a single-page application, mobile application, or issue API tokens, you should use [Laravel Sanctum](/docs/{{version}}/sanctum). Laravel Sanctum does not support OAuth2; however, it provides a much simpler API authentication development experience.
+然而，如果您是要驗證單頁應用程式、行動應用程式，或是簽發 API 權杖，則應該使用 [Laravel Sanctum](/docs/{{version}}/sanctum)。Laravel Sanctum 不支援 OAuth2，但它提供了簡單得多的 API 身分驗證開發體驗。
 
 <a name="installation"></a>
-## Installation
+## 安裝
 
-You may install Laravel Passport via the `install:api` Artisan command:
+您可以透過 `install:api` Artisan 指令安裝 Laravel Passport：
 
 ```shell
 php artisan install:api --passport
 ```
 
-This command will publish and run the database migrations necessary for creating the tables your application needs to store OAuth2 clients and access tokens. The command will also create the encryption keys required to generate secure access tokens.
+此指令會發佈並執行必要的資料庫遷移，以建立您的應用程式儲存 OAuth2 用戶端與存取權杖所需的資料表。此指令也會建立產生安全存取權杖所需的加密金鑰。
 
-After running the `install:api` command, add the `Laravel\Passport\HasApiTokens` trait and `Laravel\Passport\Contracts\OAuthenticatable` interface to your `App\Models\User` model. This trait will provide a few helper methods to your model which allow you to inspect the authenticated user's token and scopes:
+執行 `install:api` 指令後，請將 `Laravel\Passport\HasApiTokens` trait 與 `Laravel\Passport\Contracts\OAuthenticatable` 介面加入您的 `App\Models\User` 模型。此 trait 會為您的模型提供幾個輔助方法，讓您可以檢查已驗證使用者的權杖與範圍：
 
 ```php
 <?php
@@ -93,7 +93,7 @@ class User extends Authenticatable implements OAuthenticatable
 }
 ```
 
-Finally, in your application's `config/auth.php` configuration file, you should define an `api` authentication guard and set the `driver` option to `passport`. This will instruct your application to use Passport's `TokenGuard` when authenticating incoming API requests:
+最後，在應用程式的 `config/auth.php` 設定檔中，您應該定義一個 `api` 身分驗證守衛，並將 `driver` 選項設為 `passport`。這會指示您的應用程式在驗證傳入的 API 請求時使用 Passport 的 `TokenGuard`：
 
 ```php
 'guards' => [
@@ -110,15 +110,15 @@ Finally, in your application's `config/auth.php` configuration file, you should 
 ```
 
 <a name="deploying-passport"></a>
-### Deploying Passport
+### 部署 Passport
 
-When deploying Passport to your application's servers for the first time, you will likely need to run the `passport:keys` command. This command generates the encryption keys Passport needs in order to generate access tokens. The generated keys are not typically kept in source control:
+首次將 Passport 部署到應用程式的伺服器時，您可能需要執行 `passport:keys` 指令。此指令會產生 Passport 用來產生存取權杖所需的加密金鑰。產生的金鑰通常不會保留在原始碼版本控制中：
 
 ```shell
 php artisan passport:keys
 ```
 
-If necessary, you may define the path where Passport's keys should be loaded from. You may use the `Passport::loadKeysFrom` method to accomplish this. Typically, this method should be called from the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+如有需要，您可以定義 Passport 金鑰的載入路徑。您可以使用 `Passport::loadKeysFrom` 方法來完成。通常，您應該從應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法呼叫此方法：
 
 ```php
 /**
@@ -131,15 +131,15 @@ public function boot(): void
 ```
 
 <a name="loading-keys-from-the-environment"></a>
-#### Loading Keys From the Environment
+#### 從環境載入金鑰
 
-Alternatively, you may publish Passport's configuration file using the `vendor:publish` Artisan command:
+或者，您可以使用 `vendor:publish` Artisan 指令發佈 Passport 的設定檔：
 
 ```shell
 php artisan vendor:publish --tag=passport-config
 ```
 
-After the configuration file has been published, you may load your application's encryption keys by defining them as environment variables:
+設定檔發佈後，您可以將應用程式的加密金鑰定義為環境變數來載入：
 
 ```ini
 PASSPORT_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----
@@ -152,17 +152,17 @@ PASSPORT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----
 ```
 
 <a name="upgrading-passport"></a>
-### Upgrading Passport
+### 升級 Passport
 
-When upgrading to a new major version of Passport, it's important that you carefully review [the upgrade guide](https://github.com/laravel/passport/blob/master/UPGRADE.md).
+升級到 Passport 的新主要版本時，請務必仔細閱讀[升級指南](https://github.com/laravel/passport/blob/master/UPGRADE.md)。
 
 <a name="configuration"></a>
-## Configuration
+## 設定
 
 <a name="token-lifetimes"></a>
-### Token Lifetimes
+### 權杖存續時間
 
-By default, Passport issues long-lived access tokens that expire after one year. If you would like to configure a longer / shorter token lifetime, you may use the `tokensExpireIn`, `refreshTokensExpireIn`, and `personalAccessTokensExpireIn` methods. These methods should be called from the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+預設情況下，Passport 會簽發有效期為一年的長期存取權杖。如果您想要設定更長或更短的權杖存續時間，可以使用 `tokensExpireIn`、`refreshTokensExpireIn` 與 `personalAccessTokensExpireIn` 方法。這些方法應該從應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法呼叫：
 
 ```php
 use Carbon\CarbonInterval;
@@ -179,12 +179,12 @@ public function boot(): void
 ```
 
 > [!WARNING]
-> The `expires_at` columns on Passport's database tables are read-only and for display purposes only. When issuing tokens, Passport stores the expiration information within the signed and encrypted tokens. If you need to invalidate a token you should [revoke it](#revoking-tokens).
+> Passport 資料庫資料表上的 `expires_at` 欄位是唯讀的，僅供顯示之用。簽發權杖時，Passport 會將到期資訊儲存在已簽署且加密的權杖中。如果您需要讓權杖失效，應該[撤銷它](#revoking-tokens)。
 
 <a name="overriding-default-models"></a>
-### Overriding Default Models
+### 覆寫預設模型
 
-You are free to extend the models used internally by Passport by defining your own model and extending the corresponding Passport model:
+您可以自由定義自己的模型並繼承對應的 Passport 模型，來擴充 Passport 內部使用的模型：
 
 ```php
 use Laravel\Passport\Client as PassportClient;
@@ -195,7 +195,7 @@ class Client extends PassportClient
 }
 ```
 
-After defining your model, you may instruct Passport to use your custom model via the `Laravel\Passport\Passport` class. Typically, you should inform Passport about your custom models in the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+定義模型後，您可以透過 `Laravel\Passport\Passport` 類別指示 Passport 使用您的自訂模型。通常，您應該在應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法中告知 Passport 您的自訂模型：
 
 ```php
 use App\Models\Passport\AuthCode;
@@ -219,9 +219,9 @@ public function boot(): void
 ```
 
 <a name="overriding-routes"></a>
-### Overriding Routes
+### 覆寫路由
 
-Sometimes you may wish to customize the routes defined by Passport. To achieve this, you first need to ignore the routes registered by Passport by adding `Passport::ignoreRoutes` to the `register` method of your application's `AppServiceProvider`:
+有時您可能會想自訂 Passport 定義的路由。若要這麼做，您必須先將 `Passport::ignoreRoutes` 加入應用程式的 `AppServiceProvider` 的 `register` 方法，藉此忽略 Passport 註冊的路由：
 
 ```php
 use Laravel\Passport\Passport;
@@ -235,7 +235,7 @@ public function register(): void
 }
 ```
 
-Then, you may copy the routes defined by Passport in [its routes file](https://github.com/laravel/passport/blob/master/routes/web.php) to your application's `routes/web.php` file and modify them to your liking:
+然後，您可以將 Passport 定義的路由從[其路由檔案](https://github.com/laravel/passport/blob/master/routes/web.php)複製到應用程式的 `routes/web.php` 檔案，並依您的喜好修改：
 
 ```php
 Route::group([
@@ -248,13 +248,13 @@ Route::group([
 ```
 
 <a name="authorization-code-grant"></a>
-## Authorization Code Grant
+## 授權碼授予
 
-Using OAuth2 via authorization codes is how most developers are familiar with OAuth2. When using authorization codes, a client application will redirect a user to your server where they will either approve or deny the request to issue an access token to the client.
+透過授權碼使用 OAuth2 是大多數開發者最熟悉的 OAuth2 使用方式。使用授權碼時，用戶端應用程式會將使用者重新導向到您的伺服器，使用者會在該處核准或拒絕向用戶端簽發存取權杖的請求。
 
-To get started, we need to instruct Passport how to return our "authorization" view.
+開始之前，我們需要指示 Passport 如何傳回我們的「授權」視圖。
 
-All the authorization view's rendering logic may be customized using the appropriate methods available via the `Laravel\Passport\Passport` class. Typically, you should call this method from the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+授權視圖的所有呈現邏輯都可以透過 `Laravel\Passport\Passport` 類別提供的適當方法來自訂。通常，您應該從應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法呼叫此方法：
 
 ```php
 use Inertia\Inertia;
@@ -281,32 +281,32 @@ public function boot(): void
 }
 ```
 
-Passport will automatically define the `/oauth/authorize` route that returns this view. Your `auth.oauth.authorize` template should include a form that makes a POST request to the `passport.authorizations.approve` route to approve the authorization and a form that makes a DELETE request to the `passport.authorizations.deny` route to deny the authorization. The `passport.authorizations.approve` and `passport.authorizations.deny` routes expect `state`, `client_id`, and `auth_token` fields.
+Passport 會自動定義傳回此視圖的 `/oauth/authorize` 路由。您的 `auth.oauth.authorize` 範本應包含一個向 `passport.authorizations.approve` 路由送出 POST 請求以核准授權的表單，以及一個向 `passport.authorizations.deny` 路由送出 DELETE 請求以拒絕授權的表單。`passport.authorizations.approve` 與 `passport.authorizations.deny` 路由預期接收 `state`、`client_id` 與 `auth_token` 欄位。
 
 <a name="managing-clients"></a>
-### Managing Clients
+### 管理用戶端
 
-Developers building applications that need to interact with your application's API will need to register their application with yours by creating a "client". Typically, this consists of providing the name of their application and a URI that your application can redirect to after users approve their request for authorization.
+開發者若想建置需要與您的應用程式 API 互動的應用程式，必須透過建立「用戶端」將其應用程式註冊到您的應用程式。通常，這包括提供其應用程式的名稱，以及一個您的應用程式可在使用者核准其授權請求後重新導向的 URI。
 
 <a name="managing-first-party-clients"></a>
-#### First-Party Clients
+#### 第一方用戶端
 
-The simplest way to create a client is using the `passport:client` Artisan command. This command may be used to create first-party clients or testing your OAuth2 functionality. When you run the `passport:client` command, Passport will prompt you for more information about your client and will provide you with a client ID and secret:
+建立用戶端最簡單的方式是使用 `passport:client` Artisan 指令。此指令可用於建立第一方用戶端或測試您的 OAuth2 功能。執行 `passport:client` 指令時，Passport 會提示您輸入更多有關用戶端的資訊，並為您提供用戶端 ID 與密鑰：
 
 ```shell
 php artisan passport:client
 ```
 
-If you would like to allow multiple redirect URIs for your client, you may specify them using a comma-delimited list when prompted for the URI by the `passport:client` command. Any URIs which contain commas should be URI encoded:
+如果您想為用戶端允許多個重新導向 URI，可以在 `passport:client` 指令提示輸入 URI 時，以逗號分隔的清單指定它們。任何包含逗號的 URI 都應進行 URI 編碼：
 
 ```shell
 https://third-party-app.com/callback,https://example.com/oauth/redirect
 ```
 
 <a name="managing-third-party-clients"></a>
-#### Third-Party Clients
+#### 第三方用戶端
 
-Since your application's users will not be able to utilize the `passport:client` command, you may use `createAuthorizationCodeGrantClient` method of the `Laravel\Passport\ClientRepository` class to register a client for a given user:
+由於應用程式的使用者無法使用 `passport:client` 指令，您可以使用 `Laravel\Passport\ClientRepository` 類別的 `createAuthorizationCodeGrantClient` 方法，為指定的使用者註冊用戶端：
 
 ```php
 use App\Models\User;
@@ -327,15 +327,15 @@ $client = app(ClientRepository::class)->createAuthorizationCodeGrantClient(
 $clients = $user->oauthApps()->get();
 ```
 
-The `createAuthorizationCodeGrantClient` method returns an instance of `Laravel\Passport\Client`. You may display the `$client->id` as the client ID and `$client->plainSecret` as the client secret to the user.
+`createAuthorizationCodeGrantClient` 方法會傳回 `Laravel\Passport\Client` 的實例。您可以向使用者顯示 `$client->id` 作為用戶端 ID，以及 `$client->plainSecret` 作為用戶端密鑰。
 
 <a name="requesting-tokens"></a>
-### Requesting Tokens
+### 請求權杖
 
 <a name="requesting-tokens-redirecting-for-authorization"></a>
-#### Redirecting for Authorization
+#### 重新導向以進行授權
 
-Once a client has been created, developers may use their client ID and secret to request an authorization code and access token from your application. First, the consuming application should make a redirect request to your application's `/oauth/authorize` route like so:
+建立用戶端後，開發者可以使用其用戶端 ID 與密鑰，向您的應用程式請求授權碼與存取權杖。首先，取用方應用程式應向您的應用程式的 `/oauth/authorize` 路由發出重新導向請求，如下所示：
 
 ```php
 use Illuminate\Http\Request;
@@ -357,21 +357,21 @@ Route::get('/redirect', function (Request $request) {
 });
 ```
 
-The `prompt` parameter may be used to specify the authentication behavior of the Passport application.
+`prompt` 參數可用來指定 Passport 應用程式的身分驗證行為。
 
-If the `prompt` value is `none`, Passport will always throw an authentication error if the user is not already authenticated with the Passport application. If the value is `consent`, Passport will always display the authorization approval screen, even if all scopes were previously granted to the consuming application. When the value is `login`, the Passport application will always prompt the user to re-login to the application, even if they already have an existing session.
+如果 `prompt` 值為 `none`，當使用者尚未在 Passport 應用程式中通過身分驗證時，Passport 一律會引發身分驗證錯誤。如果值為 `consent`，即使所有範圍之前都已授予取用方應用程式，Passport 一律會顯示授權核准畫面。當值為 `login` 時，即使使用者已有現有的工作階段，Passport 應用程式一律會提示使用者重新登入應用程式。
 
-If no `prompt` value is provided, the user will be prompted for authorization only if they have not previously authorized access to the consuming application for the requested scopes.
+如果未提供 `prompt` 值，只有在使用者之前尚未針對所請求的範圍授權取用方應用程式存取時，才會提示使用者進行授權。
 
 > [!NOTE]
-> Remember, the `/oauth/authorize` route is already defined by Passport. You do not need to manually define this route.
+> 請記得，`/oauth/authorize` 路由已由 Passport 定義。您不需要手動定義此路由。
 
 <a name="approving-the-request"></a>
-#### Approving the Request
+#### 核准請求
 
-When receiving authorization requests, Passport will automatically respond based on the value of `prompt` parameter (if present) and may display a template to the user allowing them to approve or deny the authorization request. If they approve the request, they will be redirected back to the `redirect_uri` that was specified by the consuming application. The `redirect_uri` must match the `redirect` URL that was specified when the client was created.
+收到授權請求時，Passport 會根據（若有提供）`prompt` 參數的值自動回應，並可能向使用者顯示範本，讓其核准或拒絕授權請求。如果他們核准請求，就會被重新導向回取用方應用程式指定的 `redirect_uri`。`redirect_uri` 必須與建立用戶端時指定的 `redirect` URL 相符。
 
-Sometimes you may wish to skip the authorization prompt, such as when authorizing a first-party client. You may accomplish this by [extending the `Client` model](#overriding-default-models) and defining a `skipsAuthorization` method. If `skipsAuthorization` returns `true` the client will be approved and the user will be redirected back to the `redirect_uri` immediately, unless the consuming application has explicitly set the `prompt` parameter when redirecting for authorization:
+有時您可能會想略過授權提示，例如授權第一方用戶端時。您可以[擴充 `Client` 模型](#overriding-default-models)並定義 `skipsAuthorization` 方法來完成。如果 `skipsAuthorization` 傳回 `true`，用戶端就會被核准，而使用者會立即被重新導向回 `redirect_uri`，除非取用方應用程式在重新導向以進行授權時明確設定了 `prompt` 參數：
 
 ```php
 <?php
@@ -396,9 +396,9 @@ class Client extends BaseClient
 ```
 
 <a name="requesting-tokens-converting-authorization-codes-to-access-tokens"></a>
-#### Converting Authorization Codes to Access Tokens
+#### 將授權碼轉換為存取權杖
 
-If the user approves the authorization request, they will be redirected back to the consuming application. The consumer should first verify the `state` parameter against the value that was stored prior to the redirect. If the state parameter matches then the consumer should issue a `POST` request to your application to request an access token. The request should include the authorization code that was issued by your application when the user approved the authorization request:
+如果使用者核准授權請求，他們會被重新導向回取用方應用程式。取用方應先將 `state` 參數與重新導向前儲存的值進行比對。如果 state 參數相符，取用方應向您的應用程式發出 `POST` 請求以請求存取權杖。該請求應包含使用者核准授權請求時您的應用程式所簽發的授權碼：
 
 ```php
 use Illuminate\Http\Request;
@@ -425,15 +425,15 @@ Route::get('/callback', function (Request $request) {
 });
 ```
 
-This `/oauth/token` route will return a JSON response containing `access_token`, `refresh_token`, and `expires_in` attributes. The `expires_in` attribute contains the number of seconds until the access token expires.
+此 `/oauth/token` 路由會傳回包含 `access_token`、`refresh_token` 與 `expires_in` 屬性的 JSON 回應。`expires_in` 屬性包含存取權杖到期前的秒數。
 
 > [!NOTE]
-> Like the `/oauth/authorize` route, the `/oauth/token` route is defined for you by Passport. There is no need to manually define this route.
+> 與 `/oauth/authorize` 路由一樣，`/oauth/token` 路由已由 Passport 為您定義。不需要手動定義此路由。
 
 <a name="managing-tokens"></a>
-### Managing Tokens
+### 管理權杖
 
-You may retrieve user's authorized tokens using the `tokens` method of the `Laravel\Passport\HasApiTokens` trait. For example, this may be used to offer your users a dashboard to keep track of their connections with third-party applications:
+您可以使用 `Laravel\Passport\HasApiTokens` trait 的 `tokens` 方法，取得使用者已授權的權杖。例如，這可以用來為您的使用者提供儀表板，以追蹤他們與第三方應用程式的連線：
 
 ```php
 use App\Models\User;
@@ -462,9 +462,9 @@ $connections = $tokens->load('client')
 ```
 
 <a name="refreshing-tokens"></a>
-### Refreshing Tokens
+### 更新權杖
 
-If your application issues short-lived access tokens, users will need to refresh their access tokens via the refresh token that was provided to them when the access token was issued:
+如果您的應用程式簽發短效期的存取權杖，使用者將需要透過簽發存取權杖時提供給他們的更新權杖，來更新其存取權杖：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -480,12 +480,12 @@ $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
 return $response->json();
 ```
 
-This `/oauth/token` route will return a JSON response containing `access_token`, `refresh_token`, and `expires_in` attributes. The `expires_in` attribute contains the number of seconds until the access token expires.
+此 `/oauth/token` 路由會傳回包含 `access_token`、`refresh_token` 與 `expires_in` 屬性的 JSON 回應。`expires_in` 屬性包含存取權杖到期前的秒數。
 
 <a name="revoking-tokens"></a>
-### Revoking Tokens
+### 撤銷權杖
 
-You may revoke a token by using the `revoke` method on the `Laravel\Passport\Token` model. You may revoke a token's refresh token using the `revoke` method on the `Laravel\Passport\RefreshToken` model:
+您可以使用 `Laravel\Passport\Token` 模型上的 `revoke` 方法來撤銷權杖。您可以使用 `Laravel\Passport\RefreshToken` 模型上的 `revoke` 方法來撤銷權杖的更新權杖：
 
 ```php
 use Laravel\Passport\Passport;
@@ -507,9 +507,9 @@ User::find($userId)->tokens()->each(function (Token $token) {
 ```
 
 <a name="purging-tokens"></a>
-### Purging Tokens
+### 清除權杖
 
-When tokens have been revoked or expired, you might want to purge them from the database. Passport's included `passport:purge` Artisan command can do this for you:
+當權杖已被撤銷或過期時，您可能會想將它們從資料庫中清除。Passport 內含的 `passport:purge` Artisan 指令可以為您完成此操作：
 
 ```shell
 # Purge revoked and expired tokens, auth codes, and device codes...
@@ -525,7 +525,7 @@ php artisan passport:purge --revoked
 php artisan passport:purge --expired
 ```
 
-You may also configure a [scheduled job](/docs/{{version}}/scheduling) in your application's `routes/console.php` file to automatically prune your tokens on a schedule:
+您也可以在應用程式的 `routes/console.php` 檔案中設定[排程任務](/docs/{{version}}/scheduling)，以依排程自動修剪您的權杖：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -534,30 +534,30 @@ Schedule::command('passport:purge')->hourly();
 ```
 
 <a name="code-grant-pkce"></a>
-## Authorization Code Grant With PKCE
+## 使用 PKCE 的授權碼授予
 
-The Authorization Code grant with "Proof Key for Code Exchange" (PKCE) is a secure way to authenticate single page applications or mobile applications to access your API. This grant should be used when you can't guarantee that the client secret will be stored confidentially or in order to mitigate the threat of having the authorization code intercepted by an attacker. A combination of a "code verifier" and a "code challenge" replaces the client secret when exchanging the authorization code for an access token.
+使用「Proof Key for Code Exchange」（PKCE）的授權碼授予是一種安全的方式，可對單頁應用程式或行動應用程式進行身分驗證以存取您的 API。當您無法保證用戶端密鑰會被保密儲存，或為了降低授權碼遭攻擊者攔截的威脅時，就應該使用此授予。在將授權碼交換為存取權杖時，會以「程式碼驗證器」與「程式碼挑戰」的組合取代用戶端密鑰。
 
 <a name="creating-a-auth-pkce-grant-client"></a>
-### Creating the Client
+### 建立用戶端
 
-Before your application can issue tokens via the authorization code grant with PKCE, you will need to create a PKCE-enabled client. You may do this using the `passport:client` Artisan command with the `--public` option:
+在您的應用程式透過使用 PKCE 的授權碼授予簽發權杖之前，您需要建立一個啟用 PKCE 的用戶端。您可以使用 `passport:client` Artisan 指令並加上 `--public` 選項來完成：
 
 ```shell
 php artisan passport:client --public
 ```
 
 <a name="requesting-auth-pkce-grant-tokens"></a>
-### Requesting Tokens
+### 請求權杖
 
 <a name="code-verifier-code-challenge"></a>
-#### Code Verifier and Code Challenge
+#### 程式碼驗證器與程式碼挑戰
 
-As this authorization grant does not provide a client secret, developers will need to generate a combination of a code verifier and a code challenge in order to request a token.
+由於此授權授予不提供用戶端密鑰，開發者需要產生程式碼驗證器與程式碼挑戰的組合，才能請求權杖。
 
-The code verifier should be a random string of between 43 and 128 characters containing letters, numbers, and `"-"`, `"."`, `"_"`, `"~"` characters, as defined in the [RFC 7636 specification](https://tools.ietf.org/html/rfc7636).
+程式碼驗證器應為長度介於 43 到 128 個字元之間的隨機字串，包含字母、數字以及 `"-"`、`"."`、`"_"`、`"~"` 字元，如 [RFC 7636 規格](https://tools.ietf.org/html/rfc7636)所定義。
 
-The code challenge should be a Base64 encoded string with URL and filename-safe characters. The trailing `'='` characters should be removed and no line breaks, whitespace, or other additional characters should be present.
+程式碼挑戰應為使用 URL 與檔名安全字元進行 Base64 編碼的字串。應移除尾端的 `'='` 字元，且不得包含換行、空白或其他額外字元。
 
 ```php
 $encoded = base64_encode(hash('sha256', $codeVerifier, true));
@@ -566,9 +566,9 @@ $codeChallenge = strtr(rtrim($encoded, '='), '+/', '-_');
 ```
 
 <a name="code-grant-pkce-redirecting-for-authorization"></a>
-#### Redirecting for Authorization
+#### 重新導向以進行授權
 
-Once a client has been created, you may use the client ID and the generated code verifier and code challenge to request an authorization code and access token from your application. First, the consuming application should make a redirect request to your application's `/oauth/authorize` route:
+建立用戶端後，您可以使用用戶端 ID 以及產生的程式碼驗證器與程式碼挑戰，向您的應用程式請求授權碼與存取權杖。首先，取用方應用程式應向您的應用程式的 `/oauth/authorize` 路由發出重新導向請求：
 
 ```php
 use Illuminate\Http\Request;
@@ -601,11 +601,11 @@ Route::get('/redirect', function (Request $request) {
 ```
 
 <a name="code-grant-pkce-converting-authorization-codes-to-access-tokens"></a>
-#### Converting Authorization Codes to Access Tokens
+#### 將授權碼轉換為存取權杖
 
-If the user approves the authorization request, they will be redirected back to the consuming application. The consumer should verify the `state` parameter against the value that was stored prior to the redirect, as in the standard Authorization Code Grant.
+如果使用者核准授權請求，他們會被重新導向回取用方應用程式。取用方應將 `state` 參數與重新導向前儲存的值進行比對，如同標準授權碼授予一樣。
 
-If the state parameter matches, the consumer should issue a `POST` request to your application to request an access token. The request should include the authorization code that was issued by your application when the user approved the authorization request along with the originally generated code verifier:
+如果 state 參數相符，取用方應向您的應用程式發出 `POST` 請求以請求存取權杖。該請求應包含使用者核准授權請求時您的應用程式所簽發的授權碼，以及最初產生的程式碼驗證器：
 
 ```php
 use Illuminate\Http\Request;
@@ -634,13 +634,13 @@ Route::get('/callback', function (Request $request) {
 ```
 
 <a name="device-authorization-grant"></a>
-## Device Authorization Grant
+## 裝置授權授予
 
-The OAuth2 device authorization grant allows browserless or limited input devices, such as TVs and game consoles, to obtain an access token by exchanging a "device code". When using device flow, the device client will instruct the user to use a secondary device, such as a computer or a smartphone and connect to your server where they will enter the provided "user code" and either approve or deny the access request.
+OAuth2 裝置授權授予可讓無瀏覽器或輸入受限的裝置（例如電視與遊戲主機）透過交換「裝置碼」取得存取權杖。使用裝置流程時，裝置用戶端會指示使用者使用次要裝置（例如電腦或智慧型手機）連線到您的伺服器，在該處輸入提供的「使用者碼」，並核准或拒絕存取請求。
 
-To get started, we need to instruct Passport how to return our "user code" and "authorization" views.
+開始之前，我們需要指示 Passport 如何傳回我們的「使用者碼」與「授權」視圖。
 
-All the authorization view's rendering logic may be customized using the appropriate methods available via the `Laravel\Passport\Passport` class. Typically, you should call this method from the `boot` method of your application's `App\Providers\AppServiceProvider` class.
+授權視圖的所有呈現邏輯都可以透過 `Laravel\Passport\Passport` 類別提供的適當方法來自訂。通常，您應該從應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法呼叫此方法。
 
 ```php
 use Inertia\Inertia;
@@ -674,20 +674,20 @@ public function boot(): void
 }
 ```
 
-Passport will automatically define routes that return these views. Your `auth.oauth.device.user-code` template should include a form that makes a GET request to the `passport.device.authorizations.authorize` route. The `passport.device.authorizations.authorize` route expects a `user_code` query parameter.
+Passport 會自動定義傳回這些視圖的路由。您的 `auth.oauth.device.user-code` 範本應包含一個向 `passport.device.authorizations.authorize` 路由送出 GET 請求的表單。`passport.device.authorizations.authorize` 路由預期接收 `user_code` 查詢參數。
 
-Your `auth.oauth.device.authorize` template should include a form that makes a POST request to the `passport.device.authorizations.approve` route to approve the authorization and a form that makes a DELETE request to the `passport.device.authorizations.deny` route to deny the authorization. The `passport.device.authorizations.approve` and `passport.device.authorizations.deny` routes expect `state`, `client_id`, and `auth_token` fields.
+您的 `auth.oauth.device.authorize` 範本應包含一個向 `passport.device.authorizations.approve` 路由送出 POST 請求以核准授權的表單，以及一個向 `passport.device.authorizations.deny` 路由送出 DELETE 請求以拒絕授權的表單。`passport.device.authorizations.approve` 與 `passport.device.authorizations.deny` 路由預期接收 `state`、`client_id` 與 `auth_token` 欄位。
 
 <a name="creating-a-device-authorization-grant-client"></a>
-### Creating a Device Authorization Grant Client
+### 建立裝置授權授予用戶端
 
-Before your application can issue tokens via the device authorization grant, you will need to create a device flow enabled client. You may do this using the `passport:client` Artisan command with the `--device` option. This command will create a first-party device flow enabled client and provide you with a client ID and secret:
+在您的應用程式透過裝置授權授予簽發權杖之前，您需要建立一個啟用裝置流程的用戶端。您可以使用 `passport:client` Artisan 指令並加上 `--device` 選項來完成。此指令會建立啟用裝置流程的第一方用戶端，並為您提供用戶端 ID 與密鑰：
 
 ```shell
 php artisan passport:client --device
 ```
 
-Additionally, you may use `createDeviceAuthorizationGrantClient` method on the `ClientRepository` class to register a third-party client that belongs to the given user:
+此外，您可以使用 `ClientRepository` 類別上的 `createDeviceAuthorizationGrantClient` 方法，註冊屬於指定使用者的第三方用戶端：
 
 ```php
 use App\Models\User;
@@ -703,12 +703,12 @@ $client = app(ClientRepository::class)->createDeviceAuthorizationGrantClient(
 ```
 
 <a name="requesting-device-authorization-grant-tokens"></a>
-### Requesting Tokens
+### 請求權杖
 
 <a name="device-code"></a>
-#### Requesting a Device Code
+#### 請求裝置碼
 
-Once a client has been created, developers may use their client ID to request a device code from your application. First, the consuming device should make a `POST` request to your application's `/oauth/device/code` route to request a device code:
+建立用戶端後，開發者可以使用其用戶端 ID 向您的應用程式請求裝置碼。首先，取用裝置應向您的應用程式的 `/oauth/device/code` 路由發出 `POST` 請求以請求裝置碼：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -721,20 +721,20 @@ $response = Http::asForm()->post('https://passport-app.test/oauth/device/code', 
 return $response->json();
 ```
 
-This will return a JSON response containing `device_code`, `user_code`, `verification_uri`, `interval`, and `expires_in` attributes. The `expires_in` attribute contains the number of seconds until the device code expires. The `interval` attribute contains the number of seconds the consuming device should wait between requests when polling `/oauth/token` route to avoid rate limit errors.
+這會傳回包含 `device_code`、`user_code`、`verification_uri`、`interval` 與 `expires_in` 屬性的 JSON 回應。`expires_in` 屬性包含裝置碼到期前的秒數。`interval` 屬性包含取用裝置在輪詢 `/oauth/token` 路由時，為避免速率限制錯誤而應在請求之間等待的秒數。
 
 > [!NOTE]
-> Remember, the `/oauth/device/code` route is already defined by Passport. You do not need to manually define this route.
+> 請記得，`/oauth/device/code` 路由已由 Passport 定義。您不需要手動定義此路由。
 
 <a name="user-code"></a>
-#### Displaying the Verification URI and User Code
+#### 顯示驗證 URI 與使用者碼
 
-Once a device code request has been obtained, the consuming device should instruct the user to use another device and visit the provided `verification_uri` and enter the `user_code` in order to approve the authorization request.
+取得裝置碼請求後，取用裝置應指示使用者使用另一個裝置，前往提供的 `verification_uri` 並輸入 `user_code`，以核准授權請求。
 
 <a name="polling-token-request"></a>
-#### Polling Token Request
+#### 輪詢權杖請求
 
-Since the user will be using a separate device to grant (or deny) access, the consuming device should poll your application's `/oauth/token` route to determine when the user has responded to the request. The consuming device should use the minimum polling `interval` provided in the JSON response when requesting device code to avoid rate limit errors:
+由於使用者會使用另一個裝置來授予（或拒絕）存取權，取用裝置應輪詢您的應用程式的 `/oauth/token` 路由，以判斷使用者何時已回應請求。在請求裝置碼時，取用裝置應使用 JSON 回應中提供的最小輪詢 `interval`，以避免速率限制錯誤：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -760,17 +760,17 @@ do {
 return $response->json();
 ```
 
-If the user has approved the authorization request, this will return a JSON response containing `access_token`, `refresh_token`, and `expires_in` attributes. The `expires_in` attribute contains the number of seconds until the access token expires.
+如果使用者已核准授權請求，這會傳回包含 `access_token`、`refresh_token` 與 `expires_in` 屬性的 JSON 回應。`expires_in` 屬性包含存取權杖到期前的秒數。
 
 <a name="password-grant"></a>
-## Password Grant
+## 密碼授予
 
 > [!WARNING]
-> We no longer recommend using password grant tokens. Instead, you should choose [a grant type that is currently recommended by OAuth2 Server](https://oauth2.thephpleague.com/authorization-server/which-grant/).
+> 我們不再建議使用密碼授予權杖。您應該改選 [OAuth2 Server 目前建議的授予類型](https://oauth2.thephpleague.com/authorization-server/which-grant/)。
 
-The OAuth2 password grant allows your other first-party clients, such as a mobile application, to obtain an access token using an email address / username and password. This allows you to issue access tokens securely to your first-party clients without requiring your users to go through the entire OAuth2 authorization code redirect flow.
+OAuth2 密碼授予可讓您的其他第一方用戶端（例如行動應用程式）使用電子郵件地址／使用者名稱與密碼取得存取權杖。這可讓您安全地向第一方用戶端簽發存取權杖，而不需要使用者歷經整個 OAuth2 授權碼重新導向流程。
 
-To enable the password grant, call the `enablePasswordGrant` method in the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+若要啟用密碼授予，請在應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法中呼叫 `enablePasswordGrant` 方法：
 
 ```php
 /**
@@ -783,18 +783,18 @@ public function boot(): void
 ```
 
 <a name="creating-a-password-grant-client"></a>
-### Creating a Password Grant Client
+### 建立密碼授予用戶端
 
-Before your application can issue tokens via the password grant, you will need to create a password grant client. You may do this using the `passport:client` Artisan command with the `--password` option.
+在您的應用程式透過密碼授予簽發權杖之前，您需要建立密碼授予用戶端。您可以使用 `passport:client` Artisan 指令並加上 `--password` 選項來完成。
 
 ```shell
 php artisan passport:client --password
 ```
 
 <a name="requesting-password-grant-tokens"></a>
-### Requesting Tokens
+### 請求權杖
 
-Once you have enabled the grant and have created a password grant client, you may request an access token by issuing a `POST` request to the `/oauth/token` route with the user's email address and password. Remember, this route is already registered by Passport so there is no need to define it manually. If the request is successful, you will receive an `access_token` and `refresh_token` in the JSON response from the server:
+啟用授予並建立密碼授予用戶端後，您可以向 `/oauth/token` 路由發出 `POST` 請求，並附上使用者的電子郵件地址與密碼，來請求存取權杖。請記得，此路由已由 Passport 註冊，因此不需要手動定義。如果請求成功，您會在伺服器傳回的 JSON 回應中收到 `access_token` 與 `refresh_token`：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -812,12 +812,12 @@ return $response->json();
 ```
 
 > [!NOTE]
-> Remember, access tokens are long-lived by default. However, you are free to [configure your maximum access token lifetime](#configuration) if needed.
+> 請記得，存取權杖預設為長期有效。不過，如有需要，您可以自由[設定存取權杖的最長存續時間](#configuration)。
 
 <a name="requesting-all-scopes"></a>
-### Requesting All Scopes
+### 請求所有範圍
 
-When using the password grant or client credentials grant, you may wish to authorize the token for all of the scopes supported by your application. You can do this by requesting the `*` scope. If you request the `*` scope, the `can` method on the token instance will always return `true`. This scope may only be assigned to a token that is issued using the `password` or `client_credentials` grant:
+使用密碼授予或用戶端憑證授予時，您可能會想為權杖授權您的應用程式支援的所有範圍。您可以透過請求 `*` 範圍來完成。如果您請求 `*` 範圍，權杖實例上的 `can` 方法一律會傳回 `true`。此範圍只能指派給使用 `password` 或 `client_credentials` 授予所簽發的權杖：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -833,14 +833,14 @@ $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
 ```
 
 <a name="customizing-the-user-provider"></a>
-### Customizing the User Provider
+### 自訂使用者服務提供者
 
-If your application uses more than one [authentication user provider](/docs/{{version}}/authentication#introduction), you may specify which user provider the password grant client uses by providing a `--provider` option when creating the client via the `artisan passport:client --password` command. The given provider name should match a valid provider defined in your application's `config/auth.php` configuration file. You can then [protect your route using middleware](#multiple-authentication-guards) to ensure that only users from the guard's specified provider are authorized.
+如果您的應用程式使用多個[身分驗證使用者服務提供者](/docs/{{version}}/authentication#introduction)，您可以在透過 `artisan passport:client --password` 指令建立用戶端時提供 `--provider` 選項，以指定密碼授予用戶端要使用哪個使用者服務提供者。指定的服務提供者名稱應與應用程式的 `config/auth.php` 設定檔中定義的有效服務提供者相符。接著您可以[使用中介層保護您的路由](#multiple-authentication-guards)，以確保只有來自守衛所指定服務提供者的使用者才能通過授權。
 
 <a name="customizing-the-username-field"></a>
-### Customizing the Username Field
+### 自訂使用者名稱欄位
 
-When authenticating using the password grant, Passport will use the `email` attribute of your authenticatable model as the "username". However, you may customize this behavior by defining a `findForPassport` method on your model:
+使用密碼授予進行身分驗證時，Passport 會使用可驗證模型的 `email` 屬性作為「使用者名稱」。不過，您可以透過在模型上定義 `findForPassport` 方法來自訂此行為：
 
 ```php
 <?php
@@ -868,9 +868,9 @@ class User extends Authenticatable implements OAuthenticatable
 ```
 
 <a name="customizing-the-password-validation"></a>
-### Customizing the Password Validation
+### 自訂密碼驗證
 
-When authenticating using the password grant, Passport will use the `password` attribute of your model to validate the given password. If your model does not have a `password` attribute or you wish to customize the password validation logic, you can define a `validateForPassportPasswordGrant` method on your model:
+使用密碼授予進行身分驗證時，Passport 會使用您模型的 `password` 屬性來驗證提供的密碼。如果您的模型沒有 `password` 屬性，或者您想自訂密碼驗證邏輯，可以在模型上定義 `validateForPassportPasswordGrant` 方法：
 
 ```php
 <?php
@@ -898,12 +898,12 @@ class User extends Authenticatable implements OAuthenticatable
 ```
 
 <a name="implicit-grant"></a>
-## Implicit Grant
+## 隱式授予
 
 > [!WARNING]
-> We no longer recommend using implicit grant tokens. Instead, you should choose [a grant type that is currently recommended by OAuth2 Server](https://oauth2.thephpleague.com/authorization-server/which-grant/).
+> 我們不再建議使用隱式授予權杖。您應該改選 [OAuth2 Server 目前建議的授予類型](https://oauth2.thephpleague.com/authorization-server/which-grant/)。
 
-The implicit grant is similar to the authorization code grant; however, the token is returned to the client without exchanging an authorization code. This grant is most commonly used for JavaScript or mobile applications where the client credentials can't be securely stored. To enable the grant, call the `enableImplicitGrant` method in the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+隱式授予與授權碼授予類似，但權杖會直接傳回給用戶端，而不需要交換授權碼。此授予最常用於用戶端憑證無法安全儲存的 JavaScript 或行動應用程式。若要啟用此授予，請在應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法中呼叫 `enableImplicitGrant` 方法：
 
 ```php
 /**
@@ -915,13 +915,13 @@ public function boot(): void
 }
 ```
 
-Before your application can issue tokens via the implicit grant, you will need to create an implicit grant client. You may do this using the `passport:client` Artisan command with the `--implicit` option.
+在您的應用程式透過隱式授予簽發權杖之前，您需要建立隱式授予用戶端。您可以使用 `passport:client` Artisan 指令並加上 `--implicit` 選項來完成。
 
 ```shell
 php artisan passport:client --implicit
 ```
 
-Once the grant has been enabled and an implicit client has been created, developers may use their client ID to request an access token from your application. The consuming application should make a redirect request to your application's `/oauth/authorize` route like so:
+啟用授予並建立隱式用戶端後，開發者可以使用其用戶端 ID 向您的應用程式請求存取權杖。取用方應用程式應向您的應用程式的 `/oauth/authorize` 路由發出重新導向請求，如下所示：
 
 ```php
 use Illuminate\Http\Request;
@@ -943,20 +943,20 @@ Route::get('/redirect', function (Request $request) {
 ```
 
 > [!NOTE]
-> Remember, the `/oauth/authorize` route is already defined by Passport. You do not need to manually define this route.
+> 請記得，`/oauth/authorize` 路由已由 Passport 定義。您不需要手動定義此路由。
 
 <a name="client-credentials-grant"></a>
-## Client Credentials Grant
+## 用戶端憑證授予
 
-The client credentials grant is suitable for machine-to-machine authentication. For example, you might use this grant in a scheduled job which is performing maintenance tasks over an API.
+用戶端憑證授予適合用於機器對機器的身分驗證。例如，您可能會在透過 API 執行維護任務的排程任務中使用此授予。
 
-Before your application can issue tokens via the client credentials grant, you will need to create a client credentials grant client. You may do this using the `--client` option of the `passport:client` Artisan command:
+在您的應用程式透過用戶端憑證授予簽發權杖之前，您需要建立用戶端憑證授予用戶端。您可以使用 `passport:client` Artisan 指令的 `--client` 選項來完成：
 
 ```shell
 php artisan passport:client --client
 ```
 
-Next, assign the `Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner` middleware to a route:
+接著，將 `Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner` 中介層指派給路由：
 
 ```php
 use Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner;
@@ -966,7 +966,7 @@ Route::get('/orders', function (Request $request) {
 })->middleware(EnsureClientIsResourceOwner::class);
 ```
 
-To restrict access to the route to specific scopes, you may provide a list of the required scopes to the `using` method`:
+若要將路由的存取限制為特定範圍，您可以將必要範圍的清單提供給 `using` 方法：
 
 ```php
 Route::get('/orders', function (Request $request) {
@@ -975,12 +975,12 @@ Route::get('/orders', function (Request $request) {
 ```
 
 > [!WARNING]
-> The [underlying OAuth2 server](https://oauth2.thephpleague.com/database-setup/#:~:text=Please%20note%20that,the%20bearer%20token.) sets the token's `sub` claim to the client's identifier for client credentials tokens. By default, Passport uses UUIDs for clients, so this cannot collide with a user's integer primary key. However, if you have set `Passport::$clientUuids` to `false`, a client credentials token may inadvertently resolve a user whose ID matches the client's ID. In such cases, using this middleware cannot guarantee that the incoming token is a client credentials token.
+> [底層 OAuth2 伺服器](https://oauth2.thephpleague.com/database-setup/#:~:text=Please%20note%20that,the%20bearer%20token.) 針對用戶端憑證權杖，會將其權杖的 `sub` 宣告設為用戶端的識別碼。預設情況下，Passport 為用戶端使用 UUID，因此不會與使用者的整數主鍵衝突。不過，如果您已將 `Passport::$clientUuids` 設為 `false`，用戶端憑證權杖可能會不經意地解析到其 ID 與用戶端 ID 相符的使用者。在這種情況下，使用此中介層無法保證傳入的權杖是用戶端憑證權杖。
 
 <a name="retrieving-tokens"></a>
-### Retrieving Tokens
+### 取得權杖
 
-To retrieve a token using this grant type, make a request to the `oauth/token` endpoint:
+若要使用此授予類型取得權杖，請向 `oauth/token` 端點發出請求：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -996,31 +996,31 @@ return $response->json()['access_token'];
 ```
 
 <a name="personal-access-tokens"></a>
-## Personal Access Tokens
+## 個人存取權杖
 
-Sometimes, your users may want to issue access tokens to themselves without going through the typical authorization code redirect flow. Allowing users to issue tokens to themselves via your application's UI can be useful for allowing users to experiment with your API or may serve as a simpler approach to issuing access tokens in general.
+有時，您的使用者可能會想直接對自己簽發存取權杖，而不經過典型的授權碼重新導向流程。允許使用者透過應用程式的 UI 對自己簽發權杖，有助於讓使用者試用您的 API，或者可作為一般簽發存取權杖的更簡單方式。
 
 > [!NOTE]
-> If your application is using Passport primarily to issue personal access tokens, consider using [Laravel Sanctum](/docs/{{version}}/sanctum), Laravel's light-weight first-party library for issuing API access tokens.
+> 如果您的應用程式主要使用 Passport 簽發個人存取權杖，請考慮使用 [Laravel Sanctum](/docs/{{version}}/sanctum)，這是 Laravel 用於簽發 API 存取權杖的輕量級第一方程式庫。
 
 <a name="creating-a-personal-access-client"></a>
-### Creating a Personal Access Client
+### 建立個人存取用戶端
 
-Before your application can issue personal access tokens, you will need to create a personal access client. You may do this by executing the `passport:client` Artisan command with the `--personal` option. If you have already run the `passport:install` command, you do not need to run this command:
+在您的應用程式簽發個人存取權杖之前，您需要建立個人存取用戶端。您可以執行 `passport:client` Artisan 指令並加上 `--personal` 選項來完成。如果您已經執行過 `passport:install` 指令，就不需要執行此指令：
 
 ```shell
 php artisan passport:client --personal
 ```
 
 <a name="customizing-the-user-provider-for-pat"></a>
-### Customizing the User Provider
+### 自訂使用者服務提供者
 
-If your application uses more than one [authentication user provider](/docs/{{version}}/authentication#introduction), you may specify which user provider the personal access grant client uses by providing a `--provider` option when creating the client via the `artisan passport:client --personal` command. The given provider name should match a valid provider defined in your application's `config/auth.php` configuration file. You can then [protect your route using middleware](#multiple-authentication-guards) to ensure that only users from the guard's specified provider are authorized.
+如果您的應用程式使用多個[身分驗證使用者服務提供者](/docs/{{version}}/authentication#introduction)，您可以在透過 `artisan passport:client --personal` 指令建立用戶端時提供 `--provider` 選項，以指定個人存取授予用戶端要使用哪個使用者服務提供者。指定的服務提供者名稱應與應用程式的 `config/auth.php` 設定檔中定義的有效服務提供者相符。接著您可以[使用中介層保護您的路由](#multiple-authentication-guards)，以確保只有來自守衛所指定服務提供者的使用者才能通過授權。
 
 <a name="managing-personal-access-tokens"></a>
-### Managing Personal Access Tokens
+### 管理個人存取權杖
 
-Once you have created a personal access client, you may issue tokens for a given user using the `createToken` method on the `App\Models\User` model instance. The `createToken` method accepts the name of the token as its first argument and an optional array of [scopes](#token-scopes) as its second argument:
+建立個人存取用戶端後，您可以使用 `App\Models\User` 模型實例上的 `createToken` 方法，為指定的使用者簽發權杖。`createToken` 方法接受權杖名稱作為第一個參數，以及可選的[範圍](#token-scopes)陣列作為第二個參數：
 
 ```php
 use App\Models\User;
@@ -1048,12 +1048,12 @@ $tokens = $user->tokens()
 ```
 
 <a name="protecting-routes"></a>
-## Protecting Routes
+## 保護路由
 
 <a name="via-middleware"></a>
-### Via Middleware
+### 透過中介層
 
-Passport includes an [authentication guard](/docs/{{version}}/authentication#adding-custom-guards) that will validate access tokens on incoming requests. Once you have configured the `api` guard to use the `passport` driver, you only need to specify the `auth:api` middleware on any routes that should require a valid access token:
+Passport 包含一個[身分驗證守衛](/docs/{{version}}/authentication#adding-custom-guards)，會在傳入的請求上驗證存取權杖。將 `api` 守衛設定為使用 `passport` 驅動程式後，您只需要在任何應要求有效存取權杖的路由上指定 `auth:api` 中介層：
 
 ```php
 Route::get('/user', function () {
@@ -1062,12 +1062,12 @@ Route::get('/user', function () {
 ```
 
 > [!WARNING]
-> If you are using the [client credentials grant](#client-credentials-grant), you should use [the `Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner` middleware](#client-credentials-grant) to protect your routes instead of the `auth:api` middleware.
+> 如果您使用[用戶端憑證授予](#client-credentials-grant)，您應該改用 [`Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner` 中介層](#client-credentials-grant) 來保護您的路由，而不是 `auth:api` 中介層。
 
 <a name="multiple-authentication-guards"></a>
-#### Multiple Authentication Guards
+#### 多個身分驗證守衛
 
-If your application authenticates different types of users that perhaps use entirely different Eloquent models, you will likely need to define a guard configuration for each user provider type in your application. This allows you to protect requests intended for specific user providers. For example, given the following guard configuration the `config/auth.php` configuration file:
+如果您的應用程式驗證不同類型的使用者，而這些使用者可能使用完全不同的 Eloquent 模型，您很可能需要為應用程式中的每種使用者服務提供者類型定義守衛設定。這可讓您保護針對特定使用者服務提供者所設計的請求。例如，假設 `config/auth.php` 設定檔中有以下守衛設定：
 
 ```php
 'guards' => [
@@ -1083,7 +1083,7 @@ If your application authenticates different types of users that perhaps use enti
 ],
 ```
 
-The following route will utilize the `api-customers` guard, which uses the `customers` user provider, to authenticate incoming requests:
+下列路由將使用 `api-customers` 守衛（其使用 `customers` 使用者服務提供者）來驗證傳入的請求：
 
 ```php
 Route::get('/customer', function () {
@@ -1092,12 +1092,12 @@ Route::get('/customer', function () {
 ```
 
 > [!NOTE]
-> For more information on using multiple user providers with Passport, please consult the [personal access tokens documentation](#customizing-the-user-provider-for-pat) and [password grant documentation](#customizing-the-user-provider).
+> 如需在 Passport 中使用多個使用者服務提供者的更多資訊，請參閱[個人存取權杖說明文件](#customizing-the-user-provider-for-pat)與[密碼授予說明文件](#customizing-the-user-provider)。
 
 <a name="passing-the-access-token"></a>
-### Passing the Access Token
+### 傳送存取權杖
 
-When calling routes that are protected by Passport, your application's API consumers should specify their access token as a `Bearer` token in the `Authorization` header of their request. For example, when using the `Http` Facade:
+呼叫受 Passport 保護的路由時，應用程式的 API 取用方應在其請求的 `Authorization` 標頭中，將其存取權杖指定為 `Bearer` 權杖。例如，使用 `Http` 門面時：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -1111,14 +1111,14 @@ return $response->json();
 ```
 
 <a name="token-scopes"></a>
-## Token Scopes
+## 權杖範圍
 
-Scopes allow your API clients to request a specific set of permissions when requesting authorization to access an account. For example, if you are building an e-commerce application, not all API consumers will need the ability to place orders. Instead, you may allow the consumers to only request authorization to access order shipment statuses. In other words, scopes allow your application's users to limit the actions a third-party application can perform on their behalf.
+範圍可讓您的 API 用戶端在請求授權以存取帳戶時，請求一組特定的權限。例如，如果您要建置電子商務應用程式，並非所有 API 取用方都需要下訂單的能力。反之，您可以允許取用方僅請求授權以存取訂單出貨狀態。換句話說，範圍可讓應用程式的使用者限制第三方應用程式代表他們執行的動作。
 
 <a name="defining-scopes"></a>
-### Defining Scopes
+### 定義範圍
 
-You may define your API's scopes using the `Passport::tokensCan` method in the `boot` method of your application's `App\Providers\AppServiceProvider` class. The `tokensCan` method accepts an array of scope names and scope descriptions. The scope description may be anything you wish and will be displayed to users on the authorization approval screen:
+您可以在應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法中，使用 `Passport::tokensCan` 方法定義 API 的範圍。`tokensCan` 方法接受範圍名稱與範圍描述的陣列。範圍描述可以是您想要的任何內容，並會顯示在授權核准畫面上給使用者：
 
 ```php
 /**
@@ -1135,9 +1135,9 @@ public function boot(): void
 ```
 
 <a name="default-scope"></a>
-### Default Scope
+### 預設範圍
 
-If a client does not request any specific scopes, you may configure your Passport server to attach default scopes to the token using the `defaultScopes` method. Typically, you should call this method from the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+如果用戶端未請求任何特定範圍，您可以設定 Passport 伺服器使用 `defaultScopes` 方法將預設範圍附加到權杖。通常，您應該從應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法呼叫此方法：
 
 ```php
 use Laravel\Passport\Passport;
@@ -1155,12 +1155,12 @@ Passport::defaultScopes([
 ```
 
 <a name="assigning-scopes-to-tokens"></a>
-### Assigning Scopes to Tokens
+### 將範圍指派給權杖
 
 <a name="when-requesting-authorization-codes"></a>
-#### When Requesting Authorization Codes
+#### 請求授權碼時
 
-When requesting an access token using the authorization code grant, consumers should specify their desired scopes as the `scope` query string parameter. The `scope` parameter should be a space-delimited list of scopes:
+使用授權碼授予請求存取權杖時，取用方應將其所需的範圍指定為 `scope` 查詢字串參數。`scope` 參數應為以空格分隔的範圍清單：
 
 ```php
 Route::get('/redirect', function () {
@@ -1176,23 +1176,23 @@ Route::get('/redirect', function () {
 ```
 
 <a name="when-issuing-personal-access-tokens"></a>
-#### When Issuing Personal Access Tokens
+#### 簽發個人存取權杖時
 
-If you are issuing personal access tokens using the `App\Models\User` model's `createToken` method, you may pass the array of desired scopes as the second argument to the method:
+如果您使用 `App\Models\User` 模型的 `createToken` 方法簽發個人存取權杖，可以將所需範圍的陣列作為第二個參數傳入該方法：
 
 ```php
 $token = $user->createToken('My Token', ['orders:create'])->accessToken;
 ```
 
 <a name="checking-scopes"></a>
-### Checking Scopes
+### 檢查範圍
 
-Passport includes two middleware that may be used to verify that an incoming request is authenticated with a token that has been granted a given scope.
+Passport 包含兩個中介層，可用於驗證傳入的請求是否以已獲授權指定範圍的權杖通過身分驗證。
 
 <a name="check-for-all-scopes"></a>
-#### Check For All Scopes
+#### 檢查所有範圍
 
-The `Laravel\Passport\Http\Middleware\CheckToken` middleware may be assigned to a route to verify that the incoming request's access token has all the listed scopes:
+`Laravel\Passport\Http\Middleware\CheckToken` 中介層可以指派給路由，以驗證傳入請求的存取權杖具有所有列出的範圍：
 
 ```php
 use Laravel\Passport\Http\Middleware\CheckToken;
@@ -1203,9 +1203,9 @@ Route::get('/orders', function () {
 ```
 
 <a name="check-for-any-scopes"></a>
-#### Check for Any Scopes
+#### 檢查任一範圍
 
-The `Laravel\Passport\Http\Middleware\CheckTokenForAnyScope` middleware may be assigned to a route to verify that the incoming request's access token has *at least one* of the listed scopes:
+`Laravel\Passport\Http\Middleware\CheckTokenForAnyScope` 中介層可以指派給路由，以驗證傳入請求的存取權杖具有所列範圍中的*至少一個*：
 
 ```php
 use Laravel\Passport\Http\Middleware\CheckTokenForAnyScope;
@@ -1216,9 +1216,9 @@ Route::get('/orders', function () {
 ```
 
 <a name="scope-attributes"></a>
-#### Scope Attributes
+#### 範圍屬性
 
-If your application uses [controller middleware attributes](/docs/{{version}}/controllers#middleware-attributes), you may use the `Laravel\Passport\Attributes\AuthorizeToken` attribute as a convenient shortcut for Passport's scope middleware:
+如果您的應用程式使用[控制器中介層屬性](/docs/{{version}}/controllers#middleware-attributes)，您可以使用 `Laravel\Passport\Attributes\AuthorizeToken` 屬性作為 Passport 範圍中介層的便利捷徑：
 
 ```php
 <?php
@@ -1244,12 +1244,12 @@ class OrderController
 }
 ```
 
-By default, the `AuthorizeToken` attribute requires all given scopes. If you pass `anyScope: true`, the request is authorized when the token has at least one of the given scopes.
+預設情況下，`AuthorizeToken` 屬性會要求所有指定的範圍。如果您傳入 `anyScope: true`，當權杖具有至少一個指定範圍時，請求就會通過授權。
 
 <a name="checking-scopes-on-a-token-instance"></a>
-#### Checking Scopes on a Token Instance
+#### 檢查權杖實例上的範圍
 
-Once an access token authenticated request has entered your application, you may still check if the token has a given scope using the `tokenCan` method on the authenticated `App\Models\User` instance:
+一旦以存取權杖驗證的請求進入您的應用程式，您仍可以使用已驗證的 `App\Models\User` 實例上的 `tokenCan` 方法，檢查權杖是否具有指定範圍：
 
 ```php
 use Illuminate\Http\Request;
@@ -1262,9 +1262,9 @@ Route::get('/orders', function (Request $request) {
 ```
 
 <a name="additional-scope-methods"></a>
-#### Additional Scope Methods
+#### 其他範圍方法
 
-The `scopeIds` method will return an array of all defined IDs / names:
+`scopeIds` 方法會傳回所有已定義 ID／名稱的陣列：
 
 ```php
 use Laravel\Passport\Passport;
@@ -1272,30 +1272,30 @@ use Laravel\Passport\Passport;
 Passport::scopeIds();
 ```
 
-The `scopes` method will return an array of all defined scopes as instances of `Laravel\Passport\Scope`:
+`scopes` 方法會傳回所有已定義範圍的陣列，其為 `Laravel\Passport\Scope` 的實例：
 
 ```php
 Passport::scopes();
 ```
 
-The `scopesFor` method will return an array of `Laravel\Passport\Scope` instances matching the given IDs / names:
+`scopesFor` 方法會傳回與指定 ID／名稱相符的 `Laravel\Passport\Scope` 實例陣列：
 
 ```php
 Passport::scopesFor(['user:read', 'orders:create']);
 ```
 
-You may determine if a given scope has been defined using the `hasScope` method:
+您可以使用 `hasScope` 方法判斷指定範圍是否已定義：
 
 ```php
 Passport::hasScope('orders:create');
 ```
 
 <a name="spa-authentication"></a>
-## SPA Authentication
+## SPA 身分驗證
 
-When building an API, it can be extremely useful to be able to consume your own API from your JavaScript application. This approach to API development allows your own application to consume the same API that you are sharing with the world. The same API may be consumed by your web application, mobile applications, third-party applications, and any SDKs that you may publish on various package managers.
+建置 API 時，能夠從您的 JavaScript 應用程式取用自己的 API 可能非常有用。這種 API 開發方式可讓您自己的應用程式取用您與全世界分享的相同 API。同一個 API 可以由您的網頁應用程式、行動應用程式、第三方應用程式，以及您發佈到各種套件管理器的任何 SDK 取用。
 
-Typically, if you want to consume your API from your JavaScript application, you would need to manually send an access token to the application and pass it with each request to your application. However, Passport includes a middleware that can handle this for you. All you need to do is append the `CreateFreshApiToken` middleware to the `web` middleware group in your application's `bootstrap/app.php` file:
+通常，如果您想從 JavaScript 應用程式取用 API，您需要手動將存取權杖傳送給應用程式，並在對應用程式的每個請求中傳遞它。不過，Passport 包含一個可以為您處理此事的中介層。您只需要將 `CreateFreshApiToken` 中介層附加到應用程式的 `bootstrap/app.php` 檔案中的 `web` 中介層群組：
 
 ```php
 use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
@@ -1308,9 +1308,9 @@ use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
 ```
 
 > [!WARNING]
-> You should ensure that the `CreateFreshApiToken` middleware is the last middleware listed in your middleware stack.
+> 您應確保 `CreateFreshApiToken` 中介層是中介層堆疊中列出的最後一個中介層。
 
-This middleware will attach a `laravel_token` cookie to your outgoing responses. This cookie contains an encrypted JWT that Passport will use to authenticate API requests from your JavaScript application. The JWT has a lifetime equal to your `session.lifetime` configuration value. Now, since the browser will automatically send the cookie with all subsequent requests, you may make requests to your application's API without explicitly passing an access token:
+此中介層會將 `laravel_token` Cookie 附加到您的傳出回應。此 Cookie 包含一個加密的 JWT，Passport 會用它來驗證來自 JavaScript 應用程式的 API 請求。JWT 的存續時間等於您的 `session.lifetime` 設定值。現在，由於瀏覽器會在後續所有請求中自動傳送該 Cookie，您可以在不明確傳遞存取權杖的情況下向應用程式的 API 發出請求：
 
 ```js
 axios.get('/api/user')
@@ -1320,9 +1320,9 @@ axios.get('/api/user')
 ```
 
 <a name="customizing-the-cookie-name"></a>
-#### Customizing the Cookie Name
+#### 自訂 Cookie 名稱
 
-If needed, you can customize the `laravel_token` cookie's name using the `Passport::cookie` method. Typically, this method should be called from the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+如有需要，您可以使用 `Passport::cookie` 方法自訂 `laravel_token` Cookie 的名稱。通常，您應該從應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法呼叫此方法：
 
 ```php
 /**
@@ -1335,21 +1335,21 @@ public function boot(): void
 ```
 
 <a name="csrf-protection"></a>
-#### CSRF Protection
+#### CSRF 保護
 
-When using this method of authentication, you will need to ensure a valid CSRF token header is included in your requests. The default Laravel JavaScript scaffolding included with the skeleton application and all starter kits includes an [Axios](https://github.com/axios/axios) instance, which will automatically use the encrypted `XSRF-TOKEN` cookie value to send an `X-XSRF-TOKEN` header on same-origin requests.
+使用這種身分驗證方式時，您需要確保請求中包含有效的 CSRF 權杖標頭。骨架應用程式與所有入門套件隨附的預設 Laravel JavaScript 骨架程式碼包含一個 [Axios](https://github.com/axios/axios) 實例，它會在相同來源的請求中自動使用加密的 `XSRF-TOKEN` Cookie 值傳送 `X-XSRF-TOKEN` 標頭。
 
 > [!NOTE]
-> If you choose to send the `X-CSRF-TOKEN` header instead of `X-XSRF-TOKEN`, you will need to use the unencrypted token provided by `csrf_token()`.
+> 如果您選擇傳送 `X-CSRF-TOKEN` 標頭而非 `X-XSRF-TOKEN`，您將需要使用 `csrf_token()` 提供的未加密權杖。
 
 <a name="events"></a>
-## Events
+## 事件
 
-Passport raises events when issuing access tokens and refresh tokens. You may [listen for these events](/docs/{{version}}/events) to prune or revoke other access tokens in your database:
+Passport 在簽發存取權杖與更新權杖時會引發事件。您可以[監聽這些事件](/docs/{{version}}/events)，以修剪或撤銷資料庫中的其他存取權杖：
 
 <div class="overflow-auto">
 
-| Event Name                                    |
+| 事件名稱                                    |
 | --------------------------------------------- |
 | `Laravel\Passport\Events\AccessTokenCreated`  |
 | `Laravel\Passport\Events\AccessTokenRevoked`  |
@@ -1358,9 +1358,9 @@ Passport raises events when issuing access tokens and refresh tokens. You may [l
 </div>
 
 <a name="testing"></a>
-## Testing
+## 測試
 
-Passport's `actingAs` method may be used to specify the currently authenticated user as well as its scopes. The first argument given to the `actingAs` method is the user instance and the second is an array of scopes that should be granted to the user's token:
+Passport 的 `actingAs` 方法可用來指定目前通過身分驗證的使用者及其範圍。傳遞給 `actingAs` 方法的第一個參數是使用者實例，第二個是要授予該使用者權杖的範圍陣列：
 
 ```php tab=Pest
 use App\Models\User;
@@ -1395,7 +1395,7 @@ public function test_orders_can_be_created(): void
 }
 ```
 
-Passport's `actingAsClient` method may be used to specify the currently authenticated client as well as its scopes. The first argument given to the `actingAsClient` method is the client instance and the second is an array of scopes that should be granted to the client's token:
+Passport 的 `actingAsClient` 方法可用來指定目前通過身分驗證的用戶端及其範圍。傳遞給 `actingAsClient` 方法的第一個參數是用戶端實例，第二個是要授予該用戶端權杖的範圍陣列：
 
 ```php tab=Pest
 use Laravel\Passport\Client;

@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 20/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 24/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -57,7 +57,7 @@
 | 33 | concurrency.md | 112 | 未訳 |
 | 34 | context.md | 453 | 未訳 |
 | 35 | contracts.md | 159 | 未訳 |
-| 36 | events.md | 1362 | 未訳 |
+| 36 | events.md | 1362 | 完了 |
 | 37 | filesystem.md | 968 | 未訳 |
 | 38 | helpers.md | 3816 | 完了 |
 | 39 | http-client.md | 991 | 未訳 |
@@ -105,7 +105,7 @@
 | 81 | database-testing.md | 304 | 未訳 |
 | 82 | mocking.md | 297 | 未訳 |
 | 83 | billing.md | 2650 | 完了 |
-| 84 | cashier-paddle.md | 1583 | 未訳 |
+| 84 | cashier-paddle.md | 1583 | 完了 |
 | 85 | envoy.md | 332 | 未訳 |
 | 86 | fortify.md | 753 | 未訳 |
 | 87 | folio.md | 341 | 未訳 |
@@ -114,7 +114,7 @@
 | 90 | horizon.md | 821 | 未訳 |
 | 91 | mix.md | 23 | 未訳 |
 | 92 | octane.md | 711 | 未訳 |
-| 93 | passport.md | 1431 | 未訳 |
+| 93 | passport.md | 1431 | 完了 |
 | 94 | pennant.md | 1210 | 未訳 |
 | 95 | pint.md | 292 | 未訳 |
 | 96 | precognition.md | 704 | 未訳 |
@@ -123,7 +123,7 @@
 | 99 | reverb.md | 346 | 未訳 |
 | 100 | sail.md | 582 | 未訳 |
 | 101 | sanctum.md | 524 | 未訳 |
-| 102 | scout.md | 1450 | 未訳 |
+| 102 | scout.md | 1450 | 完了 |
 | 103 | socialite.md | 302 | 未訳 |
 | 104 | telescope.md | 513 | 未訳 |
 | 105 | valet.md | 560 | 未訳 |

@@ -67,3 +67,15 @@
 # prompt = 提示 / callout = 標註框 / spinner = 旋轉指示器 / ghost text = 幽靈文字（ghost text）
 # fallback = 備援 / placeholder text = 預留位置文字 / table（終端機）= 表格 / process = 處理程序
 #
+# 翻訳中に確定した用語（第6波・2026-12-22）
+# credit（transaction）= 折抵 / sandbox は製品名は Sandbox のまま・一般語は 沙箱環境 / render = 渲染
+# staging = 預備環境 / column = 欄位（既訳の多数派。種の「欄」より欄位を採る）
+# embedding = 嵌入 / embedder = 嵌入器 / trigram = 三元組 / typo tolerance = 拼字容錯
+# faceting = 分面 / faceted filtering = 分面篩選 / filterable attributes = 可篩選屬性 / sortable attributes = 可排序屬性
+# Prerequisites = 先決條件 / index = 索引 / search = 搜尋 / driver = 驅動程式 / engine = 引擎 / queue = 佇列
+# grant = 授予 / token lifetime = 存續時間 / refresh token = 更新權杖 / code verifier = 程式碼驗證器
+# code challenge = 程式碼挑戰 / client = 用戶端 / client secret = 用戶端密鑰 / revoke = 撤銷 / purge = 清除
+# token = 權杖 / access token = 存取權杖 / scope = 範圍 / provider = 服務提供者 / guard = 守衛 / view = 視圖
+# event discovery = 事件探索 / fake（動詞）= 模擬 / lock = 鎖定 / atomic locks = 原子鎖定 / defer = 延後
+# manifest = 資訊清單 / cache store = 快取存放區 / cache repository = 快取儲存庫 / queueable = 可排入佇列的
+#
