@@ -1,55 +1,55 @@
 # Laravel Homestead
 
-- [Introduction](#introduction)
-- [Installation and Setup](#installation-and-setup)
-    - [First Steps](#first-steps)
-    - [Configuring Homestead](#configuring-homestead)
-    - [Configuring Nginx Sites](#configuring-nginx-sites)
-    - [Configuring Services](#configuring-services)
-    - [Launching the Vagrant Box](#launching-the-vagrant-box)
-    - [Per Project Installation](#per-project-installation)
-    - [Installing Optional Features](#installing-optional-features)
-    - [Aliases](#aliases)
-- [Updating Homestead](#updating-homestead)
-- [Daily Usage](#daily-usage)
-    - [Connecting via SSH](#connecting-via-ssh)
-    - [Adding Additional Sites](#adding-additional-sites)
-    - [Environment Variables](#environment-variables)
-    - [Ports](#ports)
-    - [PHP Versions](#php-versions)
-    - [Connecting to Databases](#connecting-to-databases)
-    - [Database Backups](#database-backups)
-    - [Configuring Cron Schedules](#configuring-cron-schedules)
-    - [Configuring Mailpit](#configuring-mailpit)
-    - [Configuring Minio](#configuring-minio)
+- [簡介](#introduction)
+- [安裝與設定](#installation-and-setup)
+    - [第一步](#first-steps)
+    - [設定 Homestead](#configuring-homestead)
+    - [設定 Nginx 網站](#configuring-nginx-sites)
+    - [設定服務](#configuring-services)
+    - [啟動 Vagrant box](#launching-the-vagrant-box)
+    - [個別專案安裝](#per-project-installation)
+    - [安裝選用功能](#installing-optional-features)
+    - [別名](#aliases)
+- [更新 Homestead](#updating-homestead)
+- [日常使用](#daily-usage)
+    - [透過 SSH 連線](#connecting-via-ssh)
+    - [新增其他網站](#adding-additional-sites)
+    - [環境變數](#environment-variables)
+    - [連接埠](#ports)
+    - [PHP 版本](#php-versions)
+    - [連線至資料庫](#connecting-to-databases)
+    - [資料庫備份](#database-backups)
+    - [設定 Cron 排程](#configuring-cron-schedules)
+    - [設定 Mailpit](#configuring-mailpit)
+    - [設定 Minio](#configuring-minio)
     - [Laravel Dusk](#laravel-dusk)
-    - [Sharing Your Environment](#sharing-your-environment)
-- [Debugging and Profiling](#debugging-and-profiling)
-    - [Debugging Web Requests With Xdebug](#debugging-web-requests)
-    - [Debugging CLI Applications](#debugging-cli-applications)
-    - [Profiling Applications With Blackfire](#profiling-applications-with-blackfire)
-- [Network Interfaces](#network-interfaces)
-- [Extending Homestead](#extending-homestead)
-- [Provider Specific Settings](#provider-specific-settings)
+    - [分享您的環境](#sharing-your-environment)
+- [除錯與效能剖析](#debugging-and-profiling)
+    - [使用 Xdebug 對網頁請求除錯](#debugging-web-requests)
+    - [對 CLI 應用程式除錯](#debugging-cli-applications)
+    - [使用 Blackfire 剖析應用程式](#profiling-applications-with-blackfire)
+- [網路介面](#network-interfaces)
+- [擴充 Homestead](#extending-homestead)
+- [提供者特定設定](#provider-specific-settings)
     - [VirtualBox](#provider-specific-virtualbox)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
 > [!WARNING]
-> Laravel Homestead is a legacy package that is no longer actively maintained. [Laravel Sail](/docs/{{version}}/sail) may be used as a modern alternative.
+> Laravel Homestead 是舊版套件，已不再積極維護。[Laravel Sail](/docs/{{version}}/sail) 可作為現代的替代方案。
 
-Laravel strives to make the entire PHP development experience delightful, including your local development environment. [Laravel Homestead](https://github.com/laravel/homestead) is an official, pre-packaged Vagrant box that provides you a wonderful development environment without requiring you to install PHP, a web server, or any other server software on your local machine.
+Laravel 致力於讓整個 PHP 開發體驗充滿樂趣，包括您的本機開發環境。[Laravel Homestead](https://github.com/laravel/homestead) 是官方預先封裝的 Vagrant box，提供絕佳的開發環境，您無須在本機安裝 PHP、網頁伺服器或任何其他伺服器軟體。
 
-[Vagrant](https://www.vagrantup.com) provides a simple, elegant way to manage and provision Virtual Machines. Vagrant boxes are completely disposable. If something goes wrong, you can destroy and re-create the box in minutes!
+[Vagrant](https://www.vagrantup.com) 提供簡單、優雅的方式來管理及佈建虛擬機器。Vagrant box 是完全拋棄式的。若發生問題，您可以在幾分鐘內銷毀並重新建立 box！
 
-Homestead runs on any Windows, macOS, or Linux system and includes Nginx, PHP, MySQL, PostgreSQL, Redis, Memcached, Node, and all of the other software you need to develop amazing Laravel applications.
+Homestead 可在任何 Windows、macOS 或 Linux 系統上執行，並包含 Nginx、PHP、MySQL、PostgreSQL、Redis、Memcached、Node，以及開發出色 Laravel 應用程式所需的所有其他軟體。
 
 > [!WARNING]
-> If you are using Windows, you may need to enable hardware virtualization (VT-x). It can usually be enabled via your BIOS. If you are using Hyper-V on a UEFI system you may additionally need to disable Hyper-V in order to access VT-x.
+> 如果您使用 Windows，您可能需要啟用硬體虛擬化 (VT-x)。通常可以透過 BIOS 啟用。如果您在 UEFI 系統上使用 Hyper-V，您可能還需要停用 Hyper-V 才能存取 VT-x。
 
 <a name="included-software"></a>
-### Included Software
+### 內含軟體
 
 <style>
     #software-list > ul {
@@ -80,7 +80,7 @@ Homestead runs on any Windows, macOS, or Linux system and includes Nginx, PHP, M
 - PostgreSQL 15
 - Composer
 - Docker
-- Node (With Yarn, Bower, Grunt, and Gulp)
+- Node（含 Yarn、Bower、Grunt 與 Gulp）
 - Redis
 - Memcached
 - Beanstalkd
@@ -94,7 +94,7 @@ Homestead runs on any Windows, macOS, or Linux system and includes Nginx, PHP, M
 </div>
 
 <a name="optional-software"></a>
-### Optional Software
+### 選用軟體
 
 <style>
     #software-list > ul {
@@ -135,36 +135,36 @@ Homestead runs on any Windows, macOS, or Linux system and includes Nginx, PHP, M
 - RVM (Ruby Version Manager)
 - Solr
 - TimescaleDB
-- Trader <small>(PHP extension)</small>
-- Webdriver & Laravel Dusk Utilities
+- Trader <small>(PHP 擴充功能)</small>
+- Webdriver 與 Laravel Dusk 工具
 
 </div>
 
 <a name="installation-and-setup"></a>
-## Installation and Setup
+## 安裝與設定
 
 <a name="first-steps"></a>
-### First Steps
+### 第一步
 
-Before launching your Homestead environment, you must install [Vagrant](https://developer.hashicorp.com/vagrant/downloads) as well as one of the following supported providers:
+在啟動您的 Homestead 環境之前，您必須安裝 [Vagrant](https://developer.hashicorp.com/vagrant/downloads) 以及下列其中一個支援的提供者：
 
 - [VirtualBox 6.1.x](https://www.virtualbox.org/wiki/Download_Old_Builds_6_1)
 - [Parallels](https://www.parallels.com/products/desktop/)
 
-All of these software packages provide easy-to-use visual installers for all popular operating systems.
+所有這些軟體套件都為所有常見的作業系統提供易於使用的圖形化安裝程式。
 
-To use the Parallels provider, you will need to install [Parallels Vagrant plug-in](https://github.com/Parallels/vagrant-parallels). It is free of charge.
+若要使用 Parallels 提供者，您將需要安裝 [Parallels Vagrant 外掛程式](https://github.com/Parallels/vagrant-parallels)。它是免費的。
 
 <a name="installing-homestead"></a>
-#### Installing Homestead
+#### 安裝 Homestead
 
-You may install Homestead by cloning the Homestead repository onto your host machine. Consider cloning the repository into a `Homestead` folder within your "home" directory, as the Homestead virtual machine will serve as the host to all of your Laravel applications. Throughout this documentation, we will refer to this directory as your "Homestead directory":
+您可以將 Homestead 儲存庫複製到您的主機上來安裝 Homestead。建議將儲存庫複製到您「家目錄」中的 `Homestead` 資料夾，因為 Homestead 虛擬機器將作為您所有 Laravel 應用程式的主機。在本說明文件中，我們將此目錄稱為您的「Homestead 目錄」：
 
 ```shell
 git clone https://github.com/laravel/homestead.git ~/Homestead
 ```
 
-After cloning the Laravel Homestead repository, you should checkout the `release` branch. This branch always contains the latest stable release of Homestead:
+複製 Laravel Homestead 儲存庫後，您應該切換到 `release` 分支。此分支一律包含 Homestead 的最新穩定版本：
 
 ```shell
 cd ~/Homestead
@@ -172,7 +172,7 @@ cd ~/Homestead
 git checkout release
 ```
 
-Next, execute the `bash init.sh` command from the Homestead directory to create the `Homestead.yaml` configuration file. The `Homestead.yaml` file is where you will configure all of the settings for your Homestead installation. This file will be placed in the Homestead directory:
+接著，請從 Homestead 目錄執行 `bash init.sh` 指令，以建立 `Homestead.yaml` 設定檔。您將在 `Homestead.yaml` 檔案中設定 Homestead 安裝的所有設定。此檔案會放在 Homestead 目錄中：
 
 ```shell
 # macOS / Linux...
@@ -183,22 +183,22 @@ init.bat
 ```
 
 <a name="configuring-homestead"></a>
-### Configuring Homestead
+### 設定 Homestead
 
 <a name="setting-your-provider"></a>
-#### Setting Your Provider
+#### 設定您的提供者
 
-The `provider` key in your `Homestead.yaml` file indicates which Vagrant provider should be used: `virtualbox` or `parallels`:
+`Homestead.yaml` 檔案中的 `provider` 鍵會指出應使用哪個 Vagrant 提供者：`virtualbox` 或 `parallels`：
 
     provider: virtualbox
 
 > [!WARNING]
-> If you are using Apple Silicon the Parallels provider is required.
+> 如果您使用 Apple Silicon，則必須使用 Parallels 提供者。
 
 <a name="configuring-shared-folders"></a>
-#### Configuring Shared Folders
+#### 設定共用資料夾
 
-The `folders` property of the `Homestead.yaml` file lists all of the folders you wish to share with your Homestead environment. As files within these folders are changed, they will be kept in sync between your local machine and the Homestead virtual environment. You may configure as many shared folders as necessary:
+`Homestead.yaml` 檔案的 `folders` 屬性會列出您希望與 Homestead 環境共用的所有資料夾。當這些資料夾內的檔案變更時，它們會在您的本機與 Homestead 虛擬環境之間保持同步。您可以視需要設定任意數量的共用資料夾：
 
 ```yaml
 folders:
@@ -207,9 +207,9 @@ folders:
 ```
 
 > [!WARNING]
-> Windows users should not use the `~/` path syntax and instead should use the full path to their project, such as `C:\Users\user\Code\project1`.
+> Windows 使用者不應使用 `~/` 路徑語法，而應使用專案的完整路徑，例如 `C:\Users\user\Code\project1`。
 
-You should always map individual applications to their own folder mapping instead of mapping a single large directory that contains all of your applications. When you map a folder, the virtual machine must keep track of all disk IO for *every* file in the folder. You may experience reduced performance if you have a large number of files in a folder:
+您應該一律將個別應用程式對應到它們各自的資料夾對應，而不是對應包含所有應用程式的單一大型目錄。當您對應資料夾時，虛擬機器必須追蹤該資料夾中 *每個* 檔案的所有磁碟 IO。如果資料夾中有大量檔案，您可能會遇到效能降低的情況：
 
 ```yaml
 folders:
@@ -220,9 +220,9 @@ folders:
 ```
 
 > [!WARNING]
-> You should never mount `.` (the current directory) when using Homestead. This causes Vagrant to not map the current folder to `/vagrant` and will break optional features and cause unexpected results while provisioning.
+> 使用 Homestead 時，您絕不應該掛載 `.`（目前目錄）。這會導致 Vagrant 無法將目前資料夾對應到 `/vagrant`，並會破壞選用功能且在佈建期間造成非預期的結果。
 
-To enable [NFS](https://developer.hashicorp.com/vagrant/docs/synced-folders/nfs), you may add a `type` option to your folder mapping:
+若要啟用 [NFS](https://developer.hashicorp.com/vagrant/docs/synced-folders/nfs)，您可以在資料夾對應中新增 `type` 選項：
 
 ```yaml
 folders:
@@ -232,9 +232,9 @@ folders:
 ```
 
 > [!WARNING]
-> When using NFS on Windows, you should consider installing the [vagrant-winnfsd](https://github.com/winnfsd/vagrant-winnfsd) plug-in. This plug-in will maintain the correct user / group permissions for files and directories within the Homestead virtual machine.
+> 在 Windows 上使用 NFS 時，您應考慮安裝 [vagrant-winnfsd](https://github.com/winnfsd/vagrant-winnfsd) 外掛程式。此外掛程式會為 Homestead 虛擬機器內的檔案與目錄維持正確的使用者／群組權限。
 
-You may also pass any options supported by Vagrant's [Synced Folders](https://developer.hashicorp.com/vagrant/docs/synced-folders/basic_usage) by listing them under the `options` key:
+您也可以將 Vagrant [同步資料夾](https://developer.hashicorp.com/vagrant/docs/synced-folders/basic_usage) 支援的任何選項列在 `options` 鍵下：
 
 ```yaml
 folders:
@@ -247,9 +247,9 @@ folders:
 ```
 
 <a name="configuring-nginx-sites"></a>
-### Configuring Nginx Sites
+### 設定 Nginx 網站
 
-Not familiar with Nginx? No problem. Your `Homestead.yaml` file's `sites` property allows you to easily map a "domain" to a folder on your Homestead environment. A sample site configuration is included in the `Homestead.yaml` file. Again, you may add as many sites to your Homestead environment as necessary. Homestead can serve as a convenient, virtualized environment for every Laravel application you are working on:
+不熟悉 Nginx？沒問題。`Homestead.yaml` 檔案的 `sites` 屬性可讓您輕鬆將「網域」對應到 Homestead 環境中的資料夾。`Homestead.yaml` 檔案中包含範例網站設定。同樣地，您可以視需要將任意數量的網站新增到 Homestead 環境。Homestead 可為您正在處理的每個 Laravel 應用程式提供便利的虛擬化環境：
 
 ```yaml
 sites:
@@ -257,32 +257,32 @@ sites:
       to: /home/vagrant/project1/public
 ```
 
-If you change the `sites` property after provisioning the Homestead virtual machine, you should execute the `vagrant reload --provision` command in your terminal to update the Nginx configuration on the virtual machine.
+如果您在佈建 Homestead 虛擬機器之後變更 `sites` 屬性，您應該在終端機中執行 `vagrant reload --provision` 指令，以更新虛擬機器上的 Nginx 設定。
 
 > [!WARNING]
-> Homestead scripts are built to be as idempotent as possible. However, if you are experiencing issues while provisioning you should destroy and rebuild the machine by executing the `vagrant destroy && vagrant up` command.
+> Homestead 指令碼的設計盡可能具冪等性。不過，如果您在佈建時遇到問題，您應該執行 `vagrant destroy && vagrant up` 指令來銷毀並重建機器。
 
 <a name="hostname-resolution"></a>
-#### Hostname Resolution
+#### 主機名稱解析
 
-Homestead publishes hostnames using `mDNS` for automatic host resolution. If you set `hostname: homestead` in your `Homestead.yaml` file, the host will be available at `homestead.local`. macOS, iOS, and Linux desktop distributions include `mDNS` support by default. If you are using Windows, you must install [Bonjour Print Services for Windows](https://support.apple.com/kb/DL999?viewlocale=en_US&locale=en_US).
+Homestead 使用 `mDNS` 發佈主機名稱，以自動解析主機。如果您在 `Homestead.yaml` 檔案中設定 `hostname: homestead`，則可透過 `homestead.local` 存取該主機。macOS、iOS 及 Linux 桌面發行版預設包含 `mDNS` 支援。如果您使用 Windows，您必須安裝 [Bonjour Print Services for Windows](https://support.apple.com/kb/DL999?viewlocale=en_US&locale=en_US)。
 
-Using automatic hostnames works best for [per project installations](#per-project-installation) of Homestead. If you host multiple sites on a single Homestead instance, you may add the "domains" for your web sites to the `hosts` file on your machine. The `hosts` file will redirect requests for your Homestead sites into your Homestead virtual machine. On macOS and Linux, this file is located at `/etc/hosts`. On Windows, it is located at `C:\Windows\System32\drivers\etc\hosts`. The lines you add to this file will look like the following:
+使用自動主機名稱最適合 Homestead 的[個別專案安裝](#per-project-installation)。如果您在單一 Homestead 執行個體上託管多個網站，您可以將網站「網域」新增到機器上的 `hosts` 檔案。`hosts` 檔案會將 Homestead 網站的請求重新導向到您的 Homestead 虛擬機器。在 macOS 與 Linux 上，此檔案位於 `/etc/hosts`。在 Windows 上，則位於 `C:\Windows\System32\drivers\etc\hosts`。您新增到此檔案的內容如下所示：
 
 ```text
 192.168.56.56  homestead.test
 ```
 
-Make sure the IP address listed is the one set in your `Homestead.yaml` file. Once you have added the domain to your `hosts` file and launched the Vagrant box you will be able to access the site via your web browser:
+請確認列出的 IP 位址與您 `Homestead.yaml` 檔案中設定的位址相同。將網域新增到 `hosts` 檔案並啟動 Vagrant box 後，您就可以透過網頁瀏覽器存取網站：
 
 ```shell
 http://homestead.test
 ```
 
 <a name="configuring-services"></a>
-### Configuring Services
+### 設定服務
 
-Homestead starts several services by default; however, you may customize which services are enabled or disabled during provisioning. For example, you may enable PostgreSQL and disable MySQL by modifying the `services` option within your `Homestead.yaml` file:
+Homestead 預設會啟動數個服務；不過，您可以自訂在佈建期間啟用或停用哪些服務。例如，您可以修改 `Homestead.yaml` 檔案中的 `services` 選項來啟用 PostgreSQL 並停用 MySQL：
 
 ```yaml
 services:
@@ -292,27 +292,27 @@ services:
         - "mysql"
 ```
 
-The specified services will be started or stopped based on their order in the `enabled` and `disabled` directives.
+指定的服務將依其在 `enabled` 與 `disabled` 指令中的順序啟動或停止。
 
 <a name="launching-the-vagrant-box"></a>
-### Launching the Vagrant Box
+### 啟動 Vagrant box
 
-Once you have edited the `Homestead.yaml` to your liking, run the `vagrant up` command from your Homestead directory. Vagrant will boot the virtual machine and automatically configure your shared folders and Nginx sites.
+將 `Homestead.yaml` 編輯成您喜歡的設定後，請從 Homestead 目錄執行 `vagrant up` 指令。Vagrant 會啟動虛擬機器，並自動設定您的共用資料夾與 Nginx 網站。
 
-To destroy the machine, you may use the `vagrant destroy` command.
+若要銷毀機器，您可以使用 `vagrant destroy` 指令。
 
 <a name="per-project-installation"></a>
-### Per Project Installation
+### 個別專案安裝
 
-Instead of installing Homestead globally and sharing the same Homestead virtual machine across all of your projects, you may instead configure a Homestead instance for each project you manage. Installing Homestead per project may be beneficial if you wish to ship a `Vagrantfile` with your project, allowing others working on the project to `vagrant up` immediately after cloning the project's repository.
+與其全域安裝 Homestead 並在所有專案之間共用相同的 Homestead 虛擬機器，您可以改為為每個管理的專案設定一個 Homestead 執行個體。如果您希望隨專案附帶 `Vagrantfile`，讓其他參與專案的人可以在複製專案儲存庫後立即執行 `vagrant up`，則個別專案安裝 Homestead 可能會很有幫助。
 
-You may install Homestead into your project using the Composer package manager:
+您可以使用 Composer 套件管理員將 Homestead 安裝到您的專案中：
 
 ```shell
 composer require laravel/homestead --dev
 ```
 
-Once Homestead has been installed, invoke Homestead's `make` command to generate the `Vagrantfile` and `Homestead.yaml` file for your project. These files will be placed in the root of your project. The `make` command will automatically configure the `sites` and `folders` directives in the `Homestead.yaml` file:
+Homestead 安裝完成後，請叫用 Homestead 的 `make` 指令，為您的專案產生 `Vagrantfile` 與 `Homestead.yaml` 檔案。這些檔案會放在專案根目錄中。`make` 指令會自動設定 `Homestead.yaml` 檔案中的 `sites` 與 `folders` 指令：
 
 ```shell
 # macOS / Linux...
@@ -322,12 +322,12 @@ php vendor/bin/homestead make
 vendor\\bin\\homestead make
 ```
 
-Next, run the `vagrant up` command in your terminal and access your project at `http://homestead.test` in your browser. Remember, you will still need to add an `/etc/hosts` file entry for `homestead.test` or the domain of your choice if you are not using automatic [hostname resolution](#hostname-resolution).
+接著，在終端機中執行 `vagrant up` 指令，並在瀏覽器中透過 `http://homestead.test` 存取您的專案。請記住，如果您不使用自動[主機名稱解析](#hostname-resolution)，您仍然需要在 `/etc/hosts` 檔案中新增 `homestead.test` 或您選擇之網域的項目。
 
 <a name="installing-optional-features"></a>
-### Installing Optional Features
+### 安裝選用功能
 
-Optional software is installed using the `features` option within your `Homestead.yaml` file. Most features can be enabled or disabled with a boolean value, while some features allow multiple configuration options:
+選用軟體是使用 `Homestead.yaml` 檔案中的 `features` 選項來安裝。大多數功能可使用布林值啟用或停用，而有些功能允許多個設定選項：
 
 ```yaml
 features:
@@ -373,48 +373,48 @@ features:
 <a name="elasticsearch"></a>
 #### Elasticsearch
 
-You may specify a supported version of Elasticsearch, which must be an exact version number (major.minor.patch). The default installation will create a cluster named 'homestead'. You should never give Elasticsearch more than half of the operating system's memory, so make sure your Homestead virtual machine has at least twice the Elasticsearch allocation.
+您可以指定受支援的 Elasticsearch 版本，該版本必須是確切的版本號碼 (major.minor.patch)。預設安裝會建立名為 'homestead' 的叢集。您絕不應該給 Elasticsearch 超過作業系統記憶體的一半，因此請確保您的 Homestead 虛擬機器至少擁有 Elasticsearch 配置量的兩倍。
 
 > [!NOTE]
-> Check out the [Elasticsearch documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current) to learn how to customize your configuration.
+> 查看 [Elasticsearch 說明文件](https://www.elastic.co/guide/en/elasticsearch/reference/current)，了解如何自訂您的設定。
 
 <a name="mariadb"></a>
 #### MariaDB
 
-Enabling MariaDB will remove MySQL and install MariaDB. Your application should use the `mariadb` database driver rather than `mysql`: both will connect, but only the `mariadb` driver emits MariaDB-specific SQL, such as vector distance queries.
+啟用 MariaDB 會移除 MySQL 並安裝 MariaDB。您的應用程式應使用 `mariadb` 資料庫驅動程式而非 `mysql`：兩者都能連線，但只有 `mariadb` 驅動程式會發出 MariaDB 專屬的 SQL，例如向量距離查詢。
 
 <a name="mongodb"></a>
 #### MongoDB
 
-The default MongoDB installation will set the database username to `homestead` and the corresponding password to `secret`.
+預設的 MongoDB 安裝會將資料庫使用者名稱設為 `homestead`，並將對應的密碼設為 `secret`。
 
 <a name="neo4j"></a>
 #### Neo4j
 
-The default Neo4j installation will set the database username to `homestead` and the corresponding password to `secret`. To access the Neo4j browser, visit `http://homestead.test:7474` via your web browser. The ports `7687` (Bolt), `7474` (HTTP), and `7473` (HTTPS) are ready to serve requests from the Neo4j client.
+預設的 Neo4j 安裝會將資料庫使用者名稱設為 `homestead`，並將對應的密碼設為 `secret`。若要存取 Neo4j 瀏覽器，請透過網頁瀏覽器造訪 `http://homestead.test:7474`。連接埠 `7687` (Bolt)、`7474` (HTTP) 與 `7473` (HTTPS) 已準備好處理來自 Neo4j 用戶端的請求。
 
 <a name="aliases"></a>
-### Aliases
+### 別名
 
-You may add Bash aliases to your Homestead virtual machine by modifying the `aliases` file within your Homestead directory:
+您可以修改 Homestead 目錄中的 `aliases` 檔案，將 Bash 別名新增到您的 Homestead 虛擬機器：
 
 ```shell
 alias c='clear'
 alias ..='cd ..'
 ```
 
-After you have updated the `aliases` file, you should re-provision the Homestead virtual machine using the `vagrant reload --provision` command. This will ensure that your new aliases are available on the machine.
+更新 `aliases` 檔案後，您應該使用 `vagrant reload --provision` 指令重新佈建 Homestead 虛擬機器。這可確保新別名可在機器上使用。
 
 <a name="updating-homestead"></a>
-## Updating Homestead
+## 更新 Homestead
 
-Before you begin updating Homestead you should ensure you have removed your current virtual machine by running the following command in your Homestead directory:
+在開始更新 Homestead 之前，您應該先在 Homestead 目錄中執行下列指令，確保已移除目前的虛擬機器：
 
 ```shell
 vagrant destroy
 ```
 
-Next, you need to update the Homestead source code. If you cloned the repository, you can execute the following commands at the location you originally cloned the repository:
+接著，您需要更新 Homestead 原始碼。如果您是複製儲存庫，可以在原先複製儲存庫的位置執行下列指令：
 
 ```shell
 git fetch
@@ -422,21 +422,21 @@ git fetch
 git pull origin release
 ```
 
-These commands pull the latest Homestead code from the GitHub repository, fetch the latest tags, and then check out the latest tagged release. You can find the latest stable release version on Homestead's [GitHub releases page](https://github.com/laravel/homestead/releases).
+這些指令會從 GitHub 儲存庫提取最新的 Homestead 程式碼、擷取最新標籤，然後切換到最新標記的版本。您可以在 Homestead 的 [GitHub 版本頁面](https://github.com/laravel/homestead/releases) 找到最新的穩定版本。
 
-If you have installed Homestead via your project's `composer.json` file, you should ensure your `composer.json` file contains `"laravel/homestead": "^12"` and update your dependencies:
+如果您是透過專案的 `composer.json` 檔案安裝 Homestead，您應確保 `composer.json` 檔案包含 `"laravel/homestead": "^12"` 並更新您的相依性：
 
 ```shell
 composer update
 ```
 
-Next, you should update the Vagrant box using the `vagrant box update` command:
+接著，您應該使用 `vagrant box update` 指令更新 Vagrant box：
 
 ```shell
 vagrant box update
 ```
 
-After updating the Vagrant box, you should run the `bash init.sh` command from the Homestead directory in order to update Homestead's additional configuration files. You will be asked whether you wish to overwrite your existing `Homestead.yaml`, `after.sh`, and `aliases` files:
+更新 Vagrant box 後，您應該從 Homestead 目錄執行 `bash init.sh` 指令，以更新 Homestead 的其他設定檔。系統會詢問您是否要覆寫現有的 `Homestead.yaml`、`after.sh` 與 `aliases` 檔案：
 
 ```shell
 # macOS / Linux...
@@ -446,24 +446,24 @@ bash init.sh
 init.bat
 ```
 
-Finally, you will need to regenerate your Homestead virtual machine to utilize the latest Vagrant installation:
+最後，您將需要重新產生 Homestead 虛擬機器，以使用最新的 Vagrant 安裝：
 
 ```shell
 vagrant up
 ```
 
 <a name="daily-usage"></a>
-## Daily Usage
+## 日常使用
 
 <a name="connecting-via-ssh"></a>
-### Connecting via SSH
+### 透過 SSH 連線
 
-You can SSH into your virtual machine by executing the `vagrant ssh` terminal command from your Homestead directory.
+您可以從 Homestead 目錄執行 `vagrant ssh` 終端機指令，以 SSH 登入您的虛擬機器。
 
 <a name="adding-additional-sites"></a>
-### Adding Additional Sites
+### 新增其他網站
 
-Once your Homestead environment is provisioned and running, you may want to add additional Nginx sites for your other Laravel projects. You can run as many Laravel projects as you wish on a single Homestead environment. To add an additional site, add the site to your `Homestead.yaml` file.
+Homestead 環境完成佈建並執行後，您可能會想為其他 Laravel 專案新增額外的 Nginx 網站。您可以在單一 Homestead 環境上執行任意數量的 Laravel 專案。若要新增額外的網站，請將該網站新增到您的 `Homestead.yaml` 檔案。
 
 ```yaml
 sites:
@@ -474,21 +474,21 @@ sites:
 ```
 
 > [!WARNING]
-> You should ensure that you have configured a [folder mapping](#configuring-shared-folders) for the project's directory before adding the site.
+> 在新增網站之前，您應確保已為專案的目錄設定[資料夾對應](#configuring-shared-folders)。
 
-If Vagrant is not automatically managing your "hosts" file, you may need to add the new site to that file as well. On macOS and Linux, this file is located at `/etc/hosts`. On Windows, it is located at `C:\Windows\System32\drivers\etc\hosts`:
+如果 Vagrant 沒有自動管理您的「hosts」檔案，您可能也需要將新網站新增到該檔案。在 macOS 與 Linux 上，此檔案位於 `/etc/hosts`。在 Windows 上，則位於 `C:\Windows\System32\drivers\etc\hosts`：
 
 ```text
 192.168.56.56  homestead.test
 192.168.56.56  another.test
 ```
 
-Once the site has been added, execute the `vagrant reload --provision` terminal command from your Homestead directory.
+新增網站後，請從您的 Homestead 目錄執行 `vagrant reload --provision` 終端機指令。
 
 <a name="site-types"></a>
-#### Site Types
+#### 網站類型
 
-Homestead supports several "types" of sites which allow you to easily run projects that are not based on Laravel. For example, we may easily add a Statamic application to Homestead using the `statamic` site type:
+Homestead 支援數種網站「類型」，可讓您輕鬆執行非以 Laravel 為基礎的專案。例如，我們可以使用 `statamic` 網站類型輕鬆地將 Statamic 應用程式新增到 Homestead：
 
 ```yaml
 sites:
@@ -497,12 +497,12 @@ sites:
       type: "statamic"
 ```
 
-The available site types are: `apache`, `apache-proxy`, `apigility`, `expressive`, `laravel` (the default), `proxy` (for nginx), `silverstripe`, `statamic`, `symfony2`, `symfony4`, and `zf`.
+可用的網站類型有：`apache`、`apache-proxy`、`apigility`、`expressive`、`laravel`（預設）、`proxy`（適用於 nginx）、`silverstripe`、`statamic`、`symfony2`、`symfony4` 與 `zf`。
 
 <a name="site-parameters"></a>
-#### Site Parameters
+#### 網站參數
 
-You may add additional Nginx `fastcgi_param` values to your site via the `params` site directive:
+您可以透過 `params` 網站指令，為您的網站新增額外的 Nginx `fastcgi_param` 值：
 
 ```yaml
 sites:
@@ -514,9 +514,9 @@ sites:
 ```
 
 <a name="environment-variables"></a>
-### Environment Variables
+### 環境變數
 
-You can define global environment variables by adding them to your `Homestead.yaml` file:
+您可以將全域環境變數新增到 `Homestead.yaml` 檔案來定義它們：
 
 ```yaml
 variables:
@@ -526,24 +526,24 @@ variables:
       value: bar
 ```
 
-After updating the `Homestead.yaml` file, be sure to re-provision the machine by executing the `vagrant reload --provision` command. This will update the PHP-FPM configuration for all of the installed PHP versions and also update the environment for the `vagrant` user.
+更新 `Homestead.yaml` 檔案後，請務必執行 `vagrant reload --provision` 指令重新佈建機器。這會更新所有已安裝 PHP 版本的 PHP-FPM 設定，也會更新 `vagrant` 使用者的環境。
 
 <a name="ports"></a>
-### Ports
+### 連接埠
 
-By default, the following ports are forwarded to your Homestead environment:
+依預設，下列連接埠會轉送到您的 Homestead 環境：
 
 <div class="content-list" markdown="1">
 
-- **HTTP:** 8000 &rarr; Forwards To 80
-- **HTTPS:** 44300 &rarr; Forwards To 443
+- **HTTP:** 8000 &rarr; 轉送至 80
+- **HTTPS:** 44300 &rarr; 轉送至 443
 
 </div>
 
 <a name="forwarding-additional-ports"></a>
-#### Forwarding Additional Ports
+#### 轉送其他連接埠
 
-If you wish, you may forward additional ports to the Vagrant box by defining a `ports` configuration entry within your `Homestead.yaml` file. After updating the `Homestead.yaml` file, be sure to re-provision the machine by executing the `vagrant reload --provision` command:
+如果您願意，可以在 `Homestead.yaml` 檔案中定義 `ports` 設定項目，將其他連接埠轉送到 Vagrant box。更新 `Homestead.yaml` 檔案後，請務必執行 `vagrant reload --provision` 指令重新佈建機器：
 
 ```yaml
 ports:
@@ -554,24 +554,24 @@ ports:
       protocol: udp
 ```
 
-Below is a list of additional Homestead service ports that you may wish to map from your host machine to your Vagrant box:
+以下是您可能希望從主機對應到 Vagrant box 的其他 Homestead 服務連接埠清單：
 
 <div class="content-list" markdown="1">
 
-- **SSH:** 2222 &rarr; To 22
-- **ngrok UI:** 4040 &rarr; To 4040
-- **MySQL:** 33060 &rarr; To 3306
-- **PostgreSQL:** 54320 &rarr; To 5432
-- **MongoDB:** 27017 &rarr; To 27017
-- **Mailpit:** 8025 &rarr; To 8025
-- **Minio:** 9600 &rarr; To 9600
+- **SSH:** 2222 &rarr; 至 22
+- **ngrok UI:** 4040 &rarr; 至 4040
+- **MySQL:** 33060 &rarr; 至 3306
+- **PostgreSQL:** 54320 &rarr; 至 5432
+- **MongoDB:** 27017 &rarr; 至 27017
+- **Mailpit:** 8025 &rarr; 至 8025
+- **Minio:** 9600 &rarr; 至 9600
 
 </div>
 
 <a name="php-versions"></a>
-### PHP Versions
+### PHP 版本
 
-Homestead supports running multiple versions of PHP on the same virtual machine. You may specify which version of PHP to use for a given site within your `Homestead.yaml` file. The available PHP versions are: "5.6", "7.0", "7.1", "7.2", "7.3", "7.4", "8.0", "8.1", "8.2", and "8.3", (the default):
+Homestead 支援在同一部虛擬機器上執行多個 PHP 版本。您可以在 `Homestead.yaml` 檔案中為指定網站指定要使用的 PHP 版本。可用的 PHP 版本有："5.6"、"7.0"、"7.1"、"7.2"、"7.3"、"7.4"、"8.0"、"8.1"、"8.2" 與 "8.3"（預設）：
 
 ```yaml
 sites:
@@ -580,7 +580,7 @@ sites:
       php: "7.1"
 ```
 
-[Within your Homestead virtual machine](#connecting-via-ssh), you may use any of the supported PHP versions via the CLI:
+[在您的 Homestead 虛擬機器內](#connecting-via-ssh)，您可以透過 CLI 使用任何受支援的 PHP 版本：
 
 ```shell
 php5.6 artisan list
@@ -595,7 +595,7 @@ php8.2 artisan list
 php8.3 artisan list
 ```
 
-You may change the default version of PHP used by the CLI by issuing the following commands from within your Homestead virtual machine:
+您可以從 Homestead 虛擬機器內發出下列指令，變更 CLI 使用的預設 PHP 版本：
 
 ```shell
 php56
@@ -611,30 +611,30 @@ php83
 ```
 
 <a name="connecting-to-databases"></a>
-### Connecting to Databases
+### 連線至資料庫
 
-A `homestead` database is configured for both MySQL and PostgreSQL out of the box. To connect to your MySQL or PostgreSQL database from your host machine's database client, you should connect to `127.0.0.1` on port `33060` (MySQL) or `54320` (PostgreSQL). The username and password for both databases is `homestead` / `secret`.
+MySQL 與 PostgreSQL 皆已預先設定好一個 `homestead` 資料庫。若要從主機的資料庫用戶端連線到您的 MySQL 或 PostgreSQL 資料庫，您應該連線到 `127.0.0.1` 的連接埠 `33060` (MySQL) 或 `54320` (PostgreSQL)。這兩個資料庫的使用者名稱與密碼皆為 `homestead` / `secret`。
 
 > [!WARNING]
-> You should only use these non-standard ports when connecting to the databases from your host machine. You will use the default 3306 and 5432 ports in your Laravel application's `database` configuration file since Laravel is running _within_ the virtual machine.
+> 只有在從主機連線到資料庫時，才應使用這些非標準連接埠。在 Laravel 應用程式的 `database` 設定檔中，您將使用預設的 3306 與 5432 連接埠，因為 Laravel 是在虛擬機器_之中_執行。
 
 <a name="database-backups"></a>
-### Database Backups
+### 資料庫備份
 
-Homestead can automatically backup your database when your Homestead virtual machine is destroyed. To utilize this feature, you must be using Vagrant 2.1.0 or greater. Or, if you are using an older version of Vagrant, you must install the `vagrant-triggers` plug-in. To enable automatic database backups, add the following line to your `Homestead.yaml` file:
+當您的 Homestead 虛擬機器被銷毀時，Homestead 可以自動備份您的資料庫。若要使用此功能，您必須使用 Vagrant 2.1.0 或更新版本。或者，如果您使用較舊版本的 Vagrant，您必須安裝 `vagrant-triggers` 外掛程式。若要啟用自動資料庫備份，請將下列這一行新增到您的 `Homestead.yaml` 檔案：
 
 ```yaml
 backup: true
 ```
 
-Once configured, Homestead will export your databases to `.backup/mysql_backup` and `.backup/postgres_backup` directories when the `vagrant destroy` command is executed. These directories can be found in the folder where you installed Homestead or in the root of your project if you are using the [per project installation](#per-project-installation) method.
+設定完成後，當執行 `vagrant destroy` 指令時，Homestead 會將您的資料庫匯出到 `.backup/mysql_backup` 與 `.backup/postgres_backup` 目錄。這些目錄位於您安裝 Homestead 的資料夾中，或者若您使用[個別專案安裝](#per-project-installation)方式，則位於您的專案根目錄中。
 
 <a name="configuring-cron-schedules"></a>
-### Configuring Cron Schedules
+### 設定 Cron 排程
 
-Laravel provides a convenient way to [schedule cron jobs](/docs/{{version}}/scheduling) by scheduling a single `schedule:run` Artisan command to run every minute. The `schedule:run` command will examine the job schedule defined in your `routes/console.php` file to determine which scheduled tasks to run.
+Laravel 提供便利的方式來[排程 cron 任務](/docs/{{version}}/scheduling)，只需排程單一 `schedule:run` Artisan 指令每分鐘執行一次。`schedule:run` 指令會檢查您 `routes/console.php` 檔案中定義的任務排程，以判斷要執行哪些排程任務。
 
-If you would like the `schedule:run` command to be run for a Homestead site, you may set the `schedule` option to `true` when defining the site:
+如果您希望為 Homestead 網站執行 `schedule:run` 指令，您可以在定義網站時將 `schedule` 選項設為 `true`：
 
 ```yaml
 sites:
@@ -643,12 +643,12 @@ sites:
       schedule: true
 ```
 
-The cron job for the site will be defined in the `/etc/cron.d` directory of the Homestead virtual machine.
+該網站的 cron 任務會定義在 Homestead 虛擬機器的 `/etc/cron.d` 目錄中。
 
 <a name="configuring-mailpit"></a>
-### Configuring Mailpit
+### 設定 Mailpit
 
-[Mailpit](https://github.com/axllent/mailpit) allows you to intercept your outgoing email and examine it without actually sending the mail to its recipients. To get started, update your application's `.env` file to use the following mail settings:
+[Mailpit](https://github.com/axllent/mailpit) 可讓您攔截傳出的電子郵件並加以檢查，而不會實際將郵件寄送給收件者。若要開始使用，請更新您應用程式的 `.env` 檔案，使用下列郵件設定：
 
 ```ini
 MAIL_MAILER=smtp
@@ -659,18 +659,18 @@ MAIL_PASSWORD=null
 MAIL_ENCRYPTION=null
 ```
 
-Once Mailpit has been configured, you may access the Mailpit dashboard at `http://localhost:8025`.
+設定好 Mailpit 後，您可以透過 `http://localhost:8025` 存取 Mailpit 儀表板。
 
 <a name="configuring-minio"></a>
-### Configuring Minio
+### 設定 Minio
 
-[Minio](https://github.com/minio/minio) is an open source object storage server with an Amazon S3 compatible API. To install Minio, update your `Homestead.yaml` file with the following configuration option in the [features](#installing-optional-features) section:
+[Minio](https://github.com/minio/minio) 是相容於 Amazon S3 API 的開源物件儲存伺服器。若要安裝 Minio，請在您的 `Homestead.yaml` 檔案中，於 [features](#installing-optional-features) 區段更新下列設定選項：
 
     minio: true
 
-By default, Minio is available on port 9600. You may access the Minio control panel by visiting `http://localhost:9600`. The default access key is `homestead`, while the default secret key is `secretkey`. When accessing Minio, you should always use region `us-east-1`.
+依預設，Minio 可在連接埠 9600 上使用。您可以造訪 `http://localhost:9600` 來存取 Minio 控制面板。預設存取金鑰為 `homestead`，而預設密鑰為 `secretkey`。存取 Minio 時，您應一律使用區域 `us-east-1`。
 
-In order to use Minio, ensure your `.env` file has the following options:
+若要使用 Minio，請確保您的 `.env` 檔案具有下列選項：
 
 ```ini
 AWS_USE_PATH_STYLE_ENDPOINT=true
@@ -680,7 +680,7 @@ AWS_SECRET_ACCESS_KEY=secretkey
 AWS_DEFAULT_REGION=us-east-1
 ```
 
-To provision Minio powered "S3" buckets, add a `buckets` directive to your `Homestead.yaml` file. After defining your buckets, you should execute the `vagrant reload --provision` command in your terminal:
+若要佈建由 Minio 提供的「S3」儲存貯體，請將 `buckets` 指令新增到您的 `Homestead.yaml` 檔案。定義好儲存貯體後，您應該在終端機中執行 `vagrant reload --provision` 指令：
 
 ```yaml
 buckets:
@@ -690,59 +690,59 @@ buckets:
       policy: none
 ```
 
-Supported `policy` values include: `none`, `download`, `upload`, and `public`.
+支援的 `policy` 值包括：`none`、`download`、`upload` 與 `public`。
 
 <a name="laravel-dusk"></a>
 ### Laravel Dusk
 
-In order to run [Laravel Dusk](/docs/{{version}}/dusk) tests within Homestead, you should enable the [webdriver feature](#installing-optional-features) in your Homestead configuration:
+若要在 Homestead 內執行 [Laravel Dusk](/docs/{{version}}/dusk) 測試，您應該在 Homestead 設定中啟用 [webdriver 功能](#installing-optional-features)：
 
 ```yaml
 features:
     - webdriver: true
 ```
 
-After enabling the `webdriver` feature, you should execute the `vagrant reload --provision` command in your terminal.
+啟用 `webdriver` 功能後，您應該在終端機中執行 `vagrant reload --provision` 指令。
 
 <a name="sharing-your-environment"></a>
-### Sharing Your Environment
+### 分享您的環境
 
-Sometimes you may wish to share what you're currently working on with coworkers or a client. Vagrant has built-in support for this via the `vagrant share` command; however, this will not work if you have multiple sites configured in your `Homestead.yaml` file.
+有時您可能會想與同事或客戶分享您目前正在處理的內容。Vagrant 透過 `vagrant share` 指令內建對此的支援；不過，如果您在 `Homestead.yaml` 檔案中設定了多個網站，這將無法運作。
 
-To solve this problem, Homestead includes its own `share` command. To get started, [SSH into your Homestead virtual machine](#connecting-via-ssh) via `vagrant ssh` and execute the `share homestead.test` command. This command will share the `homestead.test` site from your `Homestead.yaml` configuration file. You may substitute any of your other configured sites for `homestead.test`:
+為了解決此問題，Homestead 包含自己的 `share` 指令。若要開始使用，請透過 `vagrant ssh` [SSH 登入您的 Homestead 虛擬機器](#connecting-via-ssh)，並執行 `share homestead.test` 指令。此指令會分享您 `Homestead.yaml` 設定檔中的 `homestead.test` 網站。您可以將 `homestead.test` 替換為任何其他已設定的網站：
 
 ```shell
 share homestead.test
 ```
 
-After running the command, you will see an Ngrok screen appear which contains the activity log and the publicly accessible URLs for the shared site. If you would like to specify a custom region, subdomain, or other Ngrok runtime option, you may add them to your `share` command:
+執行指令後，您會看到出現 Ngrok 畫面，其中包含活動日誌以及所分享網站可供公開存取的 URL。如果您想指定自訂區域、子網域或其他 Ngrok 執行階段選項，您可以將它們新增到您的 `share` 指令：
 
 ```shell
 share homestead.test -region=eu -subdomain=laravel
 ```
 
-If you need to share content over HTTPS rather than HTTP, using the `sshare` command instead of `share` will enable you to do so.
+如果您需要透過 HTTPS 而非 HTTP 分享內容，使用 `sshare` 指令取代 `share` 即可達成。
 
 > [!WARNING]
-> Remember, Vagrant is inherently insecure and you are exposing your virtual machine to the Internet when running the `share` command.
+> 請記住，Vagrant 本質上並不安全，執行 `share` 指令時您會將虛擬機器暴露於網際網路。
 
 <a name="debugging-and-profiling"></a>
-## Debugging and Profiling
+## 除錯與效能剖析
 
 <a name="debugging-web-requests"></a>
-### Debugging Web Requests With Xdebug
+### 使用 Xdebug 對網頁請求除錯
 
-Homestead includes support for step debugging using [Xdebug](https://xdebug.org). For example, you can access a page in your browser and PHP will connect to your IDE to allow inspection and modification of the running code.
+Homestead 包含使用 [Xdebug](https://xdebug.org) 進行逐步除錯的支援。例如，您可以在瀏覽器中存取頁面，PHP 就會連接到您的 IDE，讓您檢查並修改執行中的程式碼。
 
-By default, Xdebug is already running and ready to accept connections. If you need to enable Xdebug on the CLI, execute the `sudo phpenmod xdebug` command within your Homestead virtual machine. Next, follow your IDE's instructions to enable debugging. Finally, configure your browser to trigger Xdebug with an extension or [bookmarklet](https://www.jetbrains.com/phpstorm/marklets/).
+依預設，Xdebug 已在執行中並準備好接受連線。如果您需要在 CLI 上啟用 Xdebug，請在 Homestead 虛擬機器內執行 `sudo phpenmod xdebug` 指令。接著，依照您 IDE 的指示啟用除錯。最後，使用擴充功能或[書籤小程式](https://www.jetbrains.com/phpstorm/marklets/)設定瀏覽器來觸發 Xdebug。
 
 > [!WARNING]
-> Xdebug causes PHP to run significantly slower. To disable Xdebug, run `sudo phpdismod xdebug` within your Homestead virtual machine and restart the FPM service.
+> Xdebug 會導致 PHP 執行速度明顯變慢。若要停用 Xdebug，請在 Homestead 虛擬機器內執行 `sudo phpdismod xdebug`，然後重新啟動 FPM 服務。
 
 <a name="autostarting-xdebug"></a>
-#### Autostarting Xdebug
+#### 自動啟動 Xdebug
 
-When debugging functional tests that make requests to the web server, it is easier to autostart debugging rather than modifying tests to pass through a custom header or cookie to trigger debugging. To force Xdebug to start automatically, modify the `/etc/php/7.x/fpm/conf.d/20-xdebug.ini` file inside your Homestead virtual machine and add the following configuration:
+對會向網頁伺服器發出請求的功能測試進行除錯時，自動啟動除錯會比修改測試以傳遞自訂標頭或 cookie 來觸發除錯更容易。若要強制 Xdebug 自動啟動，請修改 Homestead 虛擬機器內的 `/etc/php/7.x/fpm/conf.d/20-xdebug.ini` 檔案，並新增下列設定：
 
 ```ini
 ; If Homestead.yaml contains a different subnet for the IP address, this address may be different...
@@ -752,22 +752,22 @@ xdebug.start_with_request = yes
 ```
 
 <a name="debugging-cli-applications"></a>
-### Debugging CLI Applications
+### 對 CLI 應用程式除錯
 
-To debug a PHP CLI application, use the `xphp` shell alias inside your Homestead virtual machine:
+若要對 PHP CLI 應用程式除錯，請在 Homestead 虛擬機器內使用 `xphp` shell 別名：
 
 ```shell
 xphp /path/to/script
 ```
 
 <a name="profiling-applications-with-blackfire"></a>
-### Profiling Applications With Blackfire
+### 使用 Blackfire 剖析應用程式
 
-[Blackfire](https://blackfire.io/docs/introduction) is a service for profiling web requests and CLI applications. It offers an interactive user interface which displays profile data in call-graphs and timelines. It is built for use in development, staging, and production, with no overhead for end users. In addition, Blackfire provides performance, quality, and security checks on code and `php.ini` configuration settings.
+[Blackfire](https://blackfire.io/docs/introduction) 是一項用於剖析網頁請求與 CLI 應用程式的服務。它提供互動式使用者介面，以呼叫圖與時間軸顯示剖析資料。它是針對開發、預備環境與正式環境所打造，且不會為終端使用者帶來額外負擔。此外，Blackfire 會對程式碼及 `php.ini` 設定值提供效能、品質與安全性檢查。
 
-The [Blackfire Player](https://blackfire.io/docs/player/index) is an open-source Web Crawling, Web Testing, and Web Scraping application which can work jointly with Blackfire in order to script profiling scenarios.
+[Blackfire Player](https://blackfire.io/docs/player/index) 是開源的網頁爬取、網頁測試與網頁擷取應用程式，可與 Blackfire 協同運作，以編寫剖析情境的指令碼。
 
-To enable Blackfire, use the "features" setting in your Homestead configuration file:
+若要啟用 Blackfire，請在 Homestead 設定檔中使用「features」設定：
 
 ```yaml
 features:
@@ -778,12 +778,12 @@ features:
         client_token: "client_value"
 ```
 
-Blackfire server credentials and client credentials [require a Blackfire account](https://blackfire.io/signup). Blackfire offers various options to profile an application, including a CLI tool and browser extension. Please [review the Blackfire documentation for more details](https://blackfire.io/docs/php/integrations/laravel/index).
+Blackfire 伺服器認證資料與用戶端認證資料[需要 Blackfire 帳戶](https://blackfire.io/signup)。Blackfire 提供多種剖析應用程式的選項，包括 CLI 工具與瀏覽器擴充功能。請[檢閱 Blackfire 說明文件以了解更多詳細資訊](https://blackfire.io/docs/php/integrations/laravel/index)。
 
 <a name="network-interfaces"></a>
-## Network Interfaces
+## 網路介面
 
-The `networks` property of the `Homestead.yaml` file configures network interfaces for your Homestead virtual machine. You may configure as many interfaces as necessary:
+`Homestead.yaml` 檔案的 `networks` 屬性會設定您 Homestead 虛擬機器的網路介面。您可以視需要設定任意數量的介面：
 
 ```yaml
 networks:
@@ -791,7 +791,7 @@ networks:
       ip: "192.168.10.20"
 ```
 
-To enable a [bridged](https://developer.hashicorp.com/vagrant/docs/networking/public_network) interface, configure a `bridge` setting for the network and change the network type to `public_network`:
+若要啟用[橋接](https://developer.hashicorp.com/vagrant/docs/networking/public_network)介面，請為網路設定 `bridge` 設定，並將網路類型變更為 `public_network`：
 
 ```yaml
 networks:
@@ -800,7 +800,7 @@ networks:
       bridge: "en1: Wi-Fi (AirPort)"
 ```
 
-To enable [DHCP](https://developer.hashicorp.com/vagrant/docs/networking/public_network#dhcp), just remove the `ip` option from your configuration:
+若要啟用 [DHCP](https://developer.hashicorp.com/vagrant/docs/networking/public_network#dhcp)，只需從設定中移除 `ip` 選項：
 
 ```yaml
 networks:
@@ -808,7 +808,7 @@ networks:
       bridge: "en1: Wi-Fi (AirPort)"
 ```
 
-To update what device the network is using, you may add a `dev` option to the network's configuration. The default `dev` value is `eth0`:
+若要更新網路所使用的裝置，您可以將 `dev` 選項新增到網路的設定。預設的 `dev` 值為 `eth0`：
 
 ```yaml
 networks:
@@ -819,11 +819,11 @@ networks:
 ```
 
 <a name="extending-homestead"></a>
-## Extending Homestead
+## 擴充 Homestead
 
-You may extend Homestead using the `after.sh` script in the root of your Homestead directory. Within this file, you may add any shell commands that are necessary to properly configure and customize your virtual machine.
+您可以使用 Homestead 目錄根目錄中的 `after.sh` 指令碼來擴充 Homestead。在此檔案中，您可以新增任何必要的 shell 指令，以正確設定及自訂您的虛擬機器。
 
-When customizing Homestead, Ubuntu may ask you if you would like to keep a package's original configuration or overwrite it with a new configuration file. To avoid this, you should use the following command when installing packages in order to avoid overwriting any configuration previously written by Homestead:
+自訂 Homestead 時，Ubuntu 可能會詢問您要保留套件的原始設定，或以新的設定檔覆寫。為避免這種情況，在安裝套件時應使用下列指令，以免覆寫 Homestead 先前寫入的任何設定：
 
 ```shell
 sudo apt-get -y \
@@ -833,12 +833,12 @@ sudo apt-get -y \
 ```
 
 <a name="user-customizations"></a>
-### User Customizations
+### 使用者自訂
 
-When using Homestead with your team, you may want to tweak Homestead to better fit your personal development style. To accomplish this, you may create a `user-customizations.sh` file in the root of your Homestead directory (the same directory containing your `Homestead.yaml` file). Within this file, you may make any customization you would like; however, the `user-customizations.sh` should not be version controlled.
+與團隊一起使用 Homestead 時，您可能會想調整 Homestead 以更符合您的個人開發風格。若要達成此目的，您可以在 Homestead 目錄（與 `Homestead.yaml` 檔案相同的目錄）的根目錄建立 `user-customizations.sh` 檔案。在此檔案中，您可以進行任何想要的自訂；不過，`user-customizations.sh` 不應納入版本控制。
 
 <a name="provider-specific-settings"></a>
-## Provider Specific Settings
+## 提供者特定設定
 
 <a name="provider-specific-virtualbox"></a>
 ### VirtualBox
@@ -846,7 +846,7 @@ When using Homestead with your team, you may want to tweak Homestead to better f
 <a name="natdnshostresolver"></a>
 #### `natdnshostresolver`
 
-By default, Homestead configures the `natdnshostresolver` setting to `on`. This allows Homestead to use your host operating system's DNS settings. If you would like to override this behavior, add the following configuration options to your `Homestead.yaml` file:
+依預設，Homestead 會將 `natdnshostresolver` 設定設為 `on`。這可讓 Homestead 使用您主機作業系統的 DNS 設定。如果您想覆寫此行為，請將下列設定選項新增到您的 `Homestead.yaml` 檔案：
 
 ```yaml
 provider: virtualbox

@@ -1,50 +1,50 @@
-# File Storage
+# 檔案儲存
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-    - [The Local Driver](#the-local-driver)
-    - [The Public Disk](#the-public-disk)
-    - [Driver Prerequisites](#driver-prerequisites)
-    - [Scoped, Read-Only, and Read-Through Filesystems](#scoped-and-read-only-filesystems)
-    - [Amazon S3 Compatible Filesystems](#amazon-s3-compatible-filesystems)
-- [Obtaining Disk Instances](#obtaining-disk-instances)
-    - [On-Demand Disks](#on-demand-disks)
-- [Retrieving Files](#retrieving-files)
-    - [Downloading Files](#downloading-files)
-    - [File URLs](#file-urls)
-    - [Temporary URLs](#temporary-urls)
-    - [File Metadata](#file-metadata)
-- [Storing Files](#storing-files)
-    - [Prepending and Appending To Files](#prepending-appending-to-files)
-    - [Copying and Moving Files](#copying-moving-files)
-    - [Automatic Streaming](#automatic-streaming)
-    - [File Uploads](#file-uploads)
-    - [File Visibility](#file-visibility)
-    - [Image Manipulation](#image-manipulation)
-- [Deleting Files](#deleting-files)
-- [Directories](#directories)
-- [Testing](#testing)
-- [Custom Filesystems](#custom-filesystems)
+- [簡介](#introduction)
+- [設定](#configuration)
+    - [本地驅動程式](#the-local-driver)
+    - [公開磁碟](#the-public-disk)
+    - [驅動程式先決條件](#driver-prerequisites)
+    - [範圍限制、唯讀與讀穿式檔案系統](#scoped-and-read-only-filesystems)
+    - [Amazon S3 相容檔案系統](#amazon-s3-compatible-filesystems)
+- [取得磁碟執行個體](#obtaining-disk-instances)
+    - [隨選磁碟](#on-demand-disks)
+- [擷取檔案](#retrieving-files)
+    - [下載檔案](#downloading-files)
+    - [檔案 URL](#file-urls)
+    - [暫時性 URL](#temporary-urls)
+    - [檔案中繼資料](#file-metadata)
+- [儲存檔案](#storing-files)
+    - [前置與附加至檔案](#prepending-appending-to-files)
+    - [複製與移動檔案](#copying-moving-files)
+    - [自動串流](#automatic-streaming)
+    - [檔案上傳](#file-uploads)
+    - [檔案可見性](#file-visibility)
+    - [圖片處理](#image-manipulation)
+- [刪除檔案](#deleting-files)
+- [目錄](#directories)
+- [測試](#testing)
+- [自訂檔案系統](#custom-filesystems)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Laravel provides a powerful filesystem abstraction thanks to the wonderful [Flysystem](https://github.com/thephpleague/flysystem) PHP package by Frank de Jonge. The Laravel Flysystem integration provides simple drivers for working with local filesystems, SFTP, and Amazon S3. Even better, it's amazingly simple to switch between these storage options between your local development machine and production server as the API remains the same for each system.
+Laravel 歸功於 Frank de Jonge 所開發的優秀 [Flysystem](https://github.com/thephpleague/flysystem) PHP 套件，提供了強大的檔案系統抽象層。Laravel 的 Flysystem 整合為操作本機檔案系統、SFTP 與 Amazon S3 提供了簡單的驅動程式。更棒的是，由於每個系統的 API 都維持不變，在您的本機開發機器與正式伺服器之間切換這些儲存選項可說是非常簡單。
 
 <a name="configuration"></a>
-## Configuration
+## 設定
 
-Laravel's filesystem configuration file is located at `config/filesystems.php`. Within this file, you may configure all of your filesystem "disks". Each disk represents a particular storage driver and storage location. Example configurations for each supported driver are included in the configuration file so you can modify the configuration to reflect your storage preferences and credentials.
+Laravel 的檔案系統設定檔位於 `config/filesystems.php`。在此檔案中，您可以設定所有的檔案系統「磁碟」。每個磁碟代表特定的儲存驅動程式與儲存位置。設定檔中包含了每個支援的驅動程式的設定範例，以便您修改設定來反映您的儲存偏好與憑證。
 
-The `local` driver interacts with files stored locally on the server running the Laravel application, while the `sftp` storage driver is used for SSH key-based FTP. The `s3` driver is used to write to Amazon's S3 cloud storage service.
+`local` 驅動程式會與儲存在執行 Laravel 應用程式之伺服器上的本機檔案互動，而 `sftp` 儲存驅動程式則用於以 SSH 金鑰為基礎的 FTP。`s3` 驅動程式用於寫入 Amazon 的 S3 雲端儲存服務。
 
 > [!NOTE]
-> You may configure as many disks as you like and may even have multiple disks that use the same driver.
+> 您可以設定任意數量的磁碟，甚至可以有多個使用相同驅動程式的磁碟。
 
 <a name="the-local-driver"></a>
-### The Local Driver
+### 本地驅動程式
 
-When using the `local` driver, all file operations are relative to the `root` directory defined in your `filesystems` configuration file. By default, this value is set to the `storage/app/private` directory. Therefore, the following method would write to `storage/app/private/example.txt`:
+使用 `local` 驅動程式時，所有的檔案操作都相對於您在 `filesystems` 設定檔中定義的 `root` 目錄。根據預設，此值會設為 `storage/app/private` 目錄。因此，下列方法會寫入 `storage/app/private/example.txt`：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -53,25 +53,25 @@ Storage::disk('local')->put('example.txt', 'Contents');
 ```
 
 <a name="the-public-disk"></a>
-### The Public Disk
+### 公開磁碟
 
-The `public` disk included in your application's `filesystems` configuration file is intended for files that are going to be publicly accessible. By default, the `public` disk uses the `local` driver and stores its files in `storage/app/public`.
+應用程式 `filesystems` 設定檔中所包含的 `public` 磁碟，是用於將來要供大眾公開存取的檔案。根據預設，`public` 磁碟會使用 `local` 驅動程式，並將其檔案儲存在 `storage/app/public` 中。
 
-If your `public` disk uses the `local` driver and you want to make these files accessible from the web, you should create a symbolic link from source directory `storage/app/public` to target directory `public/storage`:
+如果您的 `public` 磁碟使用 `local` 驅動程式，而您想讓這些檔案可從網頁存取，您應該建立從來源目錄 `storage/app/public` 指向目標目錄 `public/storage` 的符號連結：
 
-To create the symbolic link, you may use the `storage:link` Artisan command:
+若要建立符號連結，您可以使用 `storage:link` Artisan 指令：
 
 ```shell
 php artisan storage:link
 ```
 
-Once a file has been stored and the symbolic link has been created, you can create a URL to the files using the `asset` helper:
+檔案儲存且符號連結建立完成之後，您可以使用 `asset` 輔助函式建立檔案的 URL：
 
 ```php
 echo asset('storage/file.txt');
 ```
 
-You may configure additional symbolic links in your `filesystems` configuration file. Each of the configured links will be created when you run the `storage:link` command:
+您可以在您的 `filesystems` 設定檔中設定其他符號連結。當您執行 `storage:link` 指令時，每個已設定的連結都會被建立：
 
 ```php
 'links' => [
@@ -80,25 +80,25 @@ You may configure additional symbolic links in your `filesystems` configuration 
 ],
 ```
 
-The `storage:unlink` command may be used to destroy your configured symbolic links:
+`storage:unlink` 指令可用來移除您已設定的符號連結：
 
 ```shell
 php artisan storage:unlink
 ```
 
 <a name="driver-prerequisites"></a>
-### Driver Prerequisites
+### 驅動程式先決條件
 
 <a name="s3-driver-configuration"></a>
-#### S3 Driver Configuration
+#### S3 驅動程式設定
 
-Before using the S3 driver, you will need to install the Flysystem S3 package via the Composer package manager:
+在使用 S3 驅動程式之前，您需要透過 Composer 套件管理員安裝 Flysystem S3 套件：
 
 ```shell
 composer require league/flysystem-aws-s3-v3 "^3.0" --with-all-dependencies
 ```
 
-An S3 disk configuration array is located in your `config/filesystems.php` configuration file. Typically, you should configure your S3 information and credentials using the following environment variables which are referenced by the `config/filesystems.php` configuration file:
+`config/filesystems.php` 設定檔中包含了 S3 磁碟的設定陣列。一般而言，您應該使用下列由 `config/filesystems.php` 設定檔所參照的環境變數來設定您的 S3 資訊與憑證：
 
 ```ini
 AWS_ACCESS_KEY_ID=<your-key-id>
@@ -108,18 +108,18 @@ AWS_BUCKET=<your-bucket-name>
 AWS_USE_PATH_STYLE_ENDPOINT=false
 ```
 
-For convenience, these environment variables match the naming convention used by the AWS CLI.
+為了方便起見，這些環境變數符合 AWS CLI 所使用的命名慣例。
 
 <a name="ftp-driver-configuration"></a>
-#### FTP Driver Configuration
+#### FTP 驅動程式設定
 
-Before using the FTP driver, you will need to install the Flysystem FTP package via the Composer package manager:
+在使用 FTP 驅動程式之前，您需要透過 Composer 套件管理員安裝 Flysystem FTP 套件：
 
 ```shell
 composer require league/flysystem-ftp "^3.0"
 ```
 
-Laravel's Flysystem integrations work great with FTP; however, a sample configuration is not included with the framework's default `config/filesystems.php` configuration file. If you need to configure an FTP filesystem, you may use the configuration example below:
+Laravel 的 Flysystem 整合與 FTP 搭配良好；不過，框架預設的 `config/filesystems.php` 設定檔中並未包含設定範例。如果您需要設定 FTP 檔案系統，可以使用下列設定範例：
 
 ```php
 'ftp' => [
@@ -138,15 +138,15 @@ Laravel's Flysystem integrations work great with FTP; however, a sample configur
 ```
 
 <a name="sftp-driver-configuration"></a>
-#### SFTP Driver Configuration
+#### SFTP 驅動程式設定
 
-Before using the SFTP driver, you will need to install the Flysystem SFTP package via the Composer package manager:
+在使用 SFTP 驅動程式之前，您需要透過 Composer 套件管理員安裝 Flysystem SFTP 套件：
 
 ```shell
 composer require league/flysystem-sftp-v3 "^3.0"
 ```
 
-Laravel's Flysystem integrations work great with SFTP; however, a sample configuration is not included with the framework's default `config/filesystems.php` configuration file. If you need to configure an SFTP filesystem, you may use the configuration example below:
+Laravel 的 Flysystem 整合與 SFTP 搭配良好；不過，框架預設的 `config/filesystems.php` 設定檔中並未包含設定範例。如果您需要設定 SFTP 檔案系統，可以使用下列設定範例：
 
 ```php
 'sftp' => [
@@ -177,15 +177,15 @@ Laravel's Flysystem integrations work great with SFTP; however, a sample configu
 ```
 
 <a name="scoped-and-read-only-filesystems"></a>
-### Scoped, Read-Only, and Read-Through Filesystems
+### 範圍限制、唯讀與讀穿式檔案系統
 
-Scoped disks allow you to define a filesystem where all paths are automatically prefixed with a given path prefix. Before creating a scoped filesystem disk, you will need to install an additional Flysystem package via the Composer package manager:
+範圍限制磁碟可讓您定義一個檔案系統，其中所有路徑都會自動加上指定的路徑前綴。在建立範圍限制的檔案系統磁碟之前，您需要透過 Composer 套件管理員安裝額外的 Flysystem 套件：
 
 ```shell
 composer require league/flysystem-path-prefixing "^3.0"
 ```
 
-You may create a path scoped instance of any existing filesystem disk by defining a disk that utilizes the `scoped` driver. For example, you may create a disk which scopes your existing `s3` disk to a specific path prefix, and then every file operation using your scoped disk will utilize the specified prefix:
+您可以透過定義使用 `scoped` 驅動程式的磁碟，為任何現有的檔案系統磁碟建立路徑範圍限制的執行個體。例如，您可以建立一個磁碟，將現有的 `s3` 磁碟限制在特定的路徑前綴，如此一來，使用您範圍限制磁碟的每個檔案操作都會使用該指定前綴：
 
 ```php
 's3-videos' => [
@@ -195,13 +195,13 @@ You may create a path scoped instance of any existing filesystem disk by definin
 ],
 ```
 
-"Read-only" disks allow you to create filesystem disks that do not allow write operations. Before using the `read-only` configuration option, you will need to install an additional Flysystem package via the Composer package manager:
+「唯讀」磁碟可讓您建立不允許寫入操作的檔案系統磁碟。在使用 `read-only` 設定選項之前，您需要透過 Composer 套件管理員安裝額外的 Flysystem 套件：
 
 ```shell
 composer require league/flysystem-read-only "^3.0"
 ```
 
-Next, you may include the `read-only` configuration option in one or more of your disk's configuration arrays:
+接著，您可以在一個或多個磁碟的設定陣列中包含 `read-only` 設定選項：
 
 ```php
 's3-videos' => [
@@ -211,7 +211,7 @@ Next, you may include the `read-only` configuration option in one or more of you
 ],
 ```
 
-Read-through disks allow you to migrate files between disks without downtime. When reading a file, Laravel checks the primary disk first. If the file only exists on the fallback disk, Laravel reads the file from the fallback disk and copies it to the primary disk for future requests:
+讀穿式磁碟可讓您在磁碟之間遷移檔案而不需停機。讀取檔案時，Laravel 會先檢查主要磁碟。如果檔案只存在於備援磁碟上，Laravel 會從備援磁碟讀取該檔案，並將其複製到主要磁碟以供未來的請求使用：
 
 ```php
 'assets' => [
@@ -221,23 +221,23 @@ Read-through disks allow you to migrate files between disks without downtime. Wh
 ],
 ```
 
-Writes and directory listings target the primary disk. File existence and metadata checks use either disk without copying files to the primary disk. If copying a fallback file to the primary disk fails, the read still succeeds by default. To throw an exception instead, set the `throw_on_promotion_failure` configuration option to `true`.
+寫入與目錄清單會以主要磁碟為目標。檔案是否存在與中繼資料的檢查則會使用任一個磁碟，而不會將檔案複製到主要磁碟。如果將備援檔案複製到主要磁碟失敗，根據預設讀取仍會成功。若改為要擲出例外，請將 `throw_on_promotion_failure` 設定選項設為 `true`。
 
 <a name="amazon-s3-compatible-filesystems"></a>
-### Amazon S3 Compatible Filesystems
+### Amazon S3 相容檔案系統
 
-By default, your application's `filesystems` configuration file contains a disk configuration for the `s3` disk. In addition to using this disk to interact with [Amazon S3](https://aws.amazon.com/s3/), you may use it to interact with any S3-compatible file storage service such as [RustFS](https://github.com/rustfs/rustfs), [DigitalOcean Spaces](https://www.digitalocean.com/products/spaces/), [Vultr Object Storage](https://www.vultr.com/products/object-storage/), [Cloudflare R2](https://www.cloudflare.com/developer-platform/products/r2/), or [Hetzner Cloud Storage](https://www.hetzner.com/storage/object-storage/).
+根據預設，應用程式的 `filesystems` 設定檔會包含 `s3` 磁碟的磁碟設定。除了使用此磁碟與 [Amazon S3](https://aws.amazon.com/s3/) 互動之外，您還可以用它與任何相容於 S3 的檔案儲存服務互動，例如 [RustFS](https://github.com/rustfs/rustfs)、[DigitalOcean Spaces](https://www.digitalocean.com/products/spaces/)、[Vultr Object Storage](https://www.vultr.com/products/object-storage/)、[Cloudflare R2](https://www.cloudflare.com/developer-platform/products/r2/) 或 [Hetzner Cloud Storage](https://www.hetzner.com/storage/object-storage/)。
 
-Typically, after updating the disk's credentials to match the credentials of the service you are planning to use, you only need to update the value of the `endpoint` configuration option. This option's value is typically defined via the `AWS_ENDPOINT` environment variable:
+一般而言，在將磁碟的憑證更新為與您打算使用的服務憑證相符之後，您只需要更新 `endpoint` 設定選項的值即可。此選項的值通常是透過 `AWS_ENDPOINT` 環境變數定義：
 
 ```php
 'endpoint' => env('AWS_ENDPOINT', 'https://rustfs:9000'),
 ```
 
 <a name="obtaining-disk-instances"></a>
-## Obtaining Disk Instances
+## 取得磁碟執行個體
 
-The `Storage` facade may be used to interact with any of your configured disks. For example, you may use the `put` method on the facade to store an avatar on the default disk. If you call methods on the `Storage` facade without first calling the `disk` method, the method will automatically be passed to the default disk:
+`Storage` 門面可用來與您設定的任何磁碟互動。例如，您可以使用門面上的 `put` 方法，在預設磁碟上儲存頭像。如果您在呼叫 `Storage` 門面上的方法時未先呼叫 `disk` 方法，該方法會自動傳遞至預設磁碟：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -245,16 +245,16 @@ use Illuminate\Support\Facades\Storage;
 Storage::put('avatars/1', $content);
 ```
 
-If your application interacts with multiple disks, you may use the `disk` method on the `Storage` facade to work with files on a particular disk:
+如果您的應用程式會與多個磁碟互動，您可以使用 `Storage` 門面上的 `disk` 方法來操作特定磁碟上的檔案：
 
 ```php
 Storage::disk('s3')->put('avatars/1', $content);
 ```
 
 <a name="on-demand-disks"></a>
-### On-Demand Disks
+### 隨選磁碟
 
-Sometimes you may wish to create a disk at runtime using a given configuration without that configuration actually being present in your application's `filesystems` configuration file. To accomplish this, you may pass a configuration array to the `Storage` facade's `build` method:
+有時您可能希望在執行階段使用指定的設定來建立磁碟，而不必讓該設定實際存在於應用程式的 `filesystems` 設定檔中。若要達成此目的，您可以將設定陣列傳遞給 `Storage` 門面的 `build` 方法：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -268,21 +268,21 @@ $disk->put('image.jpg', $content);
 ```
 
 <a name="retrieving-files"></a>
-## Retrieving Files
+## 擷取檔案
 
-The `get` method may be used to retrieve the contents of a file. The raw string contents of the file will be returned by the method. Remember, all file paths should be specified relative to the disk's "root" location:
+`get` 方法可用來擷取檔案的內容。此方法會傳回檔案的原始字串內容。請記住，所有檔案路徑都應該相對於磁碟的「root」位置指定：
 
 ```php
 $contents = Storage::get('file.jpg');
 ```
 
-If the file you are retrieving contains JSON, you may use the `json` method to retrieve the file and decode its contents:
+如果您要擷取的檔案包含 JSON，您可以使用 `json` 方法擷取檔案並解碼其內容：
 
 ```php
 $orders = Storage::json('orders.json');
 ```
 
-The `exists` method may be used to determine if a file exists on the disk:
+`exists` 方法可用來判斷檔案是否存在於磁碟上：
 
 ```php
 if (Storage::disk('s3')->exists('file.jpg')) {
@@ -290,7 +290,7 @@ if (Storage::disk('s3')->exists('file.jpg')) {
 }
 ```
 
-The `missing` method may be used to determine if a file is missing from the disk:
+`missing` 方法可用來判斷檔案是否不存在於磁碟上：
 
 ```php
 if (Storage::disk('s3')->missing('file.jpg')) {
@@ -299,9 +299,9 @@ if (Storage::disk('s3')->missing('file.jpg')) {
 ```
 
 <a name="downloading-files"></a>
-### Downloading Files
+### 下載檔案
 
-The `download` method may be used to generate a response that forces the user's browser to download the file at the given path. The `download` method accepts a filename as the second argument to the method, which will determine the filename that is seen by the user downloading the file. Finally, you may pass an array of HTTP headers as the third argument to the method:
+`download` 方法可用來產生回應，強制使用者的瀏覽器下載指定路徑的檔案。`download` 方法接受檔名作為方法的第二個引數，此檔名會決定使用者在檔案下載時所看到的檔名。最後，您可以將 HTTP 標頭的陣列傳遞給方法的第三個引數：
 
 ```php
 return Storage::download('file.jpg');
@@ -310,9 +310,9 @@ return Storage::download('file.jpg', $name, $headers);
 ```
 
 <a name="file-urls"></a>
-### File URLs
+### 檔案 URL
 
-You may use the `url` method to get the URL for a given file. If you are using the `local` driver, this will typically just prepend `/storage` to the given path and return a relative URL to the file. If you are using the `s3` driver, the fully qualified remote URL will be returned:
+您可以使用 `url` 方法取得指定檔案的 URL。如果您使用 `local` 驅動程式，通常這只會在指定路徑前加上 `/storage`，並傳回檔案的相對 URL。如果您使用 `s3` 驅動程式，則會傳回完整的遠端 URL：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -320,15 +320,15 @@ use Illuminate\Support\Facades\Storage;
 $url = Storage::url('file.jpg');
 ```
 
-When using the `local` driver, all files that should be publicly accessible should be placed in the `storage/app/public` directory. Furthermore, you should [create a symbolic link](#the-public-disk) at `public/storage` which points to the `storage/app/public` directory.
+使用 `local` 驅動程式時，所有應供公開存取的檔案都應放在 `storage/app/public` 目錄中。此外，您應該在 `public/storage` 建立[符號連結](#the-public-disk)，指向 `storage/app/public` 目錄。
 
 > [!WARNING]
-> When using the `local` driver, the return value of `url` is not URL encoded. For this reason, we recommend always storing your files using names that will create valid URLs.
+> 使用 `local` 驅動程式時，`url` 的傳回值不會進行 URL 編碼。因此，我們建議您儲存檔案時一律使用可產生有效 URL 的名稱。
 
 <a name="url-host-customization"></a>
-#### URL Host Customization
+#### 自訂 URL 主機
 
-If you would like to modify the host for URLs generated using the `Storage` facade, you may add or change the `url` option in the disk's configuration array:
+如果您想修改使用 `Storage` 門面所產生之 URL 的主機，您可以在磁碟的設定陣列中新增或變更 `url` 選項：
 
 ```php
 'public' => [
@@ -341,9 +341,9 @@ If you would like to modify the host for URLs generated using the `Storage` faca
 ```
 
 <a name="temporary-urls"></a>
-### Temporary URLs
+### 暫時性 URL
 
-Using the `temporaryUrl` method, you may create temporary URLs to files stored using the `local` and `s3` drivers. This method accepts a path and a `DateTime` instance specifying when the URL should expire:
+使用 `temporaryUrl` 方法，您可以為使用 `local` 與 `s3` 驅動程式儲存的檔案建立暫時性 URL。此方法接受一個路徑與一個 `DateTime` 執行個體，用來指定 URL 應該到期的時間：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -354,9 +354,9 @@ $url = Storage::temporaryUrl(
 ```
 
 <a name="enabling-local-temporary-urls"></a>
-#### Enabling Local Temporary URLs
+#### 啟用本機暫時性 URL
 
-If you started developing your application before support for temporary URLs was introduced to the `local` driver, you may need to enable local temporary URLs. To do so, add the `serve` option to your `local` disk's configuration array within the `config/filesystems.php` configuration file:
+如果您在 `local` 驅動程式支援暫時性 URL 之前就已開始開發應用程式，您可能需要啟用本機暫時性 URL。若要這麼做，請在 `config/filesystems.php` 設定檔中的 `local` 磁碟設定陣列內加上 `serve` 選項：
 
 ```php
 'local' => [
@@ -368,9 +368,9 @@ If you started developing your application before support for temporary URLs was
 ```
 
 <a name="s3-request-parameters"></a>
-#### S3 Request Parameters
+#### S3 請求參數
 
-If you need to specify additional [S3 request parameters](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectGET.html#RESTObjectGET-requests), you may pass the array of request parameters as the third argument to the `temporaryUrl` method:
+如果您需要指定額外的 [S3 請求參數](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectGET.html#RESTObjectGET-requests)，您可以將請求參數的陣列傳遞給 `temporaryUrl` 方法的第三個引數：
 
 ```php
 $url = Storage::temporaryUrl(
@@ -384,9 +384,9 @@ $url = Storage::temporaryUrl(
 ```
 
 <a name="customizing-temporary-urls"></a>
-#### Customizing Temporary URLs
+#### 自訂暫時性 URL
 
-If you need to customize how temporary URLs are created for a specific storage disk, you can use the `buildTemporaryUrlsUsing` method. For example, this can be useful if you have a controller that allows you to download files stored via a disk that doesn't typically support temporary URLs. Usually, this method should be called from the `boot` method of a service provider:
+如果您需要自訂特定儲存磁碟建立暫時性 URL 的方式，您可以使用 `buildTemporaryUrlsUsing` 方法。例如，當您有控制器可讓您下載透過通常不支援暫時性 URL 的磁碟所儲存的檔案時，這會很有用。通常，此方法應該從服務提供者的 `boot` 方法中呼叫：
 
 ```php
 <?php
@@ -419,12 +419,12 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="temporary-upload-urls"></a>
-#### Temporary Upload URLs
+#### 暫時性上傳 URL
 
 > [!WARNING]
-> The ability to generate temporary upload URLs is only supported by the `s3` and `local` drivers.
+> 只有 `s3` 與 `local` 驅動程式支援產生暫時性上傳 URL 的能力。
 
-If you need to generate a temporary URL that can be used to upload a file directly from your client-side application, you may use the `temporaryUploadUrl` method. This method accepts a path and a `DateTime` instance specifying when the URL should expire. The `temporaryUploadUrl` method returns an associative array which may be destructured into the upload URL and the headers that should be included with the upload request:
+如果您需要產生暫時性 URL，用來直接從用戶端應用程式上傳檔案，您可以使用 `temporaryUploadUrl` 方法。此方法接受一個路徑與一個 `DateTime` 執行個體，用來指定 URL 應該到期的時間。`temporaryUploadUrl` 方法會傳回關聯陣列，該陣列可以被解構為上傳 URL 以及應包含在上傳請求中的標頭：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -434,12 +434,12 @@ use Illuminate\Support\Facades\Storage;
 );
 ```
 
-This method is primarily useful in serverless environments that require the client-side application to directly upload files to a cloud storage system such as Amazon S3.
+此方法主要適用於無伺服器環境，這類環境要求用戶端應用程式直接將檔案上傳到雲端儲存系統（例如 Amazon S3）。
 
 <a name="file-metadata"></a>
-### File Metadata
+### 檔案中繼資料
 
-In addition to reading and writing files, Laravel can also provide information about the files themselves. For example, the `size` method may be used to get the size of a file in bytes:
+除了讀取與寫入檔案之外，Laravel 也可以提供檔案本身的資訊。例如，`size` 方法可用來取得檔案的大小（以位元組為單位）：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -447,22 +447,22 @@ use Illuminate\Support\Facades\Storage;
 $size = Storage::size('file.jpg');
 ```
 
-The `lastModified` method returns the UNIX timestamp of the last time the file was modified:
+`lastModified` 方法會傳回檔案最後一次修改的 UNIX 時間戳記：
 
 ```php
 $time = Storage::lastModified('file.jpg');
 ```
 
-The MIME type of a given file may be obtained via the `mimeType` method:
+指定檔案的 MIME 類型可以透過 `mimeType` 方法取得：
 
 ```php
 $mime = Storage::mimeType('file.jpg');
 ```
 
 <a name="file-paths"></a>
-#### File Paths
+#### 檔案路徑
 
-You may use the `path` method to get the path for a given file. If you are using the `local` driver, this will return the absolute path to the file. If you are using the `s3` driver, this method will return the relative path to the file in the S3 bucket:
+您可以使用 `path` 方法取得指定檔案的路徑。如果您使用 `local` 驅動程式，這會傳回檔案的絕對路徑。如果您使用 `s3` 驅動程式，此方法會傳回檔案在 S3 儲存桶中的相對路徑：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -471,9 +471,9 @@ $path = Storage::path('file.jpg');
 ```
 
 <a name="storing-files"></a>
-## Storing Files
+## 儲存檔案
 
-The `put` method may be used to store file contents on a disk. You may also pass a PHP `resource` to the `put` method, which will use Flysystem's underlying stream support. Remember, all file paths should be specified relative to the "root" location configured for the disk:
+`put` 方法可用來將檔案內容儲存在磁碟上。您也可以傳遞 PHP `resource` 給 `put` 方法，它會使用 Flysystem 底層的串流支援。請記住，所有檔案路徑都應該相對於為磁碟設定的「root」位置指定：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -484,9 +484,9 @@ Storage::put('file.jpg', $resource);
 ```
 
 <a name="failed-writes"></a>
-#### Failed Writes
+#### 寫入失敗
 
-If the `put` method (or other "write" operations) is unable to write the file to disk, `false` will be returned:
+如果 `put` 方法（或其他「寫入」操作）無法將檔案寫入磁碟，則會傳回 `false`：
 
 ```php
 if (! Storage::put('file.jpg', $contents)) {
@@ -494,7 +494,7 @@ if (! Storage::put('file.jpg', $contents)) {
 }
 ```
 
-If you wish, you may define the `throw` option within your filesystem disk's configuration array. When this option is defined as `true`, "write" methods such as `put` will throw an instance of `League\Flysystem\UnableToWriteFile` when write operations fail:
+如果您願意，您可以在檔案系統磁碟的設定陣列中定義 `throw` 選項。當此選項定義為 `true` 時，像是 `put` 之類的「寫入」方法會在寫入操作失敗時擲出 `League\Flysystem\UnableToWriteFile` 的執行個體：
 
 ```php
 'public' => [
@@ -504,7 +504,7 @@ If you wish, you may define the `throw` option within your filesystem disk's con
 ],
 ```
 
-Alternatively, you may define the `report` option within your filesystem disk's configuration array. When this option is defined as `true`, Laravel will log the underlying exception using your application's exception handler when a "write" operation fails, without throwing the exception or interrupting the write operation's return value:
+或者，您可以在檔案系統磁碟的設定陣列中定義 `report` 選項。當此選項定義為 `true` 時，Laravel 會在「寫入」操作失敗時使用應用程式的例外處理常式記錄底層例外，而不會擲出例外或中斷寫入操作的傳回值：
 
 ```php
 'public' => [
@@ -514,12 +514,12 @@ Alternatively, you may define the `report` option within your filesystem disk's 
 ],
 ```
 
-If neither the `throw` nor `report` options are defined, the disk will silently return `false` on failure and the underlying exception will not be thrown or logged.
+如果 `throw` 與 `report` 選項都未定義，磁碟會在失敗時默默傳回 `false`，而底層例外也不會被擲出或記錄。
 
 <a name="prepending-appending-to-files"></a>
-### Prepending and Appending To Files
+### 前置與附加至檔案
 
-The `prepend` and `append` methods allow you to write to the beginning or end of a file:
+`prepend` 與 `append` 方法可讓您在檔案的開頭或結尾寫入：
 
 ```php
 Storage::prepend('file.log', 'Prepended Text');
@@ -528,9 +528,9 @@ Storage::append('file.log', 'Appended Text');
 ```
 
 <a name="copying-moving-files"></a>
-### Copying and Moving Files
+### 複製與移動檔案
 
-The `copy` method may be used to copy an existing file to a new location on the disk, while the `move` method may be used to rename or move an existing file to a new location:
+`copy` 方法可用來將現有的檔案複製到磁碟上的新位置，而 `move` 方法則可用來重新命名現有檔案或將其移動到新位置：
 
 ```php
 Storage::copy('old/file.jpg', 'new/file.jpg');
@@ -538,7 +538,7 @@ Storage::copy('old/file.jpg', 'new/file.jpg');
 Storage::move('old/file.jpg', 'new/file.jpg');
 ```
 
-You may use the `copyToDisk` and `moveToDisk` methods to copy or move a file to another disk. The source file's path will be used on the destination disk unless you provide a third argument:
+您可以使用 `copyToDisk` 與 `moveToDisk` 方法將檔案複製或移動到另一個磁碟。除非您提供第三個引數，否則目的地磁碟上會使用來源檔案的路徑：
 
 ```php
 Storage::disk('local')->copyToDisk('s3', 'reports/report.csv');
@@ -548,7 +548,7 @@ Storage::disk('local')->moveToDisk(
 );
 ```
 
-If you need to specify [visibility](#file-visibility) or driver-specific options, such as S3's `CacheControl` header, for the file on the destination disk, you may pass them as the fourth argument. You may provide a string to specify only the visibility, or an array of options:
+如果您需要為目的地磁碟上的檔案指定[可見性](#file-visibility)或驅動程式特定的選項（例如 S3 的 `CacheControl` 標頭），您可以將它們作為第四個引數傳遞。您可以提供字串來只指定可見性，或提供選項陣列：
 
 ```php
 Storage::disk('local')->moveToDisk('s3', 'tmp/avatar.jpg', 'avatars/1.jpg', 'public');
@@ -560,9 +560,9 @@ Storage::disk('local')->copyToDisk('s3', 'tmp/report.pdf', 'reports/report.pdf',
 ```
 
 <a name="automatic-streaming"></a>
-### Automatic Streaming
+### 自動串流
 
-Streaming files to storage offers significantly reduced memory usage. If you would like Laravel to automatically manage streaming a given file to your storage location, you may use the `putFile` or `putFileAs` method. This method accepts either an `Illuminate\Http\File` or `Illuminate\Http\UploadedFile` instance and will automatically stream the file to your desired location:
+將檔案串流到儲存位置可大幅減少記憶體使用量。如果您希望 Laravel 自動管理將指定檔案串流到您的儲存位置，您可以使用 `putFile` 或 `putFileAs` 方法。此方法接受 `Illuminate\Http\File` 或 `Illuminate\Http\UploadedFile` 執行個體，並會自動將檔案串流到您想要的位置：
 
 ```php
 use Illuminate\Http\File;
@@ -575,18 +575,18 @@ $path = Storage::putFile('photos', new File('/path/to/photo'));
 $path = Storage::putFileAs('photos', new File('/path/to/photo'), 'photo.jpg');
 ```
 
-There are a few important things to note about the `putFile` method. Note that we only specified a directory name and not a filename. By default, the `putFile` method will generate a unique ID to serve as the filename. The file's extension will be determined by examining the file's MIME type. The path to the file will be returned by the `putFile` method so you can store the path, including the generated filename, in your database.
+關於 `putFile` 方法，有幾件重要的事需要注意。請注意，我們只指定了目錄名稱，而沒有指定檔名。根據預設，`putFile` 方法會產生唯一的 ID 作為檔名。檔案的副檔名會透過檢查檔案的 MIME 類型來決定。`putFile` 方法會傳回檔案的路徑，以便您將包含所產生檔名的路徑儲存在資料庫中。
 
-The `putFile` and `putFileAs` methods also accept an argument to specify the "visibility" of the stored file. This is particularly useful if you are storing the file on a cloud disk such as Amazon S3 and would like the file to be publicly accessible via generated URLs:
+`putFile` 與 `putFileAs` 方法也接受一個引數來指定所儲存檔案的「可見性」。如果您將檔案儲存在像是 Amazon S3 的雲端磁碟上，並希望該檔案可透過產生的 URL 公開存取，這會特別有用：
 
 ```php
 Storage::putFile('photos', new File('/path/to/photo'), 'public');
 ```
 
 <a name="file-uploads"></a>
-### File Uploads
+### 檔案上傳
 
-In web applications, one of the most common use-cases for storing files is storing user uploaded files such as photos and documents. Laravel makes it very easy to store uploaded files using the `store` method on an uploaded file instance. Call the `store` method with the path at which you wish to store the uploaded file:
+在網頁應用程式中，儲存檔案最常見的用途之一，就是儲存使用者上傳的檔案，例如照片與文件。Laravel 讓您能非常輕鬆地使用上傳檔案執行個體上的 `store` 方法來儲存上傳的檔案。請呼叫 `store` 方法並傳入您希望儲存上傳檔案的路徑：
 
 ```php
 <?php
@@ -609,18 +609,18 @@ class UserAvatarController extends Controller
 }
 ```
 
-There are a few important things to note about this example. Note that we only specified a directory name, not a filename. By default, the `store` method will generate a unique ID to serve as the filename. The file's extension will be determined by examining the file's MIME type. The path to the file will be returned by the `store` method so you can store the path, including the generated filename, in your database.
+關於此範例，有幾件重要的事需要注意。請注意，我們只指定了目錄名稱，而沒有指定檔名。根據預設，`store` 方法會產生唯一的 ID 作為檔名。檔案的副檔名會透過檢查檔案的 MIME 類型來決定。`store` 方法會傳回檔案的路徑，以便您將包含所產生檔名的路徑儲存在資料庫中。
 
-You may also call the `putFile` method on the `Storage` facade to perform the same file storage operation as the example above:
+您也可以在 `Storage` 門面上呼叫 `putFile` 方法，以執行與上述範例相同的檔案儲存操作：
 
 ```php
 $path = Storage::putFile('avatars', $request->file('avatar'));
 ```
 
 <a name="specifying-a-file-name"></a>
-#### Specifying a File Name
+#### 指定檔名
 
-If you do not want a filename to be automatically assigned to your stored file, you may use the `storeAs` method, which receives the path, the filename, and the (optional) disk as its arguments:
+如果您不希望自動為所儲存的檔案指派檔名，您可以使用 `storeAs` 方法，它接受路徑、檔名以及（選填的）磁碟作為其引數：
 
 ```php
 $path = $request->file('avatar')->storeAs(
@@ -628,7 +628,7 @@ $path = $request->file('avatar')->storeAs(
 );
 ```
 
-You may also use the `putFileAs` method on the `Storage` facade, which will perform the same file storage operation as the example above:
+您也可以在 `Storage` 門面上使用 `putFileAs` 方法，它會執行與上述範例相同的檔案儲存操作：
 
 ```php
 $path = Storage::putFileAs(
@@ -637,15 +637,15 @@ $path = Storage::putFileAs(
 ```
 
 > [!WARNING]
-> Never derive the filename argument of `storeAs` or `putFileAs` from user-supplied input. An attacker could supply a name such as `shell.php`, causing the stored file to be executed as PHP if it is web-accessible. Use `hashName()` or a system-generated identifier for the stored filename, and persist the original name separately if you need to display it.
+> 切勿從使用者提供的輸入推導 `storeAs` 或 `putFileAs` 的檔名引數。攻擊者可能提供像是 `shell.php` 的名稱，導致所儲存的檔案在可從網頁存取時被當作 PHP 執行。請使用 `hashName()` 或系統產生的識別碼作為所儲存的檔名，並在需要顯示原始名稱時另行保存它。
 
 > [!WARNING]
-> Unprintable and invalid unicode characters will automatically be removed from file paths. Therefore, you may wish to sanitize your file paths before passing them to Laravel's file storage methods. File paths are normalized using the `League\Flysystem\WhitespacePathNormalizer::normalizePath` method.
+> 無法列印與無效的 Unicode 字元會自動從檔案路徑中移除。因此，您可能希望在將檔案路徑傳遞給 Laravel 的檔案儲存方法之前先進行清理。檔案路徑會使用 `League\Flysystem\WhitespacePathNormalizer::normalizePath` 方法進行正規化。
 
 <a name="specifying-a-disk"></a>
-#### Specifying a Disk
+#### 指定磁碟
 
-By default, this uploaded file's `store` method will use your default disk. If you would like to specify another disk, pass the disk name as the second argument to the `store` method:
+根據預設，此上傳檔案的 `store` 方法會使用您的預設磁碟。如果您想指定另一個磁碟，請將磁碟名稱作為第二個引數傳遞給 `store` 方法：
 
 ```php
 $path = $request->file('avatar')->store(
@@ -653,7 +653,7 @@ $path = $request->file('avatar')->store(
 );
 ```
 
-If you are using the `storeAs` method, you may pass the disk name as the third argument to the method:
+如果您使用 `storeAs` 方法，您可以將磁碟名稱作為方法的第三個引數傳遞：
 
 ```php
 $path = $request->file('avatar')->storeAs(
@@ -664,9 +664,9 @@ $path = $request->file('avatar')->storeAs(
 ```
 
 <a name="other-uploaded-file-information"></a>
-#### Other Uploaded File Information
+#### 其他上傳檔案資訊
 
-If you would like to get the original name and extension of the uploaded file, you may do so using the `getClientOriginalName` and `getClientOriginalExtension` methods:
+如果您想取得上傳檔案的原始名稱與副檔名，您可以使用 `getClientOriginalName` 與 `getClientOriginalExtension` 方法：
 
 ```php
 $file = $request->file('avatar');
@@ -675,7 +675,7 @@ $name = $file->getClientOriginalName();
 $extension = $file->getClientOriginalExtension();
 ```
 
-However, keep in mind that the `getClientOriginalName` and `getClientOriginalExtension` methods are considered unsafe, as the file name and extension may be tampered with by a malicious user. For this reason, you should typically prefer the `hashName` and `extension` methods to get a name and an extension for the given file upload:
+不過，請記住，`getClientOriginalName` 與 `getClientOriginalExtension` 方法被認為是不安全的，因為檔名與副檔名可能會被惡意使用者偽造。因此，您通常應該偏好使用 `hashName` 與 `extension` 方法來取得指定檔案上傳的名稱與副檔名：
 
 ```php
 $file = $request->file('avatar');
@@ -685,11 +685,11 @@ $extension = $file->extension(); // Determine the file's extension based on the 
 ```
 
 <a name="file-visibility"></a>
-### File Visibility
+### 檔案可見性
 
-In Laravel's Flysystem integration, "visibility" is an abstraction of file permissions across multiple platforms. Files may either be declared `public` or `private`. When a file is declared `public`, you are indicating that the file should generally be accessible to others. For example, when using the S3 driver, you may retrieve URLs for `public` files.
+在 Laravel 的 Flysystem 整合中，「可見性」是跨多個平台的檔案權限的抽象概念。檔案可以宣告為 `public` 或 `private`。當檔案宣告為 `public` 時，您表示該檔案通常應該可供其他人存取。例如，使用 S3 驅動程式時，您可以擷取 `public` 檔案的 URL。
 
-You can set the visibility when writing the file via the `put` method:
+您可以透過 `put` 方法在寫入檔案時設定可見性：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -697,7 +697,7 @@ use Illuminate\Support\Facades\Storage;
 Storage::put('file.jpg', $contents, 'public');
 ```
 
-If the file has already been stored, its visibility can be retrieved and set via the `getVisibility` and `setVisibility` methods:
+如果檔案已經儲存，其可見性可以透過 `getVisibility` 與 `setVisibility` 方法取得與設定：
 
 ```php
 $visibility = Storage::getVisibility('file.jpg');
@@ -705,7 +705,7 @@ $visibility = Storage::getVisibility('file.jpg');
 Storage::setVisibility('file.jpg', 'public');
 ```
 
-When interacting with uploaded files, you may use the `storePublicly` and `storePubliclyAs` methods to store the uploaded file with `public` visibility:
+與上傳檔案互動時，您可以使用 `storePublicly` 與 `storePubliclyAs` 方法，以 `public` 可見性儲存上傳的檔案：
 
 ```php
 $path = $request->file('avatar')->storePublicly('avatars', 's3');
@@ -718,9 +718,9 @@ $path = $request->file('avatar')->storePubliclyAs(
 ```
 
 <a name="image-manipulation"></a>
-### Image Manipulation
+### 圖片處理
 
-If you need to resize, crop, or convert an uploaded image before storing it, you may use Laravel's [image manipulation features](/docs/{{version}}/images):
+如果您需要在儲存上傳的圖片之前調整大小、裁剪或轉換格式，您可以使用 Laravel 的[圖片處理功能](/docs/{{version}}/images)：
 
 ```php
 $path = $request->image('avatar')
@@ -729,16 +729,16 @@ $path = $request->image('avatar')
     ->storePublicly('avatars', 'public');
 ```
 
-You may also create an image instance from a file already stored on one of your filesystem disks:
+您也可以從已儲存在您的某個檔案系統磁碟上的檔案建立圖片執行個體：
 
 ```php
 $image = Storage::disk('public')->image('avatars/photo.jpg');
 ```
 
 <a name="local-files-and-visibility"></a>
-#### Local Files and Visibility
+#### 本機檔案與可見性
 
-When using the `local` driver, `public` [visibility](#file-visibility) translates to `0755` permissions for directories and `0644` permissions for files. You can modify the permissions mappings in your application's `filesystems` configuration file:
+使用 `local` 驅動程式時，`public` [可見性](#file-visibility)會對應到目錄的 `0755` 權限與檔案的 `0644` 權限。您可以修改應用程式 `filesystems` 設定檔中的權限對應：
 
 ```php
 'local' => [
@@ -759,9 +759,9 @@ When using the `local` driver, `public` [visibility](#file-visibility) translate
 ```
 
 <a name="deleting-files"></a>
-## Deleting Files
+## 刪除檔案
 
-The `delete` method accepts a single filename or an array of files to delete:
+`delete` 方法接受單一檔名或要刪除的檔案陣列：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -771,7 +771,7 @@ Storage::delete('file.jpg');
 Storage::delete(['file.jpg', 'file2.jpg']);
 ```
 
-If necessary, you may specify the disk that the file should be deleted from:
+如有需要，您可以指定應從哪個磁碟刪除檔案：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -780,12 +780,12 @@ Storage::disk('s3')->delete('path/file.jpg');
 ```
 
 <a name="directories"></a>
-## Directories
+## 目錄
 
 <a name="get-all-files-within-a-directory"></a>
-#### Get All Files Within a Directory
+#### 取得目錄內的所有檔案
 
-The `files` method returns an array of all files within a given directory. If you would like to retrieve a list of all files within a given directory including subdirectories, you may use the `allFiles` method:
+`files` 方法會傳回指定目錄內所有檔案的陣列。如果您想擷取指定目錄內包含子目錄在內的所有檔案清單，您可以使用 `allFiles` 方法：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -796,9 +796,9 @@ $files = Storage::allFiles($directory);
 ```
 
 <a name="get-all-directories-within-a-directory"></a>
-#### Get All Directories Within a Directory
+#### 取得目錄內的所有目錄
 
-The `directories` method returns an array of all directories within a given directory. If you would like to retrieve a list of all directories within a given directory including subdirectories, you may use the `allDirectories` method:
+`directories` 方法會傳回指定目錄內所有目錄的陣列。如果您想擷取指定目錄內包含子目錄在內的所有目錄清單，您可以使用 `allDirectories` 方法：
 
 ```php
 $directories = Storage::directories($directory);
@@ -807,27 +807,27 @@ $directories = Storage::allDirectories($directory);
 ```
 
 <a name="create-a-directory"></a>
-#### Create a Directory
+#### 建立目錄
 
-The `makeDirectory` method will create the given directory, including any needed subdirectories:
+`makeDirectory` 方法會建立指定的目錄，包括任何所需的子目錄：
 
 ```php
 Storage::makeDirectory($directory);
 ```
 
 <a name="delete-a-directory"></a>
-#### Delete a Directory
+#### 刪除目錄
 
-Finally, the `deleteDirectory` method may be used to remove a directory and all of its files:
+最後，`deleteDirectory` 方法可用來移除目錄及其所有的檔案：
 
 ```php
 Storage::deleteDirectory($directory);
 ```
 
 <a name="testing"></a>
-## Testing
+## 測試
 
-The `Storage` facade's `fake` method allows you to easily generate a fake disk that, combined with the file generation utilities of the `Illuminate\Http\UploadedFile` class, greatly simplifies the testing of file uploads. For example:
+`Storage` 門面的 `fake` 方法可讓您輕鬆地產生模擬磁碟，搭配 `Illuminate\Http\UploadedFile` 類別的檔案產生工具，可大幅簡化檔案上傳的測試。例如：
 
 ```php tab=Pest
 <?php
@@ -902,23 +902,23 @@ class ExampleTest extends TestCase
 }
 ```
 
-By default, the `fake` method will delete all files in its temporary directory. If you would like to keep these files, you may use the "persistentFake" method instead. For more information on testing file uploads, you may consult the [HTTP testing documentation's information on file uploads](/docs/{{version}}/http-tests#testing-file-uploads).
+根據預設，`fake` 方法會刪除其暫存目錄中的所有檔案。如果您想保留這些檔案，可以改用「persistentFake」方法。如需測試檔案上傳的更多資訊，您可以參閱 [HTTP 測試說明文件中有關檔案上傳的資訊](/docs/{{version}}/http-tests#testing-file-uploads)。
 
 > [!WARNING]
-> The `image` method requires the [GD extension](https://www.php.net/manual/en/book.image.php).
+> `image` 方法需要 [GD 擴充功能](https://www.php.net/manual/en/book.image.php)。
 
 <a name="custom-filesystems"></a>
-## Custom Filesystems
+## 自訂檔案系統
 
-Laravel's Flysystem integration provides support for several "drivers" out of the box; however, Flysystem is not limited to these and has adapters for many other storage systems. You can create a custom driver if you want to use one of these additional adapters in your Laravel application.
+Laravel 的 Flysystem 整合內建支援數個「驅動程式」；不過，Flysystem 並不限於這些，它還擁有適用於許多其他儲存系統的介面卡。如果您想在 Laravel 應用程式中使用其中一個額外的介面卡，您可以建立自訂驅動程式。
 
-In order to define a custom filesystem you will need a Flysystem adapter. Let's add a community maintained Dropbox adapter to our project:
+為了定義自訂檔案系統，您將需要一個 Flysystem 介面卡。讓我們將由社群維護的 Dropbox 介面卡加入我們的專案：
 
 ```shell
 composer require spatie/flysystem-dropbox
 ```
 
-Next, you can register the driver within the `boot` method of one of your application's [service providers](/docs/{{version}}/providers). To accomplish this, you should use the `extend` method of the `Storage` facade:
+接著，您可以在應用程式的其中一個[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中註冊驅動程式。若要達成此目的，您應該使用 `Storage` 門面的 `extend` 方法：
 
 ```php
 <?php
@@ -963,6 +963,6 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-The first argument of the `extend` method is the name of the driver and the second is a closure that receives the `$app` and `$config` variables. The closure must return an instance of `Illuminate\Filesystem\FilesystemAdapter`. The `$config` variable contains the values defined in `config/filesystems.php` for the specified disk.
+`extend` 方法的第一個引數是驅動程式的名稱，第二個是接收 `$app` 與 `$config` 變數的閉包。該閉包必須傳回 `Illuminate\Filesystem\FilesystemAdapter` 的執行個體。`$config` 變數包含在 `config/filesystems.php` 中為指定磁碟所定義的值。
 
-Once you have created and registered the extension's service provider, you may use the `dropbox` driver in your `config/filesystems.php` configuration file.
+一旦您建立並註冊了該擴充功能的服務提供者，您就可以在 `config/filesystems.php` 設定檔中使用 `dropbox` 驅動程式。

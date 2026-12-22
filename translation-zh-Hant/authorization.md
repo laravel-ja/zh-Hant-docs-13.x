@@ -1,50 +1,50 @@
-# Authorization
+# 授權
 
-- [Introduction](#introduction)
-- [Gates](#gates)
-    - [Writing Gates](#writing-gates)
-    - [Authorizing Actions](#authorizing-actions-via-gates)
-    - [Gate Responses](#gate-responses)
-    - [Intercepting Gate Checks](#intercepting-gate-checks)
-    - [Inline Authorization](#inline-authorization)
-- [Creating Policies](#creating-policies)
-    - [Generating Policies](#generating-policies)
-    - [Registering Policies](#registering-policies)
-- [Writing Policies](#writing-policies)
-    - [Policy Methods](#policy-methods)
-    - [Policy Responses](#policy-responses)
-    - [Methods Without Models](#methods-without-models)
-    - [Guest Users](#guest-users)
-    - [Policy Filters](#policy-filters)
-- [Authorizing Actions Using Policies](#authorizing-actions-using-policies)
-    - [Via the User Model](#via-the-user-model)
-    - [Via the Gate Facade](#via-the-gate-facade)
-    - [Via Middleware](#via-middleware)
-    - [Via Blade Templates](#via-blade-templates)
-    - [Supplying Additional Context](#supplying-additional-context)
-- [Authorization & Inertia](#authorization-and-inertia)
+- [簡介](#introduction)
+- [閘道](#gates)
+    - [撰寫閘道](#writing-gates)
+    - [授權動作](#authorizing-actions-via-gates)
+    - [閘道回應](#gate-responses)
+    - [攔截閘道檢查](#intercepting-gate-checks)
+    - [內嵌授權](#inline-authorization)
+- [建立原則](#creating-policies)
+    - [產生原則](#generating-policies)
+    - [註冊原則](#registering-policies)
+- [撰寫原則](#writing-policies)
+    - [原則方法](#policy-methods)
+    - [原則回應](#policy-responses)
+    - [不需要模型的方法](#methods-without-models)
+    - [訪客使用者](#guest-users)
+    - [原則篩選器](#policy-filters)
+- [使用原則授權動作](#authorizing-actions-using-policies)
+    - [透過使用者模型](#via-the-user-model)
+    - [透過 Gate 門面](#via-the-gate-facade)
+    - [透過中介層](#via-middleware)
+    - [透過 Blade 範本](#via-blade-templates)
+    - [提供額外情境](#supplying-additional-context)
+- [授權與 Inertia](#authorization-and-inertia)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-In addition to providing built-in [authentication](/docs/{{version}}/authentication) services, Laravel also provides a simple way to authorize user actions against a given resource. For example, even though a user is authenticated, they may not be authorized to update or delete certain Eloquent models or database records managed by your application. Laravel's authorization features provide an easy, organized way of managing these types of authorization checks.
+除了提供內建的[身分驗證](/docs/{{version}}/authentication)服務之外，Laravel 也提供了簡單的方式來授權使用者針對指定資源執行的動作。例如，即使使用者已通過身分驗證，他們仍可能未獲授權更新或刪除應用程式所管理的某些 Eloquent 模型或資料庫記錄。Laravel 的授權功能提供了簡單且有組織的方式來管理這類授權檢查。
 
-Laravel provides two primary ways of authorizing actions: [gates](#gates) and [policies](#creating-policies). Think of gates and policies like routes and controllers. Gates provide a simple, closure-based approach to authorization while policies, like controllers, group logic around a particular model or resource. In this documentation, we'll explore gates first and then examine policies.
+Laravel 提供兩種主要的動作授權方式：[閘道](#gates)與[原則](#creating-policies)。您可以將閘道與原則想成路由與控制器。閘道提供簡單、以閉包為基礎的授權方式，而原則就像控制器一樣，會將邏輯依特定模型或資源分組。在本說明文件中，我們會先探討閘道，再檢視原則。
 
-You do not need to choose between exclusively using gates or exclusively using policies when building an application. Most applications will most likely contain some mixture of gates and policies, and that is perfectly fine! Gates are most applicable to actions that are not related to any model or resource, such as viewing an administrator dashboard. In contrast, policies should be used when you wish to authorize an action for a particular model or resource.
+在建立應用程式時，您不需要在只使用閘道或只使用原則之間做出選擇。大多數應用程式很可能會同時包含閘道與原則的混合使用，這完全沒有問題！閘道最適用於與任何模型或資源無關的動作，例如檢視管理員儀表板。相對地，當您想要授權針對特定模型或資源的動作時，就應該使用原則。
 
 <a name="gates"></a>
-## Gates
+## 閘道
 
 <a name="writing-gates"></a>
-### Writing Gates
+### 撰寫閘道
 
 > [!WARNING]
-> Gates are a great way to learn the basics of Laravel's authorization features; however, when building robust Laravel applications you should consider using [policies](#creating-policies) to organize your authorization rules.
+> 閘道是學習 Laravel 授權功能基礎知識的絕佳方式；不過，在建立穩固的 Laravel 應用程式時，您應該考慮使用[原則](#creating-policies)來組織您的授權規則。
 
-Gates are simply closures that determine if a user is authorized to perform a given action. Typically, gates are defined within the `boot` method of the `App\Providers\AppServiceProvider` class using the `Gate` facade. Gates always receive a user instance as their first argument and may optionally receive additional arguments such as a relevant Eloquent model.
+閘道只是用來判斷使用者是否獲授權執行指定動作的閉包。通常，閘道會定義在 `App\Providers\AppServiceProvider` 類別的 `boot` 方法中，並使用 `Gate` 門面。閘道一律會以使用者執行個體作為第一個引數，並可選擇性地接收其他引數，例如相關的 Eloquent 模型。
 
-In this example, we'll define a gate to determine if a user can update a given `App\Models\Post` model. The gate will accomplish this by comparing the user's `id` against the `user_id` of the user that created the post:
+在此範例中，我們會定義一個閘道，用來判斷使用者是否可以更新指定的 `App\Models\Post` 模型。此閘道會比較使用者的 `id` 與建立該文章之使用者的 `user_id` 來完成這項判斷：
 
 ```php
 use App\Models\Post;
@@ -62,7 +62,7 @@ public function boot(): void
 }
 ```
 
-Like controllers, gates may also be defined using a class callback array:
+與控制器類似，閘道也可以使用類別回呼陣列來定義：
 
 ```php
 use App\Policies\PostPolicy;
@@ -78,9 +78,9 @@ public function boot(): void
 ```
 
 <a name="authorizing-actions-via-gates"></a>
-### Authorizing Actions
+### 授權動作
 
-To authorize an action using gates, you should use the `allows` or `denies` methods provided by the `Gate` facade. Note that you are not required to pass the currently authenticated user to these methods. Laravel will automatically take care of passing the user into the gate closure. It is typical to call the gate authorization methods within your application's controllers before performing an action that requires authorization:
+若要使用閘道授權動作，您應該使用 `Gate` 門面提供的 `allows` 或 `denies` 方法。請注意，您不需要將目前通過身分驗證的使用者傳遞給這些方法。Laravel 會自動負責將使用者傳入閘道閉包。典型的做法是在應用程式的控制器中，於執行需要授權的動作之前呼叫閘道授權方法：
 
 ```php
 <?php
@@ -110,7 +110,7 @@ class PostController extends Controller
 }
 ```
 
-If you would like to determine if a user other than the currently authenticated user is authorized to perform an action, you may use the `forUser` method on the `Gate` facade:
+如果您想要判斷目前通過身分驗證之使用者以外的其他使用者是否獲授權執行某個動作，您可以使用 `Gate` 門面上的 `forUser` 方法：
 
 ```php
 if (Gate::forUser($user)->allows('update-post', $post)) {
@@ -122,7 +122,7 @@ if (Gate::forUser($user)->denies('update-post', $post)) {
 }
 ```
 
-You may authorize multiple actions at a time using the `any` or `none` methods:
+您可以使用 `any` 或 `none` 方法一次授權多個動作：
 
 ```php
 if (Gate::any(['update-post', 'delete-post'], $post)) {
@@ -135,9 +135,9 @@ if (Gate::none(['update-post', 'delete-post'], $post)) {
 ```
 
 <a name="authorizing-or-throwing-exceptions"></a>
-#### Authorizing or Throwing Exceptions
+#### 授權或擲出例外
 
-If you would like to attempt to authorize an action and automatically throw an `Illuminate\Auth\Access\AuthorizationException` if the user is not allowed to perform the given action, you may use the `Gate` facade's `authorize` method. Instances of `AuthorizationException` are automatically converted to a 403 HTTP response by Laravel:
+如果您想要嘗試授權某個動作，並在使用者不允許執行指定動作時自動擲出 `Illuminate\Auth\Access\AuthorizationException`，您可以使用 `Gate` 門面的 `authorize` 方法。`AuthorizationException` 的執行個體會由 Laravel 自動轉換為 403 HTTP 回應：
 
 ```php
 Gate::authorize('update-post', $post);
@@ -146,9 +146,9 @@ Gate::authorize('update-post', $post);
 ```
 
 <a name="gates-supplying-additional-context"></a>
-#### Supplying Additional Context
+#### 提供額外情境
 
-The gate methods for authorizing abilities (`allows`, `denies`, `check`, `any`, `none`, `authorize`, `can`, `cannot`) and the authorization [Blade directives](#via-blade-templates) (`@can`, `@cannot`, `@canany`) can receive an array as their second argument. These array elements are passed as parameters to the gate closure, and can be used for additional context when making authorization decisions:
+用於授權能力的閘道方法（`allows`、`denies`、`check`、`any`、`none`、`authorize`、`can`、`cannot`）以及授權 [Blade 指令](#via-blade-templates)（`@can`、`@cannot`、`@canany`）可以接收陣列作為第二個引數。這些陣列元素會作為參數傳遞給閘道閉包，並可在做出授權決定時用於提供額外情境：
 
 ```php
 use App\Models\Category;
@@ -171,9 +171,9 @@ if (Gate::check('create-post', [$category, $pinned])) {
 ```
 
 <a name="gate-responses"></a>
-### Gate Responses
+### 閘道回應
 
-So far, we have only examined gates that return simple boolean values. However, sometimes you may wish to return a more detailed response, including an error message. To do so, you may return an `Illuminate\Auth\Access\Response` from your gate:
+到目前為止，我們只探討了傳回簡單布林值的閘道。然而，有時您可能希望傳回更詳細的回應，包括錯誤訊息。若要這麼做，您可以從閘道傳回 `Illuminate\Auth\Access\Response`：
 
 ```php
 use App\Models\User;
@@ -187,7 +187,7 @@ Gate::define('edit-settings', function (User $user) {
 });
 ```
 
-Even when you return an authorization response from your gate, the `Gate::allows` method will still return a simple boolean value; however, you may use the `Gate::inspect` method to get the full authorization response returned by the gate:
+即使您從閘道傳回授權回應，`Gate::allows` 方法仍然會傳回簡單的布林值；不過，您可以使用 `Gate::inspect` 方法來取得閘道傳回的完整授權回應：
 
 ```php
 $response = Gate::inspect('edit-settings');
@@ -199,7 +199,7 @@ if ($response->allowed()) {
 }
 ```
 
-When using the `Gate::authorize` method, which throws an `AuthorizationException` if the action is not authorized, the error message provided by the authorization response will be propagated to the HTTP response:
+使用 `Gate::authorize` 方法時，若動作未獲授權，該方法會擲出 `AuthorizationException`，而授權回應所提供的錯誤訊息將會傳播至 HTTP 回應：
 
 ```php
 Gate::authorize('edit-settings');
@@ -208,9 +208,9 @@ Gate::authorize('edit-settings');
 ```
 
 <a name="customizing-gate-response-status"></a>
-#### Customizing The HTTP Response Status
+#### 自訂 HTTP 回應狀態
 
-When an action is denied via a Gate, a `403` HTTP response is returned; however, it can sometimes be useful to return an alternative HTTP status code. You may customize the HTTP status code returned for a failed authorization check using the `denyWithStatus` static constructor on the `Illuminate\Auth\Access\Response` class:
+當動作透過閘道遭到拒絕時，會傳回 `403` HTTP 回應；不過，有時傳回其他 HTTP 狀態碼會很有用。您可以使用 `Illuminate\Auth\Access\Response` 類別上的 `denyWithStatus` 靜態建構子自訂授權檢查失敗時傳回的 HTTP 狀態碼：
 
 ```php
 use App\Models\User;
@@ -224,7 +224,7 @@ Gate::define('edit-settings', function (User $user) {
 });
 ```
 
-Because hiding resources via a `404` response is such a common pattern for web applications, the `denyAsNotFound` method is offered for convenience:
+由於透過 `404` 回應隱藏資源是網頁應用程式非常常見的模式，因此提供了 `denyAsNotFound` 方法以方便使用：
 
 ```php
 use App\Models\User;
@@ -239,9 +239,9 @@ Gate::define('edit-settings', function (User $user) {
 ```
 
 <a name="intercepting-gate-checks"></a>
-### Intercepting Gate Checks
+### 攔截閘道檢查
 
-Sometimes, you may wish to grant all abilities to a specific user. You may use the `before` method to define a closure that is run before all other authorization checks:
+有時，您可能希望授予特定使用者所有能力。您可以使用 `before` 方法來定義一個會在所有其他授權檢查之前執行的閉包：
 
 ```php
 use App\Models\User;
@@ -254,9 +254,9 @@ Gate::before(function (User $user, string $ability) {
 });
 ```
 
-If the `before` closure returns a non-null result that result will be considered the result of the authorization check.
+若 `before` 閉包傳回非 null 的結果，該結果就會被視為授權檢查的結果。
 
-You may use the `after` method to define a closure to be executed after all other authorization checks:
+您可以使用 `after` 方法來定義一個會在所有其他授權檢查之後執行的閉包：
 
 ```php
 use App\Models\User;
@@ -268,12 +268,12 @@ Gate::after(function (User $user, string $ability, bool|null $result, mixed $arg
 });
 ```
 
-Values returned by `after` closures will not override the result of the authorization check unless the gate or policy returned `null`.
+除非閘道或原則傳回 `null`，否則 `after` 閉包傳回的值不會覆寫授權檢查的結果。
 
 <a name="inline-authorization"></a>
-### Inline Authorization
+### 內嵌授權
 
-Occasionally, you may wish to determine if the currently authenticated user is authorized to perform a given action without writing a dedicated gate that corresponds to the action. Laravel allows you to perform these types of "inline" authorization checks via the `Gate::allowIf` and `Gate::denyIf` methods. Inline authorization does not execute any defined ["before" or "after" authorization hooks](#intercepting-gate-checks):
+偶爾，您可能希望在不撰寫對應動作的專用閘道的情況下，判斷目前通過身分驗證的使用者是否獲授權執行指定動作。Laravel 允許您透過 `Gate::allowIf` 與 `Gate::denyIf` 方法來執行這類「內嵌」授權檢查。內嵌授權不會執行任何已定義的[「before」或「after」授權 hook](#intercepting-gate-checks)：
 
 ```php
 use App\Models\User;
@@ -284,37 +284,37 @@ Gate::allowIf(fn (User $user) => $user->isAdministrator());
 Gate::denyIf(fn (User $user) => $user->banned());
 ```
 
-If the action is not authorized or if no user is currently authenticated, Laravel will automatically throw an `Illuminate\Auth\Access\AuthorizationException` exception. Instances of `AuthorizationException` are automatically converted to a 403 HTTP response by Laravel's exception handler.
+如果動作未獲授權，或目前沒有通過身分驗證的使用者，Laravel 會自動擲出 `Illuminate\Auth\Access\AuthorizationException` 例外。`AuthorizationException` 的執行個體會由 Laravel 的例外處理常式自動轉換為 403 HTTP 回應。
 
 <a name="creating-policies"></a>
-## Creating Policies
+## 建立原則
 
 <a name="generating-policies"></a>
-### Generating Policies
+### 產生原則
 
-Policies are classes that organize authorization logic around a particular model or resource. For example, if your application is a blog, you may have an `App\Models\Post` model and a corresponding `App\Policies\PostPolicy` to authorize user actions such as creating or updating posts.
+原則是將授權邏輯圍繞特定模型或資源組織起來的類別。例如，如果您的應用程式是一個部落格，您可能會有一個 `App\Models\Post` 模型，以及對應的 `App\Policies\PostPolicy` 來授權建立或更新文章等使用者動作。
 
-You may generate a policy using the `make:policy` Artisan command. The generated policy will be placed in the `app/Policies` directory. If this directory does not exist in your application, Laravel will create it for you:
+您可以使用 `make:policy` Artisan 指令來產生原則。產生的原則會放在 `app/Policies` 目錄中。如果您的應用程式沒有此目錄，Laravel 會為您建立它：
 
 ```shell
 php artisan make:policy PostPolicy
 ```
 
-The `make:policy` command will generate an empty policy class. If you would like to generate a class with example policy methods related to viewing, creating, updating, and deleting the resource, you may provide a `--model` option when executing the command:
+`make:policy` 指令會產生空白的原則類別。如果您想要產生的類別包含與檢視、建立、更新及刪除資源相關的範例原則方法，您可以在執行指令時提供 `--model` 選項：
 
 ```shell
 php artisan make:policy PostPolicy --model=Post
 ```
 
 <a name="registering-policies"></a>
-### Registering Policies
+### 註冊原則
 
 <a name="policy-discovery"></a>
-#### Policy Discovery
+#### 原則探索
 
-By default, Laravel automatically discover policies as long as the model and policy follow standard Laravel naming conventions. Specifically, the policies must be in a `Policies` directory at or above the directory that contains your models. So, for example, the models may be placed in the `app/Models` directory while the policies may be placed in the `app/Policies` directory. In this situation, Laravel will check for policies in `app/Models/Policies` then `app/Policies`. In addition, the policy name must match the model name and have a `Policy` suffix. So, a `User` model would correspond to a `UserPolicy` policy class.
+依照預設，只要模型與原則遵循 Laravel 的標準命名慣例，Laravel 就會自動探索原則。具體而言，原則必須位於包含您模型的目錄或其上層目錄中的 `Policies` 目錄。因此，舉例來說，模型可以放在 `app/Models` 目錄中，而原則可以放在 `app/Policies` 目錄中。在這種情況下，Laravel 會先檢查 `app/Models/Policies`，再檢查 `app/Policies` 中的原則。此外，原則名稱必須與模型名稱相符，並帶有 `Policy` 後綴。因此，`User` 模型會對應到 `UserPolicy` 原則類別。
 
-If you would like to define your own policy discovery logic, you may register a custom policy discovery callback using the `Gate::guessPolicyNamesUsing` method. Typically, this method should be called from the `boot` method of your application's `AppServiceProvider`:
+如果您想要定義自己的原則探索邏輯，您可以使用 `Gate::guessPolicyNamesUsing` 方法來註冊自訂的原則探索回呼。通常，此方法應該從應用程式的 `AppServiceProvider` 的 `boot` 方法中呼叫：
 
 ```php
 use Illuminate\Support\Facades\Gate;
@@ -325,9 +325,9 @@ Gate::guessPolicyNamesUsing(function (string $modelClass) {
 ```
 
 <a name="manually-registering-policies"></a>
-#### Manually Registering Policies
+#### 手動註冊原則
 
-Using the `Gate` facade, you may manually register policies and their corresponding models within the `boot` method of your application's `AppServiceProvider`:
+使用 `Gate` 門面，您可以在應用程式的 `AppServiceProvider` 的 `boot` 方法中手動註冊原則及其對應的模型：
 
 ```php
 use App\Models\Order;
@@ -343,7 +343,7 @@ public function boot(): void
 }
 ```
 
-Alternatively, you may place the `UsePolicy` attribute on a model class to inform Laravel of the model's corresponding policy:
+或者，您可以將 `UsePolicy` 屬性放在模型類別上，以告知 Laravel 該模型對應的原則：
 
 ```php
 <?php
@@ -362,14 +362,14 @@ class Order extends Model
 ```
 
 <a name="writing-policies"></a>
-## Writing Policies
+## 撰寫原則
 
 <a name="policy-methods"></a>
-### Policy Methods
+### 原則方法
 
-Once the policy class has been registered, you may add methods for each action it authorizes. For example, let's define an `update` method on our `PostPolicy` which determines if a given `App\Models\User` can update a given `App\Models\Post` instance.
+原則類別註冊完成後，您可以為它所授權的每個動作新增方法。例如，讓我們在 `PostPolicy` 上定義一個 `update` 方法，用來判斷指定的 `App\Models\User` 是否可以更新指定的 `App\Models\Post` 執行個體。
 
-The `update` method will receive a `User` and a `Post` instance as its arguments, and should return `true` or `false` indicating whether the user is authorized to update the given `Post`. So, in this example, we will verify that the user's `id` matches the `user_id` on the post:
+`update` 方法會接收 `User` 與 `Post` 執行個體作為其引數，並應傳回 `true` 或 `false`，表示使用者是否獲授權更新指定的 `Post`。因此，在此範例中，我們會驗證使用者的 `id` 是否與文章上的 `user_id` 相符：
 
 ```php
 <?php
@@ -391,17 +391,17 @@ class PostPolicy
 }
 ```
 
-You may continue to define additional methods on the policy as needed for the various actions it authorizes. For example, you might define `view` or `delete` methods to authorize various `Post` related actions, but remember you are free to give your policy methods any name you like.
+您可以視原則所授權的各種動作需要，繼續在原則上定義其他方法。例如，您可能會定義 `view` 或 `delete` 方法來授權各種與 `Post` 相關的動作，但請記住，您可以自由地為原則方法取任何您喜歡的名稱。
 
-If you used the `--model` option when generating your policy via the Artisan console, it will already contain methods for the `viewAny`, `view`, `create`, `update`, `delete`, `restore`, and `forceDelete` actions.
+如果您在透過 Artisan 主控台產生原則時使用了 `--model` 選項，該原則就會包含 `viewAny`、`view`、`create`、`update`、`delete`、`restore` 與 `forceDelete` 動作的方法。
 
 > [!NOTE]
-> All policies are resolved via the Laravel [service container](/docs/{{version}}/container), allowing you to type-hint any needed dependencies in the policy's constructor to have them automatically injected.
+> 所有原則都會透過 Laravel [服務容器](/docs/{{version}}/container)解析，讓您可以在原則的建構子中對任何所需的相依性進行型別提示，以便自動注入它們。
 
 <a name="policy-responses"></a>
-### Policy Responses
+### 原則回應
 
-So far, we have only examined policy methods that return simple boolean values. However, sometimes you may wish to return a more detailed response, including an error message. To do so, you may return an `Illuminate\Auth\Access\Response` instance from your policy method:
+到目前為止，我們只探討了傳回簡單布林值的原則方法。然而，有時您可能希望傳回更詳細的回應，包括錯誤訊息。若要這麼做，您可以從原則方法傳回 `Illuminate\Auth\Access\Response` 執行個體：
 
 ```php
 use App\Models\Post;
@@ -419,7 +419,7 @@ public function update(User $user, Post $post): Response
 }
 ```
 
-When returning an authorization response from your policy, the `Gate::allows` method will still return a simple boolean value; however, you may use the `Gate::inspect` method to get the full authorization response returned by the gate:
+當您從原則傳回授權回應時，`Gate::allows` 方法仍然會傳回簡單的布林值；不過，您可以使用 `Gate::inspect` 方法來取得閘道傳回的完整授權回應：
 
 ```php
 use Illuminate\Support\Facades\Gate;
@@ -433,7 +433,7 @@ if ($response->allowed()) {
 }
 ```
 
-When using the `Gate::authorize` method, which throws an `AuthorizationException` if the action is not authorized, the error message provided by the authorization response will be propagated to the HTTP response:
+使用 `Gate::authorize` 方法時，若動作未獲授權，該方法會擲出 `AuthorizationException`，而授權回應所提供的錯誤訊息將會傳播至 HTTP 回應：
 
 ```php
 Gate::authorize('update', $post);
@@ -442,9 +442,9 @@ Gate::authorize('update', $post);
 ```
 
 <a name="customizing-policy-response-status"></a>
-#### Customizing the HTTP Response Status
+#### 自訂 HTTP 回應狀態
 
-When an action is denied via a policy method, a `403` HTTP response is returned; however, it can sometimes be useful to return an alternative HTTP status code. You may customize the HTTP status code returned for a failed authorization check using the `denyWithStatus` static constructor on the `Illuminate\Auth\Access\Response` class:
+當動作透過原則方法遭到拒絕時，會傳回 `403` HTTP 回應；不過，有時傳回其他 HTTP 狀態碼會很有用。您可以使用 `Illuminate\Auth\Access\Response` 類別上的 `denyWithStatus` 靜態建構子自訂授權檢查失敗時傳回的 HTTP 狀態碼：
 
 ```php
 use App\Models\Post;
@@ -462,7 +462,7 @@ public function update(User $user, Post $post): Response
 }
 ```
 
-Because hiding resources via a `404` response is such a common pattern for web applications, the `denyAsNotFound` method is offered for convenience:
+由於透過 `404` 回應隱藏資源是網頁應用程式非常常見的模式，因此提供了 `denyAsNotFound` 方法以方便使用：
 
 ```php
 use App\Models\Post;
@@ -481,9 +481,9 @@ public function update(User $user, Post $post): Response
 ```
 
 <a name="methods-without-models"></a>
-### Methods Without Models
+### 不需要模型的方法
 
-Some policy methods only receive an instance of the currently authenticated user. This situation is most common when authorizing `create` actions. For example, if you are creating a blog, you may wish to determine if a user is authorized to create any posts at all. In these situations, your policy method should only expect to receive a user instance:
+有些原則方法只會接收目前通過身分驗證之使用者的執行個體。這種情況在授權 `create` 動作時最為常見。例如，如果您正在建立部落格，您可能希望判斷使用者是否獲授權建立任何文章。在這些情況下，您的原則方法應該只預期接收使用者執行個體：
 
 ```php
 /**
@@ -496,9 +496,9 @@ public function create(User $user): bool
 ```
 
 <a name="guest-users"></a>
-### Guest Users
+### 訪客使用者
 
-By default, all gates and policies automatically return `false` if the incoming HTTP request was not initiated by an authenticated user. However, you may allow these authorization checks to pass through to your gates and policies by declaring an "optional" type-hint or supplying a `null` default value for the user argument definition:
+依照預設，如果傳入的 HTTP 請求並非由通過身分驗證的使用者所發起，所有閘道與原則都會自動傳回 `false`。然而，您可以透過宣告「選用」的型別提示，或為使用者引數的定義提供 `null` 預設值，來讓這些授權檢查傳遞至您的閘道與原則：
 
 ```php
 <?php
@@ -521,9 +521,9 @@ class PostPolicy
 ```
 
 <a name="policy-filters"></a>
-### Policy Filters
+### 原則篩選器
 
-For certain users, you may wish to authorize all actions within a given policy. To accomplish this, define a `before` method on the policy. The `before` method will be executed before any other methods on the policy, giving you an opportunity to authorize the action before the intended policy method is actually called. This feature is most commonly used for authorizing application administrators to perform any action:
+對於特定使用者，您可能希望授權指定原則內的所有動作。若要達成這一點，請在原則上定義 `before` 方法。`before` 方法會在原則上的任何其他方法之前執行，讓您有機會在實際呼叫預定的原則方法之前授權該動作。此功能最常用於授權應用程式管理員執行任何動作：
 
 ```php
 use App\Models\User;
@@ -541,18 +541,18 @@ public function before(User $user, string $ability): bool|null
 }
 ```
 
-If you would like to deny all authorization checks for a particular type of user then you may return `false` from the `before` method. If `null` is returned, the authorization check will fall through to the policy method.
+如果您想要拒絕特定類型使用者的所有授權檢查，則可以從 `before` 方法傳回 `false`。如果傳回 `null`，授權檢查就會繼續交由原則方法處理。
 
 > [!WARNING]
-> The `before` method of a policy class will not be called if the class doesn't contain a method with a name matching the name of the ability being checked.
+> 如果原則類別不包含名稱與所檢查之能力名稱相符的方法，該原則類別的 `before` 方法就不會被呼叫。
 
 <a name="authorizing-actions-using-policies"></a>
-## Authorizing Actions Using Policies
+## 使用原則授權動作
 
 <a name="via-the-user-model"></a>
-### Via the User Model
+### 透過使用者模型
 
-The `App\Models\User` model that is included with your Laravel application includes two helpful methods for authorizing actions: `can` and `cannot`. The `can` and `cannot` methods receive the name of the action you wish to authorize and the relevant model. For example, let's determine if a user is authorized to update a given `App\Models\Post` model. Typically, this will be done within a controller method:
+您的 Laravel 應用程式所包含的 `App\Models\User` 模型包含兩個有助於授權動作的方法：`can` 與 `cannot`。`can` 與 `cannot` 方法會接收您希望授權的動作名稱以及相關的模型。例如，讓我們判斷使用者是否獲授權更新指定的 `App\Models\Post` 模型。通常，這會在控制器方法中完成：
 
 ```php
 <?php
@@ -581,12 +581,12 @@ class PostController extends Controller
 }
 ```
 
-If a [policy is registered](#registering-policies) for the given model, the `can` method will automatically call the appropriate policy and return the boolean result. If no policy is registered for the model, the `can` method will attempt to call the closure-based Gate matching the given action name.
+如果指定的模型已[註冊原則](#registering-policies)，`can` 方法會自動呼叫適當的原則並傳回布林結果。如果模型沒有註冊原則，`can` 方法會嘗試呼叫與指定動作名稱相符、以閉包為基礎的閘道。
 
 <a name="user-model-actions-that-dont-require-models"></a>
-#### Actions That Don't Require Models
+#### 不需要模型的動作
 
-Remember, some actions may correspond to policy methods like `create` that do not require a model instance. In these situations, you may pass a class name to the `can` method. The class name will be used to determine which policy to use when authorizing the action:
+請記住，有些動作可能對應到像 `create` 這樣不需要模型執行個體的原則方法。在這些情況下，您可以將類別名稱傳遞給 `can` 方法。類別名稱將用來判斷授權該動作時要使用哪個原則：
 
 ```php
 <?php
@@ -616,11 +616,11 @@ class PostController extends Controller
 ```
 
 <a name="via-the-gate-facade"></a>
-### Via the `Gate` Facade
+### 透過 `Gate` 門面
 
-In addition to helpful methods provided to the `App\Models\User` model, you can always authorize actions via the `Gate` facade's `authorize` method.
+除了提供給 `App\Models\User` 模型的有用方法之外，您一律可以透過 `Gate` 門面的 `authorize` 方法來授權動作。
 
-Like the `can` method, this method accepts the name of the action you wish to authorize and the relevant model. If the action is not authorized, the `authorize` method will throw an `Illuminate\Auth\Access\AuthorizationException` exception which the Laravel exception handler will automatically convert to an HTTP response with a 403 status code:
+與 `can` 方法類似，此方法接受您希望授權的動作名稱以及相關的模型。如果動作未獲授權，`authorize` 方法會擲出 `Illuminate\Auth\Access\AuthorizationException` 例外，Laravel 的例外處理常式會自動將其轉換為具有 403 狀態碼的 HTTP 回應：
 
 ```php
 <?php
@@ -651,9 +651,9 @@ class PostController extends Controller
 ```
 
 <a name="controller-actions-that-dont-require-models"></a>
-#### Actions That Don't Require Models
+#### 不需要模型的動作
 
-As previously discussed, some policy methods like `create` do not require a model instance. In these situations, you should pass a class name to the `authorize` method. The class name will be used to determine which policy to use when authorizing the action:
+如前所述，有些像 `create` 的原則方法不需要模型執行個體。在這些情況下，您應該將類別名稱傳遞給 `authorize` 方法。類別名稱將用來判斷授權該動作時要使用哪個原則：
 
 ```php
 use App\Models\Post;
@@ -677,9 +677,9 @@ public function create(Request $request): RedirectResponse
 ```
 
 <a name="via-middleware"></a>
-### Via Middleware
+### 透過中介層
 
-Laravel includes a middleware that can authorize actions before the incoming request even reaches your routes or controllers. By default, the `Illuminate\Auth\Middleware\Authorize` middleware may be attached to a route using the `can` [middleware alias](/docs/{{version}}/middleware#middleware-aliases), which is automatically registered by Laravel. Let's explore an example of using the `can` middleware to authorize that a user can update a post:
+Laravel 包含一個中介層，可以在傳入的請求到達您的路由或控制器之前先授權動作。依照預設，`Illuminate\Auth\Middleware\Authorize` 中介層可以透過 Laravel 自動註冊的 `can` [中介層別名](/docs/{{version}}/middleware#middleware-aliases)附加到路由上。讓我們探討一個使用 `can` 中介層來授權使用者可以更新文章的範例：
 
 ```php
 use App\Models\Post;
@@ -689,9 +689,9 @@ Route::put('/post/{post}', function (Post $post) {
 })->middleware('can:update,post');
 ```
 
-In this example, we're passing the `can` middleware two arguments. The first is the name of the action we wish to authorize and the second is the route parameter we wish to pass to the policy method. In this case, since we are using [implicit model binding](/docs/{{version}}/routing#implicit-binding), an `App\Models\Post` model will be passed to the policy method. If the user is not authorized to perform the given action, an HTTP response with a 403 status code will be returned by the middleware.
+在此範例中，我們傳遞兩個引數給 `can` 中介層。第一個是我們希望授權的動作名稱，第二個是我們希望傳遞給原則方法的路由參數。在此情況下，由於我們使用[隱式模型繫結](/docs/{{version}}/routing#implicit-binding)，`App\Models\Post` 模型會傳遞給原則方法。如果使用者未獲授權執行指定動作，中介層會傳回具有 403 狀態碼的 HTTP 回應。
 
-For convenience, you may also attach the `can` middleware to your route using the `can` method:
+為了方便起見，您也可以使用 `can` 方法將 `can` 中介層附加到路由上：
 
 ```php
 use App\Models\Post;
@@ -701,7 +701,7 @@ Route::put('/post/{post}', function (Post $post) {
 })->can('update', 'post');
 ```
 
-If you are using [controller middleware attributes](/docs/{{version}}/controllers#middleware-attributes), you may apply the `can` middleware via the `Authorize` attribute:
+如果您使用[控制器中介層屬性](/docs/{{version}}/controllers#middleware-attributes)，您可以透過 `Authorize` 屬性來套用 `can` 中介層：
 
 ```php
 use Illuminate\Routing\Attributes\Controllers\Authorize;
@@ -714,9 +714,9 @@ public function update(Post $post)
 ```
 
 <a name="middleware-actions-that-dont-require-models"></a>
-#### Actions That Don't Require Models
+#### 不需要模型的動作
 
-Again, some policy methods like `create` do not require a model instance. In these situations, you may pass a class name to the middleware. The class name will be used to determine which policy to use when authorizing the action:
+同樣地，有些像 `create` 的原則方法不需要模型執行個體。在這些情況下，您可以將類別名稱傳遞給中介層。類別名稱將用來判斷授權該動作時要使用哪個原則：
 
 ```php
 Route::post('/post', function () {
@@ -724,7 +724,7 @@ Route::post('/post', function () {
 })->middleware('can:create,App\Models\Post');
 ```
 
-Specifying the entire class name within a string middleware definition can become cumbersome. For that reason, you may choose to attach the `can` middleware to your route using the `can` method:
+在字串中介層定義中指定完整的類別名稱可能會變得相當繁瑣。因此，您可以選擇使用 `can` 方法將 `can` 中介層附加到您的路由上：
 
 ```php
 use App\Models\Post;
@@ -735,9 +735,9 @@ Route::post('/post', function () {
 ```
 
 <a name="via-blade-templates"></a>
-### Via Blade Templates
+### 透過 Blade 範本
 
-When writing Blade templates, you may wish to display a portion of the page only if the user is authorized to perform a given action. For example, you may wish to show an update form for a blog post only if the user can actually update the post. In this situation, you may use the `@can` and `@cannot` directives:
+撰寫 Blade 範本時，您可能希望僅在使用者獲授權執行指定動作時顯示頁面的一部分。例如，您可能希望僅在使用者確實可以更新該文章時顯示部落格文章的更新表單。在這種情況下，您可以使用 `@can` 與 `@cannot` 指令：
 
 ```blade
 @can('update', $post)
@@ -755,7 +755,7 @@ When writing Blade templates, you may wish to display a portion of the page only
 @endcannot
 ```
 
-These directives are convenient shortcuts for writing `@if` and `@unless` statements. The `@can` and `@cannot` statements above are equivalent to the following statements:
+這些指令是撰寫 `@if` 與 `@unless` 陳述式的便利捷徑。上述的 `@can` 與 `@cannot` 陳述式等同於下列陳述式：
 
 ```blade
 @if (Auth::user()->can('update', $post))
@@ -767,7 +767,7 @@ These directives are convenient shortcuts for writing `@if` and `@unless` statem
 @endunless
 ```
 
-You may also determine if a user is authorized to perform any action from a given array of actions. To accomplish this, use the `@canany` directive:
+您也可以判斷使用者是否獲授權執行指定動作陣列中的任何動作。若要達成這一點，請使用 `@canany` 指令：
 
 ```blade
 @canany(['update', 'view', 'delete'], $post)
@@ -778,9 +778,9 @@ You may also determine if a user is authorized to perform any action from a give
 ```
 
 <a name="blade-actions-that-dont-require-models"></a>
-#### Actions That Don't Require Models
+#### 不需要模型的動作
 
-Like most of the other authorization methods, you may pass a class name to the `@can` and `@cannot` directives if the action does not require a model instance:
+與大多數其他授權方法類似，如果動作不需要模型執行個體，您可以將類別名稱傳遞給 `@can` 與 `@cannot` 指令：
 
 ```blade
 @can('create', App\Models\Post::class)
@@ -793,9 +793,9 @@ Like most of the other authorization methods, you may pass a class name to the `
 ```
 
 <a name="supplying-additional-context"></a>
-### Supplying Additional Context
+### 提供額外情境
 
-When authorizing actions using policies, you may pass an array as the second argument to the various authorization functions and helpers. The first element in the array will be used to determine which policy should be invoked, while the rest of the array elements are passed as parameters to the policy method and can be used for additional context when making authorization decisions. For example, consider the following `PostPolicy` method definition which contains an additional `$category` parameter:
+使用原則授權動作時，您可以將陣列作為第二個引數傳遞給各種授權函式與輔助函式。陣列中的第一個元素將用來判斷應該叫用哪個原則，而陣列中其餘的元素則會作為參數傳遞給原則方法，並可在做出授權決定時用於提供額外情境。例如，請考慮下列包含額外 `$category` 參數的 `PostPolicy` 方法定義：
 
 ```php
 /**
@@ -808,7 +808,7 @@ public function update(User $user, Post $post, int $category): bool
 }
 ```
 
-When attempting to determine if the authenticated user can update a given post, we can invoke this policy method like so:
+當嘗試判斷通過身分驗證的使用者是否可以更新指定文章時，我們可以像這樣叫用此原則方法：
 
 ```php
 /**
@@ -827,11 +827,11 @@ public function update(Request $request, Post $post): RedirectResponse
 ```
 
 <a name="authorization-and-inertia"></a>
-## Authorization & Inertia
+## 授權與 Inertia
 
-Although authorization must always be handled on the server, it can often be convenient to provide your frontend application with authorization data in order to properly render your application's UI. Laravel does not define a required convention for exposing authorization information to an Inertia powered frontend.
+雖然授權一律必須在伺服器端處理，但為前端應用程式提供授權資料通常會很方便，以便正確渲染應用程式的 UI。Laravel 並未定義將授權資訊提供給由 Inertia 驅動的前端的必要慣例。
 
-However, if you are using one of Laravel's Inertia-based [starter kits](/docs/{{version}}/starter-kits), your application already contains a `HandleInertiaRequests` middleware. Within this middleware's `share` method, you may return shared data that will be provided to all Inertia pages in your application. This shared data can serve as a convenient location to define authorization information for the user:
+不過，如果您使用 Laravel 其中一個以 Inertia 為基礎的[入門套件](/docs/{{version}}/starter-kits)，您的應用程式已經包含 `HandleInertiaRequests` 中介層。在此中介層的 `share` 方法中，您可以傳回將提供給應用程式中所有 Inertia 頁面的共用資料。這些共用資料可以作為定義使用者授權資訊的便利位置：
 
 ```php
 <?php

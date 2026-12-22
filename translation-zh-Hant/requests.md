@@ -1,38 +1,38 @@
-# HTTP Requests
+# HTTP 請求
 
-- [Introduction](#introduction)
-- [Interacting With The Request](#interacting-with-the-request)
-    - [Accessing the Request](#accessing-the-request)
-    - [Request Path, Host, and Method](#request-path-and-method)
-    - [Request Headers](#request-headers)
-    - [Request IP Address](#request-ip-address)
-    - [Content Negotiation](#content-negotiation)
-    - [PSR-7 Requests](#psr7-requests)
-- [Input](#input)
-    - [Retrieving Input](#retrieving-input)
-    - [Input Presence](#input-presence)
-    - [Merging Additional Input](#merging-additional-input)
-    - [Old Input](#old-input)
-    - [Cookies](#cookies)
-    - [Input Trimming and Normalization](#input-trimming-and-normalization)
-- [Files](#files)
-    - [Retrieving Uploaded Files](#retrieving-uploaded-files)
-    - [Storing Uploaded Files](#storing-uploaded-files)
-- [Configuring Trusted Proxies](#configuring-trusted-proxies)
-- [Configuring Trusted Hosts](#configuring-trusted-hosts)
+- [簡介](#introduction)
+- [與請求互動](#interacting-with-the-request)
+    - [存取請求](#accessing-the-request)
+    - [請求路徑、主機與方法](#request-path-and-method)
+    - [請求標頭](#request-headers)
+    - [請求 IP 位址](#request-ip-address)
+    - [內容協商](#content-negotiation)
+    - [PSR-7 請求](#psr7-requests)
+- [輸入](#input)
+    - [擷取輸入](#retrieving-input)
+    - [輸入是否存在](#input-presence)
+    - [合併額外輸入](#merging-additional-input)
+    - [舊輸入](#old-input)
+    - [Cookie](#cookies)
+    - [輸入修剪與正規化](#input-trimming-and-normalization)
+- [檔案](#files)
+    - [擷取上傳的檔案](#retrieving-uploaded-files)
+    - [儲存上傳的檔案](#storing-uploaded-files)
+- [設定受信任的代理](#configuring-trusted-proxies)
+- [設定受信任的主機](#configuring-trusted-hosts)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Laravel's `Illuminate\Http\Request` class provides an object-oriented way to interact with the current HTTP request being handled by your application as well as retrieve the input, cookies, and files that were submitted with the request.
+Laravel 的 `Illuminate\Http\Request` 類別提供物件導向的方式，與您的應用程式目前正在處理的 HTTP 請求互動，並擷取隨請求提交的輸入、Cookie 與檔案。
 
 <a name="interacting-with-the-request"></a>
-## Interacting With The Request
+## 與請求互動
 
 <a name="accessing-the-request"></a>
-### Accessing the Request
+### 存取請求
 
-To obtain an instance of the current HTTP request via dependency injection, you should type-hint the `Illuminate\Http\Request` class on your route closure or controller method. The incoming request instance will automatically be injected by the Laravel [service container](/docs/{{version}}/container):
+若要透過依賴注入取得目前 HTTP 請求的執行個體，您應該在路由閉包或控制器方法上型別提示 `Illuminate\Http\Request` 類別。傳入的請求執行個體將會由 Laravel [服務容器](/docs/{{version}}/container)自動注入：
 
 ```php
 <?php
@@ -58,7 +58,7 @@ class UserController extends Controller
 }
 ```
 
-As mentioned, you may also type-hint the `Illuminate\Http\Request` class on a route closure. The service container will automatically inject the incoming request into the closure when it is executed:
+如前所述，您也可以在路由閉包上型別提示 `Illuminate\Http\Request` 類別。當閉包被執行時，服務容器會自動將傳入的請求注入其中：
 
 ```php
 use Illuminate\Http\Request;
@@ -69,9 +69,9 @@ Route::get('/', function (Request $request) {
 ```
 
 <a name="dependency-injection-route-parameters"></a>
-#### Dependency Injection and Route Parameters
+#### 依賴注入與路由參數
 
-If your controller method is also expecting input from a route parameter you should list your route parameters after your other dependencies. For example, if your route is defined like so:
+如果您的控制器方法同時預期從路由參數接收輸入，您應該將路由參數列在其他依賴之後。例如，如果您的路由定義如下：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -79,7 +79,7 @@ use App\Http\Controllers\UserController;
 Route::put('/user/{id}', [UserController::class, 'update']);
 ```
 
-You may still type-hint the `Illuminate\Http\Request` and access your `id` route parameter by defining your controller method as follows:
+您仍然可以型別提示 `Illuminate\Http\Request` 並存取 `id` 路由參數，只要如下定義您的控制器方法：
 
 ```php
 <?php
@@ -104,23 +104,23 @@ class UserController extends Controller
 ```
 
 <a name="request-path-and-method"></a>
-### Request Path, Host, and Method
+### 請求路徑、主機與方法
 
-The `Illuminate\Http\Request` instance provides a variety of methods for examining the incoming HTTP request and extends the `Symfony\Component\HttpFoundation\Request` class. We will discuss a few of the most important methods below.
+`Illuminate\Http\Request` 執行個體提供多種方法來檢查傳入的 HTTP 請求，並繼承 `Symfony\Component\HttpFoundation\Request` 類別。我們將於下方討論幾個最重要的方法。
 
 <a name="retrieving-the-request-path"></a>
-#### Retrieving the Request Path
+#### 擷取請求路徑
 
-The `path` method returns the request's path information. So, if the incoming request is targeted at `http://example.com/foo/bar`, the `path` method will return `foo/bar`:
+`path` 方法會傳回請求的路徑資訊。因此，如果傳入的請求目標為 `http://example.com/foo/bar`，`path` 方法將傳回 `foo/bar`：
 
 ```php
 $uri = $request->path();
 ```
 
 <a name="inspecting-the-request-path"></a>
-#### Inspecting the Request Path / Route
+#### 檢查請求路徑 / 路由
 
-The `is` method allows you to verify that the incoming request path matches a given pattern. You may use the `*` character as a wildcard when utilizing this method:
+`is` 方法可讓您確認傳入的請求路徑是否符合指定模式。使用此方法時，您可以使用 `*` 字元作為萬用字元：
 
 ```php
 if ($request->is('admin/*')) {
@@ -128,7 +128,7 @@ if ($request->is('admin/*')) {
 }
 ```
 
-Using the `routeIs` method, you may determine if the incoming request has matched a [named route](/docs/{{version}}/routing#named-routes):
+使用 `routeIs` 方法，您可以判斷傳入的請求是否比對到[具名路由](/docs/{{version}}/routing#named-routes)：
 
 ```php
 if ($request->routeIs('admin.*')) {
@@ -137,9 +137,9 @@ if ($request->routeIs('admin.*')) {
 ```
 
 <a name="retrieving-the-request-url"></a>
-#### Retrieving the Request URL
+#### 擷取請求 URL
 
-To retrieve the full URL for the incoming request you may use the `url` or `fullUrl` methods. The `url` method will return the URL without the query string, while the `fullUrl` method includes the query string:
+若要擷取傳入請求的完整 URL，您可以使用 `url` 或 `fullUrl` 方法。`url` 方法會傳回不含查詢字串的 URL，而 `fullUrl` 方法則包含查詢字串：
 
 ```php
 $url = $request->url();
@@ -147,22 +147,22 @@ $url = $request->url();
 $urlWithQueryString = $request->fullUrl();
 ```
 
-If you would like to append query string data to the current URL, you may call the `fullUrlWithQuery` method. This method merges the given array of query string variables with the current query string:
+如果您想在目前的 URL 附加查詢字串資料，可以呼叫 `fullUrlWithQuery` 方法。此方法會將指定的查詢字串變數陣列與目前的查詢字串合併：
 
 ```php
 $request->fullUrlWithQuery(['type' => 'phone']);
 ```
 
-If you would like to get the current URL without a given query string parameter, you may utilize the `fullUrlWithoutQuery` method:
+如果您想取得排除指定查詢字串參數的目前 URL，可以使用 `fullUrlWithoutQuery` 方法：
 
 ```php
 $request->fullUrlWithoutQuery(['type']);
 ```
 
 <a name="retrieving-the-request-host"></a>
-#### Retrieving the Request Host
+#### 擷取請求主機
 
-You may retrieve the "host" of the incoming request via the `host`, `httpHost`, and `schemeAndHttpHost` methods:
+您可以透過 `host`、`httpHost` 與 `schemeAndHttpHost` 方法擷取傳入請求的「主機」：
 
 ```php
 // http://localhost:8000
@@ -172,9 +172,9 @@ $request->schemeAndHttpHost(); // http://localhost:8000
 ```
 
 <a name="retrieving-the-request-method"></a>
-#### Retrieving the Request Method
+#### 擷取請求方法
 
-The `method` method will return the HTTP verb for the request. You may use the `isMethod` method to verify that the HTTP verb matches a given string:
+`method` 方法會傳回請求的 HTTP 動詞。您可以使用 `isMethod` 方法來確認 HTTP 動詞是否符合指定字串：
 
 ```php
 $method = $request->method();
@@ -185,9 +185,9 @@ if ($request->isMethod('post')) {
 ```
 
 <a name="request-headers"></a>
-### Request Headers
+### 請求標頭
 
-You may retrieve a request header from the `Illuminate\Http\Request` instance using the `header` method. If the header is not present on the request, `null` will be returned. However, the `header` method accepts an optional second argument that will be returned if the header is not present on the request:
+您可以使用 `header` 方法從 `Illuminate\Http\Request` 執行個體擷取請求標頭。如果請求中不存在該標頭，將傳回 `null`。不過，`header` 方法接受一個選用的第二個引數，若請求中不存在該標頭，將傳回該值：
 
 ```php
 $value = $request->header('X-Header-Name');
@@ -195,7 +195,7 @@ $value = $request->header('X-Header-Name');
 $value = $request->header('X-Header-Name', 'default');
 ```
 
-The `hasHeader` method may be used to determine if the request contains a given header:
+`hasHeader` 方法可用來判斷請求是否包含指定標頭：
 
 ```php
 if ($request->hasHeader('X-Header-Name')) {
@@ -203,39 +203,39 @@ if ($request->hasHeader('X-Header-Name')) {
 }
 ```
 
-For convenience, the `bearerToken` method may be used to retrieve a bearer token from the `Authorization` header. If no token is present, `null` will be returned:
+為了方便，`bearerToken` 方法可用來從 `Authorization` 標頭擷取 Bearer 權杖。如果沒有權杖，將傳回 `null`：
 
 ```php
 $token = $request->bearerToken();
 ```
 
 <a name="request-ip-address"></a>
-### Request IP Address
+### 請求 IP 位址
 
-The `ip` method may be used to retrieve the IP address of the client that made the request to your application:
+`ip` 方法可用來擷取向您的應用程式發出請求的用戶端 IP 位址：
 
 ```php
 $ipAddress = $request->ip();
 ```
 
-If you would like to retrieve an array of IP addresses, including all of the client IP addresses that were forwarded by proxies, you may use the `ips` method. The "original" client IP address will be at the end of the array:
+如果您想擷取 IP 位址陣列，包括由代理轉送的用戶端 IP 位址，您可以使用 `ips` 方法。「原始」用戶端 IP 位址會位於陣列最後：
 
 ```php
 $ipAddresses = $request->ips();
 ```
 
-In general, IP addresses should be considered untrusted, user-controlled input and be used for informational purposes only.
+一般而言，IP 位址應視為不受信任、由使用者控制的輸入，且僅用於提供資訊參考。
 
 <a name="content-negotiation"></a>
-### Content Negotiation
+### 內容協商
 
-Laravel provides several methods for inspecting the incoming request's requested content types via the `Accept` header. First, the `getAcceptableContentTypes` method will return an array containing all of the content types accepted by the request:
+Laravel 提供多種方法，透過 `Accept` 標頭檢查傳入請求所請求的內容類型。首先，`getAcceptableContentTypes` 方法會傳回包含請求可接受之所有內容類型的陣列：
 
 ```php
 $contentTypes = $request->getAcceptableContentTypes();
 ```
 
-The `accepts` method accepts an array of content types and returns `true` if any of the content types are accepted by the request. Otherwise, `false` will be returned:
+`accepts` 方法接受內容類型陣列，若請求接受其中任何一種內容類型，則傳回 `true`。否則將傳回 `false`：
 
 ```php
 if ($request->accepts(['text/html', 'application/json'])) {
@@ -243,13 +243,13 @@ if ($request->accepts(['text/html', 'application/json'])) {
 }
 ```
 
-You may use the `prefers` method to determine which content type out of a given array of content types is most preferred by the request. If none of the provided content types are accepted by the request, `null` will be returned:
+您可以使用 `prefers` 方法，判斷指定內容類型陣列中，請求最偏好哪一種內容類型。如果請求不接受任何提供的內容類型，將傳回 `null`：
 
 ```php
 $preferred = $request->prefers(['text/html', 'application/json']);
 ```
 
-Since many applications only serve HTML or JSON, you may use the `expectsJson` method to quickly determine if the incoming request expects a JSON response:
+由於許多應用程式僅提供 HTML 或 JSON，您可以使用 `expectsJson` 方法快速判斷傳入請求是否預期收到 JSON 回應：
 
 ```php
 if ($request->expectsJson()) {
@@ -257,7 +257,7 @@ if ($request->expectsJson()) {
 }
 ```
 
-If you need to determine whether the request specifically prefers Markdown or will accept Markdown among other content types, such as when serving AI agents or other clients that consume Markdown responses, you may use the `wantsMarkdown` and `acceptsMarkdown` methods:
+如果您需要判斷請求是否特別偏好 Markdown，或在其他內容類型中也接受 Markdown（例如在服務 AI 代理或其他取用 Markdown 回應的用戶端時），您可以使用 `wantsMarkdown` 與 `acceptsMarkdown` 方法：
 
 ```php
 if ($request->wantsMarkdown()) {
@@ -270,16 +270,16 @@ if ($request->acceptsMarkdown()) {
 ```
 
 <a name="psr7-requests"></a>
-### PSR-7 Requests
+### PSR-7 請求
 
-The [PSR-7 standard](https://www.php-fig.org/psr/psr-7/) specifies interfaces for HTTP messages, including requests and responses. If you would like to obtain an instance of a PSR-7 request instead of a Laravel request, you will first need to install a few libraries. Laravel uses the *Symfony HTTP Message Bridge* component to convert typical Laravel requests and responses into PSR-7 compatible implementations:
+[PSR-7 標準](https://www.php-fig.org/psr/psr-7/) 規定了 HTTP 訊息的介面，包括請求與回應。如果您想取得 PSR-7 請求的執行個體而非 Laravel 請求，您首先需要安裝幾個程式庫。Laravel 使用 *Symfony HTTP Message Bridge* 元件，將一般的 Laravel 請求與回應轉換為相容 PSR-7 的實作：
 
 ```shell
 composer require symfony/psr-http-message-bridge
 composer require nyholm/psr7
 ```
 
-Once you have installed these libraries, you may obtain a PSR-7 request by type-hinting the request interface on your route closure or controller method:
+安裝這些程式庫後，您可以透過在路由閉包或控制器方法上型別提示請求介面來取得 PSR-7 請求：
 
 ```php
 use Psr\Http\Message\ServerRequestInterface;
@@ -290,30 +290,30 @@ Route::get('/', function (ServerRequestInterface $request) {
 ```
 
 > [!NOTE]
-> If you return a PSR-7 response instance from a route or controller, it will automatically be converted back to a Laravel response instance and be displayed by the framework.
+> 如果您從路由或控制器傳回 PSR-7 回應執行個體，它會自動被轉換回 Laravel 回應執行個體並由框架顯示。
 
 <a name="input"></a>
-## Input
+## 輸入
 
 <a name="retrieving-input"></a>
-### Retrieving Input
+### 擷取輸入
 
 <a name="retrieving-all-input-data"></a>
-#### Retrieving All Input Data
+#### 擷取所有輸入資料
 
-You may retrieve all of the incoming request's input data as an `array` using the `all` method. This method may be used regardless of whether the incoming request is from an HTML form or is an XHR request:
+您可以使用 `all` 方法，將傳入請求的所有輸入資料擷取為 `array`。無論傳入請求是來自 HTML 表單或 XHR 請求，皆可使用此方法：
 
 ```php
 $input = $request->all();
 ```
 
-Using the `collect` method, you may retrieve all of the incoming request's input data as a [collection](/docs/{{version}}/collections):
+使用 `collect` 方法，您可以將傳入請求的所有輸入資料擷取為[集合](/docs/{{version}}/collections)：
 
 ```php
 $input = $request->collect();
 ```
 
-The `collect` method also allows you to retrieve a subset of the incoming request's input as a collection:
+`collect` 方法也允許您將傳入請求的部分輸入擷取為集合：
 
 ```php
 $request->collect('users')->each(function (string $user) {
@@ -322,21 +322,21 @@ $request->collect('users')->each(function (string $user) {
 ```
 
 <a name="retrieving-an-input-value"></a>
-#### Retrieving an Input Value
+#### 擷取輸入值
 
-Using a few simple methods, you may access all of the user input from your `Illuminate\Http\Request` instance without worrying about which HTTP verb was used for the request. Regardless of the HTTP verb, the `input` method may be used to retrieve user input:
+使用幾個簡單的方法，您可以從 `Illuminate\Http\Request` 執行個體存取所有使用者輸入，而不必擔心請求使用了哪個 HTTP 動詞。無論 HTTP 動詞為何，皆可使用 `input` 方法擷取使用者輸入：
 
 ```php
 $name = $request->input('name');
 ```
 
-You may pass a default value as the second argument to the `input` method. This value will be returned if the requested input value is not present on the request:
+您可以將預設值作為第二個引數傳遞給 `input` 方法。若請求中不存在所請求的輸入值，將傳回此值：
 
 ```php
 $name = $request->input('name', 'Sally');
 ```
 
-When working with forms that contain array inputs, use "dot" notation to access the arrays:
+當處理包含陣列輸入的表單時，使用「點」記法來存取陣列：
 
 ```php
 $name = $request->input('products.0.name');
@@ -344,73 +344,73 @@ $name = $request->input('products.0.name');
 $names = $request->input('products.*.name');
 ```
 
-You may call the `input` method without any arguments in order to retrieve all of the input values as an associative array:
+您可以呼叫 `input` 方法而不傳遞任何引數，以關聯陣列形式擷取所有輸入值：
 
 ```php
 $input = $request->input();
 ```
 
 <a name="retrieving-input-from-the-query-string"></a>
-#### Retrieving Input From the Query String
+#### 從查詢字串擷取輸入
 
-While the `input` method retrieves values from the entire request payload (including the query string), the `query` method will only retrieve values from the query string:
+`input` 方法會從整個請求酬載（包括查詢字串）擷取值，而 `query` 方法只會從查詢字串擷取值：
 
 ```php
 $name = $request->query('name');
 ```
 
-If the requested query string value data is not present, the second argument to this method will be returned:
+如果請求的查詢字串值資料不存在，將傳回此方法的第二個引數：
 
 ```php
 $name = $request->query('name', 'Helen');
 ```
 
-You may call the `query` method without any arguments in order to retrieve all of the query string values as an associative array:
+您可以呼叫 `query` 方法而不傳遞任何引數，以關聯陣列形式擷取所有查詢字串值：
 
 ```php
 $query = $request->query();
 ```
 
 <a name="retrieving-json-input-values"></a>
-#### Retrieving JSON Input Values
+#### 擷取 JSON 輸入值
 
-When sending JSON requests to your application, you may access the JSON data via the `input` method as long as the `Content-Type` header of the request is properly set to `application/json`. You may even use "dot" syntax to retrieve values that are nested within JSON arrays / objects:
+將 JSON 請求傳送至您的應用程式時，只要請求的 `Content-Type` 標頭正確設定為 `application/json`，您就可以透過 `input` 方法存取 JSON 資料。您甚至可以使用「點」語法擷取巢狀於 JSON 陣列 / 物件中的值：
 
 ```php
 $name = $request->input('user.name');
 ```
 
 <a name="retrieving-stringable-input-values"></a>
-#### Retrieving Stringable Input Values
+#### 擷取 Stringable 輸入值
 
-Instead of retrieving the request's input data as a primitive `string`, you may use the `string` method to retrieve the request data as an instance of [Illuminate\Support\Stringable](/docs/{{version}}/strings):
+您可以改用 `string` 方法，將請求資料擷取為 [Illuminate\Support\Stringable](/docs/{{version}}/strings) 的執行個體，而非將請求的輸入資料擷取為基本型別的 `string`：
 
 ```php
 $name = $request->string('name')->trim();
 ```
 
 <a name="retrieving-integer-input-values"></a>
-#### Retrieving Integer Input Values
+#### 擷取整數輸入值
 
-To retrieve input values as integers, you may use the `integer` method. This method will attempt to cast the input value to an integer. If the input is not present, it will return the default value you specify. This is particularly useful for pagination or other numeric inputs:
+若要將輸入值擷取為整數，您可以使用 `integer` 方法。此方法會嘗試將輸入值轉型為整數。如果輸入不存在，將傳回您指定的預設值。這對於分頁或其他數值輸入特別有用：
 
 ```php
 $perPage = $request->integer('per_page');
 ```
 
 <a name="retrieving-boolean-input-values"></a>
-#### Retrieving Boolean Input Values
+#### 擷取布林輸入值
 
-When dealing with HTML elements like checkboxes, your application may receive "truthy" values that are actually strings. For example, "true" or "on". For convenience, you may use the `boolean` method to retrieve these values as booleans. The `boolean` method returns `true` for 1, "1", true, "true", "on", and "yes". All other values will return `false`:
+當處理核取方塊等 HTML 元素時，您的應用程式可能會收到實際上是字串的「truthy」值。例如 "true" 或 "on"。為了方便，您可以使用 `boolean` 方法將這些值擷取為布林值。`boolean` 方法對於 1、"1"、true、"true"、"on" 與 "yes" 會傳回 `true`。所有其他值將傳回 `false`：
 
 ```php
 $archived = $request->boolean('archived');
 ```
 
 <a name="retrieving-input-values-strictly"></a>
-#### Retrieving Input Values Strictly
+#### 嚴格擷取輸入值
 
-The `string`, `integer`, `float`, and `boolean` methods cast whatever input they receive. For example, `?count=abc` is cast to `0` by the `integer` method, while `?name[]=taylor` causes the `string` method to trigger an "Array to string conversion" error. If you would rather receive the default value when the input does not have the expected type, you may pass `strict: true` to these methods:
+`string`、`integer`、`float` 與 `boolean` 方法會轉型它們收到的任何輸入。例如，`?count=abc` 會被 `integer` 方法轉型為 `0`，而 `?name[]=taylor` 會導致 `string` 方法觸發「Array to string conversion」錯誤。如果您希望當輸入不具有預期型別時收到預設值，您可以傳遞 `strict: true` 給這些方法：
 
 ```php
 $count = $request->integer('count', 5, strict: true);
@@ -422,44 +422,44 @@ $name = $request->string('name', 'Guest', strict: true);
 $archived = $request->boolean('archived', strict: true);
 ```
 
-When strict, the `integer` and `float` methods return the default unless the input is a valid integer or number, the `string` method returns the default unless the input is a string or a number, and the `boolean` method returns the default unless the input is one of `1`, `true`, `on`, `yes`, `0`, `false`, `off`, or `no`.
+在嚴格模式下，`integer` 與 `float` 方法會傳回預設值，除非輸入是有效的整數或數字；`string` 方法會傳回預設值，除非輸入是字串或數字；而 `boolean` 方法會傳回預設值，除非輸入是 `1`、`true`、`on`、`yes`、`0`、`false`、`off` 或 `no` 之一。
 
 <a name="retrieving-array-input-values"></a>
-#### Retrieving Array Input Values
+#### 擷取陣列輸入值
 
-Input values containing arrays may be retrieved using the `array` method. This method will always cast the input value to an array. If the request does not contain an input value with the given name, an empty array will be returned:
+包含陣列的輸入值可以使用 `array` 方法擷取。此方法一律會將輸入值轉型為陣列。如果請求不包含指定名稱的輸入值，將傳回空陣列：
 
 ```php
 $versions = $request->array('versions');
 ```
 
 <a name="retrieving-date-input-values"></a>
-#### Retrieving Date Input Values
+#### 擷取日期輸入值
 
-For convenience, input values containing dates / times may be retrieved as Carbon instances using the `date` method. If the request does not contain an input value with the given name, `null` will be returned:
+為了方便，包含日期 / 時間的輸入值可以使用 `date` 方法擷取為 Carbon 執行個體。如果請求不包含指定名稱的輸入值，將傳回 `null`：
 
 ```php
 $birthday = $request->date('birthday');
 ```
 
-The second and third arguments accepted by the `date` method may be used to specify the date's format and timezone, respectively:
+`date` 方法接受的第二與第三個引數，可分別用來指定日期的格式與時區：
 
 ```php
 $elapsed = $request->date('elapsed', '!H:i', 'Europe/Madrid');
 ```
 
-If the input value is present but has an invalid format, an `InvalidArgumentException` will be thrown; therefore, it is recommended that you validate the input before invoking the `date` method.
+如果輸入值存在但格式無效，將擲出 `InvalidArgumentException`；因此，建議您在呼叫 `date` 方法之前先驗證輸入。
 
 <a name="retrieving-interval-input-values"></a>
-#### Retrieving Interval Input Values
+#### 擷取間隔輸入值
 
-Input values containing durations may be retrieved as `CarbonInterval` instances using the `interval` method. If the request does not contain an input value with the given name, `null` will be returned:
+包含持續時間的輸入值可以使用 `interval` 方法擷取為 `CarbonInterval` 執行個體。如果請求不包含指定名稱的輸入值，將傳回 `null`：
 
 ```php
 $duration = $request->interval('duration');
 ```
 
-If the input value is numeric, you may provide a unit as the second argument. The unit may be a string such as `second`, `minute`, or `day`, or a `Carbon\Unit` enum instance:
+如果輸入值是數值，您可以提供單位作為第二個引數。單位可以是例如 `second`、`minute` 或 `day` 的字串，或 `Carbon\Unit` 列舉執行個體：
 
 ```php
 use Carbon\Unit;
@@ -469,12 +469,12 @@ $timeout = $request->interval('timeout', 'second');
 $delay = $request->interval('delay', Unit::Minute);
 ```
 
-If the input value is present but has an invalid format, an `InvalidArgumentException` will be thrown; therefore, it is recommended that you validate the input before invoking the `interval` method.
+如果輸入值存在但格式無效，將擲出 `InvalidArgumentException`；因此，建議您在呼叫 `interval` 方法之前先驗證輸入。
 
 <a name="retrieving-uuid-input-values"></a>
-#### Retrieving UUID and ULID Input Values
+#### 擷取 UUID 與 ULID 輸入值
 
-Input values containing UUIDs or ULIDs may be retrieved using the `uuid` and `ulid` methods, which return `Ramsey\Uuid\UuidInterface` and `Symfony\Component\Uid\Ulid` instances respectively. If the request does not contain an input value with the given name, `null` will be returned:
+包含 UUID 或 ULID 的輸入值可以使用 `uuid` 與 `ulid` 方法擷取，其分別傳回 `Ramsey\Uuid\UuidInterface` 與 `Symfony\Component\Uid\Ulid` 執行個體。如果請求不包含指定名稱的輸入值，將傳回 `null`：
 
 ```php
 $orderId = $request->uuid('order_id');
@@ -482,12 +482,12 @@ $orderId = $request->uuid('order_id');
 $eventId = $request->ulid('event_id');
 ```
 
-If the input value is present but is not a valid UUID or ULID, an `InvalidArgumentException` will be thrown; therefore, it is recommended that you validate the input before invoking these methods.
+如果輸入值存在但不是有效的 UUID 或 ULID，將擲出 `InvalidArgumentException`；因此，建議您在呼叫這些方法之前先驗證輸入。
 
 <a name="retrieving-enum-input-values"></a>
-#### Retrieving Enum Input Values
+#### 擷取列舉輸入值
 
-Input values that correspond to [PHP enums](https://www.php.net/manual/en/language.types.enumerations.php) may also be retrieved from the request. If the request does not contain an input value with the given name or the enum does not have a backing value that matches the input value, `null` will be returned. The `enum` method accepts the name of the input value and the enum class as its first and second arguments:
+對應 [PHP 列舉](https://www.php.net/manual/en/language.types.enumerations.php) 的輸入值也可以從請求中擷取。如果請求不包含指定名稱的輸入值，或列舉沒有與輸入值相符的支援值，將傳回 `null`。`enum` 方法接受輸入值的名稱與列舉類別作為其第一與第二個引數：
 
 ```php
 use App\Enums\Status;
@@ -495,13 +495,13 @@ use App\Enums\Status;
 $status = $request->enum('status', Status::class);
 ```
 
-You may also provide a default value that will be returned if the value is missing or invalid:
+您也可以提供預設值，當值缺失或無效時將傳回該值：
 
 ```php
 $status = $request->enum('status', Status::class, Status::Pending);
 ```
 
-If the input value is an array of values that correspond to a PHP enum, you may use the `enums` method to retrieve the array of values as enum instances:
+如果輸入值是對應 PHP 列舉的值陣列，您可以使用 `enums` 方法將值陣列擷取為列舉執行個體：
 
 ```php
 use App\Enums\Product;
@@ -510,9 +510,9 @@ $products = $request->enums('products', Product::class);
 ```
 
 <a name="retrieving-model-input-values"></a>
-#### Retrieving Model Input Values
+#### 擷取模型輸入值
 
-When using [form requests](/docs/{{version}}/validation#form-request-validation), you may retrieve Eloquent models using the identifiers present in the request's input. The `model` method returns `null` if the input is empty or no matching record exists, while the `modelOrFail` method throws an `Illuminate\Database\Eloquent\ModelNotFoundException`. If the input value is an array of identifiers, you may use the `models` method to retrieve an Eloquent collection of the matching records:
+使用[表單請求](/docs/{{version}}/validation#form-request-validation)時，您可以使用請求輸入中存在的識別碼擷取 Eloquent 模型。`model` 方法若輸入為空或沒有相符的記錄則傳回 `null`，而 `modelOrFail` 方法會擲出 `Illuminate\Database\Eloquent\ModelNotFoundException`。如果輸入值是指識別碼的陣列，您可以使用 `models` 方法擷取相符記錄的 Eloquent 集合：
 
 ```php
 use App\Models\User;
@@ -524,7 +524,7 @@ $user = $request->modelOrFail('user_id', User::class);
 $users = $request->models('user_ids', User::class);
 ```
 
-If you omit the model class, Laravel will guess it from the input key by removing any `_id` or `_ids` suffix and converting the remaining name to its singular, "studly" case form. The model is resolved from your application's `Models` namespace, falling back to the application's root namespace if no such model exists:
+如果您省略模型類別，Laravel 會從輸入索引鍵猜測它，移除任何 `_id` 或 `_ids` 後綴，並將剩餘名稱轉換為其單數「Studly」大小寫形式。模型會從您應用程式的 `Models` 命名空間解析，若不存在此模型，則退回應用程式的根命名空間：
 
 ```php
 $user = $request->model('user_id'); // App\Models\User
@@ -532,7 +532,7 @@ $user = $request->model('user_id'); // App\Models\User
 $users = $request->models('user_ids'); // Collection<App\Models\User>
 ```
 
-You may also pass a closure to constrain the query used to retrieve the models. The closure receives an Eloquent query builder instance, and its conditions are grouped together before the identifiers from the request input are applied. The closure may be given as the second argument, or as the third argument after an explicit model class:
+您也可以傳遞閉包來限制用於擷取模型的查詢。此閉包接收 Eloquent 查詢建構器執行個體，且其條件會在套用來自請求輸入的識別碼之前分組在一起。閉包可以作為第二個引數傳遞，或在明確指定模型類別之後作為第三個引數傳遞：
 
 ```php
 use App\Models\User;
@@ -548,20 +548,20 @@ $author = $request->modelOrFail('author_id', User::class, function (Builder $que
 ```
 
 <a name="retrieving-input-via-dynamic-properties"></a>
-#### Retrieving Input via Dynamic Properties
+#### 透過動態屬性擷取輸入
 
-You may also access user input using dynamic properties on the `Illuminate\Http\Request` instance. For example, if one of your application's forms contains a `name` field, you may access the value of the field like so:
+您也可以使用 `Illuminate\Http\Request` 執行個體上的動態屬性來存取使用者輸入。例如，如果您的應用程式表單包含 `name` 欄位，您可以如下存取該欄位的值：
 
 ```php
 $name = $request->name;
 ```
 
-When using dynamic properties, Laravel will first look for the parameter's value in the request payload. If it is not present, Laravel will search for the field in the matched route's parameters.
+使用動態屬性時，Laravel 會先在請求酬載中尋找參數的值。如果不存在，Laravel 會在相符路由的參數中搜尋該欄位。
 
 <a name="retrieving-a-portion-of-the-input-data"></a>
-#### Retrieving a Portion of the Input Data
+#### 擷取部分輸入資料
 
-If you need to retrieve a subset of the input data, you may use the `only` and `except` methods. Both of these methods accept a single `array` or a dynamic list of arguments:
+如果您需要擷取輸入資料的子集，您可以使用 `only` 與 `except` 方法。這兩個方法都接受單一 `array` 或動態的引數清單：
 
 ```php
 $input = $request->only(['username', 'password']);
@@ -574,12 +574,12 @@ $input = $request->except('credit_card');
 ```
 
 > [!WARNING]
-> The `only` method returns all of the key / value pairs that you request; however, it will not return key / value pairs that are not present on the request.
+> `only` 方法會傳回您所請求的所有索引鍵 / 值配對；然而，它不會傳回請求中不存在的索引鍵 / 值配對。
 
 <a name="input-presence"></a>
-### Input Presence
+### 輸入是否存在
 
-You may use the `has` method to determine if a value is present on the request. The `has` method returns `true` if the value is present on the request:
+您可以使用 `has` 方法判斷值是否存在於請求中。若值存在於請求中，`has` 方法會傳回 `true`：
 
 ```php
 if ($request->has('name')) {
@@ -587,7 +587,7 @@ if ($request->has('name')) {
 }
 ```
 
-When given an array, the `has` method will determine if all of the specified values are present:
+提供陣列時，`has` 方法會判斷是否所有指定值都存在：
 
 ```php
 if ($request->has(['name', 'email'])) {
@@ -595,7 +595,7 @@ if ($request->has(['name', 'email'])) {
 }
 ```
 
-The `hasAny` method returns `true` if any of the specified values are present:
+如果任一指定值存在，`hasAny` 方法會傳回 `true`：
 
 ```php
 if ($request->hasAny(['name', 'email'])) {
@@ -603,7 +603,7 @@ if ($request->hasAny(['name', 'email'])) {
 }
 ```
 
-The `whenHas` method will execute the given closure if a value is present on the request:
+如果值存在於請求中，`whenHas` 方法將執行指定的閉包：
 
 ```php
 $request->whenHas('name', function (string $input) {
@@ -611,7 +611,7 @@ $request->whenHas('name', function (string $input) {
 });
 ```
 
-A second closure may be passed to the `whenHas` method that will be executed if the specified value is not present on the request:
+可以傳遞第二個閉包給 `whenHas` 方法，若指定值不存在於請求中，將執行該閉包：
 
 ```php
 $request->whenHas('name', function (string $input) {
@@ -621,7 +621,7 @@ $request->whenHas('name', function (string $input) {
 });
 ```
 
-If you would like to determine if a value is present on the request and is not an empty string, you may use the `filled` method:
+如果您想判斷某個值是否存在於請求中且不是空字串，您可以使用 `filled` 方法：
 
 ```php
 if ($request->filled('name')) {
@@ -629,7 +629,7 @@ if ($request->filled('name')) {
 }
 ```
 
-If you would like to determine if a value is missing from the request or is an empty string, you may use the `isNotFilled` method:
+如果您想判斷某個值是否缺失於請求中或是空字串，您可以使用 `isNotFilled` 方法：
 
 ```php
 if ($request->isNotFilled('name')) {
@@ -637,7 +637,7 @@ if ($request->isNotFilled('name')) {
 }
 ```
 
-When given an array, the `isNotFilled` method will determine if all of the specified values are missing or empty:
+提供陣列時，`isNotFilled` 方法會判斷是否所有指定值都缺失或為空：
 
 ```php
 if ($request->isNotFilled(['name', 'email'])) {
@@ -645,7 +645,7 @@ if ($request->isNotFilled(['name', 'email'])) {
 }
 ```
 
-The `anyFilled` method returns `true` if any of the specified values is not an empty string:
+如果任一指定值不是空字串，`anyFilled` 方法會傳回 `true`：
 
 ```php
 if ($request->anyFilled(['name', 'email'])) {
@@ -653,7 +653,7 @@ if ($request->anyFilled(['name', 'email'])) {
 }
 ```
 
-The `whenFilled` method will execute the given closure if a value is present on the request and is not an empty string:
+如果值存在於請求中且不是空字串，`whenFilled` 方法將執行指定的閉包：
 
 ```php
 $request->whenFilled('name', function (string $input) {
@@ -661,7 +661,7 @@ $request->whenFilled('name', function (string $input) {
 });
 ```
 
-A second closure may be passed to the `whenFilled` method that will be executed if the specified value is not "filled":
+可以傳遞第二個閉包給 `whenFilled` 方法，若指定值不是「已填入」時將執行該閉包：
 
 ```php
 $request->whenFilled('name', function (string $input) {
@@ -671,7 +671,7 @@ $request->whenFilled('name', function (string $input) {
 });
 ```
 
-To determine if a given key is absent from the request, you may use the `missing` and `whenMissing` methods:
+若要判斷指定索引鍵是否不存在於請求中，您可以使用 `missing` 與 `whenMissing` 方法：
 
 ```php
 if ($request->missing('name')) {
@@ -686,35 +686,35 @@ $request->whenMissing('name', function () {
 ```
 
 <a name="merging-additional-input"></a>
-### Merging Additional Input
+### 合併額外輸入
 
-Sometimes you may need to manually merge additional input into the request's existing input data. To accomplish this, you may use the `merge` method. If a given input key already exists on the request, it will be overwritten by the data provided to the `merge` method:
+有時您可能需要手動將額外輸入合併到請求現有的輸入資料中。若要達成此目的，您可以使用 `merge` 方法。如果指定的輸入索引鍵已存在於請求中，它將被提供給 `merge` 方法的資料覆寫：
 
 ```php
 $request->merge(['votes' => 0]);
 ```
 
-The `mergeIfMissing` method may be used to merge input into the request if the corresponding keys do not already exist within the request's input data:
+`mergeIfMissing` 方法可用來將輸入合併到請求中，前提是對應的索引鍵尚未存在於請求的輸入資料中：
 
 ```php
 $request->mergeIfMissing(['votes' => 0]);
 ```
 
 <a name="old-input"></a>
-### Old Input
+### 舊輸入
 
-Laravel allows you to keep input from one request during the next request. This feature is particularly useful for re-populating forms after detecting validation errors. However, if you are using Laravel's included [validation features](/docs/{{version}}/validation), it is possible that you will not need to manually use these session input flashing methods directly, as some of Laravel's built-in validation facilities will call them automatically.
+Laravel 允許您在下一個請求期間保留來自上一個請求的輸入。此功能對於在偵測到驗證錯誤後重新填入表單特別有用。然而，如果您使用 Laravel 內建的[驗證功能](/docs/{{version}}/validation)，您可能不需要直接手動使用這些工作階段輸入閃存方法，因為 Laravel 的某些內建驗證設施會自動呼叫它們。
 
 <a name="flashing-input-to-the-session"></a>
-#### Flashing Input to the Session
+#### 將輸入閃存至工作階段
 
-The `flash` method on the `Illuminate\Http\Request` class will flash the current input to the [session](/docs/{{version}}/session) so that it is available during the user's next request to the application:
+`Illuminate\Http\Request` 類別上的 `flash` 方法會將目前的輸入閃存到[工作階段](/docs/{{version}}/session)，使其在使用者對應用程式的下一個請求期間可用：
 
 ```php
 $request->flash();
 ```
 
-You may also use the `flashOnly` and `flashExcept` methods to flash a subset of the request data to the session. These methods are useful for keeping sensitive information such as passwords out of the session:
+您也可以使用 `flashOnly` 與 `flashExcept` 方法，將請求資料的子集閃存到工作階段。這些方法適用於讓密碼等敏感資訊不要留在工作階段中：
 
 ```php
 $request->flashOnly(['username', 'email']);
@@ -723,9 +723,9 @@ $request->flashExcept('password');
 ```
 
 <a name="flashing-input-then-redirecting"></a>
-#### Flashing Input Then Redirecting
+#### 閃存輸入然後重新導向
 
-Since you often will want to flash input to the session and then redirect to the previous page, you may easily chain input flashing onto a redirect using the `withInput` method:
+由於您經常會想將輸入閃存到工作階段然後重新導向到上一頁，您可以使用 `withInput` 方法，輕鬆地將輸入閃存串接到重新導向：
 
 ```php
 return redirect('/form')->withInput();
@@ -738,40 +738,40 @@ return redirect('/form')->withInput(
 ```
 
 <a name="retrieving-old-input"></a>
-#### Retrieving Old Input
+#### 擷取舊輸入
 
-To retrieve flashed input from the previous request, invoke the `old` method on an instance of `Illuminate\Http\Request`. The `old` method will pull the previously flashed input data from the [session](/docs/{{version}}/session):
+若要擷取上一個請求閃存的輸入，請在 `Illuminate\Http\Request` 執行個體上呼叫 `old` 方法。`old` 方法會從[工作階段](/docs/{{version}}/session)取出先前閃存的輸入資料：
 
 ```php
 $username = $request->old('username');
 ```
 
-Laravel also provides a global `old` helper. If you are displaying old input within a [Blade template](/docs/{{version}}/blade), it is more convenient to use the `old` helper to repopulate the form. If no old input exists for the given field, `null` will be returned:
+Laravel 也提供全域的 `old` 輔助函式。如果您在 [Blade 範本](/docs/{{version}}/blade)中顯示舊輸入，使用 `old` 輔助函式重新填入表單會更方便。如果指定欄位沒有舊輸入，將傳回 `null`：
 
 ```blade
 <input type="text" name="username" value="{{ old('username') }}">
 ```
 
 <a name="cookies"></a>
-### Cookies
+### Cookie
 
 <a name="retrieving-cookies-from-requests"></a>
-#### Retrieving Cookies From Requests
+#### 從請求擷取 Cookie
 
-All cookies created by the Laravel framework are encrypted and signed with an authentication code, meaning they will be considered invalid if they have been changed by the client. To retrieve a cookie value from the request, use the `cookie` method on an `Illuminate\Http\Request` instance:
+Laravel 框架建立的所有 Cookie 都會加密並使用驗證碼簽章，這表示如果 Cookie 已被用戶端變更，將被視為無效。若要從請求擷取 Cookie 值，請在 `Illuminate\Http\Request` 執行個體上使用 `cookie` 方法：
 
 ```php
 $value = $request->cookie('name');
 ```
 
 <a name="input-trimming-and-normalization"></a>
-## Input Trimming and Normalization
+## 輸入修剪與正規化
 
-By default, Laravel includes the `Illuminate\Foundation\Http\Middleware\TrimStrings` and `Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull` middleware in your application's global middleware stack. These middleware will automatically trim all incoming string fields on the request, as well as convert any empty string fields to `null`. This allows you to not have to worry about these normalization concerns in your routes and controllers.
+預設情況下，Laravel 會在應用程式的全域中介層堆疊中包含 `Illuminate\Foundation\Http\Middleware\TrimStrings` 與 `Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull` 中介層。這些中介層會自動修剪請求中所有傳入的字串欄位，並將任何空字串欄位轉換為 `null`。這讓您不必在路由與控制器中擔心這些正規化問題。
 
-#### Disabling Input Normalization
+#### 停用輸入正規化
 
-If you would like to disable this behavior for all requests, you may remove the two middleware from your application's middleware stack by invoking the `$middleware->remove` method in your application's `bootstrap/app.php` file:
+如果您想對所有請求停用此行為，您可以透過在應用程式的 `bootstrap/app.php` 檔案中呼叫 `$middleware->remove` 方法，從應用程式的中介層堆疊移除這兩個中介層：
 
 ```php
 use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
@@ -785,7 +785,7 @@ use Illuminate\Foundation\Http\Middleware\TrimStrings;
 })
 ```
 
-If you would like to disable string trimming and empty string conversion for a subset of requests to your application, you may use the `trimStrings` and `convertEmptyStringsToNull` middleware methods within your application's `bootstrap/app.php` file. Both methods accept an array of closures, which should return `true` or `false` to indicate whether input normalization should be skipped:
+如果您想對應用程式的部分請求停用字串修剪與空字串轉換，您可以在應用程式的 `bootstrap/app.php` 檔案中使用 `trimStrings` 與 `convertEmptyStringsToNull` 中介層方法。這兩個方法都接受閉包陣列，閉包應傳回 `true` 或 `false`，以指出是否應略過輸入正規化：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -800,12 +800,12 @@ If you would like to disable string trimming and empty string conversion for a s
 ```
 
 <a name="files"></a>
-## Files
+## 檔案
 
 <a name="retrieving-uploaded-files"></a>
-### Retrieving Uploaded Files
+### 擷取上傳的檔案
 
-You may retrieve uploaded files from an `Illuminate\Http\Request` instance using the `file` method or using dynamic properties. The `file` method returns an instance of the `Illuminate\Http\UploadedFile` class, which extends the PHP `SplFileInfo` class and provides a variety of methods for interacting with the file:
+您可以使用 `file` 方法或使用動態屬性，從 `Illuminate\Http\Request` 執行個體擷取上傳的檔案。`file` 方法會傳回 `Illuminate\Http\UploadedFile` 類別的執行個體，其繼承 PHP `SplFileInfo` 類別，並提供多種方法來與檔案互動：
 
 ```php
 $file = $request->file('photo');
@@ -813,7 +813,7 @@ $file = $request->file('photo');
 $file = $request->photo;
 ```
 
-You may determine if a file is present on the request using the `hasFile` method:
+您可以使用 `hasFile` 方法判斷請求中是否存在檔案：
 
 ```php
 if ($request->hasFile('photo')) {
@@ -821,18 +821,18 @@ if ($request->hasFile('photo')) {
 }
 ```
 
-If the uploaded file is an image that you need to manipulate before storing, you may use the `image` method to retrieve an `Illuminate\Image\Image` instance, or `null` if the file is not present:
+如果上傳的檔案是您在儲存之前需要操作的影像，您可以使用 `image` 方法擷取 `Illuminate\Image\Image` 執行個體，若檔案不存在則為 `null`：
 
 ```php
 $image = $request->image('photo');
 ```
 
-For more information on manipulating images, please consult the complete [image manipulation documentation](/docs/{{version}}/images).
+如需操作影像的更多資訊，請參閱完整的[影像操作說明文件](/docs/{{version}}/images)。
 
 <a name="validating-successful-uploads"></a>
-#### Validating Successful Uploads
+#### 驗證上傳成功
 
-In addition to checking if the file is present, you may verify that there were no problems uploading the file via the `isValid` method:
+除了檢查檔案是否存在之外，您還可以使用 `isValid` 方法確認上傳檔案時沒有發生問題：
 
 ```php
 if ($request->file('photo')->isValid()) {
@@ -841,9 +841,9 @@ if ($request->file('photo')->isValid()) {
 ```
 
 <a name="file-paths-extensions"></a>
-#### File Paths and Extensions
+#### 檔案路徑與副檔名
 
-The `UploadedFile` class also contains methods for accessing the file's fully-qualified path and its extension. The `extension` method will attempt to guess the file's extension based on its contents. This extension may be different from the extension that was supplied by the client:
+`UploadedFile` 類別也包含用於存取檔案完整路徑與其副檔名的方法。`extension` 方法會嘗試根據檔案內容猜測檔案副檔名。此副檔名可能與用戶端提供的副檔名不同：
 
 ```php
 $path = $request->photo->path();
@@ -852,18 +852,18 @@ $extension = $request->photo->extension();
 ```
 
 <a name="other-file-methods"></a>
-#### Other File Methods
+#### 其他檔案方法
 
-There are a variety of other methods available on `UploadedFile` instances. Check out the [API documentation for the class](https://github.com/symfony/symfony/blob/6.0/src/Symfony/Component/HttpFoundation/File/UploadedFile.php) for more information regarding these methods.
+`UploadedFile` 執行個體上還有其他多種方法可用。如需這些方法的更多資訊，請參閱[該類別的 API 說明文件](https://github.com/symfony/symfony/blob/6.0/src/Symfony/Component/HttpFoundation/File/UploadedFile.php)。
 
 <a name="storing-uploaded-files"></a>
-### Storing Uploaded Files
+### 儲存上傳的檔案
 
-To store an uploaded file, you will typically use one of your configured [filesystems](/docs/{{version}}/filesystem). The `UploadedFile` class has a `store` method that will move an uploaded file to one of your disks, which may be a location on your local filesystem or a cloud storage location like Amazon S3.
+若要儲存上傳的檔案，您通常會使用已設定的[檔案系統](/docs/{{version}}/filesystem)之一。`UploadedFile` 類別有一個 `store` 方法，會將上傳的檔案移至您的磁碟之一，這可以是本機檔案系統上的位置或 Amazon S3 等雲端儲存位置。
 
-The `store` method accepts the path where the file should be stored relative to the filesystem's configured root directory. This path should not contain a filename, since a unique ID will automatically be generated to serve as the filename.
+`store` 方法接受檔案應儲存的路徑，相對於檔案系統設定的根目錄。此路徑不應包含檔案名稱，因為將自動產生唯一識別碼作為檔案名稱。
 
-The `store` method also accepts an optional second argument for the name of the disk that should be used to store the file. The method will return the path of the file relative to the disk's root:
+`store` 方法也接受一個選用的第二個引數，用於指定應儲存檔案的磁碟名稱。此方法將傳回檔案相對於磁碟根目錄的路徑：
 
 ```php
 $path = $request->photo->store('images');
@@ -871,7 +871,7 @@ $path = $request->photo->store('images');
 $path = $request->photo->store('images', 's3');
 ```
 
-If you do not want a filename to be automatically generated, you may use the `storeAs` method, which accepts the path, filename, and disk name as its arguments:
+如果您不想自動產生檔案名稱，您可以使用 `storeAs` 方法，其接受路徑、檔案名稱與磁碟名稱作為參數：
 
 ```php
 $path = $request->photo->storeAs('images', 'filename.jpg');
@@ -880,14 +880,14 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 ```
 
 > [!NOTE]
-> For more information about file storage in Laravel, check out the complete [file storage documentation](/docs/{{version}}/filesystem).
+> 如需 Laravel 中檔案儲存的更多資訊，請參閱完整的[檔案儲存說明文件](/docs/{{version}}/filesystem)。
 
 <a name="configuring-trusted-proxies"></a>
-## Configuring Trusted Proxies
+## 設定受信任的代理
 
-When running your applications behind a load balancer that terminates TLS / SSL certificates, you may notice your application sometimes does not generate HTTPS links when using the `url` helper. Typically this is because your application is being forwarded traffic from your load balancer on port 80 and does not know it should generate secure links.
+當您的應用程式在終止 TLS / SSL 憑證的負載平衡器之後執行時，您可能會注意到應用程式使用 `url` 輔助函式時有時不會產生 HTTPS 連結。這通常是因為您的應用程式是從負載平衡器的連接埠 80 轉送流量，而不知道應該產生安全連結。
 
-To solve this, you may enable the `Illuminate\Http\Middleware\TrustProxies` middleware that is included in your Laravel application, which allows you to quickly customize the load balancers or proxies that should be trusted by your application. Your trusted proxies should be specified using the `trustProxies` middleware method in your application's `bootstrap/app.php` file:
+為了解決此問題，您可以啟用包含在 Laravel 應用程式中的 `Illuminate\Http\Middleware\TrustProxies` 中介層，它允許您快速自訂應用程式應信任的負載平衡器或代理。您的受信任代理應在應用程式的 `bootstrap/app.php` 檔案中使用 `trustProxies` 中介層方法指定：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -898,7 +898,7 @@ To solve this, you may enable the `Illuminate\Http\Middleware\TrustProxies` midd
 })
 ```
 
-In addition to configuring the trusted proxies, you may also configure the proxy headers that should be trusted:
+除了設定受信任的代理之外，您還可以設定應信任的代理標頭：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -912,12 +912,12 @@ In addition to configuring the trusted proxies, you may also configure the proxy
 ```
 
 > [!NOTE]
-> If you are using AWS Elastic Load Balancing, the `headers` value should be `Request::HEADER_X_FORWARDED_AWS_ELB`. If your load balancer uses the standard `Forwarded` header from [RFC 7239](https://www.rfc-editor.org/rfc/rfc7239#section-4), the `headers` value should be `Request::HEADER_FORWARDED`. For more information on the constants that may be used in the `headers` value, check out Symfony's documentation on [trusting proxies](https://symfony.com/doc/current/deployment/proxies.html).
+> 如果您使用 AWS Elastic Load Balancing，`headers` 值應為 `Request::HEADER_X_FORWARDED_AWS_ELB`。如果您的負載平衡器使用來自 [RFC 7239](https://www.rfc-editor.org/rfc/rfc7239#section-4) 的標準 `Forwarded` 標頭，`headers` 值應為 `Request::HEADER_FORWARDED`。如需可用於 `headers` 值的常數更多資訊，請參閱 Symfony 關於[信任代理](https://symfony.com/doc/current/deployment/proxies.html)的說明文件。
 
 <a name="trusting-all-proxies"></a>
-#### Trusting All Proxies
+#### 信任所有代理
 
-If you are using Amazon AWS or another "cloud" load balancer provider, you may not know the IP addresses of your actual balancers. In this case, you may use `*` to trust all proxies:
+如果您使用 Amazon AWS 或其他「雲端」負載平衡器供應商，您可能不知道實際平衡器的 IP 位址。在這種情況下，您可以使用 `*` 來信任所有代理：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -926,13 +926,13 @@ If you are using Amazon AWS or another "cloud" load balancer provider, you may n
 ```
 
 <a name="configuring-trusted-hosts"></a>
-## Configuring Trusted Hosts
+## 設定受信任的主機
 
-By default, Laravel will respond to all requests it receives regardless of the content of the HTTP request's `Host` header. In addition, the `Host` header's value will be used when generating absolute URLs to your application during a web request.
+預設情況下，無論 HTTP 請求的 `Host` 標頭內容為何，Laravel 都會回應它收到的所有請求。此外，`Host` 標頭的值會在網頁請求期間產生應用程式的絕對 URL 時使用。
 
-Typically, you should configure your web server, such as Nginx or Apache, to only send requests to your application that match a given hostname. However, if you do not have the ability to customize your web server directly and need to instruct Laravel to only respond to certain hostnames, you may do so by enabling the `Illuminate\Http\Middleware\TrustHosts` middleware for your application.
+通常，您應該設定您的網頁伺服器（例如 Nginx 或 Apache），僅將符合指定主機名稱的請求傳送到您的應用程式。然而，如果您無法直接自訂網頁伺服器，並需要指示 Laravel 僅回應特定主機名稱，您可以為應用程式啟用 `Illuminate\Http\Middleware\TrustHosts` 中介層來達成。
 
-To enable the `TrustHosts` middleware, you should invoke the `trustHosts` middleware method in your application's `bootstrap/app.php` file. Using the `at` argument of this method, you may specify the hostnames that your application should respond to. The hostname string is treated as a regular expression. Incoming requests with other `Host` headers will be rejected:
+若要啟用 `TrustHosts` 中介層，您應該在應用程式的 `bootstrap/app.php` 檔案中呼叫 `trustHosts` 中介層方法。使用此方法的 `at` 引數，您可以指定應用程式應回應的主機名稱。主機名稱字串會被視為正規表示式。具有其他 `Host` 標頭的傳入請求將被拒絕：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -940,7 +940,7 @@ To enable the `TrustHosts` middleware, you should invoke the `trustHosts` middle
 })
 ```
 
-By default, requests coming from subdomains of the application's URL are also automatically trusted. If you would like to disable this behavior, you may use the `subdomains` argument:
+預設情況下，來自應用程式 URL 子網域的請求也會自動受到信任。如果您想停用此行為，您可以使用 `subdomains` 引數：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -948,7 +948,7 @@ By default, requests coming from subdomains of the application's URL are also au
 })
 ```
 
-If you need to access your application's configuration files or database to determine your trusted hosts, you may provide a closure to the `at` argument:
+如果您需要存取應用程式的設定檔或資料庫來判斷受信任的主機，您可以提供閉包給 `at` 引數：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -956,7 +956,7 @@ If you need to access your application's configuration files or database to dete
 })
 ```
 
-If you only need to trust your application's own host, you may omit the `at` argument. Laravel will then trust the host defined by your application's `app.url` configuration value, along with all of its subdomains:
+如果您只需要信任應用程式自己的主機，您可以省略 `at` 引數。Laravel 將信任由應用程式的 `app.url` 設定值定義的主機，以及其所有子網域：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -964,7 +964,7 @@ If you only need to trust your application's own host, you may omit the `at` arg
 })
 ```
 
-If you would like to trust only the host defined by your application's `app.url` configuration value, without any of its subdomains, you may pass `false` to the `subdomains` argument:
+如果您只想信任由應用程式的 `app.url` 設定值定義的主機，而不包含任何子網域，您可以傳遞 `false` 給 `subdomains` 引數：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

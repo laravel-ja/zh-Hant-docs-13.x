@@ -98,3 +98,10 @@
 # stray request = 未預期的請求 / request pool = 請求集區 / pool = 集區 / concurrent = 並行
 # exception = 例外 / throw = 擲出 / instance = 執行個體 / bearer token = Bearer 權杖 / macro = 巨集
 #
+# 翻訳中に確定した用語（第9波・2026-12-22）
+# proxy = 代理 / disk = 磁碟 / backing value = 支援值 / truthy は英語のまま
+# read-through = 讀穿式 / visibility = 可見性 / bucket = 儲存桶（homestead の「儲存貯體」は表記揺れ・見直し対象）
+# adapter = 介面卡 / on-demand = 隨選 / temporary URL = 暫時性 URL
+# gate = 閘道 / ability = 能力 / post = 文章 / helper = 輔助函式 / inline authorization = 內嵌授權 / policy = 原則
+# Vagrant box は英語のまま / Vagrant provider = 提供者 / profiling = 效能剖析
+#

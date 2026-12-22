@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 32/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 36/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -40,7 +40,7 @@
 | 16 | middleware.md | 549 | 未訳 |
 | 17 | csrf.md | 147 | 未訳 |
 | 18 | controllers.md | 811 | 未訳 |
-| 19 | requests.md | 973 | 未訳 |
+| 19 | requests.md | 973 | 完了 |
 | 20 | responses.md | 1106 | 完了 |
 | 21 | views.md | 300 | 未訳 |
 | 22 | blade.md | 2109 | 完了 |
@@ -58,7 +58,7 @@
 | 34 | context.md | 453 | 未訳 |
 | 35 | contracts.md | 159 | 未訳 |
 | 36 | events.md | 1362 | 完了 |
-| 37 | filesystem.md | 968 | 未訳 |
+| 37 | filesystem.md | 968 | 完了 |
 | 38 | helpers.md | 3816 | 完了 |
 | 39 | http-client.md | 991 | 完了 |
 | 40 | images.md | 465 | 未訳 |
@@ -73,7 +73,7 @@
 | 49 | strings.md | 4118 | 完了 |
 | 50 | scheduling.md | 670 | 未訳 |
 | 51 | authentication.md | 843 | 未訳 |
-| 52 | authorization.md | 869 | 未訳 |
+| 52 | authorization.md | 869 | 完了 |
 | 53 | verification.md | 167 | 未訳 |
 | 54 | encryption.md | 81 | 未訳 |
 | 55 | hashing.md | 122 | 未訳 |
@@ -110,7 +110,7 @@
 | 86 | fortify.md | 753 | 未訳 |
 | 87 | folio.md | 341 | 未訳 |
 | 88 | head.md | 785 | 未訳 |
-| 89 | homestead.md | 854 | 未訳 |
+| 89 | homestead.md | 854 | 完了 |
 | 90 | horizon.md | 821 | 未訳 |
 | 91 | mix.md | 23 | 未訳 |
 | 92 | octane.md | 711 | 未訳 |
