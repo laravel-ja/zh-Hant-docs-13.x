@@ -1,33 +1,33 @@
-# Middleware
+# 中介層
 
-- [Introduction](#introduction)
-- [Defining Middleware](#defining-middleware)
-- [Registering Middleware](#registering-middleware)
-    - [Global Middleware](#global-middleware)
-    - [Assigning Middleware to Routes](#assigning-middleware-to-routes)
-    - [Middleware Groups](#middleware-groups)
-    - [Middleware Aliases](#middleware-aliases)
-    - [Sorting Middleware](#sorting-middleware)
-- [Middleware Parameters](#middleware-parameters)
-- [Terminable Middleware](#terminable-middleware)
+- [簡介](#introduction)
+- [定義中介層](#defining-middleware)
+- [註冊中介層](#registering-middleware)
+    - [全域中介層](#global-middleware)
+    - [將中介層指派給路由](#assigning-middleware-to-routes)
+    - [中介層群組](#middleware-groups)
+    - [中介層別名](#middleware-aliases)
+    - [排序中介層](#sorting-middleware)
+- [中介層參數](#middleware-parameters)
+- [可終止的中介層](#terminable-middleware)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-Middleware provide a convenient mechanism for inspecting and filtering HTTP requests entering your application. For example, Laravel includes a middleware that verifies the user of your application is authenticated. If the user is not authenticated, the middleware will redirect the user to your application's login screen. However, if the user is authenticated, the middleware will allow the request to proceed further into the application.
+中介層提供了一個便利的機制，用來檢查與過濾進入您應用程式的 HTTP 請求。例如，Laravel 內含一個中介層，用來驗證您應用程式的使用者是否已通過身分驗證。若使用者尚未通過身分驗證，中介層會將使用者重新導向至您應用程式的登入畫面。然而，若使用者已通過身分驗證，中介層會允許請求繼續深入應用程式。
 
-Additional middleware can be written to perform a variety of tasks besides authentication. For example, a logging middleware might log all incoming requests to your application. A variety of middleware are included in Laravel, including middleware for authentication and CSRF protection; however, all user-defined middleware are typically located in your application's `app/Http/Middleware` directory.
+您可以撰寫額外的中介層，來執行身分驗證以外的各種任務。例如，日誌中介層可能會記錄所有傳入您應用程式的請求。Laravel 內含多種中介層，包括用於身分驗證與 CSRF 保護的中介層；不過，所有使用者自訂的中介層通常位於您應用程式的 `app/Http/Middleware` 目錄中。
 
 <a name="defining-middleware"></a>
-## Defining Middleware
+## 定義中介層
 
-To create a new middleware, use the `make:middleware` Artisan command:
+若要建立新的中介層，請使用 `make:middleware` Artisan 指令：
 
 ```shell
 php artisan make:middleware EnsureTokenIsValid
 ```
 
-This command will place a new `EnsureTokenIsValid` class within your `app/Http/Middleware` directory. In this middleware, we will only allow access to the route if the supplied `token` input matches a specified value. Otherwise, we will redirect the users back to the `/home` URI:
+此指令會將新的 `EnsureTokenIsValid` 類別放置於您應用程式的 `app/Http/Middleware` 目錄中。在此中介層中，我們只會在提供的 `token` 輸入符合指定值時，才允許存取該路由。否則，我們會將使用者重新導向回 `/home` URI：
 
 ```php
 <?php
@@ -56,17 +56,17 @@ class EnsureTokenIsValid
 }
 ```
 
-As you can see, if the given `token` does not match our secret token, the middleware will return an HTTP redirect to the client; otherwise, the request will be passed further into the application. To pass the request deeper into the application (allowing the middleware to "pass"), you should call the `$next` callback with the `$request`.
+如您所見，若給定的 `token` 與我們的密鑰權杖不符，中介層會傳回 HTTP 重新導向給用戶端；否則，請求會繼續傳遞至應用程式內部。若要將請求傳遞到應用程式更深處（也就是允許中介層「通過」），您應該以 `$request` 呼叫 `$next` 回呼。
 
-It's best to envision middleware as a series of "layers" HTTP requests must pass through before they hit your application. Each layer can examine the request and even reject it entirely.
+最好將中介層想像成一系列 HTTP 請求在觸及您的應用程式之前必須通過的「層」。每一層都能檢查請求，甚至將其完全拒絕。
 
 > [!NOTE]
-> All middleware are resolved via the [service container](/docs/{{version}}/container), so you may type-hint any dependencies you need within a middleware's constructor.
+> 所有中介層都會透過[服務容器](/docs/{{version}}/container)解析，因此您可以在中介層的建構函式中型別提示您需要的任何相依性。
 
 <a name="middleware-and-responses"></a>
-#### Middleware and Responses
+#### 中介層與回應
 
-Of course, a middleware can perform tasks before or after passing the request deeper into the application. For example, the following middleware would perform some task **before** the request is handled by the application:
+當然，中介層可以在將請求進一步傳遞至應用程式之前或之後執行任務。例如，下列中介層會在請求由應用程式處理**之前**執行某些任務：
 
 ```php
 <?php
@@ -88,7 +88,7 @@ class BeforeMiddleware
 }
 ```
 
-However, this middleware would perform its task **after** the request is handled by the application:
+然而，下列中介層會在請求由應用程式處理**之後**執行其任務：
 
 ```php
 <?php
@@ -113,12 +113,12 @@ class AfterMiddleware
 ```
 
 <a name="registering-middleware"></a>
-## Registering Middleware
+## 註冊中介層
 
 <a name="global-middleware"></a>
-### Global Middleware
+### 全域中介層
 
-If you want a middleware to run during every HTTP request to your application, you may append it to the global middleware stack in your application's `bootstrap/app.php` file:
+如果您想要讓某個中介層在每次對您應用程式的 HTTP 請求期間都執行，您可以將它附加到您應用程式 `bootstrap/app.php` 檔案中的全域中介層堆疊：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -128,9 +128,9 @@ use App\Http\Middleware\EnsureTokenIsValid;
 })
 ```
 
-The `$middleware` object provided to the `withMiddleware` closure is an instance of `Illuminate\Foundation\Configuration\Middleware` and is responsible for managing the middleware assigned to your application's routes. The `append` method adds the middleware to the end of the list of global middleware. If you would like to add a middleware to the beginning of the list, you should use the `prepend` method.
+提供給 `withMiddleware` 閉包的 `$middleware` 物件是 `Illuminate\Foundation\Configuration\Middleware` 的執行個體，負責管理指派給您應用程式路由的中介層。`append` 方法會將中介層加到全域中介層清單的末端。如果您想將中介層加到清單的開頭，應該使用 `prepend` 方法。
 
-If a middleware needs to run at a specific point in Laravel's default global middleware stack, you may use the `insertBefore` and `insertAfter` methods. Both methods accept the middleware already in the stack that you want to position against, followed by the middleware you want to insert:
+如果某個中介層需要在 Laravel 預設全域中介層堆疊中的特定位置執行，您可以使用 `insertBefore` 與 `insertAfter` 方法。這兩個方法都接受堆疊中已有的、您想要以其為定位基準的中介層，接著是您想要插入的中介層：
 
 ```php
 use App\Http\Middleware\SanitizeInput;
@@ -145,15 +145,15 @@ use Illuminate\Http\Middleware\TrustProxies;
 })
 ```
 
-You may also pass an array of middleware as the second argument to either method.
+您也可以傳遞中介層陣列作為任一方法的第二個引數。
 
 > [!WARNING]
-> If the middleware you are positioning against is not part of the global middleware stack, nothing will be inserted.
+> 如果您作為定位基準的中介層不屬於全域中介層堆疊的一部分，則不會插入任何內容。
 
 <a name="manually-managing-laravels-default-global-middleware"></a>
-#### Manually Managing Laravel's Default Global Middleware
+#### 手動管理 Laravel 的預設全域中介層
 
-If you would like to manage Laravel's global middleware stack manually, you may provide Laravel's default stack of global middleware to the `use` method. Then, you may adjust the default middleware stack as necessary:
+如果您想手動管理 Laravel 的全域中介層堆疊，您可以將 Laravel 預設的全域中介層堆疊提供給 `use` 方法。然後，您可以視需要調整預設的中介層堆疊：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -172,9 +172,9 @@ If you would like to manage Laravel's global middleware stack manually, you may 
 ```
 
 <a name="assigning-middleware-to-routes"></a>
-### Assigning Middleware to Routes
+### 將中介層指派給路由
 
-If you would like to assign middleware to specific routes, you may invoke the `middleware` method when defining the route:
+如果您想將中介層指派給特定路由，可以在定義路由時呼叫 `middleware` 方法：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -184,7 +184,7 @@ Route::get('/profile', function () {
 })->middleware(EnsureTokenIsValid::class);
 ```
 
-You may assign multiple middleware to the route by passing an array of middleware names to the `middleware` method:
+您可以傳遞中介層名稱的陣列給 `middleware` 方法，將多個中介層指派給該路由：
 
 ```php
 Route::get('/', function () {
@@ -193,9 +193,9 @@ Route::get('/', function () {
 ```
 
 <a name="excluding-middleware"></a>
-#### Excluding Middleware
+#### 排除中介層
 
-When assigning middleware to a group of routes, you may occasionally need to prevent the middleware from being applied to an individual route within the group. You may accomplish this using the `withoutMiddleware` method:
+當將中介層指派給一組路由時，您偶爾可能需要避免該中介層套用到群組內的個別路由。您可以使用 `withoutMiddleware` 方法達成此目的：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -211,7 +211,7 @@ Route::middleware([EnsureTokenIsValid::class])->group(function () {
 });
 ```
 
-You may also exclude a given set of middleware from an entire [group](/docs/{{version}}/routing#route-groups) of route definitions:
+您也可以從整個[群組](/docs/{{version}}/routing#route-groups)的路由定義中排除一組指定的中介層：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -223,12 +223,12 @@ Route::withoutMiddleware([EnsureTokenIsValid::class])->group(function () {
 });
 ```
 
-The `withoutMiddleware` method can only remove route middleware and does not apply to [global middleware](#global-middleware).
+`withoutMiddleware` 方法只能移除路由中介層，並不適用於[全域中介層](#global-middleware)。
 
 <a name="middleware-groups"></a>
-### Middleware Groups
+### 中介層群組
 
-Sometimes you may want to group several middleware under a single key to make them easier to assign to routes. You may accomplish this using the `appendToGroup` method within your application's `bootstrap/app.php` file:
+有時您可能想將數個中介層分組在單一鍵值下，使它們更容易指派給路由。您可以在您應用程式的 `bootstrap/app.php` 檔案中使用 `appendToGroup` 方法達成：
 
 ```php
 use App\Http\Middleware\First;
@@ -247,7 +247,7 @@ use App\Http\Middleware\Second;
 })
 ```
 
-Middleware groups may be assigned to routes and controller actions using the same syntax as individual middleware:
+中介層群組可以使用與個別中介層相同的語法，指派給路由與控制器動作：
 
 ```php
 Route::get('/', function () {
@@ -260,13 +260,13 @@ Route::middleware(['group-name'])->group(function () {
 ```
 
 <a name="laravels-default-middleware-groups"></a>
-#### Laravel's Default Middleware Groups
+#### Laravel 的預設中介層群組
 
-Laravel includes predefined `web` and `api` middleware groups that contain common middleware you may want to apply to your web and API routes. Remember, Laravel automatically applies these middleware groups to the corresponding `routes/web.php` and `routes/api.php` files:
+Laravel 內含預先定義的 `web` 與 `api` 中介層群組，其中包含您可能想套用到網頁與 API 路由的常用中介層。請記住，Laravel 會自動將這些中介層群組套用到對應的 `routes/web.php` 與 `routes/api.php` 檔案：
 
 <div class="overflow-auto">
 
-| The `web` Middleware Group                                |
+| `web` 中介層群組 |
 | --------------------------------------------------------- |
 | `Illuminate\Cookie\Middleware\EncryptCookies`             |
 | `Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse` |
@@ -279,13 +279,13 @@ Laravel includes predefined `web` and `api` middleware groups that contain commo
 
 <div class="overflow-auto">
 
-| The `api` Middleware Group                         |
+| `api` 中介層群組 |
 | -------------------------------------------------- |
 | `Illuminate\Routing\Middleware\SubstituteBindings` |
 
 </div>
 
-If you would like to append or prepend middleware to these groups, you may use the `web` and `api` methods within your application's `bootstrap/app.php` file. The `web` and `api` methods are convenient alternatives to the `appendToGroup` method:
+如果您想附加或前置中介層到這些群組，您可以在您應用程式的 `bootstrap/app.php` 檔案中使用 `web` 與 `api` 方法。`web` 與 `api` 方法是 `appendToGroup` 方法的便利替代方案：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -302,7 +302,7 @@ use App\Http\Middleware\EnsureUserIsSubscribed;
 })
 ```
 
-You may even replace one of Laravel's default middleware group entries with a custom middleware of your own:
+您甚至可以將 Laravel 預設中介層群組中的某個項目替換為您自訂的中介層：
 
 ```php
 use App\Http\Middleware\StartCustomSession;
@@ -313,7 +313,7 @@ $middleware->web(replace: [
 ]);
 ```
 
-Or, you may remove a middleware entirely:
+或者，您可以將某個中介層完全移除：
 
 ```php
 $middleware->web(remove: [
@@ -321,7 +321,7 @@ $middleware->web(remove: [
 ]);
 ```
 
-If you need a middleware to run at a particular position within a group, you may use the `insertBeforeInGroup` and `insertAfterInGroup` methods:
+如果您需要某個中介層在群組中的特定位置執行，您可以使用 `insertBeforeInGroup` 與 `insertAfterInGroup` 方法：
 
 ```php
 use App\Http\Middleware\EnsureUserIsSubscribed;
@@ -331,9 +331,9 @@ $middleware->insertAfterInGroup('web', StartSession::class, EnsureUserIsSubscrib
 ```
 
 <a name="manually-managing-laravels-default-middleware-groups"></a>
-#### Manually Managing Laravel's Default Middleware Groups
+#### 手動管理 Laravel 的預設中介層群組
 
-If you would like to manually manage all of the middleware within Laravel's default `web` and `api` middleware groups, you may redefine the groups entirely. The example below will define the `web` and `api` middleware groups with their default middleware, allowing you to customize them as necessary:
+如果您想手動管理 Laravel 預設 `web` 與 `api` 中介層群組中的所有中介層，您可以完全重新定義這些群組。下列範例會以預設中介層定義 `web` 與 `api` 中介層群組，讓您可以視需要自訂它們：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -356,12 +356,12 @@ If you would like to manually manage all of the middleware within Laravel's defa
 ```
 
 > [!NOTE]
-> By default, the `web` and `api` middleware groups are automatically applied to your application's corresponding `routes/web.php` and `routes/api.php` files by the `bootstrap/app.php` file.
+> 依預設，`web` 與 `api` 中介層群組會由 `bootstrap/app.php` 檔案自動套用到您應用程式對應的 `routes/web.php` 與 `routes/api.php` 檔案。
 
 <a name="middleware-aliases"></a>
-### Middleware Aliases
+### 中介層別名
 
-You may assign aliases to middleware in your application's `bootstrap/app.php` file. Middleware aliases allow you to define a short alias for a given middleware class, which can be especially useful for middleware with long class names:
+您可以在您應用程式的 `bootstrap/app.php` 檔案中為中介層指派別名。中介層別名可讓您為指定的中介層類別定義簡短的別名，這對類別名稱很長的中介層特別有用：
 
 ```php
 use App\Http\Middleware\EnsureUserIsSubscribed;
@@ -373,7 +373,7 @@ use App\Http\Middleware\EnsureUserIsSubscribed;
 })
 ```
 
-Once the middleware alias has been defined in your application's `bootstrap/app.php` file, you may use the alias when assigning the middleware to routes:
+在您應用程式的 `bootstrap/app.php` 檔案中定義中介層別名之後，您就可以在將中介層指派給路由時使用該別名：
 
 ```php
 Route::get('/profile', function () {
@@ -381,11 +381,11 @@ Route::get('/profile', function () {
 })->middleware('subscribed');
 ```
 
-For convenience, some of Laravel's built-in middleware are aliased by default. For example, the `auth` middleware is an alias for the `Illuminate\Auth\Middleware\Authenticate` middleware. Below is a list of the default middleware aliases:
+為方便起見，Laravel 部分內建中介層預設已有別名。例如，`auth` 中介層是 `Illuminate\Auth\Middleware\Authenticate` 中介層的別名。以下是預設中介層別名的清單：
 
 <div class="overflow-auto">
 
-| Alias              | Middleware                                                                                                    |
+| 別名              | 中介層                                                                                                    |
 | ------------------ | ------------------------------------------------------------------------------------------------------------- |
 | `auth`             | `Illuminate\Auth\Middleware\Authenticate`                                                                     |
 | `auth.basic`       | `Illuminate\Auth\Middleware\AuthenticateWithBasicAuth`                                                        |
@@ -397,15 +397,15 @@ For convenience, some of Laravel's built-in middleware are aliased by default. F
 | `precognitive`     | `Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests`                                            |
 | `signed`           | `Illuminate\Routing\Middleware\ValidateSignature`                                                             |
 | `subscribed`       | `\Spark\Http\Middleware\VerifyBillableIsSubscribed`                                                           |
-| `throttle`         | `Illuminate\Routing\Middleware\ThrottleRequests` or `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis` |
+| `throttle`         | `Illuminate\Routing\Middleware\ThrottleRequests` 或 `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis` |
 | `verified`         | `Illuminate\Auth\Middleware\EnsureEmailIsVerified`                                                            |
 
 </div>
 
 <a name="sorting-middleware"></a>
-### Sorting Middleware
+### 排序中介層
 
-Rarely, you may need your middleware to execute in a specific order but not have control over their order when they are assigned to the route. In these situations, you may specify your middleware priority using the `priority` method in your application's `bootstrap/app.php` file:
+極少數情況下，您可能需要中介層以特定順序執行，但無法控制它們被指派到路由時的順序。在這些情況下，您可以在您應用程式的 `bootstrap/app.php` 檔案中使用 `priority` 方法指定中介層的優先順序：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -426,7 +426,7 @@ Rarely, you may need your middleware to execute in a specific order but not have
 })
 ```
 
-If you would like to add middleware to the existing priority list without replacing it, you may use the `prependToPriorityList` or `appendToPriorityList` methods. The `prependToPriorityList` method inserts the given middleware before another middleware, while the `appendToPriorityList` method inserts it after another middleware:
+如果您想在不取代現有優先順序清單的情況下加入中介層，您可以使用 `prependToPriorityList` 或 `appendToPriorityList` 方法。`prependToPriorityList` 方法會將指定的中介層插入另一個中介層之前，而 `appendToPriorityList` 方法則會將其插入另一個中介層之後：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -442,14 +442,14 @@ If you would like to add middleware to the existing priority list without replac
 })
 ```
 
-The `before` and `after` arguments may also be an array of middleware classes.
+`before` 與 `after` 引數也可以是中介層類別的陣列。
 
 <a name="middleware-parameters"></a>
-## Middleware Parameters
+## 中介層參數
 
-Middleware can also receive additional parameters. For example, if your application needs to verify that the authenticated user has a given "role" before performing a given action, you could create an `EnsureUserHasRole` middleware that receives a role name as an additional argument.
+中介層也可以接收額外的參數。例如，如果您的應用程式需要在執行指定動作之前，驗證已通過身分驗證的使用者是否具有指定的「角色」，您可以建立一個 `EnsureUserHasRole` 中介層，接收角色名稱作為額外的引數。
 
-Additional middleware parameters will be passed to the middleware after the `$next` argument:
+額外的中介層參數會在 `$next` 引數之後傳遞給中介層：
 
 ```php
 <?php
@@ -478,7 +478,7 @@ class EnsureUserHasRole
 }
 ```
 
-Middleware parameters may be specified when defining the route by separating the middleware name and parameters with a `:`:
+定義路由時，可以透過以 `:` 分隔中介層名稱與參數來指定中介層參數：
 
 ```php
 use App\Http\Middleware\EnsureUserHasRole;
@@ -488,7 +488,7 @@ Route::put('/post/{id}', function (string $id) {
 })->middleware(EnsureUserHasRole::class.':editor');
 ```
 
-Multiple parameters may be delimited by commas:
+多個參數可以用逗號分隔：
 
 ```php
 Route::put('/post/{id}', function (string $id) {
@@ -497,9 +497,9 @@ Route::put('/post/{id}', function (string $id) {
 ```
 
 <a name="terminable-middleware"></a>
-## Terminable Middleware
+## 可終止的中介層
 
-Sometimes a middleware may need to do some work after the HTTP response has been sent to the browser. If you define a `terminate` method on your middleware and your web server is using [FastCGI](https://www.php.net/manual/en/install.fpm.php), the `terminate` method will automatically be called after the response is sent to the browser:
+有時中介層可能需要在 HTTP 回應已傳送給瀏覽器之後執行一些工作。如果您在中介層上定義 `terminate` 方法，且您的網頁伺服器使用 [FastCGI](https://www.php.net/manual/en/install.fpm.php)，則在回應傳送給瀏覽器之後，`terminate` 方法會自動被呼叫：
 
 ```php
 <?php
@@ -532,9 +532,9 @@ class TerminatingMiddleware
 }
 ```
 
-The `terminate` method should receive both the request and the response. Once you have defined a terminable middleware, you should add it to the list of routes or global middleware in your application's `bootstrap/app.php` file.
+`terminate` 方法應該同時接收請求與回應。定義好可終止的中介層之後，您應該將它加入您應用程式 `bootstrap/app.php` 檔案中的路由清單或全域中介層。
 
-When calling the `terminate` method on your middleware, Laravel will resolve a fresh instance of the middleware from the [service container](/docs/{{version}}/container). If you would like to use the same middleware instance when the `handle` and `terminate` methods are called, register the middleware with the container using the container's `singleton` method. Typically this should be done in the `register` method of your `AppServiceProvider`:
+當呼叫中介層的 `terminate` 方法時，Laravel 會從[服務容器](/docs/{{version}}/container)解析一個全新的中介層執行個體。如果您想在呼叫 `handle` 與 `terminate` 方法時使用相同的中介層執行個體，請使用容器的 `singleton` 方法將中介層註冊到容器。通常這應該在您 `AppServiceProvider` 的 `register` 方法中完成：
 
 ```php
 use App\Http\Middleware\TerminatingMiddleware;

@@ -1,91 +1,91 @@
 # Laravel Sail
 
-- [Introduction](#introduction)
-- [Installation and Setup](#installation)
-    - [Rebuilding Sail Images](#rebuilding-sail-images)
-    - [Configuring A Shell Alias](#configuring-a-shell-alias)
-- [Starting and Stopping Sail](#starting-and-stopping-sail)
-- [Executing Commands](#executing-sail-commands)
-    - [Executing PHP Commands](#executing-php-commands)
-    - [Executing Composer Commands](#executing-composer-commands)
-    - [Executing Artisan Commands](#executing-artisan-commands)
-    - [Executing Node / NPM Commands](#executing-node-npm-commands)
-- [Interacting With Databases](#interacting-with-sail-databases)
+- [簡介](#introduction)
+- [安裝與設定](#installation)
+    - [重建 Sail 映像檔](#rebuilding-sail-images)
+    - [設定 Shell 別名](#configuring-a-shell-alias)
+- [啟動與停止 Sail](#starting-and-stopping-sail)
+- [執行指令](#executing-sail-commands)
+    - [執行 PHP 指令](#executing-php-commands)
+    - [執行 Composer 指令](#executing-composer-commands)
+    - [執行 Artisan 指令](#executing-artisan-commands)
+    - [執行 Node / NPM 指令](#executing-node-npm-commands)
+- [與資料庫互動](#interacting-with-sail-databases)
     - [MySQL](#mysql)
     - [MongoDB](#mongodb)
     - [Redis](#redis)
     - [Valkey](#valkey)
     - [Meilisearch](#meilisearch)
     - [Typesense](#typesense)
-- [File Storage](#file-storage)
-- [Running Tests](#running-tests)
+- [檔案儲存](#file-storage)
+- [執行測試](#running-tests)
     - [Laravel Dusk](#laravel-dusk)
-- [Previewing Emails](#previewing-emails)
-- [Container CLI](#sail-container-cli)
-- [PHP Versions](#sail-php-versions)
-    - [Additional PHP Extensions](#sail-php-extensions)
-- [Node Versions](#sail-node-versions)
-- [Sharing Your Site](#sharing-your-site)
-- [Debugging With Xdebug](#debugging-with-xdebug)
-    - [Xdebug CLI Usage](#xdebug-cli-usage)
-    - [Xdebug Browser Usage](#xdebug-browser-usage)
-- [Customization](#sail-customization)
+- [預覽電子郵件](#previewing-emails)
+- [容器 CLI](#sail-container-cli)
+- [PHP 版本](#sail-php-versions)
+    - [其他 PHP 擴充功能](#sail-php-extensions)
+- [Node 版本](#sail-node-versions)
+- [分享您的網站](#sharing-your-site)
+- [使用 Xdebug 除錯](#debugging-with-xdebug)
+    - [Xdebug CLI 用法](#xdebug-cli-usage)
+    - [Xdebug 瀏覽器用法](#xdebug-browser-usage)
+- [自訂](#sail-customization)
 
 <a name="introduction"></a>
-## Introduction
+## 簡介
 
-[Laravel Sail](https://github.com/laravel/sail) is a light-weight command-line interface for interacting with Laravel's default Docker development environment. Sail provides a great starting point for building a Laravel application using PHP, MySQL, and Redis without requiring prior Docker experience.
+[Laravel Sail](https://github.com/laravel/sail) 是一個輕量的命令列介面，用來與 Laravel 預設的 Docker 開發環境互動。Sail 提供了絕佳的起點，讓您使用 PHP、MySQL 與 Redis 建置 Laravel 應用程式，而無須事先具備 Docker 經驗。
 
-At its heart, Sail is the `compose.yaml` file and the `sail` script that is stored at the root of your project. The `sail` script provides a CLI with convenient methods for interacting with the Docker containers defined by the `compose.yaml` file.
+本質上，Sail 就是儲存在您專案根目錄的 `compose.yaml` 檔案與 `sail` 指令碼。`sail` 指令碼提供一個 CLI，內含便利的方法，可與 `compose.yaml` 檔案所定義的 Docker 容器互動。
 
-Laravel Sail is supported on macOS, Linux, and Windows (via [WSL2](https://docs.microsoft.com/en-us/windows/wsl/about)).
+Laravel Sail 支援 macOS、Linux 與 Windows（透過 [WSL2](https://docs.microsoft.com/en-us/windows/wsl/about)）。
 
 <a name="installation"></a>
-## Installation and Setup
+## 安裝與設定
 
-You may install Sail using the Composer package manager:
+您可以使用 Composer 套件管理工具來安裝 Sail：
 
 ```shell
 composer require laravel/sail --dev
 ```
 
-After Sail has been installed, you may run the `sail:install` Artisan command. This command will publish Sail's `compose.yaml` file to the root of your application and modify your `.env` file with the required environment variables in order to connect to the Docker services:
+安裝 Sail 之後，您可以執行 `sail:install` Artisan 指令。此指令會將 Sail 的 `compose.yaml` 檔案發佈至您的應用程式根目錄，並修改您的 `.env` 檔案，加入連線至 Docker 服務所需的環境變數：
 
 ```shell
 php artisan sail:install
 ```
 
-Finally, you may start Sail. To continue learning how to use Sail, please continue reading the remainder of this documentation:
+最後，您可以啟動 Sail。若要繼續學習如何使用 Sail，請繼續閱讀本說明文件的其餘部分：
 
 ```shell
 ./vendor/bin/sail up
 ```
 
 > [!WARNING]
-> If you are using Docker Desktop for Linux, you should use the `default` Docker context by executing the following command: `docker context use default`. In addition, if you encounter file permission errors within containers, you may need to set the `SUPERVISOR_PHP_USER` environment variable to `root`.
+> 如果您在 Linux 上使用 Docker Desktop，您應該執行下列指令來使用 `default` Docker 環境（context）：`docker context use default`。此外，如果您在容器內遇到檔案權限錯誤，您可能需要將 `SUPERVISOR_PHP_USER` 環境變數設定為 `root`。
 
 <a name="adding-additional-services"></a>
-#### Adding Additional Services
+#### 新增其他服務
 
-If you would like to add an additional service to your existing Sail installation, you may run the `sail:add` Artisan command:
+如果您想將其他服務新增至現有的 Sail 安裝，您可以執行 `sail:add` Artisan 指令：
 
 ```shell
 php artisan sail:add
 ```
 
 <a name="using-devcontainers"></a>
-#### Using Devcontainers
+#### 使用 Devcontainers
 
-If you would like to develop within a [Devcontainer](https://code.visualstudio.com/docs/remote/containers), you may provide the `--devcontainer` option to the `sail:install` command. The `--devcontainer` option will instruct the `sail:install` command to publish a default `.devcontainer/devcontainer.json ` file to the root of your application:
+如果您想在 [Devcontainer](https://code.visualstudio.com/docs/remote/containers) 中開發，您可以為 `sail:install` 指令提供 `--devcontainer` 選項。`--devcontainer` 選項會指示 `sail:install` 指令將預設的 `.devcontainer/devcontainer.json ` 檔案發佈至您的應用程式根目錄：
 
 ```shell
 php artisan sail:install --devcontainer
 ```
 
 <a name="rebuilding-sail-images"></a>
-### Rebuilding Sail Images
+### 重建 Sail 映像檔
 
-Sometimes you may want to completely rebuild your Sail images to ensure all of the image's packages and software are up to date. You may accomplish this using the `build` command:
+有時您可能想完全重建 Sail 映像檔，以確保映像檔中的所有套件與軟體都是最新狀態。您可以使用 `build` 指令來完成：
 
 ```shell
 docker compose down -v
@@ -96,59 +96,59 @@ sail up
 ```
 
 <a name="configuring-a-shell-alias"></a>
-### Configuring A Shell Alias
+### 設定 Shell 別名
 
-By default, Sail commands are invoked using the `vendor/bin/sail` script that is included with all new Laravel applications:
+預設情況下，Sail 指令是透過所有新 Laravel 應用程式皆包含的 `vendor/bin/sail` 指令碼來叫用：
 
 ```shell
 ./vendor/bin/sail up
 ```
 
-However, instead of repeatedly typing `vendor/bin/sail` to execute Sail commands, you may wish to configure a shell alias that allows you to execute Sail's commands more easily:
+然而，您可能不想反覆輸入 `vendor/bin/sail` 來執行 Sail 指令，而是希望設定一個 Shell 別名，讓您能更輕鬆地執行 Sail 的指令：
 
 ```shell
 alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
 ```
 
-To make sure this is always available, you may add this to your shell configuration file in your home directory, such as `~/.zshrc` or `~/.bashrc`, and then restart your shell.
+為了確保這個別名隨時可用，您可以將其加入您主目錄中的 Shell 設定檔（例如 `~/.zshrc` 或 `~/.bashrc`），然後重新啟動您的 Shell。
 
-Once the shell alias has been configured, you may execute Sail commands by simply typing `sail`. The remainder of this documentation's examples will assume that you have configured this alias:
+設定好 Shell 別名後，您只要輸入 `sail` 即可執行 Sail 指令。本說明文件其餘的範例將假設您已設定此別名：
 
 ```shell
 sail up
 ```
 
 <a name="starting-and-stopping-sail"></a>
-## Starting and Stopping Sail
+## 啟動與停止 Sail
 
-Laravel Sail's `compose.yaml` file defines a variety of Docker containers that work together to help you build Laravel applications. Each of these containers is an entry within the `services` configuration of your `compose.yaml` file. The `laravel.test` container is the primary application container that will be serving your application.
+Laravel Sail 的 `compose.yaml` 檔案定義了多種協同運作的 Docker 容器，協助您建置 Laravel 應用程式。這些容器各自是您 `compose.yaml` 檔案中 `services` 設定內的一個項目。`laravel.test` 容器是主要的應用程式容器，將會用來提供您的應用程式服務。
 
-Before starting Sail, you should ensure that no other web servers or databases are running on your local computer. To start all of the Docker containers defined in your application's `compose.yaml` file, you should execute the `up` command:
+啟動 Sail 之前，您應確保本機上沒有其他網頁伺服器或資料庫正在執行。若要啟動應用程式 `compose.yaml` 檔案中定義的所有 Docker 容器，您應該執行 `up` 指令：
 
 ```shell
 sail up
 ```
 
-To start all of the Docker containers in the background, you may start Sail in "detached" mode:
+若要在背景啟動所有 Docker 容器，您可以「detached」模式啟動 Sail：
 
 ```shell
 sail up -d
 ```
 
-Once the application's containers have been started, you may access the project in your web browser at: http://localhost.
+應用程式的容器啟動後，您可以在網頁瀏覽器中透過 http://localhost 存取專案。
 
-To stop all of the containers, you may simply press Control + C to stop the container's execution. Or, if the containers are running in the background, you may use the `stop` command:
+若要停止所有容器，您只要按 Control + C 即可停止容器的執行。或者，如果容器在背景執行，您可以使用 `stop` 指令：
 
 ```shell
 sail stop
 ```
 
 <a name="executing-sail-commands"></a>
-## Executing Commands
+## 執行指令
 
-When using Laravel Sail, your application is executing within a Docker container and is isolated from your local computer. However, Sail provides a convenient way to run various commands against your application such as arbitrary PHP commands, Artisan commands, Composer commands, and Node / NPM commands.
+使用 Laravel Sail 時，您的應用程式是在 Docker 容器內執行，並與您的本機隔離。不過，Sail 提供了便利的方式，可對您的應用程式執行各種指令，例如任意的 PHP 指令、Artisan 指令、Composer 指令與 Node / NPM 指令。
 
-**When reading the Laravel documentation, you will often see references to Composer, Artisan, and Node / NPM commands that do not reference Sail.** Those examples assume that these tools are installed on your local computer. If you are using Sail for your local Laravel development environment, you should execute those commands using Sail:
+**閱讀 Laravel 說明文件時，您經常會看到未提及 Sail 的 Composer、Artisan 與 Node / NPM 指令參考。** 那些範例假設這些工具已安裝在您的本機上。如果您使用 Sail 作為本機的 Laravel 開發環境，您應該改用 Sail 來執行這些指令：
 
 ```shell
 # Running Artisan commands locally...
@@ -159,9 +159,9 @@ sail artisan queue:work
 ```
 
 <a name="executing-php-commands"></a>
-### Executing PHP Commands
+### 執行 PHP 指令
 
-PHP commands may be executed using the `php` command. Of course, these commands will execute using the PHP version that is configured for your application. To learn more about the PHP versions available to Laravel Sail, consult the [PHP version documentation](#sail-php-versions):
+PHP 指令可以使用 `php` 指令來執行。當然，這些指令會使用為您的應用程式設定的 PHP 版本來執行。若要進一步了解 Laravel Sail 可用的 PHP 版本，請參閱 [PHP 版本說明文件](#sail-php-versions)：
 
 ```shell
 sail php --version
@@ -170,27 +170,27 @@ sail php script.php
 ```
 
 <a name="executing-composer-commands"></a>
-### Executing Composer Commands
+### 執行 Composer 指令
 
-Composer commands may be executed using the `composer` command. Laravel Sail's application container includes a Composer installation:
+Composer 指令可以使用 `composer` 指令來執行。Laravel Sail 的應用程式容器包含 Composer 安裝：
 
 ```shell
 sail composer require laravel/sanctum
 ```
 
 <a name="executing-artisan-commands"></a>
-### Executing Artisan Commands
+### 執行 Artisan 指令
 
-Laravel Artisan commands may be executed using the `artisan` command:
+Laravel Artisan 指令可以使用 `artisan` 指令來執行：
 
 ```shell
 sail artisan queue:work
 ```
 
 <a name="executing-node-npm-commands"></a>
-### Executing Node / NPM Commands
+### 執行 Node / NPM 指令
 
-Node commands may be executed using the `node` command while NPM commands may be executed using the `npm` command:
+Node 指令可以使用 `node` 指令來執行，而 NPM 指令則可以使用 `npm` 指令來執行：
 
 ```shell
 sail node --version
@@ -198,32 +198,32 @@ sail node --version
 sail npm run dev
 ```
 
-If you wish, you may use Yarn instead of NPM:
+如果您願意，也可以使用 Yarn 取代 NPM：
 
 ```shell
 sail yarn
 ```
 
 <a name="interacting-with-sail-databases"></a>
-## Interacting With Databases
+## 與資料庫互動
 
 <a name="mysql"></a>
 ### MySQL
 
-As you may have noticed, your application's `compose.yaml` file contains an entry for a MySQL container. This container uses a [Docker volume](https://docs.docker.com/storage/volumes/) so that the data stored in your database is persisted even when stopping and restarting your containers.
+您可能已經注意到，應用程式的 `compose.yaml` 檔案包含 MySQL 容器的項目。此容器使用 [Docker 磁碟區](https://docs.docker.com/storage/volumes/)，因此即使停止並重新啟動容器，儲存在資料庫中的資料仍會保留。
 
-In addition, the first time the MySQL container starts, it will create two databases for you. The first database is named using the value of your `DB_DATABASE` environment variable and is for your local development. The second is a dedicated testing database named `testing` and will ensure that your tests do not interfere with your development data.
+此外，MySQL 容器第一次啟動時，會為您建立兩個資料庫。第一個資料庫以 `DB_DATABASE` 環境變數的值命名，用於您的本機開發。第二個是名為 `testing` 的專用測試資料庫，可確保您的測試不會干擾您的開發資料。
 
-Once you have started your containers, you may connect to the MySQL instance within your application by setting your `DB_HOST` environment variable within your application's `.env` file to `mysql`.
+啟動容器後，您可以將應用程式 `.env` 檔案中的 `DB_HOST` 環境變數設定為 `mysql`，即可連線至應用程式內的 MySQL 執行個體。
 
-To connect to your application's MySQL database from your local machine, you may use a graphical database management application such as [TablePlus](https://tableplus.com). By default, the MySQL database is accessible at `localhost` port 3306 and the access credentials correspond to the values of your `DB_USERNAME` and `DB_PASSWORD` environment variables. Or, you may connect as the `root` user, which also utilizes the value of your `DB_PASSWORD` environment variable as its password.
+若要從您的本機連線至應用程式的 MySQL 資料庫，您可以使用圖形化資料庫管理應用程式，例如 [TablePlus](https://tableplus.com)。預設情況下，MySQL 資料庫可透過 `localhost` 的 3306 連接埠存取，而存取認證資料對應於您的 `DB_USERNAME` 與 `DB_PASSWORD` 環境變數的值。或者，您也可以 `root` 使用者身分連線，其密碼同樣使用您的 `DB_PASSWORD` 環境變數的值。
 
 <a name="mongodb"></a>
 ### MongoDB
 
-If you chose to install the [MongoDB](https://www.mongodb.com/) service when installing Sail, your application's `compose.yaml` file contains an entry for a [MongoDB Atlas Local](https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-local-cloud/) container which provides the MongoDB document database with Atlas features like [Search Indexes](https://www.mongodb.com/docs/atlas/atlas-search/). This container uses a [Docker volume](https://docs.docker.com/storage/volumes/) so that the data stored in your database is persisted even when stopping and restarting your containers.
+如果您在安裝 Sail 時選擇安裝 [MongoDB](https://www.mongodb.com/) 服務，應用程式的 `compose.yaml` 檔案會包含 [MongoDB Atlas Local](https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-local-cloud/) 容器的項目，該容器提供具備 [Search Indexes](https://www.mongodb.com/docs/atlas/atlas-search/) 等 Atlas 功能的 MongoDB 文件資料庫。此容器使用 [Docker 磁碟區](https://docs.docker.com/storage/volumes/)，因此即使停止並重新啟動容器，儲存在資料庫中的資料仍會保留。
 
-Once you have started your containers, you may connect to the MongoDB instance within your application by setting your `MONGODB_URI` environment variable within your application's `.env` file to `mongodb://mongodb:27017`. Authentication is disabled by default, but you can set the `MONGODB_USERNAME` and `MONGODB_PASSWORD` environment variables to enable authentication before starting the `mongodb` container. Then, add the credentials to the connection string:
+啟動容器後，您可以將應用程式 `.env` 檔案中的 `MONGODB_URI` 環境變數設定為 `mongodb://mongodb:27017`，即可連線至應用程式內的 MongoDB 執行個體。身分驗證預設為停用，但您可以在啟動 `mongodb` 容器前設定 `MONGODB_USERNAME` 與 `MONGODB_PASSWORD` 環境變數來啟用身分驗證。然後，將認證資料加入連線字串：
 
 ```ini
 MONGODB_USERNAME=user
@@ -231,35 +231,35 @@ MONGODB_PASSWORD=laravel
 MONGODB_URI=mongodb://${MONGODB_USERNAME}:${MONGODB_PASSWORD}@mongodb:27017
 ```
 
-For seamless integration of MongoDB with your application, you can install the [official package maintained by MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/).
+若要讓 MongoDB 與您的應用程式無縫整合，您可以安裝 [由 MongoDB 維護的官方套件](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/)。
 
-To connect to your application's MongoDB database from your local machine, you may use a graphical interface such as [Compass](https://www.mongodb.com/products/tools/compass). By default, the MongoDB database is accessible at `localhost` port `27017`.
+若要從您的本機連線至應用程式的 MongoDB 資料庫，您可以使用圖形化介面，例如 [Compass](https://www.mongodb.com/products/tools/compass)。預設情況下，MongoDB 資料庫可透過 `localhost` 的 `27017` 連接埠存取。
 
 <a name="redis"></a>
 ### Redis
 
-Your application's `compose.yaml` file also contains an entry for a [Redis](https://redis.io) container. This container uses a [Docker volume](https://docs.docker.com/storage/volumes/) so that the data stored in your Redis instance is persisted even when stopping and restarting your containers. Once you have started your containers, you may connect to the Redis instance within your application by setting your `REDIS_HOST` environment variable within your application's `.env` file to `redis`.
+您的應用程式 `compose.yaml` 檔案也包含 [Redis](https://redis.io) 容器的項目。此容器使用 [Docker 磁碟區](https://docs.docker.com/storage/volumes/)，因此即使停止並重新啟動容器，儲存在您 Redis 執行個體中的資料仍會保留。啟動容器後，您可以將應用程式 `.env` 檔案中的 `REDIS_HOST` 環境變數設定為 `redis`，即可連線至應用程式內的 Redis 執行個體。
 
-To connect to your application's Redis database from your local machine, you may use a graphical database management application such as [TablePlus](https://tableplus.com). By default, the Redis database is accessible at `localhost` port 6379.
+若要從您的本機連線至應用程式的 Redis 資料庫，您可以使用圖形化資料庫管理應用程式，例如 [TablePlus](https://tableplus.com)。預設情況下，Redis 資料庫可透過 `localhost` 的 6379 連接埠存取。
 
 <a name="valkey"></a>
 ### Valkey
 
-If you choose to install Valkey service when installing Sail, your application's `compose.yaml` file will contain an entry for [Valkey](https://valkey.io/). This container uses a [Docker volume](https://docs.docker.com/storage/volumes/) so that the data stored in your Valkey instance is persisted even when stopping and restarting your containers. You can connect to this container in your application by setting your `REDIS_HOST` environment variable within your application's `.env` file to `valkey`.
+如果您在安裝 Sail 時選擇安裝 Valkey 服務，應用程式的 `compose.yaml` 檔案將包含 [Valkey](https://valkey.io/) 的項目。此容器使用 [Docker 磁碟區](https://docs.docker.com/storage/volumes/)，因此即使停止並重新啟動容器，儲存在您 Valkey 執行個體中的資料仍會保留。您可以將應用程式 `.env` 檔案中的 `REDIS_HOST` 環境變數設定為 `valkey`，即可在應用程式中連線至此容器。
 
-To connect to your application's Valkey database from your local machine, you may use a graphical database management application such as [TablePlus](https://tableplus.com). By default, the Valkey database is accessible at `localhost` port 6379.
+若要從您的本機連線至應用程式的 Valkey 資料庫，您可以使用圖形化資料庫管理應用程式，例如 [TablePlus](https://tableplus.com)。預設情況下，Valkey 資料庫可透過 `localhost` 的 6379 連接埠存取。
 
 <a name="meilisearch"></a>
 ### Meilisearch
 
-If you chose to install the [Meilisearch](https://www.meilisearch.com) service when installing Sail, your application's `compose.yaml` file will contain an entry for this powerful search engine that is integrated with [Laravel Scout](/docs/{{version}}/scout). Once you have started your containers, you may connect to the Meilisearch instance within your application by setting your `MEILISEARCH_HOST` environment variable to `http://meilisearch:7700`.
+如果您在安裝 Sail 時選擇安裝 [Meilisearch](https://www.meilisearch.com) 服務，應用程式的 `compose.yaml` 檔案將包含這個強大搜尋引擎的項目，它與 [Laravel Scout](/docs/{{version}}/scout) 整合。啟動容器後，您可以將 `MEILISEARCH_HOST` 環境變數設定為 `http://meilisearch:7700`，即可連線至應用程式內的 Meilisearch 執行個體。
 
-From your local machine, you may access Meilisearch's web based administration panel by navigating to `http://localhost:7700` in your web browser.
+從您的本機，您可以將網頁瀏覽器導覽至 `http://localhost:7700`，存取 Meilisearch 的網頁式管理面板。
 
 <a name="typesense"></a>
 ### Typesense
 
-If you chose to install the [Typesense](https://typesense.org) service when installing Sail, your application's `compose.yaml` file will contain an entry for this lightning fast, open-source search engine that is natively integrated with [Laravel Scout](/docs/{{version}}/scout#typesense). Once you have started your containers, you may connect to the Typesense instance within your application by setting the following environment variables:
+如果您在安裝 Sail 時選擇安裝 [Typesense](https://typesense.org) 服務，應用程式的 `compose.yaml` 檔案將包含這個極速的開源搜尋引擎項目，它已原生整合 [Laravel Scout](/docs/{{version}}/scout#typesense)。啟動容器後，您可以設定下列環境變數，即可連線至應用程式內的 Typesense 執行個體：
 
 ```ini
 TYPESENSE_HOST=typesense
@@ -268,14 +268,14 @@ TYPESENSE_PROTOCOL=http
 TYPESENSE_API_KEY=xyz
 ```
 
-From your local machine, you may access Typesense's API via `http://localhost:8108`.
+從您的本機，您可以透過 `http://localhost:8108` 存取 Typesense 的 API。
 
 <a name="file-storage"></a>
-## File Storage
+## 檔案儲存
 
-If you plan to use Amazon S3 to store files while running your application in its production environment, you may wish to install the [RustFS](https://rustfs.com) service when installing Sail. RustFS provides an S3 compatible API that you may use to develop locally using Laravel's `s3` file storage driver without creating "test" storage buckets in your production S3 environment. If you choose to install RustFS while installing Sail, a RustFS configuration section will be added to your application's `compose.yaml` file.
+如果您打算在正式環境中執行應用程式時使用 Amazon S3 儲存檔案，您可能想在安裝 Sail 時安裝 [RustFS](https://rustfs.com) 服務。RustFS 提供與 S3 相容的 API，您可以用它搭配 Laravel 的 `s3` 檔案儲存驅動程式進行本機開發，而不必在您的正式 S3 環境中建立「測試」用的儲存桶。如果您在安裝 Sail 時選擇安裝 RustFS，應用程式的 `compose.yaml` 檔案中會新增 RustFS 設定區段。
 
-By default, your application's `filesystems` configuration file already contains a disk configuration for the `s3` disk. In addition to using this disk to interact with Amazon S3, you may use it to interact with any S3 compatible file storage service such as RustFS by simply modifying the associated environment variables that control its configuration. For example, when using RustFS, your filesystem environment variable configuration should be defined as follows:
+預設情況下，應用程式的 `filesystems` 設定檔已包含 `s3` 磁碟的磁碟設定。除了使用此磁碟與 Amazon S3 互動，您也可以只修改控制其設定的相關環境變數，將它用於與任何 S3 相容的檔案儲存服務（例如 RustFS）互動。例如，使用 RustFS 時，您的檔案系統環境變數設定應定義如下：
 
 ```ini
 FILESYSTEM_DISK=s3
@@ -288,9 +288,9 @@ AWS_USE_PATH_STYLE_ENDPOINT=true
 ```
 
 <a name="running-tests"></a>
-## Running Tests
+## 執行測試
 
-Laravel provides amazing testing support out of the box, and you may use Sail's `test` command to run your applications [feature and unit tests](/docs/{{version}}/testing). Any CLI options that are accepted by Pest / PHPUnit may also be passed to the `test` command:
+Laravel 內建出色的測試支援，您可以使用 Sail 的 `test` 指令來執行應用程式的 [功能測試與單元測試](/docs/{{version}}/testing)。Pest / PHPUnit 所接受的任何 CLI 選項也可以傳遞給 `test` 指令：
 
 ```shell
 sail test
@@ -298,13 +298,13 @@ sail test
 sail test --group orders
 ```
 
-The Sail `test` command is equivalent to running the `test` Artisan command:
+Sail 的 `test` 指令等同於執行 `test` Artisan 指令：
 
 ```shell
 sail artisan test
 ```
 
-By default, Sail will create a dedicated `testing` database so that your tests do not interfere with the current state of your database. In a default Laravel installation, Sail will also configure your `phpunit.xml` file to use this database when executing your tests:
+預設情況下，Sail 會建立專用的 `testing` 資料庫，讓您的測試不會干擾您資料庫目前的狀態。在預設的 Laravel 安裝中，Sail 也會設定您的 `phpunit.xml` 檔案，讓它在執行測試時使用此資料庫：
 
 ```xml
 <env name="DB_DATABASE" value="testing"/>
@@ -313,7 +313,7 @@ By default, Sail will create a dedicated `testing` database so that your tests d
 <a name="laravel-dusk"></a>
 ### Laravel Dusk
 
-[Laravel Dusk](/docs/{{version}}/dusk) provides an expressive, easy-to-use browser automation and testing API. Thanks to Sail, you may run these tests without ever installing Selenium or other tools on your local computer. To get started, uncomment the Selenium service in your application's `compose.yaml` file:
+[Laravel Dusk](/docs/{{version}}/dusk) 提供具表達力且易於使用的瀏覽器自動化與測試 API。得益於 Sail，您不需要在本機上安裝 Selenium 或其他工具，就能執行這些測試。若要開始，請取消註解應用程式 `compose.yaml` 檔案中的 Selenium 服務：
 
 ```yaml
 selenium:
@@ -326,7 +326,7 @@ selenium:
         - sail
 ```
 
-Next, ensure that the `laravel.test` service in your application's `compose.yaml` file has a `depends_on` entry for `selenium`:
+接著，請確保應用程式 `compose.yaml` 檔案中的 `laravel.test` 服務有 `selenium` 的 `depends_on` 項目：
 
 ```yaml
 depends_on:
@@ -335,16 +335,16 @@ depends_on:
     - selenium
 ```
 
-Finally, you may run your Dusk test suite by starting Sail and running the `dusk` command:
+最後，您可以啟動 Sail 並執行 `dusk` 指令，來執行您的 Dusk 測試套件：
 
 ```shell
 sail dusk
 ```
 
 <a name="selenium-on-apple-silicon"></a>
-#### Selenium on Apple Silicon
+#### Apple Silicon 上的 Selenium
 
-If your local machine contains an Apple Silicon chip, your `selenium` service must use the `selenium/standalone-chromium` image:
+如果您的本機含有 Apple Silicon 晶片，您的 `selenium` 服務必須使用 `selenium/standalone-chromium` 映像檔：
 
 ```yaml
 selenium:
@@ -358,9 +358,9 @@ selenium:
 ```
 
 <a name="previewing-emails"></a>
-## Previewing Emails
+## 預覽電子郵件
 
-Laravel Sail's default `compose.yaml` file contains a service entry for [Mailpit](https://github.com/axllent/mailpit). Mailpit intercepts emails sent by your application during local development and provides a convenient web interface so that you can preview your email messages in your browser. When using Sail, Mailpit's default host is `mailpit` and is available via port 1025:
+Laravel Sail 的預設 `compose.yaml` 檔案包含 [Mailpit](https://github.com/axllent/mailpit) 的服務項目。Mailpit 會攔截您的應用程式在本機開發期間寄出的電子郵件，並提供便利的網頁介面，讓您在瀏覽器中預覽電子郵件訊息。使用 Sail 時，Mailpit 的預設主機為 `mailpit`，並可透過 1025 連接埠使用：
 
 ```ini
 MAIL_HOST=mailpit
@@ -368,21 +368,21 @@ MAIL_PORT=1025
 MAIL_ENCRYPTION=null
 ```
 
-When Sail is running, you may access the Mailpit web interface at: http://localhost:8025
+Sail 執行時，您可以透過 http://localhost:8025 存取 Mailpit 網頁介面。
 
-If you chose to install the [Mailtrap Local](https://github.com/mailtrap/mailtrap-local) service when installing Sail, or added it later using the `sail:add` Artisan command, your application's `compose.yaml` file will contain an entry for this email catcher instead. Mailtrap Local's default host is `mailtrap-local` and is available via port 3535:
+如果您在安裝 Sail 時選擇安裝 [Mailtrap Local](https://github.com/mailtrap/mailtrap-local) 服務，或之後使用 `sail:add` Artisan 指令將其新增，應用程式的 `compose.yaml` 檔案將改為包含此郵件捕捉器的項目。Mailtrap Local 的預設主機為 `mailtrap-local`，並可透過 3535 連接埠使用：
 
 ```ini
 MAIL_HOST=mailtrap-local
 MAIL_PORT=3535
 ```
 
-When Sail is running, you may access the Mailtrap Local web interface at: http://localhost:3550
+Sail 執行時，您可以透過 http://localhost:3550 存取 Mailtrap Local 網頁介面。
 
 <a name="sail-container-cli"></a>
-## Container CLI
+## 容器 CLI
 
-Sometimes you may wish to start a Bash session within your application's container. You may use the `shell` command to connect to your application's container, allowing you to inspect its files and installed services as well as execute arbitrary shell commands within the container:
+有時您可能想在應用程式的容器內啟動 Bash 工作階段。您可以使用 `shell` 指令連線至應用程式的容器，讓您檢查容器內的檔案與已安裝的服務，並在容器內執行任意的 Shell 指令：
 
 ```shell
 sail shell
@@ -390,16 +390,16 @@ sail shell
 sail root-shell
 ```
 
-To start a new [Laravel Tinker](https://github.com/laravel/tinker) session, you may execute the `tinker` command:
+若要啟動新的 [Laravel Tinker](https://github.com/laravel/tinker) 工作階段，您可以執行 `tinker` 指令：
 
 ```shell
 sail tinker
 ```
 
 <a name="sail-php-versions"></a>
-## PHP Versions
+## PHP 版本
 
-Sail currently supports serving your application via PHP 8.5, 8.4, 8.3, 8.2, 8.1, or PHP 8.0. The default PHP version used by Sail is currently PHP 8.5. To change the PHP version that is used to serve your application, you should update the `build` definition of the `laravel.test` container in your application's `compose.yaml` file:
+Sail 目前支援以 PHP 8.5、8.4、8.3、8.2、8.1 或 PHP 8.0 提供您的應用程式服務。Sail 目前使用的預設 PHP 版本為 PHP 8.5。若要變更用來提供應用程式服務的 PHP 版本，您應該更新應用程式 `compose.yaml` 檔案中 `laravel.test` 容器的 `build` 定義：
 
 ```yaml
 # PHP 8.5
@@ -421,13 +421,13 @@ context: ./vendor/laravel/sail/runtimes/8.1
 context: ./vendor/laravel/sail/runtimes/8.0
 ```
 
-In addition, you may wish to update your `image` name to reflect the version of PHP being used by your application. This option is also defined in your application's `compose.yaml` file:
+此外，您可能想更新 `image` 名稱，以反映您的應用程式所使用的 PHP 版本。此選項也定義在應用程式的 `compose.yaml` 檔案中：
 
 ```yaml
 image: sail-8.2/app
 ```
 
-After updating your application's `compose.yaml` file, you should rebuild your container images:
+更新應用程式的 `compose.yaml` 檔案後，您應該重建您的容器映像檔：
 
 ```shell
 sail build --no-cache
@@ -436,9 +436,9 @@ sail up
 ```
 
 <a name="sail-php-extensions"></a>
-### Additional PHP Extensions
+### 其他 PHP 擴充功能
 
-Sail's runtime images include a common set of PHP extensions. If your application requires additional extensions, you may install them when building the image by adding a space-separated `PHP_EXTENSIONS` build argument to the `laravel.test` service in your application's `compose.yaml` file:
+Sail 的執行階段映像檔包含一組常見的 PHP 擴充功能。如果您的應用程式需要其他擴充功能，您可以在建置映像檔時，將以空格分隔的 `PHP_EXTENSIONS` 建置引數加入應用程式 `compose.yaml` 檔案中的 `laravel.test` 服務，來安裝這些擴充功能：
 
 ```yaml
 build:
@@ -447,12 +447,12 @@ build:
         PHP_EXTENSIONS: 'gmp imagick'
 ```
 
-After updating your application's `compose.yaml` file, you should rebuild your container images.
+更新應用程式的 `compose.yaml` 檔案後，您應該重建您的容器映像檔。
 
 <a name="sail-node-versions"></a>
-## Node Versions
+## Node 版本
 
-Sail installs Node 24 by default. To change the Node version that is installed when building your images, you may update the `build.args` definition of the `laravel.test` service in your application's `compose.yaml` file:
+Sail 預設會安裝 Node 24。若要變更建置映像檔時所安裝的 Node 版本，您可以更新應用程式 `compose.yaml` 檔案中 `laravel.test` 服務的 `build.args` 定義：
 
 ```yaml
 build:
@@ -461,7 +461,7 @@ build:
         NODE_VERSION: '18'
 ```
 
-After updating your application's `compose.yaml` file, you should rebuild your container images:
+更新應用程式的 `compose.yaml` 檔案後，您應該重建您的容器映像檔：
 
 ```shell
 sail build --no-cache
@@ -470,15 +470,15 @@ sail up
 ```
 
 <a name="sharing-your-site"></a>
-## Sharing Your Site
+## 分享您的網站
 
-Sometimes you may need to share your site publicly in order to preview your site for a colleague or to test webhook integrations with your application. To share your site, you may use the `share` command. After executing this command, you will be issued a random `laravel-sail.site` URL that you may use to access your application:
+有時您可能需要公開分享您的網站，以便為同事預覽您的網站，或測試與您的應用程式的 webhook 整合。若要分享您的網站，您可以使用 `share` 指令。執行此指令後，您會取得一個隨機的 `laravel-sail.site` URL，可用來存取您的應用程式：
 
 ```shell
 sail share
 ```
 
-When sharing your site via the `share` command, you should configure your application's trusted proxies using the `trustProxies` middleware method in your application's `bootstrap/app.php` file. Otherwise, URL generation helpers such as `url` and `route` will be unable to determine the correct HTTP host that should be used during URL generation:
+透過 `share` 指令分享網站時，您應該在應用程式的 `bootstrap/app.php` 檔案中，使用 `trustProxies` 中介層方法設定應用程式的受信任代理。否則，像是 `url` 與 `route` 等 URL 產生輔助函式將無法判斷在產生 URL 時應使用的正確 HTTP 主機：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -486,42 +486,42 @@ When sharing your site via the `share` command, you should configure your applic
 })
 ```
 
-If you would like to choose the subdomain for your shared site, you may provide the `subdomain` option when executing the `share` command:
+如果您想為分享的網站選擇子網域，您可以在執行 `share` 指令時提供 `subdomain` 選項：
 
 ```shell
 sail share --subdomain=my-sail-site
 ```
 
 > [!NOTE]
-> The `share` command is powered by [Expose](https://github.com/beyondcode/expose), an open source tunneling service by [BeyondCode](https://beyondco.de).
+> `share` 指令由 [Expose](https://github.com/beyondcode/expose) 提供技術支援，這是由 [BeyondCode](https://beyondco.de) 提供的開源通道服務。
 
 <a name="debugging-with-xdebug"></a>
-## Debugging With Xdebug
+## 使用 Xdebug 除錯
 
-Laravel Sail's Docker configuration includes support for [Xdebug](https://xdebug.org/), a popular and powerful debugger for PHP. To enable Xdebug, ensure you have [published your Sail configuration](#sail-customization). Then, add the following variables to your application's `.env` file to configure Xdebug:
+Laravel Sail 的 Docker 設定包含對 [Xdebug](https://xdebug.org/) 的支援，這是一個受歡迎且功能強大的 PHP 除錯器。若要啟用 Xdebug，請確保您已[發佈您的 Sail 設定](#sail-customization)。然後，將下列變數加入應用程式的 `.env` 檔案，以設定 Xdebug：
 
 ```ini
 SAIL_XDEBUG_MODE=develop,debug,coverage
 ```
 
-Next, ensure that your published `php.ini` file includes the following configuration so that Xdebug is activated in the specified modes:
+接著，請確保您已發佈的 `php.ini` 檔案包含下列設定，以便在指定的模式下啟用 Xdebug：
 
 ```ini
 [xdebug]
 xdebug.mode=${XDEBUG_MODE}
 ```
 
-After modifying the `php.ini` file, remember to rebuild your Docker images so that your changes to the `php.ini` file take effect:
+修改 `php.ini` 檔案後，請記得重建您的 Docker 映像檔，讓您對 `php.ini` 檔案的變更生效：
 
 ```shell
 sail build --no-cache
 ```
 
-#### Linux Host IP Configuration
+#### Linux 主機 IP 設定
 
-Internally, the `XDEBUG_CONFIG` environment variable is defined as `client_host=host.docker.internal` so that Xdebug will be properly configured for Mac and Windows (WSL2). If your local machine is running Linux and you're using Docker 20.10+, `host.docker.internal` is available, and no manual configuration is required.
+在內部，`XDEBUG_CONFIG` 環境變數定義為 `client_host=host.docker.internal`，以便為 Mac 與 Windows（WSL2）正確設定 Xdebug。如果您的本機執行 Linux 且使用 Docker 20.10+，`host.docker.internal` 即可使用，無須手動設定。
 
-For Docker versions older than 20.10, `host.docker.internal` is not supported on Linux, and you will need to manually define the host IP. To do this, configure a static IP for your container by defining a custom network in your `compose.yaml` file:
+對於早於 20.10 的 Docker 版本，Linux 不支援 `host.docker.internal`，您將需要手動定義主機 IP。若要這麼做，請在您的 `compose.yaml` 檔案中定義自訂網路，為您的容器設定靜態 IP：
 
 ```yaml
 networks:
@@ -537,16 +537,16 @@ services:
         ipv4_address: 172.20.0.2
 ```
 
-Once you have set the static IP, define the SAIL_XDEBUG_CONFIG variable within your application's .env file:
+設定靜態 IP 後，請在應用程式的 .env 檔案中定義 SAIL_XDEBUG_CONFIG 變數：
 
 ```ini
 SAIL_XDEBUG_CONFIG="client_host=172.20.0.2"
 ```
 
 <a name="xdebug-cli-usage"></a>
-### Xdebug CLI Usage
+### Xdebug CLI 用法
 
-A `sail debug` command may be used to start a debugging session when running an Artisan command:
+在執行 Artisan 指令時，可以使用 `sail debug` 指令來啟動除錯工作階段：
 
 ```shell
 # Run an Artisan command without Xdebug...
@@ -557,25 +557,25 @@ sail debug migrate
 ```
 
 <a name="xdebug-browser-usage"></a>
-### Xdebug Browser Usage
+### Xdebug 瀏覽器用法
 
-To debug your application while interacting with the application via a web browser, follow the [instructions provided by Xdebug](https://xdebug.org/docs/step_debug#web-application) for initiating an Xdebug session from the web browser.
+若要在透過網頁瀏覽器與應用程式互動時除錯您的應用程式，請依照 [Xdebug 提供的指示](https://xdebug.org/docs/step_debug#web-application) 來從網頁瀏覽器起始 Xdebug 工作階段。
 
-If you're using PhpStorm, please review JetBrains' documentation regarding [zero-configuration debugging](https://www.jetbrains.com/help/phpstorm/zero-configuration-debugging.html).
+如果您使用 PhpStorm，請參閱 JetBrains 關於[零組態除錯](https://www.jetbrains.com/help/phpstorm/zero-configuration-debugging.html)的說明文件。
 
 > [!WARNING]
-> Laravel Sail relies on `artisan serve` to serve your application. The `artisan serve` command only accepts the `XDEBUG_CONFIG` and `XDEBUG_MODE` variables as of Laravel version 8.53.0. Older versions of Laravel (8.52.0 and below) do not support these variables and will not accept debug connections.
+> Laravel Sail 依賴 `artisan serve` 來提供您的應用程式服務。自 Laravel 8.53.0 版起，`artisan serve` 指令僅接受 `XDEBUG_CONFIG` 與 `XDEBUG_MODE` 變數。較舊的 Laravel 版本（8.52.0 及更早）不支援這些變數，並且不會接受除錯連線。
 
 <a name="sail-customization"></a>
-## Customization
+## 自訂
 
-Since Sail is just Docker, you are free to customize nearly everything about it. To publish Sail's own Dockerfiles, you may execute the `sail:publish` command:
+由於 Sail 本質上就是 Docker，您可以自由地自訂幾乎所有內容。若要發佈 Sail 自己的 Dockerfile，您可以執行 `sail:publish` 指令：
 
 ```shell
 sail artisan sail:publish
 ```
 
-After running this command, the Dockerfiles and other configuration files used by Laravel Sail will be placed within a `docker` directory in your application's root directory. After customizing your Sail installation, you may wish to change the image name for the application container in your application's `compose.yaml` file. After doing so, rebuild your application's containers using the `build` command. Assigning a unique name to the application image is particularly important if you are using Sail to develop multiple Laravel applications on a single machine:
+執行此指令後，Laravel Sail 所使用的 Dockerfile 與其他設定檔將放置在您應用程式根目錄的 `docker` 目錄中。自訂 Sail 安裝後，您可能想變更應用程式 `compose.yaml` 檔案中應用程式容器的映像檔名稱。這麼做之後，請使用 `build` 指令重建您的應用程式容器。如果您使用 Sail 在同一台機器上開發多個 Laravel 應用程式，為應用程式映像檔指派唯一名稱特別重要：
 
 ```shell
 sail build --no-cache

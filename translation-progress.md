@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 52/108 ファイル
+実測: 2026-12-22 JST / 総行数 100,691 行 / 完了 56/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -37,7 +37,7 @@
 | 13 | providers.md | 218 | 未訳 |
 | 14 | facades.md | 366 | 未訳 |
 | 15 | routing.md | 1070 | 完了 |
-| 16 | middleware.md | 549 | 未訳 |
+| 16 | middleware.md | 549 | 完了 |
 | 17 | csrf.md | 147 | 未訳 |
 | 18 | controllers.md | 811 | 完了 |
 | 19 | requests.md | 973 | 完了 |
@@ -121,12 +121,12 @@
 | 97 | prompts.md | 1604 | 完了 |
 | 98 | pulse.md | 834 | 完了 |
 | 99 | reverb.md | 346 | 未訳 |
-| 100 | sail.md | 582 | 未訳 |
-| 101 | sanctum.md | 524 | 未訳 |
+| 100 | sail.md | 582 | 完了 |
+| 101 | sanctum.md | 524 | 完了 |
 | 102 | scout.md | 1450 | 完了 |
 | 103 | socialite.md | 302 | 未訳 |
 | 104 | telescope.md | 513 | 未訳 |
-| 105 | valet.md | 560 | 未訳 |
+| 105 | valet.md | 560 | 完了 |
 | 106 | documentation.md | 118 | 未訳 |
 | 107 | license.md | 20 | 原文維持 |
 | 108 | readme.md | 7 | 未訳 |

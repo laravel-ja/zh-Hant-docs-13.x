@@ -139,3 +139,9 @@
 # AI agents = AI 代理 / channel（日誌）= 通道 / formatter = 格式化器 / processor = 處理器
 # truncation（ログ）= 截斷（既存の「清空」は別文脈）
 #
+# 翻訳中に確定した用語（第14波・2026-12-22）
+# Docker volume = Docker 磁碟區 / tunneling service = 通道服務 / PHP extensions = PHP 擴充功能
+# Docker context = Docker 環境（context）/ park（parked）= 停放／已停放 / daemon = 常駐程式
+# socket = 通訊端 / site = 網站 / stateful = 具狀態（stateful domain = 具狀態網域）
+# personal access token = 個人存取權杖 / authorizer はコード表記のまま英語
+#
