@@ -42,7 +42,7 @@
 
 Laravel 的資料庫查詢建構器提供了方便且流暢的介面，用來建立與執行資料庫查詢。您可以用它在應用程式中執行大多數的資料庫操作，而且它能與 Laravel 支援的所有資料庫系統完美搭配。
 
-Laravel 查詢建構器使用 PDO 參數繫結來保護您的應用程式免受 SQL 插入攻擊。傳遞給查詢建構器作為查詢繫結的字串不需要清理或消毒。
+Laravel 查詢建構器使用 PDO 參數繫結來保護您的應用程式免受 SQL 插入攻擊。傳遞給查詢建構器作為查詢繫結的字串不需要清理或過濾。
 
 > [!WARNING]
 > PDO 不支援繫結欄位名稱。因此，您絕不應允許使用者輸入決定查詢所參照的欄位名稱，包括「order by」欄位。
@@ -56,7 +56,7 @@ Laravel 查詢建構器使用 PDO 參數繫結來保護您的應用程式免受 
 <a name="retrieving-all-rows-from-a-table"></a>
 #### 從資料表擷取所有資料列
 
-您可以使用 `DB` 門面提供的 `table` 方法來開始查詢。`table` 方法會傳回指定資料表的流暢查詢建構器實例，讓您將更多條件串接至查詢，最後再使用 `get` 方法擷取查詢的結果：
+您可以使用 `DB` 門面提供的 `table` 方法來開始查詢。`table` 方法會傳回指定資料表的流暢查詢建構器執行個體，讓您將更多條件串接至查詢，最後再使用 `get` 方法擷取查詢的結果：
 
 ```php
 <?php
@@ -80,7 +80,7 @@ class UserController extends Controller
 }
 ```
 
-`get` 方法會傳回包含查詢結果的 `Illuminate\Support\Collection` 實例，其中每個結果都是 PHP `stdClass` 物件的實例。您可以將欄位當作物件的屬性來存取，即可取得該欄位的值：
+`get` 方法會傳回包含查詢結果的 `Illuminate\Support\Collection` 執行個體，其中每個結果都是 PHP `stdClass` 物件的執行個體。您可以將欄位當作物件的屬性來存取，即可取得該欄位的值：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -93,7 +93,7 @@ foreach ($users as $user) {
 ```
 
 > [!NOTE]
-> Laravel 集合提供了各種極為強大的方法，用於對應與化簡資料。如需 Laravel 集合的詳細資訊，請參閱[集合說明文件](/docs/{{version}}/collections)。
+> Laravel 集合提供了各種極為強大的方法，用於映射與化簡資料。如需 Laravel 集合的詳細資訊，請參閱[集合說明文件](/docs/{{version}}/collections)。
 
 <a name="retrieving-a-single-row-column-from-a-table"></a>
 #### 從資料表擷取單一資料列／欄位
@@ -133,7 +133,7 @@ $user = DB::table('users')->find(3);
 <a name="retrieving-a-list-of-column-values"></a>
 #### 擷取欄位值清單
 
-如果您想擷取包含單一欄位值的 `Illuminate\Support\Collection` 實例，可以使用 `pluck` 方法。在此範例中，我們會擷取使用者標題的集合：
+如果您想擷取包含單一欄位值的 `Illuminate\Support\Collection` 執行個體，可以使用 `pluck` 方法。在此範例中，我們會擷取使用者標題的集合：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -214,7 +214,7 @@ DB::table('users')->where(function ($query) {
 <a name="streaming-results-lazily"></a>
 ### 延遲串流結果
 
-`lazy` 方法的運作方式與 [chunk 方法](#chunking-results)類似，都會分塊執行查詢。不過，`lazy()` 方法不會將每個區塊傳入回呼，而是傳回 [LazyCollection](/docs/{{version}}/collections#lazy-collections)，讓您以單一資料流的方式與結果互動：
+`lazy` 方法的運作方式與 [chunk 方法](#chunking-results)類似，都會分塊執行查詢。不過，`lazy()` 方法不會將每個區塊傳入回呼，而是傳回 [LazyCollection](/docs/{{version}}/collections#lazy-collections)，讓您以單一串流的方式與結果互動：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -224,7 +224,7 @@ DB::table('users')->orderBy('id')->lazy()->each(function (object $user) {
 });
 ```
 
-同樣地，如果您打算在逐一查看擷取到的記錄時更新它們，最好改用 `lazyById` 或 `lazyByIdDesc` 方法。這些方法會根據記錄的主鍵自動分頁結果：
+同樣地，如果您打算在迭代擷取到的記錄時更新它們，最好改用 `lazyById` 或 `lazyByIdDesc` 方法。這些方法會根據記錄的主鍵自動分頁結果：
 
 ```php
 DB::table('users')->where('active', false)
@@ -236,7 +236,7 @@ DB::table('users')->where('active', false)
 ```
 
 > [!WARNING]
-> 在逐一查看記錄時更新或刪除它們，對主鍵或外部鍵的任何變更都可能影響分塊查詢。這可能導致記錄未被包含在結果中。
+> 在迭代記錄時更新或刪除它們，對主鍵或外部鍵的任何變更都可能影響分塊查詢。這可能導致記錄未被包含在結果中。
 
 <a name="aggregates"></a>
 ### 彙總
@@ -296,7 +296,7 @@ $users = DB::table('users')
 $users = DB::table('users')->distinct()->get();
 ```
 
-如果您已經有查詢建構器實例，並想將欄位新增至其現有的 select 子句，可以使用 `addSelect` 方法：
+如果您已經有查詢建構器執行個體，並想將欄位新增至其現有的 select 子句，可以使用 `addSelect` 方法：
 
 ```php
 $query = DB::table('users')->select('name');
@@ -318,12 +318,12 @@ $users = DB::table('users')
 ```
 
 > [!WARNING]
-> 原始陳述式會以字串形式注入查詢中，因此您應格外小心，避免產生 SQL 插入攻擊的弱點。
+> 原始陳述式會以字串形式注入查詢中，因此您應格外小心，避免產生 SQL 插入攻擊的漏洞。
 
 <a name="raw-methods"></a>
 ### 原始方法
 
-除了使用 `DB::raw` 方法之外，您也可以使用下列方法將原始運算式插入查詢的各個部分。**請記住，Laravel 無法保證任何使用原始運算式的查詢都能免於 SQL 插入攻擊的弱點。**
+除了使用 `DB::raw` 方法之外，您也可以使用下列方法將原始運算式插入查詢的各個部分。**請記住，Laravel 無法保證任何使用原始運算式的查詢都能免於 SQL 插入攻擊的漏洞。**
 
 <a name="selectraw"></a>
 #### `selectRaw`
@@ -430,7 +430,7 @@ $sizes = DB::table('sizes')
 <a name="advanced-join-clauses"></a>
 #### 進階聯結子句
 
-您也可以指定更進階的聯結子句。首先，將閉包傳遞給 `join` 方法作為第二個引數。該閉包會收到 `Illuminate\Database\Query\JoinClause` 實例，讓您指定「join」子句的條件：
+您也可以指定更進階的聯結子句。首先，將閉包傳遞給 `join` 方法作為第二個引數。該閉包會收到 `Illuminate\Database\Query\JoinClause` 執行個體，讓您指定「join」子句的條件：
 
 ```php
 DB::table('users')
@@ -474,7 +474,7 @@ $users = DB::table('users')
 > [!WARNING]
 > 側向聯結目前由 PostgreSQL、MySQL >= 8.0.14 與 SQL Server 支援。
 
-您可以使用 `joinLateral` 與 `leftJoinLateral` 方法，與子查詢執行「側向聯結」。這些方法各自接受兩個引數：子查詢及其資料表別名。聯結條件應在指定子查詢的 `where` 子句中指定。側向聯結會針對每個資料列評估，並可參照子查詢之外的欄位。
+您可以使用 `joinLateral` 與 `leftJoinLateral` 方法，與子查詢執行「側向聯結」。這些方法各自接受兩個引數：子查詢及其資料表別名。聯結條件應在給定子查詢的 `where` 子句中指定。側向聯結會針對每個資料列進行評估，並可參照子查詢之外的欄位。
 
 在此範例中，我們將擷取使用者集合，以及每位使用者最近的三篇部落格文章。結果集中每位使用者最多可產生三個資料列：分別對應其最近的三篇部落格文章。聯結條件是在子查詢內以 `whereColumn` 子句指定，參照目前的使用者資料列：
 
@@ -575,7 +575,7 @@ $users = DB::table('users')->where([
 <a name="or-where-clauses"></a>
 ### Or Where 子句
 
-當您串接對查詢建構器 `where` 方法的呼叫時，「where」子句會使用 `and` 運算子串接在一起。不過，您可以使用 `orWhere` 方法，以 `or` 運算子將子句加入查詢。`orWhere` 方法接受與 `where` 方法相同的引數：
+當您串接對查詢建構器 `where` 方法的呼叫時，「where」子句會使用 `and` 運算子連接在一起。不過，您可以使用 `orWhere` 方法，以 `or` 運算子將子句加入查詢。`orWhere` 方法接受與 `where` 方法相同的引數：
 
 ```php
 $users = DB::table('users')
@@ -610,7 +610,7 @@ select * from users where votes > 100 or (name = 'Abigail' and votes > 50)
 <a name="where-not-clauses"></a>
 ### Where Not 子句
 
-`whereNot` 與 `orWhereNot` 方法可用來對指定的查詢條件群組取否定。例如，下列查詢會排除正在清倉或價格低於十的產品：
+`whereNot` 與 `orWhereNot` 方法可用來將指定的查詢條件群組取反。例如，下列查詢會排除正在清倉或價格低於十的產品：
 
 ```php
 $products = DB::table('products')
@@ -1084,7 +1084,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-如您所見，將閉包傳入 `where` 方法會指示查詢建構器開始一個條件群組。該閉包會收到查詢建構器實例，您可以用它設定應包含在括號群組內的條件。上述範例會產生下列 SQL：
+如您所見，將閉包傳入 `where` 方法會指示查詢建構器開始一個條件群組。該閉包會收到查詢建構器執行個體，您可以用它設定應包含在括號群組內的條件。上述範例會產生下列 SQL：
 
 ```sql
 select * from users where name = 'John' and (votes > 100 or title = 'Admin')
@@ -1099,7 +1099,7 @@ select * from users where name = 'John' and (votes > 100 or title = 'Admin')
 <a name="where-exists-clauses"></a>
 ### Where Exists 子句
 
-`whereExists` 方法可讓您撰寫「where exists」SQL 子句。`whereExists` 方法接受一個閉包，該閉包會收到查詢建構器實例，讓您定義應放置在「exists」子句內的查詢：
+`whereExists` 方法可讓您撰寫「where exists」SQL 子句。`whereExists` 方法接受一個閉包，該閉包會收到查詢建構器執行個體，讓您定義應放置在「exists」子句內的查詢：
 
 ```php
 $users = DB::table('users')
@@ -1183,7 +1183,7 @@ $users = DB::table('users')
 > [!NOTE]
 > 向量相似度子句目前支援使用 `pgvector` 擴充功能的 PostgreSQL 連線，以及 MariaDB 11.7 或更新版本。如需定義向量欄位與索引的資訊，請參閱[遷移說明文件](/docs/{{version}}/migrations#available-column-types)。
 
-`whereVectorSimilarTo` 方法會依與給定向量的餘弦相似度篩選結果，並依相關性排序結果。`minSimilarity` 閾值應為 `0.0` 到 `1.0` 之間的值，其中 `1.0` 表示完全相同：
+`whereVectorSimilarTo` 方法會依與給定向量的餘弦相似度篩選結果，並依相關性排序結果。`minSimilarity` 臨界值應為 `0.0` 到 `1.0` 之間的值，其中 `1.0` 表示完全相同：
 
 ```php
 $documents = DB::table('documents')
@@ -1601,7 +1601,7 @@ DB::table('users')
     ->get();
 ```
 
-雖然不是強制性的，但建議將悲觀鎖定包裝在[交易](/docs/{{version}}/database#database-transactions)中。這可確保擷取到的資料在整個操作完成之前，在資料庫中維持不變。若發生失敗，交易會回復任何變更並自動釋放鎖定：
+雖然不是強制性的，但建議將悲觀鎖定包裝在[交易](/docs/{{version}}/database#database-transactions)中。這可確保擷取到的資料在整個操作完成之前，在資料庫中維持不變。若發生失敗，交易會回溯任何變更並自動釋放鎖定：
 
 ```php
 DB::transaction(function () {
@@ -1716,11 +1716,11 @@ DB::table('flights')
 ```
 
 <a name="query-pipes"></a>
-#### 查詢管道
+#### 查詢管線
 
 `tap` 方法一律會傳回查詢建構器。如果您想擷取一個會執行查詢並傳回另一個值的物件，可以改用 `pipe` 方法。
 
-請考慮下列包含應用程式中共通使用的[分頁](/docs/{{version}}/pagination)邏輯的查詢物件。與將查詢條件套用至查詢的 `DestinationFilter` 不同，`Paginate` 物件會執行查詢並傳回分頁器實例：
+請考慮下列包含整個應用程式共用的[分頁](/docs/{{version}}/pagination)邏輯的查詢物件。與將查詢條件套用至查詢的 `DestinationFilter` 不同，`Paginate` 物件會執行查詢並傳回分頁器執行個體：
 
 ```php
 <?php

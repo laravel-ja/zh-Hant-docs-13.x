@@ -30,7 +30,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-Laravel 的預設應用程式結構旨在為大型與小型應用程式提供極佳的起點。不過，您可以自由依照自己的喜好組織應用程式。Laravel 對於任何給定類別的位置幾乎沒有限制——只要 Composer 能夠自動載入該類別即可。
+Laravel 的預設應用程式結構旨在為大型與小型應用程式提供極佳的起點。不過，您可以自由依照自己的喜好組織應用程式。Laravel 對於任何特定類別的位置幾乎沒有限制——只要 Composer 能夠自動載入該類別即可。
 
 <a name="the-root-directory"></a>
 ## 根目錄
@@ -85,7 +85,7 @@ Laravel 的預設應用程式結構旨在為大型與小型應用程式提供極
 
 `storage` 目錄包含您的日誌、編譯後的 Blade 範本、以檔案為基礎的工作階段、檔案快取，以及由框架產生的其他檔案。此目錄劃分為 `app`、`framework` 與 `logs` 目錄。`app` 目錄可用於存放應用程式產生的任何檔案。`framework` 目錄用於存放框架產生的檔案與快取。最後，`logs` 目錄包含您應用程式的日誌檔案。
 
-`storage/app/public` 目錄可用於存放應可供公開存取的使用者產生檔案，例如個人檔案頭像。您應該在 `public/storage` 建立指向此目錄的符號連結。您可以使用 `php artisan storage:link` Artisan 指令來建立該連結。
+`storage/app/public` 目錄可用於存放使用者產生的檔案，例如個人檔案頭像，這些檔案應可供公開存取。您應該在 `public/storage` 建立指向此目錄的符號連結。您可以使用 `php artisan storage:link` Artisan 指令來建立該連結。
 
 <a name="the-tests-directory"></a>
 ### Tests 目錄
@@ -104,7 +104,7 @@ Laravel 的預設應用程式結構旨在為大型與小型應用程式提供極
 
 根據預設，`app` 目錄包含 `Http`、`Models` 與 `Providers` 目錄。不過，隨著時間推移，當您使用 make Artisan 指令產生類別時，app 目錄內將會產生各種其他目錄。例如，在您執行 `make:command` Artisan 指令以產生指令類別之前，`app/Console` 目錄不會存在。
 
-`Console` 與 `Http` 目錄都會在下方的各自章節中進一步說明，但您可以將 `Console` 與 `Http` 目錄視為提供進入您應用程式核心的 API。HTTP 協定與 CLI 都是用來與您的應用程式互動的機制，但它們實際上並不包含應用程式邏輯。換句話說，它們是對您的應用程式下達指令的兩種方式。`Console` 目錄包含您所有的 Artisan 指令，而 `Http` 目錄則包含您的控制器、中介層與請求。
+`Console` 與 `Http` 目錄都會在下方的各自章節中進一步說明，但您可以將 `Console` 與 `Http` 目錄視為提供通往您應用程式核心的 API。HTTP 協定與 CLI 都是用來與您的應用程式互動的機制，但它們實際上並不包含應用程式邏輯。換句話說，它們是對您的應用程式下達指令的兩種方式。`Console` 目錄包含您所有的 Artisan 指令，而 `Http` 目錄則包含您的控制器、中介層與請求。
 
 > [!NOTE]
 > `app` 目錄中的許多類別都可以透過 Artisan 指令產生。若要檢視可用的指令，請在您的終端機中執行 `php artisan list make` 指令。
@@ -142,7 +142,7 @@ Laravel 的預設應用程式結構旨在為大型與小型應用程式提供極
 <a name="the-listeners-directory"></a>
 ### Listeners 目錄
 
-此目錄預設不存在，但會在您執行 `event:generate` 或 `make:listener` Artisan 指令時為您建立。`Listeners` 目錄包含處理您[事件](/docs/{{version}}/events)的類別。事件監聽器會接收事件執行個體，並在事件被觸發時執行相應的邏輯。例如，`UserRegistered` 事件可能會由 `SendWelcomeEmail` 監聽器處理。
+此目錄預設不存在，但會在您執行 `event:generate` 或 `make:listener` Artisan 指令時為您建立。`Listeners` 目錄包含處理您[事件](/docs/{{version}}/events)的類別。事件監聽器會接收事件執行個體，並在事件被觸發時執行對應的邏輯。例如，`UserRegistered` 事件可能會由 `SendWelcomeEmail` 監聽器處理。
 
 <a name="the-mail-directory"></a>
 ### Mail 目錄
@@ -167,7 +167,7 @@ Laravel 的預設應用程式結構旨在為大型與小型應用程式提供極
 <a name="the-providers-directory"></a>
 ### Providers 目錄
 
-`Providers` 目錄包含您應用程式的所有[服務提供者](/docs/{{version}}/providers)。服務提供者會在服務容器中繫結服務、註冊事件，或執行任何其他讓應用程式準備好迎接進來的請求的工作，藉此啟動您的應用程式。
+`Providers` 目錄包含您應用程式的所有[服務提供者](/docs/{{version}}/providers)。服務提供者會在服務容器中繫結服務、註冊事件，或執行任何其他讓應用程式為接收請求做好準備的工作，藉此啟動您的應用程式。
 
 在全新的 Laravel 應用程式中，此目錄已經包含 `AppServiceProvider`。您可以隨時視需要將自己的服務提供者加入此目錄。
 

@@ -24,7 +24,7 @@
     - [將郵件排入佇列](#queueing-mail)
 - [渲染 Mailable](#rendering-mailables)
     - [在瀏覽器中預覽 Mailable](#previewing-mailables-in-the-browser)
-- [在地化 Mailable](#localizing-mailables)
+- [本地化 Mailable](#localizing-mailables)
 - [測試](#testing-mailables)
     - [測試 Mailable 內容](#testing-mailable-content)
     - [測試 Mailable 傳送](#testing-mailable-sending)
@@ -46,7 +46,7 @@ Laravel 的電子郵件服務可透過應用程式的 `config/mail.php` 設定�
 在您的 `mail` 設定檔中，您會找到一個 `mailers` 設定陣列。此陣列包含了 Laravel 所支援的每個主要郵件驅動程式／傳輸的範例設定項目，而 `default` 設定值則決定了當您的應用程式需要傳送電子郵件訊息時，預設會使用哪個郵件傳送器。
 
 <a name="driver-prerequisites"></a>
-### 驅動程式／傳輸前置需求
+### 驅動程式／傳輸先決條件
 
 以 API 為基礎的驅動程式（例如 Mailgun、Postmark 與 Resend）通常比透過 SMTP 伺服器傳送郵件更簡單且更快速。只要情況允許，我們建議您使用這類驅動程式之一。
 
@@ -197,7 +197,7 @@ composer require aws/aws-sdk-php
 ],
 ```
 
-若要透過工作階段權杖使用 AWS 的[暫時憑證](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html)，您可以在應用程式的 SES 設定中加上 `token` 鍵：
+若要透過工作階段權杖使用 AWS 的[暫時性認證資料](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html)，您可以在應用程式的 SES 設定中加上 `token` 鍵：
 
 ```php
 'ses' => [
@@ -258,7 +258,7 @@ public function headers(): Headers
 
 有時，您設定用來傳送應用程式郵件的外部服務可能會無法使用。在這種情況下，定義一個或多個備援郵件傳遞設定，以便在主要傳遞驅動程式無法使用時使用，可能會很有幫助。
 
-為此，您應該在應用程式的 `mail` 設定檔中定義一個使用 `failover` 傳輸的郵件傳送器。應用程式 `failover` 郵件傳送器的設定陣列應包含一個 `mailers` 陣列，用來指定選擇已設定郵件傳送器進行傳遞的順序：
+為此，您應該在應用程式的 `mail` 設定檔中定義一個使用 `failover` 傳輸的郵件傳送器。應用程式 `failover` 郵件傳送器的設定陣列應包含一個 `mailers` 陣列，用來指定已設定的郵件傳送器進行傳遞時的選用順序：
 
 ```php
 'mailers' => [
@@ -648,7 +648,7 @@ public function attachments(): array
 <a name="inline-attachments"></a>
 ### 內嵌附件
 
-將內嵌圖片嵌入電子郵件通常很麻煩；不過，Laravel 提供了一個便利的方式來將圖片附加到您的電子郵件。若要嵌入內嵌圖片，請在電子郵件範本中使用 `$message` 變數上的 `embed` 方法。Laravel 會自動讓 `$message` 變數可供所有電子郵件範本使用，因此您不需要擔心需要手動傳遞它：
+將內嵌圖片嵌入電子郵件通常很麻煩；不過，Laravel 提供了一個便利的方式來將圖片附加到您的電子郵件。若要嵌入內嵌圖片，請在電子郵件範本中使用 `$message` 變數上的 `embed` 方法。Laravel 會自動讓 `$message` 變數可供所有電子郵件範本使用，因此您不必擔心要手動傳遞它：
 
 ```blade
 <body>
@@ -797,7 +797,7 @@ public function envelope(): Envelope
 <a name="customizing-the-symfony-message"></a>
 ### 自訂 Symfony 訊息
 
-Laravel 的郵件功能由 Symfony Mailer 所驅動。Laravel 允許您註冊自訂的回呼，這些回呼會在傳送訊息之前，以 Symfony Message 執行個體來叫用。這讓您有機會在訊息送出之前深入自訂訊息。若要達成這一點，請在您的 `Envelope` 定義上定義一個 `using` 參數：
+Laravel 的郵件功能由 Symfony Mailer 所驅動。Laravel 允許您註冊自訂的回呼，這些回呼會在傳送訊息之前，以 Symfony Message 執行個體為參數被叫用。這讓您有機會在訊息送出之前深入自訂訊息。若要達成這一點，請在您的 `Envelope` 定義上定義一個 `using` 參數：
 
 ```php
 use Illuminate\Mail\Mailables\Envelope;
@@ -903,7 +903,7 @@ This is the panel content.
 <a name="table-component"></a>
 #### 表格元件
 
-表格元件可讓您將 Markdown 表格轉換為 HTML 表格。此元件接受 Markdown 表格作為其內容。表格欄的對齊方式可透過預設的 Markdown 表格對齊語法來支援：
+表格元件可讓您將 Markdown 表格轉換為 HTML 表格。此元件接受 Markdown 表格作為其內容。表格欄位的對齊方式可透過預設的 Markdown 表格對齊語法來支援：
 
 ```blade
 <x-mail::table>
@@ -917,18 +917,18 @@ This is the panel content.
 <a name="customizing-the-components"></a>
 ### 自訂元件
 
-您可以將所有的 Markdown 郵件元件匯出到自己的應用程式以進行自訂。若要匯出元件，請使用 `vendor:publish` Artisan 指令發布 `laravel-mail` 資產標籤：
+您可以將所有的 Markdown 郵件元件匯出到自己的應用程式以進行自訂。若要匯出元件，請使用 `vendor:publish` Artisan 指令發佈 `laravel-mail` 資源標籤：
 
 ```shell
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-此指令會將 Markdown 郵件元件發布到 `resources/views/vendor/mail` 目錄。`mail` 目錄會包含 `html` 與 `text` 目錄，各自包含每個可用元件的對應表示。您可以隨意自由自訂這些元件。
+此指令會將 Markdown 郵件元件發布到 `resources/views/vendor/mail` 目錄。`mail` 目錄會包含 `html` 與 `text` 目錄，各自包含每個可用元件的對應表示。您可以隨意自訂這些元件。
 
 <a name="customizing-the-css"></a>
 #### 自訂 CSS
 
-匯出元件之後，`resources/views/vendor/mail/html/themes` 目錄會包含一個 `default.css` 檔案。您可以自訂此檔案中的 CSS，而您的樣式將會自動轉換為 Markdown 郵件訊息的 HTML 表示中的行內 CSS 樣式。
+匯出元件之後，`resources/views/vendor/mail/html/themes` 目錄會包含一個 `default.css` 檔案。您可以自訂此檔案中的 CSS，而您的樣式將會自動轉換為 Markdown 郵件訊息的 HTML 版本中的行內 CSS 樣式。
 
 如果您想為 Laravel 的 Markdown 元件建立一個全新的主題，您可以將 CSS 檔案放在 `html/themes` 目錄中。為您的 CSS 檔案命名並儲存之後，請更新應用程式 `config/mail.php` 設定檔中的 `theme` 選項，使其符合新主題的名稱。
 
@@ -980,7 +980,7 @@ Mail::to($request->user())
 <a name="looping-over-recipients"></a>
 #### 對收件者進行迴圈
 
-有時，您可能需要透過逐一迭代收件者／電子郵件地址陣列，將 mailable 傳送給收件者清單。不過，由於 `to` 方法會將電子郵件地址附加到 mailable 的收件者清單，因此每次迴圈迭代都會再寄一封電子郵件給所有先前的收件者。因此，您應始終為每個收件者重新建立 mailable 執行個體：
+有時，您可能需要透過逐一迭代收件者／電子郵件地址陣列，將 mailable 傳送給收件者清單。不過，由於 `to` 方法會將電子郵件地址附加到 mailable 的收件者清單，因此每次迴圈迭代都會再寄一封電子郵件給所有先前的收件者。因此，您應該一律為每個收件者重新建立 mailable 執行個體：
 
 ```php
 foreach (['taylor@example.com', 'dries@example.com'] as $recipient) {
@@ -1294,7 +1294,7 @@ public function test_mailable_content(): void
 <a name="testing-mailable-sending"></a>
 ### 測試 Mailable 傳送
 
-我們建議將 mailable 內容的測試，與斷言指定 mailable 已「傳送」給特定使用者的測試分開進行。通常，mailable 的內容與您正在測試的程式碼無關，只要斷言 Laravel 已被指示要傳送指定的 mailable 就足夠了。
+我們建議將 mailable 內容的測試，與斷言指定 mailable 已「傳送」給特定使用者的測試分開進行。通常，mailable 的內容與您正在測試的程式碼無關，只要斷言已指示 Laravel 傳送指定的 mailable 就足夠了。
 
 您可以使用 `Mail` 門面的 `fake` 方法來防止郵件被實際傳送。呼叫 `Mail` 門面的 `fake` 方法之後，您就可以斷言 mailable 已被指示要傳送給使用者，甚至檢查 mailable 所接收到的資料：
 
@@ -1409,7 +1409,7 @@ Mail::assertSent(function (OrderShipped $mail) use ($order) {
 });
 ```
 
-呼叫 `Mail` 門面的斷言方法時，所提供閉包接受的 mailable 執行個體會提供有用的方法來檢查該 mailable：
+呼叫 `Mail` 門面的斷言方法時，傳遞給閉包的 mailable 執行個體會提供實用的方法來檢查該 mailable：
 
 ```php
 Mail::assertSent(OrderShipped::class, function (OrderShipped $mail) use ($user) {
@@ -1468,7 +1468,7 @@ Mail::assertNotOutgoing(function (OrderShipped $mail) use ($order) {
 <a name="log-driver"></a>
 #### 日誌驅動程式
 
-`log` 郵件驅動程式不會實際傳送您的電子郵件，而是會將所有電子郵件訊息寫入您的日誌檔案以便檢查。通常，此驅動程式只會在本機開發期間使用。如需深入了解如何依環境設定應用程式的更多資訊，請查看[設定說明文件](/docs/{{version}}/configuration#environment-configuration)。
+`log` 郵件驅動程式不會實際傳送您的電子郵件，而是會將所有電子郵件訊息寫入您的日誌檔案以便檢查。通常，此驅動程式只會在本機開發期間使用。如需更多關於如何依環境設定應用程式的資訊，請查看[設定說明文件](/docs/{{version}}/configuration#environment-configuration)。
 
 <a name="mailtrap"></a>
 #### HELO / Mailtrap Email Sandbox / Mailpit
@@ -1522,7 +1522,7 @@ class LogMessage
 <a name="custom-transports"></a>
 ## 自訂傳輸
 
-Laravel 內含多種郵件傳輸；不過，您可能想自行撰寫傳輸，以透過 Laravel 預設不支援的其他服務來傳遞電子郵件。若要開始使用，請定義一個繼承 `Symfony\Component\Mailer\Transport\AbstractTransport` 類別的類別。接著，在您的傳輸上實作 `doSend` 與 `__toString` 方法：
+Laravel 內含多種郵件傳輸；不過，您可能想自行撰寫傳輸，以透過 Laravel 預設不支援的其他服務來傳遞電子郵件。若要開始使用，請定義一個繼承 `Symfony\Component\Mailer\Transport\AbstractTransport` 的類別。接著，在您的傳輸上實作 `doSend` 與 `__toString` 方法：
 
 ```php
 <?php
@@ -1614,7 +1614,7 @@ Laravel 內含對某些現有 Symfony 維護的郵件傳輸（例如 Mailgun 與
 composer require symfony/brevo-mailer symfony/http-client
 ```
 
-安裝 Brevo 郵件傳送器套件之後，您可以將 Brevo API 憑證的項目加入應用程式的 `services` 設定檔：
+安裝 Brevo 郵件傳送器套件之後，您可以將 Brevo API 認證資料的項目加入應用程式的 `services` 設定檔：
 
 ```php
 'brevo' => [

@@ -33,7 +33,7 @@
 <a name="installation"></a>
 ## 安裝
 
-您可以使用 Composer 套件管理員來安裝 Laravel Head：
+您可以使用 Composer 套件管理器來安裝 Laravel Head：
 
 ```shell
 composer require laravel/head
@@ -190,7 +190,7 @@ Route::get('/article', ArticleController::class)->withHead(
 <a name="runtime-metadata"></a>
 ### 執行階段中繼資料
 
-當某個值直到請求抵達時才確定，例如正在檢視的文章標題，您可以在執行階段設定它：
+當某個值要到請求抵達時才會確定（例如正在檢視的文章標題），您可以在執行階段設定它：
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -354,7 +354,7 @@ Head::defaults(fn (HeadBuilder $head) => $head
 <a name="twitter-cards"></a>
 ### X / Twitter 卡片
 
-若要使用 Open Graph 所使用的相同標題、描述與影像來渲染 X / Twitter 卡片，請在預設值中註冊 `twitter()`：
+若要以與 Open Graph 相同的標題、描述與影像來渲染 X / Twitter 卡片，請在預設值中註冊 `twitter()`：
 
 ```php
 use Laravel\Head\Enums\TwitterCard;
@@ -402,7 +402,7 @@ Head::twitter(title: $post->social_title)
 Head::themeColor('#0f172a');
 ```
 
-這會渲染 `<meta name="theme-color">` 標籤。若需要針對媒體的主題色彩，您可以使用 `Media` 列舉：
+這會渲染 `<meta name="theme-color">` 標籤。若需要依媒體區分的主題色彩，您可以使用 `Media` 列舉：
 
 ```php
 use Laravel\Head\Enums\Media;
@@ -491,7 +491,7 @@ Head::pwa(
 <a name="performance-and-discovery"></a>
 ## 效能與探索
 
-Laravel Head 會渲染效能提示、分頁連結、語系替代連結與資訊來源探索：
+Laravel Head 會渲染效能提示、分頁連結、地區設定替代連結與資訊來源探索：
 
 ```php
 Head::preload(asset('fonts/inter.woff2'), as: 'font', crossorigin: true)
@@ -694,12 +694,12 @@ Livewire 應用程式在其文件版面配置中使用相同的 `@head` 指令�
 </body>
 ```
 
-不需要任何 Livewire 特定的設定。Laravel Head 中繼資料是依請求解析，而解析器是請求範圍的。因此，每次 `wire:navigate` 造訪都會取得一份全新的文件，其 `@head` 輸出會反映目的路由的中繼資料。使用 `wire:navigate` 造訪的頁面會收到適當的路由、執行階段與錯誤中繼資料，而不需要元件層級的 head 程式碼。
+不需要任何 Livewire 特定的設定。Laravel Head 中繼資料是依請求解析，而解析器的範圍僅限於該次請求。因此，每次 `wire:navigate` 造訪都會取得一份全新的文件，其 `@head` 輸出會反映目的路由的中繼資料。使用 `wire:navigate` 造訪的頁面會收到適當的路由、執行階段與錯誤中繼資料，而不需要元件層級的 head 程式碼。
 
 <a name="inertia"></a>
 ### Inertia
 
-在您的 Inertia 根範本中，與 Inertia 自己的元件並用相同的 `@head` 指令：
+在您的 Inertia 根範本中，與 Inertia 自己的元件一起使用相同的 `@head` 指令：
 
 ```blade
 <html>
@@ -717,7 +717,7 @@ Livewire 應用程式在其文件版面配置中使用相同的 `@head` 指令�
 </html>
 ```
 
-安裝 Inertia 後，Laravel Head 會自動將由頁面管理的 head 以已渲染元素字串的陣列形式，共享到每個頁面物件的 `head` prop 之下：
+安裝 Inertia 後，Laravel Head 會自動將由頁面管理的 head 以已渲染元素字串的陣列形式，放在每個頁面物件的 `head` prop 中共享：
 
 ```json
 {

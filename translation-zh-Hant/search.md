@@ -21,9 +21,9 @@
 <a name="introduction"></a>
 ## 簡介
 
-幾乎每個應用程式都需要搜尋功能。不論您的使用者是在知識庫中搜尋相關文章、瀏覽產品目錄，還是針對文字語料提出自然語言問題，Laravel 都提供內建工具來處理這些情境——而且通常不需要任何外部服務就能達成。
+幾乎每個應用程式都需要搜尋功能。不論您的使用者是在知識庫中搜尋相關文章、瀏覽產品目錄，還是針對文件語料提出自然語言問題，Laravel 都提供內建工具來處理這些情境——而且通常不需要任何外部服務就能達成。
 
-大多數應用程式會發現，Laravel 提供以資料庫為基礎的內建選項已經非常足夠——只有在需要大規模分面篩選或地理搜尋等功能時，才需要外部搜尋服務。
+大多數應用程式會發現，Laravel 提供以資料庫為基礎的內建選項已經非常足夠——只有在應用程式規模極大、需要分面篩選或地理搜尋等功能時，才需要外部搜尋服務。
 
 <a name="introduction-full-text-search"></a>
 #### 全文搜尋
@@ -226,7 +226,7 @@ $articles = Article::all()
 <a name="laravel-scout"></a>
 ## Laravel Scout
 
-上述的搜尋技術都是您在程式碼中直接呼叫的查詢建構器方法。[Laravel Scout](/docs/{{version}}/scout) 採用了不同的方式：它提供 `Searchable` trait，讓您加入 Eloquent 模型，而 Scout 會在記錄建立、更新與刪除時，自動讓搜尋索引保持同步。當您希望模型一律可被搜尋，又不想手動管理索引更新時，這特別方便。
+上述的搜尋技術都是您在程式碼中直接呼叫的查詢建構器方法。[Laravel Scout](/docs/{{version}}/scout) 採用了不同的方式：它提供可加入 Eloquent 模型的 `Searchable` trait，而 Scout 會在記錄建立、更新與刪除時，自動讓搜尋索引保持同步。當您希望模型一律可被搜尋，又不想手動管理索引更新時，這特別方便。
 
 <a name="database-engine"></a>
 ### 資料庫引擎
@@ -263,7 +263,7 @@ class Article extends Model
 ```
 
 > [!WARNING]
-> 在指定某個欄位應使用全文查詢條件約束之前，請確保該欄位已指派[全文索引](/docs/{{version}}/migrations#available-index-types)。
+> 在指定某個欄位應使用全文查詢條件約束之前，請確保該欄位已建立[全文索引](/docs/{{version}}/migrations#available-index-types)。
 
 加入 trait 之後，您可以使用 Scout 的 `search` 方法搜尋模型。即使在 PostgreSQL 上，Scout 的資料庫引擎也會自動依相關性排序結果：
 

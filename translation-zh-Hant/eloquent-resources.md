@@ -40,7 +40,7 @@ php artisan make:resource UserResource
 
 除了產生轉換個別模型的資源之外，您也可以產生負責轉換模型集合的資源。這可讓您的 JSON 回應包含與特定資源之整個集合相關的連結和其他中繼資訊。
 
-若要建立資源集合，在建立資源時應使用 `--collection` 旗標。或者，在資源名稱中包含 `Collection` 一字，會向 Laravel 指出應建立集合資源。集合資源會繼承 `Illuminate\Http\Resources\Json\ResourceCollection` 類別：
+若要建立資源集合，在建立資源時應使用 `--collection` 旗標。或者，在資源名稱中包含 `Collection` 一字，Laravel 就會建立集合資源。集合資源會繼承 `Illuminate\Http\Resources\Json\ResourceCollection` 類別：
 
 ```shell
 php artisan make:resource User --collection
@@ -52,9 +52,9 @@ php artisan make:resource UserCollection
 ## 概念概覽
 
 > [!NOTE]
-> 本節為資源與資源集合的高階概覽。強烈建議您閱讀本說明文件的其他章節，以更深入瞭解資源所提供的自訂能力與強大功能。
+> 本節為資源與資源集合的高層次概覽。強烈建議您閱讀本說明文件的其他章節，以更深入瞭解資源所提供的自訂能力與強大功能。
 
-在深入探討撰寫資源時所有可用選項之前，讓我們先從高階觀點看看資源在 Laravel 中是如何使用的。資源類別代表需要轉換為 JSON 結構的單一模型。例如，以下是一個簡單的 `UserResource` 資源類別：
+在深入探討撰寫資源時所有可用選項之前，讓我們先從高層次的角度看看資源在 Laravel 中是如何使用的。資源類別代表需要轉換為 JSON 結構的單一模型。例如，以下是一個簡單的 `UserResource` 資源類別：
 
 ```php
 <?php
@@ -291,7 +291,7 @@ class UserCollection extends ResourceCollection
 > [!NOTE]
 > 如果您尚未閱讀[概念概覽](#concept-overview)，強烈建議您在繼續閱讀本說明文件之前先閱讀該節。
 
-資源只需將指定的模型轉換為陣列。因此，每個資源都包含 `toArray` 方法，可將模型的屬性轉換為適合 API 使用的陣列，並從應用程式的路由或控制器傳回：
+資源只需將指定的模型轉換為陣列。因此，每個資源都包含 `toArray` 方法，可將模型的屬性轉換為適合 API 使用的陣列，而此陣列便可從應用程式的路由或控制器傳回：
 
 ```php
 <?php
@@ -444,7 +444,7 @@ return User::all()->toResourceCollection();
 }
 ```
 
-如果您想要停用最外層資源的包裝，應在基底 `Illuminate\Http\Resources\Json\JsonResource` 類別上呼叫 `withoutWrapping` 方法。一般而言，您應在 `AppServiceProvider` 或另一個會對應用程式的每個請求載入的[服務提供者](/docs/{{version}}/providers)中呼叫此方法：
+如果您想要停用最外層資源的包裝，應在基底 `Illuminate\Http\Resources\Json\JsonResource` 類別上呼叫 `withoutWrapping` 方法。一般而言，您應在 `AppServiceProvider` 或其他會於應用程式每次收到請求時載入的[服務提供者](/docs/{{version}}/providers)中呼叫此方法：
 
 ```php
 <?php
@@ -475,7 +475,7 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 > [!WARNING]
-> `withoutWrapping` 方法只會影響最外層的回應，不會移除您手動添加到自有資源集合中的 `data` 鍵。
+> `withoutWrapping` 方法只會影響最外層的回應，不會移除您手動加入自有資源集合中的 `data` 鍵。
 
 <a name="wrapping-nested-resources"></a>
 #### 包裝巢狀資源
@@ -667,7 +667,7 @@ public function toArray(Request $request): array
 <a name="merging-conditional-attributes"></a>
 #### 合併條件式屬性
 
-有時您可能有多個屬性應根據相同條件才包含在資源回應中。在這種情況下，您可以使用 `mergeWhen` 方法，只在指定條件為 `true` 時將這些屬性包含在回應中：
+有時您可能有多個屬性，只有在相同條件成立時才應包含在資源回應中。在這種情況下，您可以使用 `mergeWhen` 方法，只在指定條件為 `true` 時將這些屬性包含在回應中：
 
 ```php
 /**
@@ -770,7 +770,7 @@ public function toArray(Request $request): array
 <a name="conditional-pivot-information"></a>
 #### 條件式 pivot 資訊
 
-除了有條件地在資源回應中包含關聯資訊之外，您也可以使用 `whenPivotLoaded` 方法，有條件地包含多對多關聯之中介表的資料。`whenPivotLoaded` 方法接受 pivot 表的名稱作為第一個引數。第二個引數應為閉包，在模型上可取得 pivot 資訊時傳回應傳回的值：
+除了有條件地在資源回應中包含關聯資訊之外，您也可以使用 `whenPivotLoaded` 方法，有條件地包含多對多關聯之中介表的資料。`whenPivotLoaded` 方法接受中介表的名稱作為第一個引數。第二個引數應為閉包，當模型上可取得 pivot 資訊時，由該閉包傳回要傳回的值：
 
 ```php
 /**
@@ -798,7 +798,7 @@ public function toArray(Request $request): array
 }),
 ```
 
-如果您的中介表使用 `pivot` 以外的存取子，您可以使用 `whenPivotLoadedAs` 方法：
+如果您的中介表使用 `pivot` 以外的存取器，您可以使用 `whenPivotLoadedAs` 方法：
 
 ```php
 /**
@@ -1076,7 +1076,7 @@ public function toRelationships(Request $request): array
 GET /api/posts/1?include=author,comments
 ```
 
-這會產生在 `relationships` 鍵中包含資源識別碼物件，並在頂層 `included` 陣列中包含完整資源物件的回應：
+這會產生一個回應，其中 `relationships` 鍵包含資源識別碼物件，而頂層的 `included` 陣列則包含完整的資源物件：
 
 ```json
 {
@@ -1190,7 +1190,7 @@ return $post->toResource()
 <a name="jsonapi-including-previously-loaded-relationships"></a>
 #### 包含先前載入的關聯
 
-根據預設，只有透過 `include` 查詢參數要求時，關聯才會包含在回應中。如果您想要不論查詢字串為何都包含所有先前預先載入的關聯，可以呼叫 `includePreviouslyLoadedRelationships` 方法：
+根據預設，只有透過 `include` 查詢參數要求時，關聯才會包含在回應中。如果您想要不論查詢字串為何都包含所有先前已預先載入的關聯，可以呼叫 `includePreviouslyLoadedRelationships` 方法：
 
 ```php
 return $post->load('author', 'comments')
@@ -1248,7 +1248,7 @@ public function toMeta(Request $request): array
 <a name="resource-responses"></a>
 ## 資源回應
 
-如您已閱讀過的，資源可以直接從路由與控制器傳回：
+如前所述，資源可以直接從路由與控制器傳回：
 
 ```php
 use App\Models\User;

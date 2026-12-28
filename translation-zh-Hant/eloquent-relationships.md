@@ -64,13 +64,13 @@
 <a name="defining-relationships"></a>
 ## 定義關聯
 
-Eloquent 關聯是在 Eloquent 模型類別上定義為方法。由於關聯也可作為強大的[查詢建構器](/docs/{{version}}/queries)使用，將關聯定義為方法能提供強大的方法串接與查詢能力。例如，我們可以在此 `posts` 關聯上串接額外的查詢條件：
+Eloquent 關聯定義為 Eloquent 模型類別上的方法。由於關聯也可作為強大的[查詢建構器](/docs/{{version}}/queries)使用，將關聯定義為方法能提供強大的方法串接與查詢能力。例如，我們可以在此 `posts` 關聯上串接額外的查詢條件：
 
 ```php
 $user->posts()->where('active', 1)->get();
 ```
 
-但，在深入使用關聯之前，讓我們先學習如何定義 Eloquent 所支援的每種關聯類型。
+但在深入使用關聯之前，讓我們先學習如何定義 Eloquent 所支援的每種關聯類型。
 
 <a name="one-to-one"></a>
 ### 一對一 / 擁有一個
@@ -260,7 +260,7 @@ class Post extends Model
 }
 ```
 
-或者，如果您希望在執行階段選擇啟用自動填入父模型，您可以在預先載入關聯時呼叫 `chaperone` 方法：
+或者，如果您希望在執行階段選擇加入自動填入父模型，您可以在預先載入關聯時呼叫 `chaperone` 方法：
 
 ```php
 use App\Models\Post;
@@ -389,7 +389,7 @@ $posts = Post::where('user_id', $user->id)->get();
 $posts = Post::whereBelongsTo($user)->get();
 ```
 
-您也可以提供一個[集合](/docs/{{version}}/eloquent-collections)實例給 `whereBelongsTo` 方法。這樣做時，Laravel 會擷取屬於集合中任何父模型的模型：
+您也可以提供一個[集合](/docs/{{version}}/eloquent-collections)執行個體給 `whereBelongsTo` 方法。這樣做時，Laravel 會擷取屬於集合中任何父模型的模型：
 
 ```php
 $users = User::where('vip', true)->get();
@@ -504,7 +504,7 @@ public function currentPricing(): HasOne
 <a name="has-one-through"></a>
 ### 透過中介的一對一
 
-「has-one-through」關聯定義了與另一個模型的一對一關聯。然而，此關聯表示宣告關聯的模型可以透過第三個模型，與另一個模型的一個實例相符。
+「has-one-through」關聯定義了與另一個模型的一對一關聯。然而，此關聯表示宣告關聯的模型可以透過第三個模型，與另一個模型的一個執行個體相符。
 
 例如，在車輛維修廠應用程式中，每個 `Mechanic` 模型可能與一個 `Car` 模型相關聯，而每個 `Car` 模型可能與一個 `Owner` 模型相關聯。雖然技師與車主在資料庫中沒有直接關聯，但技師可以透過 `Car` 模型存取車主。讓我們看看定義此關聯所需的資料表：
 
@@ -548,7 +548,7 @@ class Mechanic extends Model
 
 傳遞給 `hasOneThrough` 方法的第一個引數是我們希望存取的最終模型名稱，而第二個引數是中介模型的名稱。
 
-或者，如果相關聯的關聯已經定義在參與此關聯的所有模型上，您可以呼叫 `through` 方法並提供這些關聯的名稱，流暢地定義「has-one-through」關聯。例如，如果 `Mechanic` 模型具有 `cars` 關聯，且 `Car` 模型具有 `owner` 關聯，您可以像這樣定義連接技師與車主的「has-one-through」關聯：
+或者，如果相關的關聯已經定義在參與此關聯的所有模型上，您可以呼叫 `through` 方法並提供這些關聯的名稱，流暢地定義「has-one-through」關聯。例如，如果 `Mechanic` 模型具有 `cars` 關聯，且 `Car` 模型具有 `owner` 關聯，您可以像這樣定義連接技師與車主的「has-one-through」關聯：
 
 ```php
 // String based syntax...
@@ -1053,7 +1053,7 @@ class Role extends Model
 }
 ```
 
-Eloquent 會嘗試推斷 pivot 關聯名稱。如果您的 pivot 模型使用非標準名稱，請將宣告關聯的關聯名稱與相關的關聯名稱傳遞給 `chaperone`：
+Eloquent 會嘗試推斷 pivot 關聯名稱。如果您的 pivot 模型使用非標準名稱，請將宣告端與相關端的關聯名稱傳遞給 `chaperone`：
 
 ```php
 return $this->belongsToMany(User::class)
@@ -1168,7 +1168,7 @@ $image = Image::find(1);
 $imageable = $image->imageable;
 ```
 
-`Image` 模型上的 `imageable` 關聯會傳回 `Post` 或 `User` 實例，取決於影像屬於哪一種類型的模型。
+`Image` 模型上的 `imageable` 關聯會傳回 `Post` 或 `User` 執行個體，取決於影像屬於哪一種類型的模型。
 
 <a name="morph-one-to-one-key-conventions"></a>
 #### 鍵值慣例
@@ -1289,7 +1289,7 @@ $comment = Comment::find(1);
 $commentable = $comment->commentable;
 ```
 
-`Comment` 模型上的 `commentable` 關聯會傳回 `Post` 或 `Video` 實例，取決於留言的父模型是哪種類型。
+`Comment` 模型上的 `commentable` 關聯會傳回 `Post` 或 `Video` 執行個體，取決於留言的父模型是哪種類型。
 
 <a name="polymorphic-automatically-hydrating-parent-models-on-children"></a>
 #### 自動在子模型上填入父模型
@@ -1536,7 +1536,7 @@ $class = Relation::getMorphedModel($alias);
 
 您可以使用 `resolveRelationUsing` 方法在執行階段定義 Eloquent 模型之間的關聯。雖然通常不建議用於一般應用程式開發，但在開發 Laravel 套件時，這偶爾會很有用。
 
-`resolveRelationUsing` 方法接受所需的關聯名稱作為第一個引數。傳遞給該方法的第二個引數應為一個閉包，該閉包接受模型實例並傳回有效的 Eloquent 關聯定義。通常，您應該在[服務提供者](/docs/{{version}}/providers)的 boot 方法內設定動態關聯：
+`resolveRelationUsing` 方法接受所需的關聯名稱作為第一個引數。傳遞給該方法的第二個引數應為一個閉包，該閉包接受模型執行個體並傳回有效的 Eloquent 關聯定義。通常，您應該在[服務提供者](/docs/{{version}}/providers)的 boot 方法內設定動態關聯：
 
 ```php
 use App\Models\Order;
@@ -1553,7 +1553,7 @@ Order::resolveRelationUsing('customer', function (Order $orderModel) {
 <a name="querying-relations"></a>
 ## 查詢關聯
 
-由於所有 Eloquent 關聯都是透過方法定義，您可以呼叫這些方法來取得關聯的實例，而不需實際執行查詢來載入相關模型。此外，所有類型的 Eloquent 關聯也都可作為[查詢建構器](/docs/{{version}}/queries)使用，讓您可以在最後針對資料庫執行 SQL 查詢之前，繼續在關聯查詢上串接條件約束。
+由於所有 Eloquent 關聯都是透過方法定義，您可以呼叫這些方法來取得關聯的執行個體，而不需實際執行查詢來載入相關模型。此外，所有類型的 Eloquent 關聯也都可作為[查詢建構器](/docs/{{version}}/queries)使用，讓您可以在最後針對資料庫執行 SQL 查詢之前，繼續在關聯查詢上串接條件約束。
 
 例如，想像一個部落格應用程式，其中 `User` 模型擁有許多相關聯的 `Post` 模型：
 
@@ -1609,7 +1609,7 @@ from posts
 where user_id = ? and active = 1 or votes >= 100
 ```
 
-在大多數情況下，您應該使用[邏輯群組](/docs/{{version}}/queries#logical-grouping)將條件檢查分組放在括號之間：
+在大多數情況下，您應該使用[邏輯群組](/docs/{{version}}/queries#logical-grouping)將條件檢查分組於括號內：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1666,7 +1666,7 @@ $posts = Post::has('comments')->get();
 $posts = Post::has('comments', '>=', 3)->get();
 ```
 
-巢狀的 `has` 陳述式可以使用「dot」記法建構。例如，您可以擷取所有至少有一則留言，且該留言至少有一個影像的文章：
+巢狀的 `has` 陳述式可以使用點記法建構。例如，您可以擷取所有至少有一則留言，且該留言至少有一個影像的文章：
 
 ```php
 // Retrieve posts that have at least one comment with images...
@@ -1701,7 +1701,7 @@ $posts = Post::whereHas('comments', function (Builder $query) {
 $users = User::whereAttachedTo($role)->get();
 ```
 
-您也可以提供一個[集合](/docs/{{version}}/eloquent-collections)實例給 `whereAttachedTo` 方法。這樣做時，Laravel 會擷取附加到集合中任何模型的模型：
+您也可以提供一個[集合](/docs/{{version}}/eloquent-collections)執行個體給 `whereAttachedTo` 方法。這樣做時，Laravel 會擷取附加到集合中任何模型的模型：
 
 ```php
 $tags = Tag::whereLike('name', '%laravel%')->get();
@@ -1710,7 +1710,7 @@ $posts = Post::whereAttachedTo($tags)->get();
 ```
 
 <a name="inline-relationship-existence-queries"></a>
-#### 內聯關聯是否存在查詢
+#### 內嵌關聯存在查詢
 
 如果您想以附加到關聯查詢的單一簡單 where 條件來查詢關聯是否存在，您可能會發現使用 `whereRelation`、`orWhereRelation`、`whereMorphRelation` 和 `orWhereMorphRelation` 方法更方便。例如，我們可以查詢所有有未核准留言的文章：
 
@@ -1755,7 +1755,7 @@ $posts = Post::whereDoesntHave('comments', function (Builder $query) {
 })->get();
 ```
 
-您可以使用「dot」記法對巢狀關聯執行查詢。例如，下列查詢會擷取沒有留言的文章，以及有留言但所有留言都不是來自被封鎖使用者的文章：
+您可以使用點記法對巢狀關聯執行查詢。例如，下列查詢會擷取沒有留言的文章，以及有留言但所有留言都不是來自被封鎖使用者的文章：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1882,7 +1882,7 @@ echo $posts[0]->pending_comments_count;
 <a name="deferred-count-loading"></a>
 #### 延後載入計數
 
-使用 `loadCount` 方法，您可以在父模型已經擷取之後載入關聯計數：
+使用 `loadCount` 方法，您可以在擷取父模型之後載入關聯計數：
 
 ```php
 $book = Book::first();
@@ -1890,7 +1890,7 @@ $book = Book::first();
 $book->loadCount('genres');
 ```
 
-如果您需要在計數查詢上設定額外的查詢條件約束，您可以傳遞一個以您想計算的關聯為索引鍵的陣列。陣列值應為接收查詢建構器實例的閉包：
+如果您需要在計數查詢上設定額外的查詢條件約束，您可以傳遞一個以您想計算的關聯為索引鍵的陣列。陣列值應為接收查詢建構器執行個體的閉包：
 
 ```php
 $book->loadCount(['reviews' => function (Builder $query) {
@@ -1957,7 +1957,7 @@ $posts = Post::select(['title', 'body'])
 
 在此範例中，假設 `Photo` 和 `Post` 模型可以建立 `ActivityFeed` 模型。我們假設 `ActivityFeed` 模型定義了一個名為 `parentable` 的「morph to」關聯，讓我們可以為指定的 `ActivityFeed` 實例擷取父 `Photo` 或 `Post` 模型。此外，假設 `Photo` 模型「擁有許多」`Tag` 模型，且 `Post` 模型「擁有許多」`Comment` 模型。
 
-現在，想像我們想擷取 `ActivityFeed` 實例，並為每個 `ActivityFeed` 實例預先載入 `parentable` 父模型。此外，我們想擷取與每個父照片相關聯的標籤數量，以及與每篇父文章相關聯的留言數量：
+現在，想像我們想擷取 `ActivityFeed` 執行個體，並為每個 `ActivityFeed` 執行個體預先載入 `parentable` 父模型。此外，我們想擷取與每個父照片相關聯的標籤數量，以及與每篇父文章相關聯的留言數量：
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -2054,7 +2054,7 @@ $books = Book::with(['author', 'publisher'])->get();
 <a name="nested-eager-loading"></a>
 #### 巢狀預先載入
 
-若要預先載入關聯的關聯，您可以使用「dot」語法。例如，讓我們預先載入一本書的所有作者，以及該作者的所有個人聯絡人：
+若要預先載入關聯的關聯，您可以使用「點記法」。例如，讓我們預先載入一本書的所有作者，以及該作者的所有個人聯絡人：
 
 ```php
 $books = Book::with('author.contacts')->get();
@@ -2096,7 +2096,7 @@ class ActivityFeed extends Model
 
 在此範例中，假設 `Event`、`Photo` 和 `Post` 模型可以建立 `ActivityFeed` 模型。此外，假設 `Event` 模型屬於 `Calendar` 模型，`Photo` 模型與 `Tag` 模型相關聯，而 `Post` 模型屬於 `Author` 模型。
 
-使用這些模型定義與關聯，我們可以擷取 `ActivityFeed` 模型實例，並預先載入所有 `parentable` 模型及其各自的巢狀關聯：
+使用這些模型定義與關聯，我們可以擷取 `ActivityFeed` 模型執行個體，並預先載入所有 `parentable` 模型及其各自的巢狀關聯：
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -2114,14 +2114,14 @@ $activities = ActivityFeed::query()
 <a name="eager-loading-specific-columns"></a>
 #### 預先載入特定欄位
 
-您可能不總是會需要正在擷取之關聯的每一個欄位。因此，Eloquent 可讓您指定希望擷取的關聯欄位：
+您不一定需要正在擷取之關聯的每一個欄位。因此，Eloquent 可讓您指定希望擷取的關聯欄位：
 
 ```php
 $books = Book::with('author:id,name,book_id')->get();
 ```
 
 > [!WARNING]
-> 使用此功能時，您應該一律在希望擷取的欄位清單中包含 `id` 欄位及任何相關的外鍵欄位。
+> 使用此功能時，您應該一律在希望擷取的欄位清單中包含 `id` 欄位及任何相關的外部鍵欄位。
 
 <a name="eager-loading-by-default"></a>
 #### 預設預先載入
@@ -2188,7 +2188,7 @@ $users = User::with(['posts' => function ($query) {
 }])->get();
 ```
 
-在此範例中，Eloquent 只會預先載入文章 `title` 欄位包含 `code` 這個字的文章。您可以呼叫其他[查詢建構器](/docs/{{version}}/queries)方法，進一步自訂預先載入操作：
+在此範例中，Eloquent 只會預先載入 `title` 欄位包含 `code` 這個字的文章。您可以呼叫其他[查詢建構器](/docs/{{version}}/queries)方法，進一步自訂預先載入操作：
 
 ```php
 $users = User::with(['posts' => function ($query) {
@@ -2234,7 +2234,7 @@ $users = User::withWhereHas('posts', function ($query) {
 <a name="lazy-eager-loading"></a>
 ### 延遲預先載入
 
-有時您可能需要在父模型已經擷取之後才預先載入關聯。例如，如果您需要動態決定是否載入相關模型，這可能會很有用：
+有時您可能需要在擷取父模型之後才預先載入關聯。例如，如果您需要動態決定是否載入相關模型，這可能會很有用：
 
 ```php
 use App\Models\Book;
@@ -2246,7 +2246,7 @@ if ($condition) {
 }
 ```
 
-如果您需要在預先載入查詢上設定額外的查詢條件約束，您可以傳遞一個以您想載入的關聯為索引鍵的陣列。陣列值應為接收查詢實例的閉包實例：
+如果您需要在預先載入查詢上設定額外的查詢條件約束，您可以傳遞一個以您想載入的關聯為索引鍵的陣列。陣列值應為接收查詢執行個體的閉包執行個體：
 
 ```php
 $author->load(['books' => function ($query) {
@@ -2287,7 +2287,7 @@ class ActivityFeed extends Model
 
 在此範例中，假設 `Event`、`Photo` 和 `Post` 模型可以建立 `ActivityFeed` 模型。此外，假設 `Event` 模型屬於 `Calendar` 模型，`Photo` 模型與 `Tag` 模型相關聯，而 `Post` 模型屬於 `Author` 模型。
 
-使用這些模型定義與關聯，我們可以擷取 `ActivityFeed` 模型實例，並預先載入所有 `parentable` 模型及其各自的巢狀關聯：
+使用這些模型定義與關聯，我們可以擷取 `ActivityFeed` 模型執行個體，並預先載入所有 `parentable` 模型及其各自的巢狀關聯：
 
 ```php
 $activities = ActivityFeed::with('parentable')
@@ -2334,7 +2334,7 @@ foreach ($users as $user) {
 
 通常，上述程式碼會為每個使用者執行一個查詢來擷取其文章，並為每篇文章執行一個查詢來擷取其留言。然而，當 `automaticallyEagerLoadRelationships` 功能已啟用時，當您嘗試存取任何已擷取使用者的文章時，Laravel 會自動為使用者集合中的所有使用者[延遲預先載入](#lazy-eager-loading)文章。同樣地，當您嘗試存取任何已擷取文章的留言時，所有留言都會為所有最初擷取的文章進行延遲預先載入。
 
-如果您不想全域啟用自動預先載入，您仍然可以在集合上呼叫 `withRelationshipAutoloading` 方法，為單一 Eloquent 集合實例啟用此功能：
+如果您不想全域啟用自動預先載入，您仍然可以在集合上呼叫 `withRelationshipAutoloading` 方法，為單一 Eloquent 集合執行個體啟用此功能：
 
 ```php
 $users = User::where('vip', true)->get();
@@ -2392,7 +2392,7 @@ $post = Post::find(1);
 $post->comments()->save($comment);
 ```
 
-請注意，我們沒有將 `comments` 關聯作為動態屬性來存取。相反地，我們呼叫 `comments` 方法來取得關聯的實例。`save` 方法會自動將適當的 `post_id` 值加入新的 `Comment` 模型。
+請注意，我們沒有將 `comments` 關聯作為動態屬性來存取。相反地，我們呼叫 `comments` 方法來取得關聯的執行個體。`save` 方法會自動將適當的 `post_id` 值加入新的 `Comment` 模型。
 
 如果您需要儲存多個相關模型，可以使用 `saveMany` 方法：
 
@@ -2405,7 +2405,7 @@ $post->comments()->saveMany([
 ]);
 ```
 
-`save` 和 `saveMany` 方法會將指定的模型實例儲存到資料庫，但不會將新儲存的模型加入已載入至父模型的任何記憶體中關聯。如果您打算在使用 `save` 或 `saveMany` 方法之後存取該關聯，您可能希望使用 `refresh` 方法來重新載入模型及其關聯：
+`save` 和 `saveMany` 方法會將指定的模型執行個體儲存到資料庫，但不會將新儲存的模型加入任何已載入至父模型的記憶體內關聯。如果您打算在使用 `save` 或 `saveMany` 方法之後存取該關聯，您可能希望使用 `refresh` 方法來重新載入模型及其關聯：
 
 ```php
 $post->comments()->save($comment);
@@ -2419,7 +2419,7 @@ $post->comments;
 <a name="the-push-method"></a>
 #### 遞迴儲存模型與關聯
 
-如果您想 `save` 您的模型及其所有相關聯的關聯，您可以使用 `push` 方法。在此範例中，`Post` 模型會被儲存，其留言以及留言的作者也會一同儲存：
+如果您想 `save` 您的模型及其所有關聯，您可以使用 `push` 方法。在此範例中，`Post` 模型會被儲存，其留言以及留言的作者也會一同儲存：
 
 ```php
 $post = Post::find(1);
@@ -2430,7 +2430,7 @@ $post->comments[0]->author->name = 'Author Name';
 $post->push();
 ```
 
-`pushQuietly` 方法可用於儲存模型及其相關聯的關聯，而不會觸發任何事件：
+`pushQuietly` 方法可用於儲存模型及其所有關聯，而不會觸發任何事件：
 
 ```php
 $post->pushQuietly();
@@ -2439,7 +2439,7 @@ $post->pushQuietly();
 <a name="the-create-method"></a>
 ### `create` 方法
 
-除了 `save` 和 `saveMany` 方法之外，您還可以使用 `create` 方法，該方法接受屬性陣列、建立模型並將其插入資料庫中。`save` 與 `create` 的差異在於 `save` 接受完整的 Eloquent 模型實例，而 `create` 接受純 PHP `array`。`create` 方法會傳回新建立的模型：
+除了 `save` 和 `saveMany` 方法之外，您還可以使用 `create` 方法，該方法接受屬性陣列、建立模型並將其插入資料庫中。`save` 與 `create` 的差異在於 `save` 接受完整的 Eloquent 模型執行個體，而 `create` 接受純 PHP `array`。`create` 方法會傳回新建立的模型：
 
 ```php
 use App\Models\Post;
@@ -2485,7 +2485,7 @@ $user->posts()->createManyQuietly([
 <a name="updating-belongs-to-relationships"></a>
 ### 屬於關聯
 
-如果您想將子模型指派給新的父模型，可以使用 `associate` 方法。在此範例中，`User` 模型定義了一個指向 `Account` 模型的 `belongsTo` 關聯。此 `associate` 方法會在子模型上設定外鍵：
+如果您想將子模型指派給新的父模型，可以使用 `associate` 方法。在此範例中，`User` 模型定義了一個指向 `Account` 模型的 `belongsTo` 關聯。此 `associate` 方法會在子模型上設定外部鍵：
 
 ```php
 use App\Models\Account;
@@ -2497,7 +2497,7 @@ $user->account()->associate($account);
 $user->save();
 ```
 
-若要從子模型移除父模型，您可以使用 `dissociate` 方法。此方法會將關聯的外鍵設定為 `null`：
+若要從子模型移除父模型，您可以使用 `dissociate` 方法。此方法會將關聯的外部鍵設定為 `null`：
 
 ```php
 $user->account()->dissociate();
@@ -2598,7 +2598,7 @@ $user->roles()->toggle([
 <a name="transactional-pivot-operations"></a>
 #### 具交易性的 pivot 操作
 
-上述每個 pivot 操作也都有一個 `OrFail` 變體（`attachOrFail`、`detachOrFail`、`syncOrFail`、`syncWithoutDetachingOrFail` 和 `toggleOrFail`），會將操作包裝在資料庫交易中，以便在擲出例外時自動還原所有變更：
+上述每個 pivot 操作也都有一個 `OrFail` 變體（`attachOrFail`、`detachOrFail`、`syncOrFail`、`syncWithoutDetachingOrFail` 和 `toggleOrFail`），會將操作包裝在資料庫交易中，以便在擲出例外時自動回溯所有變更：
 
 ```php
 $user->roles()->attachOrFail([1, 2, 3]);
@@ -2609,7 +2609,7 @@ $user->roles()->syncOrFail([1, 2, 3]);
 <a name="updating-a-record-on-the-intermediate-table"></a>
 #### 更新中介表上的記錄
 
-如果您需要更新關聯中介表中的現有資料列，可以使用 `updateExistingPivot` 方法。此方法接受中介記錄的外鍵以及要更新的屬性陣列：
+如果您需要更新關聯中介表中的現有資料列，可以使用 `updateExistingPivot` 方法。此方法接受中介記錄的外部鍵以及要更新的屬性陣列：
 
 ```php
 $user = User::find(1);

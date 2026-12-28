@@ -63,7 +63,7 @@ class PodcastController extends Controller
 <a name="zero-configuration-resolution"></a>
 ### 零設定解析
 
-如果類別沒有相依性，或只相依於其他具體類別（而非介面），容器就不需要被指示如何解析該類別。例如，您可以將下列程式碼放在 `routes/web.php` 檔案中：
+如果類別沒有相依性，或只相依於其他具體類別（而非介面），就不需要告知容器如何解析該類別。例如，您可以將下列程式碼放在 `routes/web.php` 檔案中：
 
 ```php
 <?php
@@ -153,7 +153,7 @@ App::bind(function (Application $app): Transistor {
 ```
 
 > [!NOTE]
-> 如果類別不相依於任何介面，就不需要將它們繫結到容器中。容器不需要被指示如何建置這些物件，因為它可以使用反射自動解析這些物件。
+> 如果類別不相依於任何介面，就不需要將它們繫結到容器中。容器不需要被告知如何建置這些物件，因為它可以使用反射自動解析這些物件。
 
 <a name="binding-a-singleton"></a>
 #### 繫結單例
@@ -586,7 +586,7 @@ $this->app->when(ReportAggregator::class)
 <a name="tagging"></a>
 ### 標籤
 
-有時，您可能需要解析某個「類別」的全部繫結。例如，也許您正在建置一個報表分析器，它會接收由許多不同 `Report` 介面實作組成的陣列。註冊 `Report` 實作之後，您可以使用 `tag` 方法為它們指派標籤：
+有時，您可能需要解析屬於某個「分類」的全部繫結。例如，也許您正在建置一個報表分析器，它會接收由許多不同 `Report` 介面實作組成的陣列。註冊 `Report` 實作之後，您可以使用 `tag` 方法為它們指派標籤：
 
 ```php
 $this->app->bind(CpuReport::class, function () {

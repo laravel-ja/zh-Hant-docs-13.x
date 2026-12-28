@@ -2,14 +2,14 @@
 
 - [簡介](#introduction)
 - [可用方法](#available-methods)
-- [其他工具](#other-utilities)
+- [其他公用程式](#other-utilities)
     - [效能基準測試](#benchmarking)
     - [日期與時間](#dates)
-    - [延遲函式](#deferred-functions)
+    - [延後函式](#deferred-functions)
     - [樂透](#lottery)
     - [管線](#pipeline)
-    - [睡眠](#sleep)
-    - [時間盒](#timebox)
+    - [Sleep](#sleep)
+    - [Timebox](#timebox)
     - [URI](#uri)
 
 <a name="introduction"></a>
@@ -281,7 +281,7 @@ $array = Arr::add(['name' => 'Desk', 'price' => null], 'price', 100);
 <a name="method-array-array"></a>
 #### `Arr::array()` {.collection-method}
 
-`Arr::array` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `array`，就會擲回 `InvalidArgumentException`：
+`Arr::array` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `array`，就會擲出 `InvalidArgumentException`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -300,7 +300,7 @@ $value = Arr::array($array, 'name');
 <a name="method-array-boolean"></a>
 #### `Arr::boolean()` {.collection-method}
 
-`Arr::boolean` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `boolean`，就會擲回 `InvalidArgumentException`：
+`Arr::boolean` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `boolean`，就會擲出 `InvalidArgumentException`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -444,7 +444,7 @@ $filtered = Arr::exceptValues($array, ['foo', 'baz']);
 // ['bar', 'qux']
 ```
 
-您也可以將 `true` 傳給 `strict` 引數，以便在篩選時使用嚴格的類型比較：
+您也可以將 `true` 傳給 `strict` 引數，以便在篩選時使用嚴格的型別比較：
 
 ```php
 use Illuminate\Support\Arr;
@@ -518,7 +518,7 @@ $flattened = Arr::flatten($array);
 <a name="method-array-float"></a>
 #### `Arr::float()` {.collection-method}
 
-`Arr::float` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `float`，就會擲回 `InvalidArgumentException`：
+`Arr::float` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `float`，就會擲出 `InvalidArgumentException`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -552,7 +552,7 @@ Arr::forget($array, 'products.desk');
 <a name="method-array-from"></a>
 #### `Arr::from()` {.collection-method}
 
-`Arr::from` 方法會將各種輸入類型轉換成純 PHP 陣列。它支援一系列輸入類型，包括陣列、物件，以及數種常見的 Laravel 介面，例如 `Arrayable`、`Enumerable`、`Jsonable` 與 `JsonSerializable`。此外，它也能處理 `Traversable` 與 `WeakMap` 執行個體：
+`Arr::from` 方法會將各種輸入型別轉換成純 PHP 陣列。它支援一系列輸入型別，包括陣列、物件，以及數種常見的 Laravel 介面，例如 `Arrayable`、`Enumerable`、`Jsonable` 與 `JsonSerializable`。此外，它也能處理 `Traversable` 與 `WeakMap` 執行個體：
 
 ```php
 use Illuminate\Support\Arr;
@@ -655,7 +655,7 @@ $contains = Arr::hasAny($array, ['category', 'product.discount']);
 <a name="method-array-integer"></a>
 #### `Arr::integer()` {.collection-method}
 
-`Arr::integer` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `int`，就會擲回 `InvalidArgumentException`：
+`Arr::integer` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `int`，就會擲出 `InvalidArgumentException`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -877,7 +877,7 @@ $filtered = Arr::onlyValues($array, ['foo', 'baz']);
 // ['foo', 'baz']
 ```
 
-您也可以將 `true` 傳給 `strict` 引數，以便在篩選時使用嚴格的類型比較：
+您也可以將 `true` 傳給 `strict` 引數，以便在篩選時使用嚴格的型別比較：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1020,7 +1020,7 @@ $value = Arr::pull($array, $key, $default);
 <a name="method-array-push"></a>
 #### `Arr::push()` {.collection-method}
 
-`Arr::push` 方法使用「點記法」將項目推入陣列中。如果指定的鍵不存在該陣列，就會自動建立它：
+`Arr::push` 方法使用「點記法」將項目推入陣列中。如果指定的鍵處不存在陣列，就會自動建立該陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1284,7 +1284,7 @@ $sorted = Arr::sortRecursiveDesc($array);
 <a name="method-array-string"></a>
 #### `Arr::string()` {.collection-method}
 
-`Arr::string` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果請求的值不是 `string`，就會擲回 `InvalidArgumentException`：
+`Arr::string` 方法使用「點記法」從深層巢狀陣列中擷取值（就如同 [Arr::get()](#method-array-get) 所做的一樣），但如果所要求的值不是 `string`，就會擲回 `InvalidArgumentException`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1364,12 +1364,12 @@ $classes = Arr::toCssStyles($array);
 */
 ```
 
-此方法支撐了 Laravel 的下列功能：允許[將類別合併至 Blade 元件的屬性袋](/docs/{{version}}/blade#conditionally-merge-classes)，以及使用 `@class` [Blade 指令](/docs/{{version}}/blade#conditional-classes)。
+此方法為 Laravel 的下列功能提供支援：允許[將類別合併至 Blade 元件的屬性袋](/docs/{{version}}/blade#conditionally-merge-classes)，以及使用 `@class` [Blade 指令](/docs/{{version}}/blade#conditional-classes)。
 
 <a name="method-array-undot"></a>
 #### `Arr::undot()` {.collection-method}
 
-`Arr::undot` 方法會將使用「點記法」的單維陣列展開為多維陣列：
+`Arr::undot` 方法會將使用「點記法」的一維陣列展開為多維陣列：
 
 ```php
 use Illuminate\Support\Arr;
@@ -2326,7 +2326,7 @@ $previous = url()->previous();
 <a name="method-abort"></a>
 #### `abort()` {.collection-method}
 
-`abort` 函式會擲回[HTTP 例外](/docs/{{version}}/errors#http-exceptions)，該例外會由[例外處理常式](/docs/{{version}}/errors#handling-exceptions)呈現：
+`abort` 函式會擲出[HTTP 例外](/docs/{{version}}/errors#http-exceptions)，該例外會由[例外處理常式](/docs/{{version}}/errors#handling-exceptions)渲染：
 
 ```php
 abort(403);
@@ -2341,7 +2341,7 @@ abort(403, 'Unauthorized.', $headers);
 <a name="method-abort-if"></a>
 #### `abort_if()` {.collection-method}
 
-如果有指定的布林運算式評估為 `true`，`abort_if` 函式就會擲回 HTTP 例外：
+如果指定的布林運算式評估為 `true`，`abort_if` 函式就會擲出 HTTP 例外：
 
 ```php
 abort_if(! Auth::user()->isAdmin(), 403);
@@ -2352,7 +2352,7 @@ abort_if(! Auth::user()->isAdmin(), 403);
 <a name="method-abort-unless"></a>
 #### `abort_unless()` {.collection-method}
 
-如果有指定的布林運算式評估為 `false`，`abort_unless` 函式就會擲回 HTTP 例外：
+如果指定的布林運算式評估為 `false`，`abort_unless` 函式就會擲出 HTTP 例外：
 
 ```php
 abort_unless(Auth::user()->isAdmin(), 403);
@@ -2446,7 +2446,7 @@ broadcast(new UserRegistered($user))->toOthers();
 <a name="method-broadcast-if"></a>
 #### `broadcast_if()` {.collection-method}
 
-如果有指定的布林運算式評估為 `true`，`broadcast_if` 函式就會將指定的[事件](/docs/{{version}}/events)[廣播](/docs/{{version}}/broadcasting)給它的監聽器：
+如果指定的布林運算式評估為 `true`，`broadcast_if` 函式就會將指定的[事件](/docs/{{version}}/events)[廣播](/docs/{{version}}/broadcasting)給它的監聽器：
 
 ```php
 broadcast_if($user->isActive(), new UserRegistered($user));
@@ -2457,7 +2457,7 @@ broadcast_if($user->isActive(), new UserRegistered($user))->toOthers();
 <a name="method-broadcast-unless"></a>
 #### `broadcast_unless()` {.collection-method}
 
-如果有指定的布林運算式評估為 `false`，`broadcast_unless` 函式就會將指定的[事件](/docs/{{version}}/events)[廣播](/docs/{{version}}/broadcasting)給它的監聽器：
+如果指定的布林運算式評估為 `false`，`broadcast_unless` 函式就會將指定的[事件](/docs/{{version}}/events)[廣播](/docs/{{version}}/broadcasting)給它的監聽器：
 
 ```php
 broadcast_unless($user->isBanned(), new UserRegistered($user));
@@ -2648,7 +2648,7 @@ $env = env('APP_ENV', 'production');
 <a name="method-event"></a>
 #### `event()` {.collection-method}
 
-`event` 函式會將指定的[事件](/docs/{{version}}/events)分派給它的監聽器：
+`event` 函式會將指定的[事件](/docs/{{version}}/events)派送給它的監聽器：
 
 ```php
 event(new UserRegistered($user));
@@ -2657,7 +2657,7 @@ event(new UserRegistered($user));
 <a name="method-fake"></a>
 #### `fake()` {.collection-method}
 
-`fake` 函式會從容器解析 [Faker](https://github.com/FakerPHP/Faker) 單例，這在模型工廠、資料庫種子資料、測試以及製作視圖原型時建立假資料很有用：
+`fake` 函式會從容器解析 [Faker](https://github.com/FakerPHP/Faker) 單例，對於在模型工廠、資料庫種子資料、測試以及視圖原型製作中建立假資料很有用：
 
 ```blade
 @for ($i = 0; $i < 10; $i++)
@@ -2773,7 +2773,7 @@ $now = now();
 <a name="method-old"></a>
 #### `old()` {.collection-method}
 
-`old` 函式會[擷取](/docs/{{version}}/requests#retrieving-input)快閃至工作階段的[舊輸入](/docs/{{version}}/requests#old-input)值：
+`old` 函式會[擷取](/docs/{{version}}/requests#retrieving-input)閃存至工作階段的[舊輸入](/docs/{{version}}/requests#old-input)值：
 
 ```php
 $value = old('value');
@@ -2979,7 +2979,7 @@ return response()->json(['foo' => 'bar'], 200, $headers);
 <a name="method-retry"></a>
 #### `retry()` {.collection-method}
 
-`retry` 函式會嘗試執行指定的回呼，直到達到指定的最大嘗試次數為止。如果回呼沒有擲回例外，就會傳回它的傳回值。如果回呼擲回例外，就會自動重試。如果超過最大嘗試次數，就會擲回該例外：
+`retry` 函式會嘗試執行指定的回呼，直到達到指定的最大嘗試次數為止。如果回呼沒有擲出例外，就會傳回它的傳回值。如果回呼擲出例外，就會自動重試。如果超過最大嘗試次數，就會擲出該例外：
 
 ```php
 return retry(5, function () {
@@ -3086,7 +3086,7 @@ return $user->tap(function (User $user) {
 <a name="method-throw-if"></a>
 #### `throw_if()` {.collection-method}
 
-如果有指定的布林運算式評估為 `true`，`throw_if` 函式就會擲回指定的例外：
+如果有指定的布林運算式評估為 `true`，`throw_if` 函式就會擲出指定的例外：
 
 ```php
 throw_if(! Auth::user()->isAdmin(), AuthorizationException::class);
@@ -3101,7 +3101,7 @@ throw_if(
 <a name="method-throw-unless"></a>
 #### `throw_unless()` {.collection-method}
 
-如果有指定的布林運算式評估為 `false`，`throw_unless` 函式就會擲回指定的例外：
+如果有指定的布林運算式評估為 `false`，`throw_unless` 函式就會擲出指定的例外：
 
 ```php
 throw_unless(Auth::user()->isAdmin(), AuthorizationException::class);
@@ -3390,7 +3390,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-如果您想為某個測試案例中的所有測試停用延遲函式，可以在基礎 `TestCase` 類別的 `setUp` 方法中呼叫 `withoutDefer` 方法：
+如果您想為某個測試案例中的所有測試停用延遲函式，可以在基底 `TestCase` 類別的 `setUp` 方法中呼叫 `withoutDefer` 方法：
 
 ```php
 <?php
@@ -3424,7 +3424,7 @@ Lottery::odds(1, 20)
     ->choose();
 ```
 
-您可以將 Laravel 的樂透類別與其他 Laravel 功能結合使用。例如，您可能希望只將少部分慢查詢報告給您的例外處理常式。而且，由於樂透類別是可叫用的，我們可以將該類別的執行個體傳入任何接受可叫用對象的方法：
+您可以將 Laravel 的樂透類別與其他 Laravel 功能結合使用。例如，您可能希望只將少部分慢查詢報告給您的例外處理常式。而且，由於樂透類別是可呼叫的，我們可以將該類別的執行個體傳入任何接受可呼叫物件的方法：
 
 ```php
 use Carbon\CarbonInterval;
@@ -3459,7 +3459,7 @@ Lottery::determineResultsNormally();
 <a name="pipeline"></a>
 ### 管線
 
-Laravel 的 `Pipeline` 門面提供了一種方便的方式，可將指定的輸入「管線化」通過一系列可叫用的類別、閉包或可叫用對象，讓每個類別都有機會檢視或修改輸入，並叫用管線中的下一個可叫用對象：
+Laravel 的 `Pipeline` 門面提供了一種方便的方式，可將指定的輸入「管線化」通過一系列可叫用的類別、閉包或可呼叫物件，讓每個類別都有機會檢視或修改輸入，並叫用管線中的下一個可呼叫物件：
 
 ```php
 use Closure;
@@ -3482,9 +3482,9 @@ $user = Pipeline::send($user)
     ->then(fn (User $user) => $user);
 ```
 
-如您所見，管線中的每個可叫用類別或閉包都會收到輸入以及一個 `$next` 閉包。叫用 `$next` 閉包會叫用管線中的下一個可叫用對象。您可能已經注意到，這與[中介層](/docs/{{version}}/middleware)非常相似。
+如您所見，管線中的每個可叫用類別或閉包都會收到輸入以及一個 `$next` 閉包。叫用 `$next` 閉包會叫用管線中的下一個可呼叫物件。您可能已經注意到，這與[中介層](/docs/{{version}}/middleware)非常相似。
 
-當管線中的最後一個可叫用對象叫用 `$next` 閉包時，提供給 `then` 方法的可叫用對象就會被叫用。通常，這個可叫用對象只會傳回指定的輸入。為了方便，如果您只想在輸入處理完畢後將它傳回，可以使用 `thenReturn` 方法。
+當管線中的最後一個可呼叫物件叫用 `$next` 閉包時，提供給 `then` 方法的可呼叫物件就會被叫用。通常，這個可呼叫物件只會傳回指定的輸入。為了方便，如果您只想在輸入處理完畢後將它傳回，可以使用 `thenReturn` 方法。
 
 當然，如前所述，您並不限於只能將閉包提供給管線。您也可以提供可叫用的類別。如果提供的是類別名稱，該類別會透過 Laravel 的[服務容器](/docs/{{version}}/container)執行個體化，讓相依性可以被注入到該可叫用類別中：
 
@@ -3582,7 +3582,7 @@ while ($waiting) {
 }
 ```
 
-通常，測試這段程式碼會花費*至少*一秒。幸運的是，`Sleep` 類別讓我們可以「偽造」睡眠，讓測試套件保持快速：
+通常，測試這段程式碼會花費*至少*一秒。幸運的是，`Sleep` 類別讓我們可以「模擬」睡眠，讓測試套件保持快速：
 
 ```php tab=Pest
 it('waits until ready', function () {
@@ -3601,9 +3601,9 @@ public function test_it_waits_until_ready()
 }
 ```
 
-當偽造 `Sleep` 類別時，實際的執行暫停會被略過，因此測試會快上許多。
+當模擬 `Sleep` 類別時，實際的執行暫停會被略過，因此測試會快上許多。
 
-`Sleep` 類別一旦被偽造，就能針對預期應發生的「睡眠」進行斷言。為了說明這點，假設我們正在測試一段會暫停執行三次的程式碼，且每次暫停都增加一秒。使用 `assertSequence` 方法，我們可以斷言程式碼「睡了」正確的時間，同時讓測試保持快速：
+`Sleep` 類別一旦被模擬，就能針對預期應發生的「睡眠」進行斷言。為了說明這點，假設我們正在測試一段會暫停執行三次的程式碼，且每次暫停都增加一秒。使用 `assertSequence` 方法，我們可以斷言程式碼「睡了」正確的時間，同時讓測試保持快速：
 
 ```php tab=Pest
 it('checks if ready three times', function () {
@@ -3655,7 +3655,7 @@ Sleep::assertNeverSlept();
 Sleep::assertInsomniac();
 ```
 
-有時，每當發生偽造睡眠時執行某個動作可能會很有用。為了達成這一點，您可以提供回呼給 `whenFakingSleep` 方法。在下列範例中，我們使用 Laravel 的[時間操作輔助函式](/docs/{{version}}/mocking#interacting-with-time)來依每次睡眠的持續時間立即推進時間：
+有時，每當發生模擬睡眠時執行某個動作可能會很有用。為了達成這一點，您可以提供回呼給 `whenFakingSleep` 方法。在下列範例中，我們使用 Laravel 的[時間操作輔助函式](/docs/{{version}}/mocking#interacting-with-time)來依每次睡眠的持續時間立即推進時間：
 
 ```php
 use Carbon\CarbonInterval as Duration;
@@ -3701,7 +3701,7 @@ use Illuminate\Support\Timebox;
 }, microseconds: 10000);
 ```
 
-如果在閉包內擲回例外，此類別會遵守已定義的延遲，並在延遲之後重新擲回該例外。
+如果在閉包內擲出例外，此類別會遵守已定義的延遲，並在延遲之後重新擲出該例外。
 
 <a name="uri"></a>
 ### URI

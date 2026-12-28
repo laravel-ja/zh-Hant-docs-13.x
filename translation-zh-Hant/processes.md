@@ -54,7 +54,7 @@ $result->exitCode();
 <a name="throwing-exceptions"></a>
 #### 擲出例外
 
-如果您持有處理程序結果，並希望在結束代碼大於零（表示失敗）時擲出 `Illuminate\Process\Exceptions\ProcessFailedException` 的執行個體，您可以使用 `throw` 與 `throwIf` 方法。如果處理程序沒有失敗，則會傳回 `ProcessResult` 執行個體：
+如果您有一個處理程序結果，並希望在結束代碼大於零（表示失敗）時擲出 `Illuminate\Process\Exceptions\ProcessFailedException` 的執行個體，您可以使用 `throw` 與 `throwIf` 方法。如果處理程序沒有失敗，則會傳回 `ProcessResult` 執行個體：
 
 ```php
 $result = Process::run('ls -la')->throw();

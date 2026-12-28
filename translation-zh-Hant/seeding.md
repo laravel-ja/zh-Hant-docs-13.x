@@ -10,7 +10,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-Laravel 提供使用種子資料填充器類別為資料庫填入資料的能力。所有種子資料填充器類別都存放在 `database/seeders` 目錄中。根據預設，系統會為您定義一個 `DatabaseSeeder` 類別。您可以從此類別使用 `call` 方法來執行其他種子資料填充器類別，讓您能夠控制填入種子資料的順序。
+Laravel 提供了使用種子資料填充器類別為資料庫填入資料的功能。所有種子資料填充器類別都存放在 `database/seeders` 目錄中。根據預設，系統會為您定義一個 `DatabaseSeeder` 類別。您可以從此類別使用 `call` 方法來執行其他種子資料填充器類別，讓您能夠控制填入種子資料的順序。
 
 > [!NOTE]
 > 在為資料庫填入種子資料期間，[大量指派保護](/docs/{{version}}/eloquent#mass-assignment)會自動停用。
@@ -18,7 +18,7 @@ Laravel 提供使用種子資料填充器類別為資料庫填入資料的能力
 <a name="writing-seeders"></a>
 ## 撰寫種子資料填充器
 
-若要產生種子資料填充器，請執行 `make:seeder` [Artisan 指令](/docs/{{version}}/artisan)。架構所產生的所有種子資料填充器都會放在 `database/seeders` 目錄中：
+若要產生種子資料填充器，請執行 `make:seeder` [Artisan 指令](/docs/{{version}}/artisan)。由框架產生的所有種子資料填充器都會放在 `database/seeders` 目錄中：
 
 ```shell
 php artisan make:seeder UserSeeder
@@ -130,7 +130,7 @@ class DatabaseSeeder extends Seeder
 <a name="running-seeders"></a>
 ## 執行種子資料填充器
 
-您可以執行 `db:seed` Artisan 指令來為資料庫填入種子資料。根據預設，`db:seed` 指令會執行 `Database\Seeders\DatabaseSeeder` 類別，而該類別可能會依序叫用其他種子資料填充器類別。不過，您可以使用 `--class` 選項來指定要個別執行的特定種子資料填充器類別：
+您可以執行 `db:seed` Artisan 指令來為資料庫填入種子資料。根據預設，`db:seed` 指令會執行 `Database\Seeders\DatabaseSeeder` 類別，而該類別可能會接著叫用其他種子資料填充器類別。不過，您可以使用 `--class` 選項來指定要個別執行的特定種子資料填充器類別：
 
 ```shell
 php artisan db:seed
@@ -149,7 +149,7 @@ php artisan migrate:fresh --seed --seeder=UserSeeder
 <a name="forcing-seeding-production"></a>
 #### 強制在正式環境中執行種子資料填充器
 
-有些填入種子資料的操作可能會導致您變更或遺失資料。為了保護您避免對正式資料庫執行填入種子資料的指令，在 `production` 環境中執行種子資料填充器之前，系統會提示您確認。若要強制執行種子資料填充器而不出現提示，請使用 `--force` 旗標：
+有些填入種子資料的操作可能會導致您變更或遺失資料。為了避免您對正式資料庫執行填入種子資料的指令，在 `production` 環境中執行種子資料填充器之前，系統會提示您確認。若要強制執行種子資料填充器而不出現提示，請使用 `--force` 旗標：
 
 ```shell
 php artisan db:seed --force

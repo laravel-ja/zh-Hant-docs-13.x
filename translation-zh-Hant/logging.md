@@ -37,7 +37,7 @@ Laravel 的日誌功能以「通道」為基礎。每個通道代表一種寫入
 <a name="available-channel-drivers"></a>
 ### 可用的通道驅動程式
 
-每個日誌通道的運作都仰賴一個「驅動程式」。驅動程式決定日誌訊息實際記錄的方式與位置。每個 Laravel 應用程式都提供下列日誌通道驅動程式。大多數這些驅動程式的項目已存在於您應用程式的 `config/logging.php` 設定檔中，因此請務必檢閱此檔案以熟悉其內容：
+每個日誌通道的運作都仰賴一個「驅動程式」。驅動程式決定日誌訊息實際記錄的方式與位置。每個 Laravel 應用程式都提供下列日誌通道驅動程式。這些驅動程式大多已在您應用程式的 `config/logging.php` 設定檔中備有項目，因此請務必檢閱此檔案以熟悉其內容：
 
 <div class="overflow-auto">
 
@@ -361,7 +361,7 @@ Log::stack(['slack', $channel])->info('Something happened!');
 
 有時您可能需要完全掌控現有通道中 Monolog 的設定方式。例如，您可能想為 Laravel 內建的 `single` 通道設定自訂的 Monolog `FormatterInterface` 實作。
 
-首先，在通道設定中定義 `tap` 陣列。`tap` 陣列應包含一組類別，這些類別應有機會在 Monolog 執行個體建立後自訂（或「tap」）該執行個體。這些類別沒有慣例的放置位置，因此您可以自由地在應用程式內建立目錄來存放這些類別：
+首先，在通道設定中定義 `tap` 陣列。`tap` 陣列應包含一組類別，這些類別應有機會在 Monolog 執行個體建立後自訂（或「tap」）該執行個體。這些類別並沒有約定俗成的放置位置，因此您可以自由地在應用程式內建立目錄來存放這些類別：
 
 ```php
 'single' => [
@@ -511,7 +511,7 @@ class CreateCustomLogger
 <a name="tailing-log-messages-using-pail"></a>
 ## 使用 Pail 追蹤日誌訊息
 
-您經常可能需要即時追蹤應用程式的日誌。例如，在除錯問題時，或在監控應用程式日誌以找出特定類型錯誤時。
+您可能經常需要即時追蹤應用程式的日誌。例如，在除錯問題時，或在監控應用程式日誌以找出特定類型錯誤時。
 
 Laravel Pail 是一個套件，可讓您直接從命令列輕鬆深入檢視 Laravel 應用程式的日誌檔案。與標準的 `tail` 指令不同，Pail 的設計可搭配任何日誌驅動程式使用，包括 [Laravel Nightwatch](https://nightwatch.laravel.com)、Sentry 或 Flare。此外，Pail 提供一組實用的篩選器，協助您快速找到所要尋找的內容。
 

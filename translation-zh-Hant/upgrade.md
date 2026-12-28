@@ -96,11 +96,11 @@ composer global update laravel/installer
 
 **影響可能性：低**
 
-Laravel 預設的快取與 Redis 鍵前綴現在使用以連字號分隔的後綴。
+Laravel 預設的快取與 Redis 索引鍵前綴現在使用以連字號分隔的後綴。
 
 在大多數應用程式中，這項變更不會造成影響，因為應用程式層級的設定檔已經定義了這些值。這主要影響在應用程式設定值不存在時，依賴框架層級備援設定的應用程式。
 
-如果您的應用程式依賴這些產生的預設值，升級後快取鍵與工作階段 Cookie 名稱可能會變更：
+如果您的應用程式依賴這些產生的預設值，升級後快取索引鍵與工作階段 Cookie 名稱可能會變更：
 
 ```php
 // Laravel <= 12.x
@@ -205,7 +205,7 @@ $container->call(function (?Carbon $date = null) {
 
 Laravel 現在會驗證呼叫端是否為 `uniqueBy` 提供非空的值，並會擲出 `InvalidArgumentException`，而不是產生無效的 SQL。
 
-儘管 MariaDB 與 MySQL 資料庫驅動程式會忽略 `uniqueBy` 的值，並一律使用資料表的主要與唯一索引來偵測既有的記錄，此驗證仍然適用。如果 `uniqueBy` 為空，將會擲出 `InvalidArgumentException`。
+儘管 MariaDB 與 MySQL 資料庫驅動程式會忽略 `uniqueBy` 的值，並一律使用資料表的主索引與唯一索引來偵測既有的記錄，此驗證仍然適用。如果 `uniqueBy` 為空，將會擲出 `InvalidArgumentException`。
 
 <a name="mysql-delete-queries-with-join-order-by-and-limit"></a>
 #### 搭配 `JOIN`、`ORDER BY` 與 `LIMIT` 的 MySQL `DELETE` 查詢
@@ -302,7 +302,7 @@ Reset your password
 
 佇列通知現在會遵循通知類別上定義的 `#[DeleteWhenMissingModels]` 屬性與 `$deleteWhenMissingModels` 屬性。
 
-在先前的版本中，當您預期模型會被刪除時，遺失的模型仍可能導致佇列通知任務失敗。
+在先前的版本中，當您預期任務會被刪除時，遺失的模型仍可能導致佇列通知任務失敗。
 
 <a name="queue"></a>
 ### 佇列
@@ -312,7 +312,7 @@ Reset your password
 
 **影響可能性：低**
 
-`Illuminate\Queue\Events\JobAttempted` 事件現在透過 `$exception` 公開例外物件（或 `null`），取代先前布林值的 `$exceptionOccurred` 屬性：
+`Illuminate\Queue\Events\JobAttempted` 事件現在透過 `$exception` 公開例外物件（或 `null`），取代先前的布林屬性 `$exceptionOccurred`：
 
 ```php
 // Laravel <= 12.x
@@ -452,7 +452,7 @@ Laravel 現在會在測試收尾期間重設自訂的 `Str` 工廠。
 
 **影響可能性：低**
 
-Laravel 13 導入了對 `symfony/polyfill-php85` 的相依性。在低於 8.5 的 PHP 版本上，此 polyfill 會定義全域函式，例如 `array_first()` 與 `array_last()`，除非它們在啟動期間較早時已經被定義。
+Laravel 13 導入了對 `symfony/polyfill-php85` 的相依性。在低於 8.5 的 PHP 版本上，此 polyfill 會定義全域函式，例如 `array_first()` 與 `array_last()`，除非它們已在啟動程序的較早階段被定義。
 
 這些函式可能會與舊有的輔助套件（例如 `laravel/helpers`）或使用相同名稱的自訂全域輔助函式衝突。例如，早期的 `array_first()` 輔助函式接受回呼以傳回第一個符合的元素，而 polyfill 版本只會傳回陣列的第一個元素。
 

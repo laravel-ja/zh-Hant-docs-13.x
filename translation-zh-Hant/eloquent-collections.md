@@ -9,7 +9,7 @@
 
 所有傳回多個模型結果的 Eloquent 方法，都會傳回 `Illuminate\Database\Eloquent\Collection` 類別的執行個體，包括透過 `get` 方法擷取的結果，或透過關聯存取的結果。Eloquent 集合物件延伸 Laravel 的[基礎集合](/docs/{{version}}/collections)，因此自然繼承了數十個用於流暢地操作 Eloquent 模型底層陣列的方法。請務必參閱 Laravel 集合說明文件，以瞭解所有這些實用方法！
 
-所有集合也可作為迭代器使用，讓您可以像對簡單的 PHP 陣列一樣，對它們進行迴圈：
+所有集合也可作為迭代器使用，讓您可以像操作簡單的 PHP 陣列一樣，對它們進行迭代：
 
 ```php
 use App\Models\User;
@@ -159,7 +159,7 @@ $user = $users->findOrFail(1);
 <a name="method-fresh"></a>
 #### `fresh($with = [])` {.collection-method}
 
-`fresh` 方法會從資料庫擷取集合中每個模型的最新執行個體。此外，任何指定的關聯都會被預先載入：
+`fresh` 方法會從資料庫重新擷取集合中每個模型的全新執行個體。此外，任何指定的關聯都會被預先載入：
 
 ```php
 $users = $users->fresh();
@@ -303,7 +303,7 @@ $users = $users->setHidden(['email', 'password', 'remember_token']);
 <a name="method-toquery"></a>
 #### `toQuery()` {.collection-method}
 
-`toQuery` 方法會傳回一個 Eloquent 查詢建構器執行個體，其中包含對集合模型主鍵的 `whereIn` 條件約束：
+`toQuery` 方法會傳回一個 Eloquent 查詢建構器執行個體，其中包含針對集合中各模型主鍵的 `whereIn` 條件約束：
 
 ```php
 use App\Models\User;
@@ -388,4 +388,4 @@ class User extends Model
 
 一旦您在模型上定義了 `newCollection` 方法或加入了 `CollectedBy` 屬性，每當 Eloquent 通常會傳回 `Illuminate\Database\Eloquent\Collection` 執行個體時，您就會收到自訂集合的執行個體。
 
-如果您想要為應用程式中的每個模型使用自訂集合，您應該在所有應用程式模型所延伸的基礎模型類別上定義 `newCollection` 方法。
+如果您想要為應用程式中的每個模型使用自訂集合，您應該在所有應用程式模型所延伸的基底模型類別上定義 `newCollection` 方法。

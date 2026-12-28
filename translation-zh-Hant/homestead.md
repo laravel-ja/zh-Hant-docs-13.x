@@ -209,7 +209,7 @@ folders:
 > [!WARNING]
 > Windows 使用者不應使用 `~/` 路徑語法，而應使用專案的完整路徑，例如 `C:\Users\user\Code\project1`。
 
-您應該一律將個別應用程式對應到它們各自的資料夾對應，而不是對應包含所有應用程式的單一大型目錄。當您對應資料夾時，虛擬機器必須追蹤該資料夾中 *每個* 檔案的所有磁碟 IO。如果資料夾中有大量檔案，您可能會遇到效能降低的情況：
+您應該一律為每個應用程式設定各自的資料夾對應，而不是對應包含所有應用程式的單一大型目錄。當您對應資料夾時，虛擬機器必須追蹤該資料夾中 *每個* 檔案的所有磁碟 IO。如果資料夾中有大量檔案，您可能會遇到效能降低的情況：
 
 ```yaml
 folders:
@@ -304,9 +304,9 @@ services:
 <a name="per-project-installation"></a>
 ### 個別專案安裝
 
-與其全域安裝 Homestead 並在所有專案之間共用相同的 Homestead 虛擬機器，您可以改為為每個管理的專案設定一個 Homestead 執行個體。如果您希望隨專案附帶 `Vagrantfile`，讓其他參與專案的人可以在複製專案儲存庫後立即執行 `vagrant up`，則個別專案安裝 Homestead 可能會很有幫助。
+與其全域安裝 Homestead 並在所有專案之間共用相同的 Homestead 虛擬機器，您可以改為替每個管理的專案設定一個 Homestead 執行個體。如果您希望隨專案附帶 `Vagrantfile`，讓其他參與專案的人可以在複製專案儲存庫後立即執行 `vagrant up`，則個別專案安裝 Homestead 可能會很有幫助。
 
-您可以使用 Composer 套件管理員將 Homestead 安裝到您的專案中：
+您可以使用 Composer 套件管理程式將 Homestead 安裝到您的專案中：
 
 ```shell
 composer require laravel/homestead --dev
@@ -373,7 +373,7 @@ features:
 <a name="elasticsearch"></a>
 #### Elasticsearch
 
-您可以指定受支援的 Elasticsearch 版本，該版本必須是確切的版本號碼 (major.minor.patch)。預設安裝會建立名為 'homestead' 的叢集。您絕不應該給 Elasticsearch 超過作業系統記憶體的一半，因此請確保您的 Homestead 虛擬機器至少擁有 Elasticsearch 配置量的兩倍。
+您可以指定受支援的 Elasticsearch 版本，該版本必須是確切的版本號碼 (major.minor.patch)。預設安裝會建立名為 'homestead' 的叢集。您不應將超過作業系統記憶體一半的資源配置給 Elasticsearch，因此請確保您的 Homestead 虛擬機器至少具備 Elasticsearch 配置量兩倍的記憶體。
 
 > [!NOTE]
 > 查看 [Elasticsearch 說明文件](https://www.elastic.co/guide/en/elasticsearch/reference/current)，了解如何自訂您的設定。
@@ -414,7 +414,7 @@ alias ..='cd ..'
 vagrant destroy
 ```
 
-接著，您需要更新 Homestead 原始碼。如果您是複製儲存庫，可以在原先複製儲存庫的位置執行下列指令：
+接著，您需要更新 Homestead 原始碼。如果您是透過複製儲存庫的方式安裝，可以在原先複製儲存庫的位置執行下列指令：
 
 ```shell
 git fetch
@@ -516,7 +516,7 @@ sites:
 <a name="environment-variables"></a>
 ### 環境變數
 
-您可以將全域環境變數新增到 `Homestead.yaml` 檔案來定義它們：
+若要定義全域環境變數，您可以將其新增到 `Homestead.yaml` 檔案中：
 
 ```yaml
 variables:
@@ -616,7 +616,7 @@ php83
 MySQL 與 PostgreSQL 皆已預先設定好一個 `homestead` 資料庫。若要從主機的資料庫用戶端連線到您的 MySQL 或 PostgreSQL 資料庫，您應該連線到 `127.0.0.1` 的連接埠 `33060` (MySQL) 或 `54320` (PostgreSQL)。這兩個資料庫的使用者名稱與密碼皆為 `homestead` / `secret`。
 
 > [!WARNING]
-> 只有在從主機連線到資料庫時，才應使用這些非標準連接埠。在 Laravel 應用程式的 `database` 設定檔中，您將使用預設的 3306 與 5432 連接埠，因為 Laravel 是在虛擬機器_之中_執行。
+> 只有在從主機連線到資料庫時，才應使用這些非標準連接埠。在 Laravel 應用程式的 `database` 設定檔中，您將使用預設的 3306 與 5432 連接埠，因為 Laravel 是在虛擬機器*之中*執行。
 
 <a name="database-backups"></a>
 ### 資料庫備份
@@ -680,7 +680,7 @@ AWS_SECRET_ACCESS_KEY=secretkey
 AWS_DEFAULT_REGION=us-east-1
 ```
 
-若要佈建由 Minio 提供的「S3」儲存貯體，請將 `buckets` 指令新增到您的 `Homestead.yaml` 檔案。定義好儲存貯體後，您應該在終端機中執行 `vagrant reload --provision` 指令：
+若要佈建由 Minio 提供的「S3」儲存桶，請將 `buckets` 指令新增到您的 `Homestead.yaml` 檔案。定義好儲存桶後，您應該在終端機中執行 `vagrant reload --provision` 指令：
 
 ```yaml
 buckets:
@@ -715,7 +715,7 @@ features:
 share homestead.test
 ```
 
-執行指令後，您會看到出現 Ngrok 畫面，其中包含活動日誌以及所分享網站可供公開存取的 URL。如果您想指定自訂區域、子網域或其他 Ngrok 執行階段選項，您可以將它們新增到您的 `share` 指令：
+執行指令後，您會看到 Ngrok 畫面，其中包含活動日誌以及所分享網站可供公開存取的 URL。如果您想指定自訂區域、子網域或其他 Ngrok 執行階段選項，您可以將它們新增到您的 `share` 指令：
 
 ```shell
 share homestead.test -region=eu -subdomain=laravel

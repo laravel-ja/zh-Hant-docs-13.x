@@ -62,7 +62,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-[Laravel MCP](https://github.com/laravel/mcp) 提供簡單優雅的方式，讓 AI 用戶端透過 [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) 與您的 Laravel 應用程式互動。它提供富表達力且流暢的介面，用來定義伺服器、工具、資源與提示，讓 AI 能與您的應用程式互動。
+[Laravel MCP](https://github.com/laravel/mcp) 提供簡單優雅的方式，讓 AI 用戶端透過 [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) 與您的 Laravel 應用程式互動。它提供具表現力且流暢的介面，用來定義伺服器、工具、資源與提示，讓 AI 能與您的應用程式互動。
 
 <a name="installation"></a>
 ## 安裝
@@ -87,13 +87,13 @@ php artisan vendor:publish --tag=ai-routes
 <a name="creating-servers"></a>
 ## 建立伺服器
 
-您可以使用 `make:mcp-server` Artisan 指令建立 MCP 伺服器。伺服器是中央通訊點，會將工具、資源與提示等 MCP 功能提供給 AI 用戶端：
+您可以使用 `make:mcp-server` Artisan 指令建立 MCP 伺服器。伺服器是中央通訊點，會將工具、資源與提示等 MCP 支援功能提供給 AI 用戶端：
 
 ```shell
 php artisan make:mcp-server WeatherServer
 ```
 
-此指令會在 `app/Mcp/Servers` 目錄中建立新的伺服器類別。產生的伺服器類別會繼承 Laravel MCP 的基底 `Laravel\Mcp\Server` 類別，並提供屬性，用來設定伺服器以及註冊工具、資源與提示：
+此指令會在 `app/Mcp/Servers` 目錄中建立新的伺服器類別。產生的伺服器類別會繼承 Laravel MCP 的基底 `Laravel\Mcp\Server` 類別，並提供屬性（attribute）與成員屬性，用來設定伺服器以及註冊工具、資源與提示：
 
 ```php
 <?php
@@ -301,7 +301,7 @@ class WeatherServer extends Server
 <a name="searchable-tool-catalogs"></a>
 ### 可搜尋的工具目錄
 
-具有大量工具的伺服器，可以將部分工具放入可搜尋的目錄中，而不必向 AI 用戶端宣告每一個工具。可搜尋目錄會公開兩個工具：`search_tools`，依工具名稱、描述與輸入結構描述搜尋目錄；以及 `execute_tools`，呼叫搜尋所傳回的一或多個工具。
+具有大量工具的伺服器，可以將部分工具放入可搜尋的目錄中，而不必向 AI 用戶端公開每一個工具。可搜尋目錄會公開兩個工具：`search_tools`，依工具名稱、描述與輸入結構描述搜尋目錄；以及 `execute_tools`，呼叫搜尋所傳回的一或多個工具。
 
 若要建立可搜尋目錄，請在伺服器的 `$tools` 屬性中將 `ToolSearch` 類別作為陣列鍵使用：
 
@@ -334,7 +334,7 @@ class WeatherServer extends Server
 }
 ```
 
-在此範例中，`CurrentWeatherTool` 會直接宣告，而歷史天氣與天氣警示工具則可透過可搜尋目錄使用。搜尋或執行目錄中的工具時，仍會遵循條件式工具註冊。
+在此範例中，`CurrentWeatherTool` 會直接公開，而歷史天氣與天氣警示工具則可透過可搜尋目錄使用。搜尋或執行目錄中的工具時，仍會遵循條件式工具註冊。
 
 單次 `execute_tools` 呼叫可執行工具的數量上限，以及回應大小上限，分別由 `mcp.tool_search.max_tool_calls` 與 `mcp.tool_search.max_output_bytes` 設定值控制。
 
@@ -728,7 +728,7 @@ return Response::blob($radar)->asResource('file:///images/radar.png', 'image/png
 <a name="structured-responses"></a>
 #### 結構化回應
 
-工具可以使用 `structured` 方法傳回[結構化內容](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#structured-content)。這會為 AI 用戶端提供可解析的資料，同時與 JSON 編碼的文字表示法保持回溯相容：
+工具可以使用 `structured` 方法傳回[結構化內容](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#structured-content)。這會為 AI 用戶端提供可解析的資料，同時與 JSON 編碼的文字表示法保持向後相容：
 
 ```php
 return Response::structured([
@@ -788,9 +788,9 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-使用以 Web 為基礎的伺服器時，串流回應會自動開啟 SSE（Server-Sent Events）串流，將每個產出的訊息作為事件傳送給用戶端。
+使用以 Web 為基礎的伺服器時，串流回應會自動開啟 SSE（Server-Sent Events）串流，將每個讓出的訊息作為事件傳送給用戶端。
 
-若要發出標準的 MCP 進度通知（`notifications/progress`），請從產生器中 yield `Response::progress`。您可以提供目前的進度值，以及選用的 `total` 與 `message` 引數：
+若要發出標準的 MCP 進度通知（`notifications/progress`），請從產生器中讓出 `Response::progress`。您可以提供目前的進度值，以及選用的 `total` 與 `message` 引數：
 
 ```php
 <?php
@@ -966,7 +966,7 @@ class DescribeWeatherPrompt extends Prompt
 }
 ```
 
-驗證失敗時，AI 用戶端會依據您提供的錯誤訊息採取行動。因此，提供清楚且可據以行動的錯誤訊息至關重要：
+驗證失敗時，AI 用戶端會依據您提供的錯誤訊息採取行動。因此，提供清楚且可據以採取行動的錯誤訊息至關重要：
 
 ```php
 $validated = $request->validate([
@@ -1518,7 +1518,7 @@ Laravel MCP 支援 [MCP Apps](https://modelcontextprotocol.io/extensions/apps/ov
 
 MCP 應用程式由兩個相互搭配的部分組成：
 
-- 傳回應用程式自包含 HTML 的 **應用程式資源**。
+- 傳回應用程式內含完整內容之 HTML 的 **應用程式資源**。
 - 使用 `#[RendersApp]` 屬性連結到應用程式資源的 **工具**。當工具被呼叫時，主機會擷取並渲染所連結的資源。
 
 <a name="creating-app-resources"></a>
@@ -1632,7 +1632,7 @@ class GetWeatherData extends Tool
 }
 ```
 
-`Visibility` 列舉有兩個案例：`Model` 與 `App`，預設為兩者。對於 UI 直接呼叫的後端動作，請使用 `[Visibility::App]`；若想讓工具無法供 UI 使用，則使用 `[Visibility::Model]`。
+`Visibility` 列舉有兩個成員：`Model` 與 `App`，預設為兩者。對於 UI 直接呼叫的後端動作，請使用 `[Visibility::App]`；若想讓工具無法供 UI 使用，則使用 `[Visibility::Model]`。
 
 <a name="app-configuration"></a>
 ### 應用程式設定
@@ -1671,7 +1671,7 @@ Laravel MCP 包含專屬於建置 MCP Apps 的 [Boost](/docs/{{version}}/boost) 
 
 Laravel MCP 支援透過 [MCP Skills 擴充](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills)（`io.modelcontextprotocol/skills`）提供 [Agent Skills](https://agentskills.io/specification)。用戶端透過 `skills/list` 與 `skills/get` 探索技能，並透過 `resources/read` 讀取其檔案。
 
-每個技能都位於一個目錄中，其中包含具有 YAML frontmatter 的 `SKILL.md` 檔案（`name` 需與目錄名稱相符，以及 `description`），以及任何支援檔案：
+每個技能都位於一個目錄中，其中包含具有 YAML frontmatter 的 `SKILL.md` 檔案（`name` 需與目錄名稱相符，並包含 `description`），以及任何支援檔案：
 
 ```markdown
 ---
@@ -1784,7 +1784,7 @@ public function handle(Request $request): Response
 }
 ```
 
-若要在套用至整個回應封套的結果層級附加中繼資料，請使用 `Response::make` 包裝您的回應，並在傳回的回應工廠執行個體上呼叫 `withMeta`：
+若要在套用至整個回應 Envelope 的結果層級附加中繼資料，請使用 `Response::make` 包裝您的回應，並在傳回的回應工廠執行個體上呼叫 `withMeta`：
 
 ```php
 use Laravel\Mcp\Request;
@@ -1893,7 +1893,7 @@ public function handle(Request $request): Response
 
 以陣列形式宣告的支援功能物件（包括 `['sampling' => ['tools' => []]]` 之類的空物件）會評估為 `true`。布林支援功能旗標會依宣告傳回，因此 `['roots' => ['listChanged' => true]]` 對 `roots.listChanged` 傳回 `true`，而 `['sampling' => ['enabled' => false]]` 對 `sampling.enabled` 傳回 `false`。
 
-由於 `io.modelcontextprotocol/ui` 等擴充識別碼含有點，您應該使用 `clientSupportsExtension` 方法來判斷用戶端是否宣告了擴充。此方法接受 `Laravel\Mcp\Enums\Extension` 案例或擴充識別碼字串：
+由於 `io.modelcontextprotocol/ui` 等擴充識別碼含有點，您應該使用 `clientSupportsExtension` 方法來判斷用戶端是否宣告了擴充。此方法接受 `Laravel\Mcp\Enums\Extension` 列舉成員或擴充識別碼字串：
 
 ```php
 use Laravel\Mcp\Enums\Extension;
@@ -2134,9 +2134,9 @@ $client = Client::web('https://api.githubcopilot.com/mcp/')->withToken(
 <a name="client-oauth"></a>
 #### 使用 OAuth 連結使用者帳號
 
-想像一個聊天應用程式，使用者連結了專案管理服務，然後向代理詢問「我的哪些任務已經逾期？」之類的問題。外部專案管理服務公開了受 OAuth 保護的 MCP 伺服器。您的應用程式必須將每位使用者重新導向到服務的同意畫面，將其核准換取權杖，並儲存該權杖以供日後的工具呼叫使用。
+想像一個聊天應用程式，使用者連結了專案管理服務，然後向代理詢問「我的哪些任務已經逾期？」之類的問題。外部專案管理服務公開了受 OAuth 保護的 MCP 伺服器。您的應用程式必須將每位使用者重新導向到服務的同意畫面，以使用者的核准換取權杖，並儲存該權杖以供日後的工具呼叫使用。
 
-Laravel MCP 使用 `withOAuth` 與 `Mcp::oAuthRoutesFor` 處理此帳號連結流程。首先，在服務提供者中註冊具名用戶端。OAuth 用戶端憑證會向服務識別您的應用程式，而 `withToken` 會在呼叫工具時提供已連線使用者儲存的存取權杖：
+Laravel MCP 使用 `withOAuth` 與 `Mcp::oAuthRoutesFor` 處理此帳號連結流程。首先，在服務提供者中註冊具名用戶端。OAuth 用戶端認證資料會向服務識別您的應用程式，而 `withToken` 會在呼叫工具時提供已連線使用者儲存的存取權杖：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -2172,7 +2172,7 @@ Mcp::oAuthRoutesFor('projects', function (string $client, TokenSet $token) {
 }, middleware: ['web', 'auth']);
 ```
 
-`oAuthRoutesFor` 方法會註冊三個具名路由：將使用者重新導向到授權伺服器的連接路由（`mcp.oauth.{client}.connect`）、交換授權碼並叫用您處理常式的回呼路由（`mcp.oauth.{client}.callback`），以及公開的 Client ID Metadata Document 路由（`mcp.oauth.{client}.client-metadata`）。
+`oAuthRoutesFor` 方法會註冊三個具名路由：將使用者重新導向到授權伺服器的連接路由（`mcp.oauth.{client}.connect`）、交換授權碼並叫用您的處理常式的回呼路由（`mcp.oauth.{client}.callback`），以及公開的 Client ID Metadata Document 路由（`mcp.oauth.{client}.client-metadata`）。
 
 連接與回呼路由根據預設使用 `web` 中介層群組；上方的帳號連結範例加入了 `auth` 以要求已登入的使用者。中繼資料路由不使用此中介層，因為授權伺服器必須能夠擷取它。
 
@@ -2193,10 +2193,10 @@ public function tools(): iterable
 }
 ```
 
-請使用[加密轉型](/docs/{{version}}/eloquent-mutators#encrypted-casting)儲存權杖，並將其隱藏於模型序列化之外。如果服務發行的權杖會過期，請同時保存 `TokenSet` 中的重新整理權杖與到期資訊，並在呼叫工具之前處理更新。對於佇列中的代理，請從明確提供的使用者解析憑證，而不是使用 `Auth::user()`。
+請使用[加密轉型](/docs/{{version}}/eloquent-mutators#encrypted-casting)儲存權杖，並將其隱藏於模型序列化之外。如果服務發行的權杖會過期，請同時保存 `TokenSet` 中的更新權杖與到期資訊，並在呼叫工具之前處理更新。對於佇列中的代理，請從明確提供的使用者解析認證資料，而不是使用 `Auth::user()`。
 
 > [!NOTE]
-> `Mcp::oAuthRoutesFor` 會將您的使用者連線到外部服務。相對地，`Mcp::oauthRoutes` 允許外部 AI 用戶端使用 Passport 驗證至您自己的 MCP 伺服器。上述的帳號連結流程不需要 Passport 或 `Mcp::oauthRoutes`。
+> `Mcp::oAuthRoutesFor` 會將您的使用者連線到外部服務。相對地，`Mcp::oauthRoutes` 允許外部 AI 用戶端使用 Passport 向您自己的 MCP 伺服器進行驗證。上述的帳號連結流程不需要 Passport 或 `Mcp::oauthRoutes`。
 
 <a name="client-metadata"></a>
 #### 用戶端中繼資料
@@ -2545,7 +2545,7 @@ $response->assertSentNotification('processing/progress', [
 $response->assertNotificationCount(5);
 ```
 
-對於會 yield `Response::progress` 的串流工具，您可以使用 `assertSentProgress` 方法斷言發出的進度通知：
+對於會讓出 `Response::progress` 的串流工具，您可以使用 `assertSentProgress` 方法斷言發出的進度通知：
 
 ```php
 $response

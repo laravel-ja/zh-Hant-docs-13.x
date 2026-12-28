@@ -215,7 +215,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-Laravel 的工作階段通常用於維護目前已驗證使用者的狀態。因此，`actingAs` 輔助方法提供了一種簡單的方式，可將指定的使用者驗證為目前的使用者。例如，我們可以使用[模型工廠](/docs/{{version}}/eloquent-factories)來產生並驗證使用者：
+Laravel 的工作階段通常用於維護目前已驗證使用者的狀態。因此，`actingAs` 輔助方法提供了一種簡單的方式，可將指定的使用者驗證為目前的使用者。例如，我們可以使用[模型工廠](/docs/{{version}}/eloquent-factories)來產生使用者並進行身分驗證：
 
 ```php tab=Pest
 <?php
@@ -352,7 +352,7 @@ class ExampleTest extends TestCase
 <a name="exception-handling"></a>
 ### 例外處理
 
-有時您可能需要測試應用程式是否擲出特定的例外。為此，您可以透過 `Exceptions` 門面「偽造」例外處理常式。一旦例外處理常式被偽造，您就可以利用 `assertReported` 和 `assertNotReported` 方法，針對請求期間擲出的例外做出斷言：
+有時您可能需要測試應用程式是否擲出特定的例外。為此，您可以透過 `Exceptions` 門面「模擬」例外處理常式。一旦例外處理常式被模擬，您就可以利用 `assertReported` 和 `assertNotReported` 方法，針對請求期間擲出的例外做出斷言：
 
 ```php tab=Pest
 <?php
@@ -420,7 +420,7 @@ Exceptions::assertNothingReported();
 $response = $this->withoutExceptionHandling()->get('/');
 ```
 
-此外，如果您想確保應用程式未使用 PHP 語言或應用程式所使用程式庫已淘汰的功能，可以在發出請求之前呼叫 `withoutDeprecationHandling` 方法。停用淘汰處理時，淘汰警告會轉換為例外，因而導致測試失敗：
+此外，如果您想確保應用程式未使用由 PHP 語言或您的應用程式所使用的程式庫所淘汰的功能，可以在發出請求之前呼叫 `withoutDeprecationHandling` 方法。停用淘汰處理時，淘汰警告會轉換為例外，因而導致測試失敗：
 
 ```php
 $response = $this->withoutDeprecationHandling()->get('/');
@@ -494,7 +494,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-此外，JSON 回應資料可以像陣列變數一樣從回應存取，方便您檢視 JSON 回應中傳回的個別值：
+此外，JSON 回應中的資料可以作為回應上的陣列變數來存取，方便您檢視 JSON 回應中傳回的個別值：
 
 ```php tab=Pest
 expect($response['created'])->toBeTrue();
@@ -745,7 +745,7 @@ $response
 <a name="scoping-json-collection-assertions"></a>
 #### 限定 JSON 集合斷言的範圍
 
-有時，應用程式的路由會傳回被指派具名鍵的 JSON 集合：
+有時，應用程式的路由會傳回帶有具名鍵的 JSON 集合：
 
 ```php
 Route::get('/users', function () {
@@ -878,13 +878,13 @@ Storage::disk('avatars')->assertMissing('missing.jpg');
 <a name="fake-file-customization"></a>
 #### 自訂偽造檔案
 
-使用 `UploadedFile` 類別提供的 `fake` 方法建立檔案時，您可以指定影像的寬度、高度和大小（以千位元組為單位），以便更妥善地測試應用程式的驗證規則：
+使用 `UploadedFile` 類別提供的 `fake` 方法建立檔案時，您可以指定映像檔的寬度、高度和大小（以千位元組為單位），以便更妥善地測試應用程式的驗證規則：
 
 ```php
 UploadedFile::fake()->image('avatar.jpg', $width, $height)->size(100);
 ```
 
-除了建立影像之外，您還可以使用 `create` 方法建立任何其他類型的檔案：
+除了建立映像檔之外，您還可以使用 `create` 方法建立任何其他類型的檔案：
 
 ```php
 UploadedFile::fake()->create('document.pdf', $sizeInKilobytes);
@@ -942,7 +942,7 @@ $contents = (string) $this->view('welcome');
 <a name="sharing-errors"></a>
 #### 分享錯誤
 
-有些視圖可能依賴於 [Laravel 提供的全域錯誤袋](/docs/{{version}}/validation#quick-displaying-the-validation-errors)中分享的錯誤。若要以錯誤訊息填入錯誤袋，可以使用 `withViewErrors` 方法：
+有些視圖可能依賴 [Laravel 提供的全域錯誤袋](/docs/{{version}}/validation#quick-displaying-the-validation-errors) 中所分享的錯誤。若要以錯誤訊息填入錯誤袋，可以使用 `withViewErrors` 方法：
 
 ```php
 $view = $this->withViewErrors([
@@ -1025,7 +1025,7 @@ class BasicTest extends TestCase
 <a name="response-assertions"></a>
 ### 回應斷言
 
-Laravel 的 `Illuminate\Testing\TestResponse` 類別提供了各種自訂斷言方法，您可以在測試應用程式時使用。這些斷言可以透過 `json`、`get`、`post`、`put` 和 `delete` 測試方法傳回的回應來存取：
+Laravel 的 `Illuminate\Testing\TestResponse` 類別提供了各種自訂斷言方法，您可以在測試應用程式時使用。這些斷言可以在 `json`、`get`、`post`、`put` 和 `delete` 測試方法所傳回的回應上使用：
 
 <style>
     .collection-method-list > p {
@@ -1245,13 +1245,13 @@ $response->assertDontSeeText($value, $escape = true);
 <a name="assert-download"></a>
 #### assertDownload
 
-斷言回應是一項「下載」。通常，這表示傳回該回應的已呼叫路由傳回了 `Response::download` 回應、`BinaryFileResponse` 或 `Storage::download` 回應：
+斷言回應是一項「下載」。通常，這表示被呼叫並傳回該回應的路由回傳了 `Response::download` 回應、`BinaryFileResponse` 或 `Storage::download` 回應：
 
 ```php
 $response->assertDownload();
 ```
 
-如有需要，您可以斷言可下載的檔案被指派了指定的檔案名稱：
+如有需要，您可以斷言可下載的檔案已指定了特定的檔案名稱：
 
 ```php
 $response->assertDownload('image.jpg');
@@ -1363,7 +1363,7 @@ $response->assertJson(array $data, $strict = false);
 <a name="assert-json-count"></a>
 #### assertJsonCount
 
-斷言回應 JSON 在指定鍵具有包含預期項目數量的陣列：
+斷言回應 JSON 在指定鍵下的陣列含有預期數量的項目：
 
 ```php
 $response->assertJsonCount($count, $key = null);
@@ -1372,7 +1372,7 @@ $response->assertJsonCount($count, $key = null);
 <a name="assert-json-fragment"></a>
 #### assertJsonFragment
 
-斷言回應在回應中的任何位置包含指定的 JSON 資料：
+斷言回應中的任何位置包含指定的 JSON 資料：
 
 ```php
 Route::get('/users', function () {
@@ -1427,14 +1427,14 @@ $response->assertJsonMissingExact(array $data);
 <a name="assert-json-missing-validation-errors"></a>
 #### assertJsonMissingValidationErrors
 
-斷言回應針對指定鍵沒有 JSON 驗證錯誤：
+斷言回應沒有指定鍵的 JSON 驗證錯誤：
 
 ```php
 $response->assertJsonMissingValidationErrors($keys);
 ```
 
 > [!NOTE]
-> 較通用的 [assertValid](#assert-valid) 方法可用於斷言回應沒有以 JSON 傳回的驗證錯誤，**且**沒有錯誤被閃存到工作階段儲存區。
+> 較通用的 [assertValid](#assert-valid) 方法可用於斷言回應沒有以 JSON 傳回的驗證錯誤，**且**未將任何錯誤閃存至工作階段儲存區。
 
 <a name="assert-json-path"></a>
 #### assertJsonPath
@@ -1587,7 +1587,7 @@ $response->assertJsonStructure([
 <a name="assert-json-validation-errors"></a>
 #### assertJsonValidationErrors
 
-斷言回應針對指定鍵具有指定的 JSON 驗證錯誤。當斷言的對象是驗證錯誤以 JSON 結構傳回而非閃存到工作階段的回應時，應使用此方法：
+斷言回應針對指定鍵具有指定的 JSON 驗證錯誤。當驗證錯誤以 JSON 結構傳回而非閃存到工作階段時，應使用此方法來斷言回應：
 
 ```php
 $response->assertJsonValidationErrors(array $data, $responseKey = 'errors');
@@ -1790,7 +1790,7 @@ $response->assertRedirectToRoute($name, $parameters = []);
 <a name="assert-redirect-to-signed-route"></a>
 #### assertRedirectToSignedRoute
 
-斷言回應是重新導向至指定的[簽署路由](/docs/{{version}}/urls#signed-urls)：
+斷言回應是重新導向至指定的[簽章路由](/docs/{{version}}/urls#signed-urls)：
 
 ```php
 $response->assertRedirectToSignedRoute($name = null, $parameters = []);
@@ -2064,7 +2064,7 @@ $response->assertUnsupportedMediaType();
 <a name="assert-valid"></a>
 #### assertValid
 
-斷言回應針對指定鍵沒有驗證錯誤。此方法可用於斷言驗證錯誤以 JSON 結構傳回，或驗證錯誤已閃存到工作階段的回應：
+斷言回應針對指定鍵沒有驗證錯誤。此方法可用於斷言驗證錯誤是以 JSON 結構傳回，或已閃存到工作階段的回應：
 
 ```php
 // Assert that no validation errors are present...
@@ -2077,7 +2077,7 @@ $response->assertValid(['name', 'email']);
 <a name="assert-invalid"></a>
 #### assertInvalid
 
-斷言回應針對指定鍵具有驗證錯誤。此方法可用於斷言驗證錯誤以 JSON 結構傳回，或驗證錯誤已閃存到工作階段的回應：
+斷言回應針對指定鍵具有驗證錯誤。此方法可用於斷言驗證錯誤是以 JSON 結構傳回，或已閃存到工作階段的回應：
 
 ```php
 $response->assertInvalid(['name', 'email']);
@@ -2134,7 +2134,7 @@ $this->assertEquals('Taylor', $response['name']);
 $response->assertViewHasAll(array $data);
 ```
 
-此方法可用於斷言視圖僅包含與指定鍵相符的資料：
+此方法可用於斷言視圖含有與指定鍵相符的資料：
 
 ```php
 $response->assertViewHasAll([
@@ -2210,7 +2210,7 @@ Laravel 提供了兩個主要的驗證相關斷言，您可以用來確保請求
 <a name="validation-assert-valid"></a>
 #### assertValid
 
-斷言回應針對指定鍵沒有驗證錯誤。此方法可用於斷言驗證錯誤以 JSON 結構傳回，或驗證錯誤已閃存到工作階段的回應：
+斷言回應針對指定鍵沒有驗證錯誤。此方法可用於斷言驗證錯誤是以 JSON 結構傳回，或已閃存到工作階段的回應：
 
 ```php
 // Assert that no validation errors are present...
@@ -2223,7 +2223,7 @@ $response->assertValid(['name', 'email']);
 <a name="validation-assert-invalid"></a>
 #### assertInvalid
 
-斷言回應針對指定鍵具有驗證錯誤。此方法可用於斷言驗證錯誤以 JSON 結構傳回，或驗證錯誤已閃存到工作階段的回應：
+斷言回應針對指定鍵具有驗證錯誤。此方法可用於斷言驗證錯誤是以 JSON 結構傳回，或已閃存到工作階段的回應：
 
 ```php
 $response->assertInvalid(['name', 'email']);

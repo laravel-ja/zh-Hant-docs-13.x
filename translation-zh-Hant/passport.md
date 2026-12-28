@@ -112,7 +112,7 @@ class User extends Authenticatable implements OAuthenticatable
 <a name="deploying-passport"></a>
 ### 部署 Passport
 
-首次將 Passport 部署到應用程式的伺服器時，您可能需要執行 `passport:keys` 指令。此指令會產生 Passport 用來產生存取權杖所需的加密金鑰。產生的金鑰通常不會保留在原始碼版本控制中：
+首次將 Passport 部署到應用程式的伺服器時，您可能需要執行 `passport:keys` 指令。此指令會產生 Passport 用來產生存取權杖所需的加密金鑰。產生的金鑰通常不會保留在版本控制系統中：
 
 ```shell
 php artisan passport:keys
@@ -179,7 +179,7 @@ public function boot(): void
 ```
 
 > [!WARNING]
-> Passport 資料庫資料表上的 `expires_at` 欄位是唯讀的，僅供顯示之用。簽發權杖時，Passport 會將到期資訊儲存在已簽署且加密的權杖中。如果您需要讓權杖失效，應該[撤銷它](#revoking-tokens)。
+> Passport 資料庫資料表上的 `expires_at` 欄位是唯讀的，僅供顯示之用。簽發權杖時，Passport 會將到期資訊儲存在已簽章且加密的權杖中。如果您需要讓權杖失效，應該[撤銷它](#revoking-tokens)。
 
 <a name="overriding-default-models"></a>
 ### 覆寫預設模型
@@ -254,7 +254,7 @@ Route::group([
 
 開始之前，我們需要指示 Passport 如何傳回我們的「授權」視圖。
 
-授權視圖的所有呈現邏輯都可以透過 `Laravel\Passport\Passport` 類別提供的適當方法來自訂。通常，您應該從應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法呼叫此方法：
+授權視圖的所有渲染邏輯都可以透過 `Laravel\Passport\Passport` 類別提供的適當方法來自訂。通常，您應該從應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法呼叫此方法：
 
 ```php
 use Inertia\Inertia;
@@ -327,7 +327,7 @@ $client = app(ClientRepository::class)->createAuthorizationCodeGrantClient(
 $clients = $user->oauthApps()->get();
 ```
 
-`createAuthorizationCodeGrantClient` 方法會傳回 `Laravel\Passport\Client` 的實例。您可以向使用者顯示 `$client->id` 作為用戶端 ID，以及 `$client->plainSecret` 作為用戶端密鑰。
+`createAuthorizationCodeGrantClient` 方法會傳回 `Laravel\Passport\Client` 的執行個體。您可以向使用者顯示 `$client->id` 作為用戶端 ID，以及 `$client->plainSecret` 作為用戶端密鑰。
 
 <a name="requesting-tokens"></a>
 ### 請求權杖
@@ -369,7 +369,7 @@ Route::get('/redirect', function (Request $request) {
 <a name="approving-the-request"></a>
 #### 核准請求
 
-收到授權請求時，Passport 會根據（若有提供）`prompt` 參數的值自動回應，並可能向使用者顯示範本，讓其核准或拒絕授權請求。如果他們核准請求，就會被重新導向回取用方應用程式指定的 `redirect_uri`。`redirect_uri` 必須與建立用戶端時指定的 `redirect` URL 相符。
+收到授權請求時，Passport 會根據 `prompt` 參數的值（若有提供）自動回應，並可能向使用者顯示範本，讓其核准或拒絕授權請求。如果他們核准請求，就會被重新導向回取用方應用程式指定的 `redirect_uri`。`redirect_uri` 必須與建立用戶端時指定的 `redirect` URL 相符。
 
 有時您可能會想略過授權提示，例如授權第一方用戶端時。您可以[擴充 `Client` 模型](#overriding-default-models)並定義 `skipsAuthorization` 方法來完成。如果 `skipsAuthorization` 傳回 `true`，用戶端就會被核准，而使用者會立即被重新導向回 `redirect_uri`，除非取用方應用程式在重新導向以進行授權時明確設定了 `prompt` 參數：
 
@@ -525,7 +525,7 @@ php artisan passport:purge --revoked
 php artisan passport:purge --expired
 ```
 
-您也可以在應用程式的 `routes/console.php` 檔案中設定[排程任務](/docs/{{version}}/scheduling)，以依排程自動修剪您的權杖：
+您也可以在應用程式的 `routes/console.php` 檔案中設定[排程任務](/docs/{{version}}/scheduling)，讓您的權杖依排程自動修剪：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -536,7 +536,7 @@ Schedule::command('passport:purge')->hourly();
 <a name="code-grant-pkce"></a>
 ## 使用 PKCE 的授權碼授予
 
-使用「Proof Key for Code Exchange」（PKCE）的授權碼授予是一種安全的方式，可對單頁應用程式或行動應用程式進行身分驗證以存取您的 API。當您無法保證用戶端密鑰會被保密儲存，或為了降低授權碼遭攻擊者攔截的威脅時，就應該使用此授予。在將授權碼交換為存取權杖時，會以「程式碼驗證器」與「程式碼挑戰」的組合取代用戶端密鑰。
+使用「Proof Key for Code Exchange」（PKCE）的授權碼授予是一種安全的方式，可對單頁應用程式或行動應用程式進行身分驗證以存取您的 API。當您無法保證用戶端密鑰會以保密方式儲存，或為了降低授權碼遭攻擊者攔截的威脅時，就應該使用此授予。在將授權碼交換為存取權杖時，會以「程式碼驗證器」與「程式碼挑戰」的組合取代用戶端密鑰。
 
 <a name="creating-a-auth-pkce-grant-client"></a>
 ### 建立用戶端
@@ -640,7 +640,7 @@ OAuth2 裝置授權授予可讓無瀏覽器或輸入受限的裝置（例如電�
 
 開始之前，我們需要指示 Passport 如何傳回我們的「使用者碼」與「授權」視圖。
 
-授權視圖的所有呈現邏輯都可以透過 `Laravel\Passport\Passport` 類別提供的適當方法來自訂。通常，您應該從應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法呼叫此方法。
+授權視圖的所有渲染邏輯都可以透過 `Laravel\Passport\Passport` 類別提供的適當方法來自訂。通常，您應該從應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法呼叫此方法。
 
 ```php
 use Inertia\Inertia;
@@ -998,7 +998,7 @@ return $response->json()['access_token'];
 <a name="personal-access-tokens"></a>
 ## 個人存取權杖
 
-有時，您的使用者可能會想直接對自己簽發存取權杖，而不經過典型的授權碼重新導向流程。允許使用者透過應用程式的 UI 對自己簽發權杖，有助於讓使用者試用您的 API，或者可作為一般簽發存取權杖的更簡單方式。
+有時，您的使用者可能會想直接為自己簽發存取權杖，而不經過典型的授權碼重新導向流程。允許使用者透過應用程式的 UI 為自己簽發權杖，有助於讓使用者試用您的 API，或者可作為一般簽發存取權杖的更簡單方式。
 
 > [!NOTE]
 > 如果您的應用程式主要使用 Passport 簽發個人存取權杖，請考慮使用 [Laravel Sanctum](/docs/{{version}}/sanctum)，這是 Laravel 用於簽發 API 存取權杖的輕量級第一方程式庫。
@@ -1020,7 +1020,7 @@ php artisan passport:client --personal
 <a name="managing-personal-access-tokens"></a>
 ### 管理個人存取權杖
 
-建立個人存取用戶端後，您可以使用 `App\Models\User` 模型實例上的 `createToken` 方法，為指定的使用者簽發權杖。`createToken` 方法接受權杖名稱作為第一個參數，以及可選的[範圍](#token-scopes)陣列作為第二個參數：
+建立個人存取用戶端後，您可以使用 `App\Models\User` 模型執行個體上的 `createToken` 方法，為指定的使用者簽發權杖。`createToken` 方法接受權杖名稱作為第一個參數，以及可選的[範圍](#token-scopes)陣列作為第二個參數：
 
 ```php
 use App\Models\User;
@@ -1053,7 +1053,7 @@ $tokens = $user->tokens()
 <a name="via-middleware"></a>
 ### 透過中介層
 
-Passport 包含一個[身分驗證守衛](/docs/{{version}}/authentication#adding-custom-guards)，會在傳入的請求上驗證存取權杖。將 `api` 守衛設定為使用 `passport` 驅動程式後，您只需要在任何應要求有效存取權杖的路由上指定 `auth:api` 中介層：
+Passport 包含一個[身分驗證守衛](/docs/{{version}}/authentication#adding-custom-guards)，會在傳入的請求上驗證存取權杖。將 `api` 守衛設定為使用 `passport` 驅動程式後，您只需要在任何需要有效存取權杖的路由上指定 `auth:api` 中介層：
 
 ```php
 Route::get('/user', function () {
@@ -1118,7 +1118,7 @@ return $response->json();
 <a name="defining-scopes"></a>
 ### 定義範圍
 
-您可以在應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法中，使用 `Passport::tokensCan` 方法定義 API 的範圍。`tokensCan` 方法接受範圍名稱與範圍描述的陣列。範圍描述可以是您想要的任何內容，並會顯示在授權核准畫面上給使用者：
+您可以在應用程式的 `App\Providers\AppServiceProvider` 類別的 `boot` 方法中，使用 `Passport::tokensCan` 方法定義 API 的範圍。`tokensCan` 方法接受範圍名稱與範圍描述的陣列。範圍描述可以是您想要的任何內容，並會在授權核准畫面上顯示給使用者：
 
 ```php
 /**
@@ -1187,7 +1187,7 @@ $token = $user->createToken('My Token', ['orders:create'])->accessToken;
 <a name="checking-scopes"></a>
 ### 檢查範圍
 
-Passport 包含兩個中介層，可用於驗證傳入的請求是否以已獲授權指定範圍的權杖通過身分驗證。
+Passport 包含兩個中介層，可用於驗證傳入的請求是否以已取得指定範圍授權的權杖通過身分驗證。
 
 <a name="check-for-all-scopes"></a>
 #### 檢查所有範圍
@@ -1247,9 +1247,9 @@ class OrderController
 預設情況下，`AuthorizeToken` 屬性會要求所有指定的範圍。如果您傳入 `anyScope: true`，當權杖具有至少一個指定範圍時，請求就會通過授權。
 
 <a name="checking-scopes-on-a-token-instance"></a>
-#### 檢查權杖實例上的範圍
+#### 檢查權杖執行個體上的範圍
 
-一旦以存取權杖驗證的請求進入您的應用程式，您仍可以使用已驗證的 `App\Models\User` 實例上的 `tokenCan` 方法，檢查權杖是否具有指定範圍：
+一旦以存取權杖驗證的請求進入您的應用程式，您仍可以使用已驗證的 `App\Models\User` 執行個體上的 `tokenCan` 方法，檢查權杖是否具有指定範圍：
 
 ```php
 use Illuminate\Http\Request;
@@ -1272,13 +1272,13 @@ use Laravel\Passport\Passport;
 Passport::scopeIds();
 ```
 
-`scopes` 方法會傳回所有已定義範圍的陣列，其為 `Laravel\Passport\Scope` 的實例：
+`scopes` 方法會以 `Laravel\Passport\Scope` 執行個體的形式，傳回所有已定義範圍的陣列：
 
 ```php
 Passport::scopes();
 ```
 
-`scopesFor` 方法會傳回與指定 ID／名稱相符的 `Laravel\Passport\Scope` 實例陣列：
+`scopesFor` 方法會傳回與指定 ID／名稱相符的 `Laravel\Passport\Scope` 執行個體陣列：
 
 ```php
 Passport::scopesFor(['user:read', 'orders:create']);
@@ -1310,7 +1310,7 @@ use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
 > [!WARNING]
 > 您應確保 `CreateFreshApiToken` 中介層是中介層堆疊中列出的最後一個中介層。
 
-此中介層會將 `laravel_token` Cookie 附加到您的傳出回應。此 Cookie 包含一個加密的 JWT，Passport 會用它來驗證來自 JavaScript 應用程式的 API 請求。JWT 的存續時間等於您的 `session.lifetime` 設定值。現在，由於瀏覽器會在後續所有請求中自動傳送該 Cookie，您可以在不明確傳遞存取權杖的情況下向應用程式的 API 發出請求：
+此中介層會將 `laravel_token` Cookie 附加到您的傳出回應。此 Cookie 包含一個加密的 JWT，Passport 會用它來驗證來自 JavaScript 應用程式的 API 請求。JWT 的存續時間等於您的 `session.lifetime` 設定值。由於瀏覽器會在後續所有請求中自動傳送該 Cookie，您不必明確傳遞存取權杖，也能向應用程式的 API 發出請求：
 
 ```js
 axios.get('/api/user')
@@ -1337,7 +1337,7 @@ public function boot(): void
 <a name="csrf-protection"></a>
 #### CSRF 保護
 
-使用這種身分驗證方式時，您需要確保請求中包含有效的 CSRF 權杖標頭。骨架應用程式與所有入門套件隨附的預設 Laravel JavaScript 骨架程式碼包含一個 [Axios](https://github.com/axios/axios) 實例，它會在相同來源的請求中自動使用加密的 `XSRF-TOKEN` Cookie 值傳送 `X-XSRF-TOKEN` 標頭。
+使用這種身分驗證方式時，您需要確保請求中包含有效的 CSRF 權杖標頭。骨架應用程式與所有入門套件隨附的預設 Laravel JavaScript 骨架程式碼包含一個 [Axios](https://github.com/axios/axios) 執行個體，它會在同源請求中自動使用加密的 `XSRF-TOKEN` Cookie 值傳送 `X-XSRF-TOKEN` 標頭。
 
 > [!NOTE]
 > 如果您選擇傳送 `X-CSRF-TOKEN` 標頭而非 `X-XSRF-TOKEN`，您將需要使用 `csrf_token()` 提供的未加密權杖。
@@ -1360,7 +1360,7 @@ Passport 在簽發存取權杖與更新權杖時會引發事件。您可以[監�
 <a name="testing"></a>
 ## 測試
 
-Passport 的 `actingAs` 方法可用來指定目前通過身分驗證的使用者及其範圍。傳遞給 `actingAs` 方法的第一個參數是使用者實例，第二個是要授予該使用者權杖的範圍陣列：
+Passport 的 `actingAs` 方法可用來指定目前通過身分驗證的使用者及其範圍。傳遞給 `actingAs` 方法的第一個參數是使用者執行個體，第二個是要授予該使用者權杖的範圍陣列：
 
 ```php tab=Pest
 use App\Models\User;
@@ -1395,7 +1395,7 @@ public function test_orders_can_be_created(): void
 }
 ```
 
-Passport 的 `actingAsClient` 方法可用來指定目前通過身分驗證的用戶端及其範圍。傳遞給 `actingAsClient` 方法的第一個參數是用戶端實例，第二個是要授予該用戶端權杖的範圍陣列：
+Passport 的 `actingAsClient` 方法可用來指定目前通過身分驗證的用戶端及其範圍。傳遞給 `actingAsClient` 方法的第一個參數是用戶端執行個體，第二個是要授予該用戶端權杖的範圍陣列：
 
 ```php tab=Pest
 use Laravel\Passport\Client;

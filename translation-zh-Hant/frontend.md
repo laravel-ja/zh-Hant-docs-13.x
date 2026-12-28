@@ -43,7 +43,7 @@ Laravel 是一個後端框架，提供您建置現代化網頁應用程式所需
 </div>
 ```
 
-以這種方式建置應用程式時，表單提交與其他頁面互動通常會從伺服器接收到一份全新的 HTML 文件，並由瀏覽器重新渲染整個頁面。即使在今日，許多應用程式可能非常適合使用簡單的 Blade 範本以這種方式建構前端。
+以這種方式建置應用程式時，表單提交與其他頁面互動通常會從伺服器接收到一份全新的 HTML 文件，並由瀏覽器重新渲染整個頁面。即使在今日，許多應用程式可能非常適合以這種方式，使用簡單的 Blade 範本建構前端。
 
 <a name="growing-expectations"></a>
 #### 日益提高的期待
@@ -59,7 +59,7 @@ Laravel 是一個後端框架，提供您建置現代化網頁應用程式所需
 
 [Laravel Livewire](https://livewire.laravel.com) 是一個用來建置由 Laravel 驅動的前端的框架，這些前端感覺充滿動態、現代且生動，就像使用 React、Svelte 與 Vue 等現代 JavaScript 框架建置的前端一樣。
 
-使用 Livewire 時，您會建立 Livewire「元件」，這些元件會渲染 UI 的特定部分，並公開可從應用程式前端呼叫及互動的方法與資料。例如，一個簡單的「Counter」元件可能如下所示：
+使用 Livewire 時，您會建立 Livewire「元件」，這些元件會渲染 UI 的獨立部分，並公開可從應用程式前端呼叫及與之互動的方法與資料。例如，一個簡單的「Counter」元件可能如下所示：
 
 ```php
 <?php
@@ -155,7 +155,7 @@ export default function Show({ user }) {
 
 #### 伺服器端渲染
 
-如果您的應用程式需要伺服器端渲染，因此對採用 Inertia 有所顧慮，請別擔心。Inertia 提供[伺服器端渲染支援](https://inertiajs.com/server-side-rendering)。而且，當您透過 [Laravel Cloud](https://cloud.laravel.com) 或 [Laravel Forge](https://forge.laravel.com) 部署應用程式時，要確保 Inertia 的伺服器端渲染程序持續運作，可說是輕而易舉。
+如果您因為應用程式需要伺服器端渲染而對採用 Inertia 有所顧慮，請別擔心。Inertia 提供[伺服器端渲染支援](https://inertiajs.com/server-side-rendering)。而且，當您透過 [Laravel Cloud](https://cloud.laravel.com) 或 [Laravel Forge](https://forge.laravel.com) 部署應用程式時，要確保 Inertia 的伺服器端渲染程序持續運作，可說是輕而易舉。
 
 <a name="inertia-starter-kits"></a>
 ### 入門套件

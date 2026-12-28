@@ -155,12 +155,12 @@ class SendEmails extends Command
 ```
 
 > [!NOTE]
-> 為了更高的程式碼重用性，建議讓主控台指令保持簡潔，並讓它們交由應用程式服務來完成任務。在上面的範例中，請注意我們注入了一個服務類別，來執行寄送電子郵件的「繁重工作」。
+> 為了提高程式碼的重用性，建議讓主控台指令保持簡潔，並讓它們交由應用程式服務來完成任務。在上面的範例中，請注意我們注入了一個服務類別，來執行寄送電子郵件的「繁重工作」。
 
 <a name="exit-codes"></a>
 #### 結束代碼
 
-如果 `handle` 方法沒有傳回任何內容且指令執行成功，指令會以 `0` 結束代碼結束，表示成功。不過，`handle` 方法可以選擇性地傳回一個整數，以手動指定指令的結束代碼：
+如果 `handle` 方法沒有傳回任何內容且指令執行成功，指令會以結束代碼 `0` 結束，表示成功。不過，`handle` 方法可以選擇性地傳回一個整數，以手動指定指令的結束代碼：
 
 ```php
 $this->error('Something went wrong.');
@@ -179,7 +179,7 @@ $this->fail('Something went wrong.');
 
 以閉包為基礎的指令提供了將主控台指令定義為類別的另一種方式。就如同路由閉包是控制器的替代方案，您可以將指令閉包視為指令類別的替代方案。
 
-儘管 `routes/console.php` 檔案並未定義 HTTP 路由，它定義了進入您應用程式的主控台進入點（路由）。在這個檔案中，您可以使用 `Artisan::command` 方法定義所有以閉包為基礎的主控台指令。`command` 方法接受兩個引數：[指令簽章](#defining-input-expectations) 以及一個接收指令引數與選項的閉包：
+儘管 `routes/console.php` 檔案並未定義 HTTP 路由，它定義了您應用程式的主控台進入點（路由）。在這個檔案中，您可以使用 `Artisan::command` 方法定義所有以閉包為基礎的主控台指令。`command` 方法接受兩個引數：[指令簽章](#defining-input-expectations) 以及一個接收指令引數與選項的閉包：
 
 ```php
 Artisan::command('mail:send {user}', function (string $user) {
@@ -427,7 +427,7 @@ protected $signature = 'mail:send
 <a name="prompting-for-missing-input"></a>
 ### 提示缺少的輸入
 
-如果您的指令包含必要的引數，而使用者未提供時，使用者會收到錯誤訊息。或者，您可以透過實作 `PromptsForMissingInput` 介面，將指令設定為在缺少必要引數時自動提示使用者：
+如果您的指令包含必要的引數，而使用者未提供這些引數，使用者會收到錯誤訊息。或者，您可以透過實作 `PromptsForMissingInput` 介面，將指令設定為在缺少必要引數時自動提示使用者：
 
 ```php
 <?php
@@ -450,7 +450,7 @@ class SendEmails extends Command implements PromptsForMissingInput
 }
 ```
 
-如果 Laravel 需要向使用者收集必要的引數，它會使用引數名稱或說明來靈活地組織問題，自動向使用者詢問該引數。如果您想自訂用來收集必要引數的問題，您可以實作 `promptForMissingArgumentsUsing` 方法，傳回以引數名稱為鍵的問題陣列：
+如果 Laravel 需要向使用者收集必要的引數，它會根據引數名稱或說明巧妙地措辭問題，自動向使用者詢問該引數。如果您想自訂用來收集必要引數的問題，您可以實作 `promptForMissingArgumentsUsing` 方法，傳回以引數名稱為鍵的問題陣列：
 
 ```php
 /**
@@ -541,7 +541,7 @@ public function handle(): void
 $arguments = $this->arguments();
 ```
 
-使用 `option` 方法擷取選項與擷取引數一樣容易。若要將所有選項擷取為陣列，請呼叫 `options` 方法：
+擷取選項就跟擷取引數一樣容易，只要使用 `option` 方法即可。若要將所有選項擷取為陣列，請呼叫 `options` 方法：
 
 ```php
 // Retrieve a specific option...
@@ -649,7 +649,7 @@ $name = $this->anticipate('What is your address?', function (string $input) {
 <a name="multiple-choice-questions"></a>
 #### 多選題
 
-如果您在提問時需要提供一組預先定義的選項給使用者，您可以使用 `choice` 方法。您可以將索引作為第三個引數傳遞給方法，來設定在未選擇任何選項時應傳回的預設值陣列索引：
+如果您在提問時需要提供一組預先定義的選項給使用者，您可以使用 `choice` 方法。您可以將索引作為第三個引數傳遞給方法，來設定未選擇任何選項時應傳回之預設值的陣列索引：
 
 ```php
 $name = $this->choice(
@@ -727,7 +727,7 @@ $this->table(
 <a name="progress-bars"></a>
 #### 進度條
 
-對於長時間執行的任務，顯示一個告知使用者任務完成程度的進度條可能會很有幫助。使用 `withProgressBar` 方法，Laravel 會顯示進度條，並針對指定的可迭代值進行每一次迭代時推進其進度：
+對於長時間執行的任務，顯示一個告知使用者任務完成程度的進度條可能會很有幫助。使用 `withProgressBar` 方法，Laravel 會顯示進度條，並在對指定的可迭代值進行每次迭代時推進其進度：
 
 ```php
 use App\Models\User;
@@ -737,7 +737,7 @@ $users = $this->withProgressBar(User::all(), function (User $user) {
 });
 ```
 
-有時，您可能需要更手動地控制進度條的推進方式。首先，定義處理程序將迭代的總步數。然後，在處理完每個項目之後推進進度條：
+有時，您可能需要以更手動的方式控制進度條的推進。首先，定義處理程序將迭代的總步數。然後，在處理完每個項目之後推進進度條：
 
 ```php
 $users = App\Models\User::all();
@@ -824,7 +824,7 @@ Route::post('/mail', function () {
 <a name="passing-boolean-values"></a>
 #### 傳遞布林值
 
-如果您需要指定不接受字串值的選項的值，例如 `migrate:refresh` 指令上的 `--force` 旗標，您應該傳遞 `true` 或 `false` 作為該選項的值：
+如果您需要為不接受字串值的選項指定值，例如 `migrate:refresh` 指令上的 `--force` 旗標，您應該傳遞 `true` 或 `false` 作為該選項的值：
 
 ```php
 $exitCode = Artisan::call('migrate:refresh', [
@@ -1011,7 +1011,7 @@ DevCommands::disableAutoRestart();
 <a name="filtering-dev-processes"></a>
 ### 篩選 dev 處理程序
 
-您可以指示 `dev` 指令在被叫用時只執行特定處理程序，方法是使用 `only` 方法。同樣地，您可以使用 `except` 方法排除特定處理程序：
+您可以使用 `only` 方法，指示 `dev` 指令在被叫用時只執行特定處理程序。同樣地，您可以使用 `except` 方法排除特定處理程序：
 
 ```php
 // Only run the server and vite processes...

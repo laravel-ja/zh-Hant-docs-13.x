@@ -2,7 +2,7 @@
 
 - [簡介](#introduction)
 - [安裝](#installation)
-    - [設定您的代理](#set-up-your-agents)
+    - [初始設定您的代理](#set-up-your-agents)
     - [保持 Boost 資源更新](#keeping-boost-resources-updated)
 - [MCP 伺服器](#mcp-server)
     - [可用的 MCP 工具](#available-mcp-tools)
@@ -99,7 +99,7 @@ codex mcp add laravel-boost -- php "artisan" "boost:mcp"
 php artisan boost:update
 ```
 
-您也可以將此流程加入 Composer 的 "post-update-cmd" 指令碼來自動化：
+您也可以將此流程加入 Composer 的 "post-update-cmd" 指令碼，藉此自動化：
 
 ```json
 {
@@ -120,7 +120,7 @@ php artisan boost:update --no-discover
 <a name="mcp-server"></a>
 ## MCP 伺服器
 
-Laravel Boost 提供 MCP（Model Context Protocol）伺服器，公開工具供 AI 代理與您的 Laravel 應用程式互動。這些工具讓代理能夠檢查應用程式的結構、查詢資料庫、執行程式碼，以及更多功能。
+Laravel Boost 提供 MCP（Model Context Protocol）伺服器，提供工具讓 AI 代理與您的 Laravel 應用程式互動。這些工具讓代理能夠檢查應用程式的結構、查詢資料庫、執行程式碼等功能。
 
 <a name="available-mcp-tools"></a>
 ### 可用的 MCP 工具
@@ -134,7 +134,7 @@ Laravel Boost 提供 MCP（Model Context Protocol）伺服器，公開工具供 
 | Database Query       | 對資料庫執行查詢                                                                                             |
 | Database Schema      | 讀取資料庫結構描述                                                                                           |
 | Get Absolute URL     | 將相對路徑 URI 轉換為絕對路徑，讓代理產生有效的 URL                                                         |
-| Last Error           | 從應用程式的日誌檔案讀取最後一則錯誤                                                                          |
+| Last Error           | 從應用程式的日誌檔案讀取最後一筆錯誤                                                                          |
 | Read Log Entries     | 讀取最後 N 筆日誌項目                                                                                        |
 | Record Rule          | 將持久的[專案規則](#project-rules)記錄到 `.ai/rules`，讓未來的代理繼承                                         |
 | Search Docs          | 查詢 Laravel 託管的說明文件 API 服務，依照已安裝的套件擷取說明文件                                           |
@@ -244,7 +244,7 @@ $result = PackageName::featureTwo($param1, $param2);
 
 [Agent Skills](https://agentskills.io/home) 是輕量、針對性的知識模組，代理可以在處理特定領域時隨選啟用。指南會在開始時預先載入，相較之下，技能讓詳細模式與最佳實務只在相關時才載入，減少情境膨脹並提升 AI 產生程式碼的相關性。
 
-當您執行 `boost:install` 並選擇將技能作為功能時，技能會根據 `composer.json` 中偵測到的套件自動安裝。例如，如果您的專案包含 `livewire/livewire`，`livewire-development` 技能就會自動安裝。Boost 內附的技能（例如 `infer-conventions`）則無論您安裝了哪些套件都會安裝。
+當您執行 `boost:install` 並選擇技能這項功能時，技能會根據 `composer.json` 中偵測到的套件自動安裝。例如，如果您的專案包含 `livewire/livewire`，`livewire-development` 技能就會自動安裝。Boost 內附的技能（例如 `infer-conventions`）則無論您安裝了哪些套件都會安裝。
 
 <a name="available-skills"></a>
 ### 可用技能
@@ -294,7 +294,7 @@ $result = PackageName::featureTwo($param1, $param2);
 
 如果您維護第三方套件，並希望 Boost 包含其技能，可以在套件中加入 `resources/boost/skills/{skill-name}/SKILL.md` 檔案。當套件使用者執行 `php artisan boost:install` 時，Boost 會依照使用者的偏好自動安裝您的技能。
 
-Boost 技能支援 [Agent Skills 格式](https://agentskills.io/what-are-skills)，應結構化為包含 `SKILL.md` 檔案的資料夾，其中含有 YAML frontmatter 與 Markdown 指示。`SKILL.md` 檔案必須包含必要的 frontmatter（`name` 與 `description`），並可選擇性地包含指令碼、範本與參考資料。
+Boost 技能支援 [Agent Skills 格式](https://agentskills.io/what-are-skills)，其結構應為一個包含 `SKILL.md` 檔案的資料夾，其中含有 YAML frontmatter 與 Markdown 指示。`SKILL.md` 檔案必須包含必要的 frontmatter（`name` 與 `description`），並可選擇性地包含指令碼、範本與參考資料。
 
 技能應概述任何必要的檔案結構或慣例，並說明如何建立或使用其主要功能（附範例指令或程式碼片段）。請讓內容簡潔、可執行且專注於最佳實務，讓 AI 能為您的使用者產生正確的程式碼：
 
@@ -341,7 +341,7 @@ Laravel Boost 提供兩種截然不同的方式，為 AI 代理提供應用程�
 <a name="project-rules"></a>
 ## 專案規則
 
-指南與技能教導代理如何撰寫 Laravel，而專案規則則教導它們如何撰寫您的應用程式。規則是任何您原本需要在每個新工作階段中重新解釋的內容：
+指南與技能教導代理如何撰寫 Laravel，而專案規則則教導它們如何撰寫您的應用程式。規則指的是您原本在每個新工作階段都得重新說明的任何事項：
 
 <div class="content-list" markdown="1">
 
@@ -402,15 +402,15 @@ Remember that all money values are stored as integer cents, never as floats.
 <a name="inferring-your-applications-conventions"></a>
 ### 推斷應用程式的慣例
 
-一次記錄一條規則對未來而言很有效；然而，既有的應用程式已經包含了多年的慣例。`infer-conventions` 技能會根據您已撰寫的程式碼，為您的規則進行初步建置。若要開始，請要求您的代理使用該技能：
+一次記錄一條規則在今後很有效；然而，既有的應用程式已經包含了多年的慣例。`infer-conventions` 技能會根據您已撰寫的程式碼，為您的規則進行初步建置。若要開始，請要求您的代理使用該技能：
 
 ```text
 Use the infer-conventions skill
 ```
 
-該技能會依照 Laravel 慣例面向的清單掃描您的應用程式，包括驗證、控制器、授權、模型、架構、測試、前端、資料庫與主控台，接著再進行一輪開放式的檢查，尋找基底類別、共用的 trait 與模組配置等模式。
+該技能會依照 Laravel 慣例構面的清單掃描您的應用程式，包括驗證、控制器、授權、模型、架構、測試、前端、資料庫與主控台，接著再進行一輪開放式的檢查，尋找基底類別、共用的 trait 與模組版面配置等模式。
 
-該技能記載的是您的程式碼實際的做法，而不是它應該怎麼做。它只會記錄有充分支持、非預設的慣例，略過框架預設值以及 Pint 或 Rector 已經強制執行的任何內容，並回報真正混雜的模式，而不是將它們記錄下來。在寫入任何規則之前，該技能會呈現它發現的每項慣例及其支持證據，供您核准。如果您希望該技能在未經確認的情況下記錄所有發現的慣例，可以告訴它「yolo」。
+該技能記載的是您的程式碼實際的做法，而不是它應該怎麼做。它只會記錄有充分支持、非預設的慣例，略過框架預設值以及 Pint 或 Rector 已經強制執行的任何內容，並回報真正混雜的模式，而不是將它們記錄下來。在寫入任何規則之前，該技能會呈現它發現的每項慣例及其佐證資料，供您核准。如果您希望該技能在未經確認的情況下記錄所有發現的慣例，可以告訴它「yolo」。
 
 <a name="disabling-project-rules"></a>
 ### 停用專案規則
@@ -424,7 +424,7 @@ BOOST_RULES_ENABLED=false
 <a name="documentation-api"></a>
 ## 說明文件 API
 
-Laravel Boost 包含說明文件 API，為 AI 代理提供存取廣大知識庫的權限，其中包含超過 17,000 筆 Laravel 專屬資訊。此 API 使用搭配嵌入的語意搜尋，提供精確且符合情境的結果。
+Laravel Boost 包含說明文件 API，讓 AI 代理能存取包含超過 17,000 筆 Laravel 專屬資訊的廣大知識庫。此 API 使用搭配嵌入的語意搜尋，提供精確且符合情境的結果。
 
 `Search Docs` MCP 工具讓代理查詢 Laravel 託管的說明文件 API 服務，依照您已安裝的套件擷取說明文件。Boost 的 AI 指南與技能會自動指示您的編碼代理使用此 API。
 

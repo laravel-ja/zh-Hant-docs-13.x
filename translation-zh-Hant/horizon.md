@@ -40,7 +40,7 @@
 > [!WARNING]
 > Laravel Horizon 要求您使用 [Redis](https://redis.io) 來驅動您的佇列。因此，您應該確保應用程式 `config/queue.php` 設定檔中的佇列連線已設為 `redis`。Horizon 目前與 Redis Cluster 不相容。
 
-您可以使用 Composer 套件管理員將 Horizon 安裝到您的專案中：
+您可以使用 Composer 套件管理器將 Horizon 安裝到您的專案中：
 
 ```shell
 composer require laravel/horizon
@@ -544,7 +544,7 @@ php artisan horizon:terminate
 <a name="automatically-restarting-horizon"></a>
 #### 自動重新啟動 Horizon
 
-在本機開發期間，您可以執行 `horizon:listen` 指令。使用 `horizon:listen` 指令時，當您想要重新載入更新後的程式碼時，就不必手動重新啟動 Horizon。在使用此功能之前，您應該確保本機開發環境中已安裝 [Node](https://nodejs.org)。此外，您應該在專案中安裝 [Chokidar](https://github.com/paulmillr/chokidar) 檔案監看程式庫：
+在本機開發期間，您可以執行 `horizon:listen` 指令。使用 `horizon:listen` 指令時，當您想要重新載入更新後的程式碼時，就不必手動重新啟動 Horizon。在使用此功能之前，您應該確保本機開發環境中已安裝 [Node](https://nodejs.org)。此外，您應該在專案中安裝 [Chokidar](https://github.com/paulmillr/chokidar) 檔案監視程式庫：
 
 ```shell
 npm install --save-dev chokidar
@@ -562,7 +562,7 @@ php artisan horizon:listen
 php artisan horizon:listen --poll
 ```
 
-您可以使用應用程式 `config/horizon.php` 設定檔中的 `watch` 設定選項來設定應該監看的目錄與檔案：
+您可以使用應用程式 `config/horizon.php` 設定檔中的 `watch` 設定選項來設定應該監視的目錄與檔案：
 
 ```php
 'watch' => [
@@ -581,9 +581,9 @@ php artisan horizon:listen --poll
 <a name="deploying-horizon"></a>
 ### 部署 Horizon
 
-當您準備好將 Horizon 部署到應用程式的實際伺服器時，您應該設定一個處理程序監控器，監控 `php artisan horizon` 指令，並在它意外結束時重新啟動它。別擔心，我們會在下方討論如何安裝處理程序監控器。
+當您準備好將 Horizon 部署到應用程式的實際伺服器時，您應該設定一個處理程序監視器，監控 `php artisan horizon` 指令，並在它意外結束時重新啟動它。別擔心，我們會在下方討論如何安裝處理程序監視器。
 
-在應用程式的部署過程中，您應該指示 Horizon 處理程序終止，以便它會由您的處理程序監控器重新啟動並接收您的程式碼變更：
+在應用程式的部署過程中，您應該指示 Horizon 處理程序終止，以便它會由您的處理程序監視器重新啟動並接收您的程式碼變更：
 
 ```shell
 php artisan horizon:terminate
@@ -592,7 +592,7 @@ php artisan horizon:terminate
 <a name="installing-supervisor"></a>
 #### 安裝 Supervisor
 
-Supervisor 是 Linux 作業系統的處理程序監控器，如果您的 `horizon` 處理程序停止執行，它會自動重新啟動該處理程序。若要在 Ubuntu 上安裝 Supervisor，您可以使用下列指令。如果您不是使用 Ubuntu，您很可能可以使用作業系統的套件管理員來安裝 Supervisor：
+Supervisor 是 Linux 作業系統的處理程序監視器，如果您的 `horizon` 處理程序停止執行，它會自動重新啟動該處理程序。若要在 Ubuntu 上安裝 Supervisor，您可以使用下列指令。如果您不是使用 Ubuntu，您很可能可以使用作業系統的套件管理器來安裝 Supervisor：
 
 ```shell
 sudo apt-get install supervisor
@@ -729,7 +729,7 @@ class SendRenderNotifications implements ShouldQueue
 ## 通知
 
 > [!NOTE]
-> 當設定 Horizon 傳送 Slack 或 SMS 通知時，您應該檢閱[相關通知管道的前置需求](/docs/{{version}}/notifications)。
+> 當設定 Horizon 傳送 Slack 或 SMS 通知時，您應該檢閱[相關通知管道的先決條件](/docs/{{version}}/notifications)。
 
 如果您想要在您的某個佇列有長時間等待時收到通知，您可以使用 `Horizon::routeMailNotificationsTo`、`Horizon::routeSlackNotificationsTo` 與 `Horizon::routeSmsNotificationsTo` 方法。您可以從應用程式 `App\Providers\HorizonServiceProvider` 的 `boot` 方法呼叫這些方法：
 
@@ -748,9 +748,9 @@ public function boot(): void
 ```
 
 <a name="configuring-notification-wait-time-thresholds"></a>
-#### 設定通知等待時間閾值
+#### 設定通知等待時間臨界值
 
-您可以在應用程式的 `config/horizon.php` 設定檔中設定多少秒算作「長時間等待」。這個檔案中的 `waits` 設定選項讓您可以控制每個連線／佇列組合的長時間等待閾值。任何未定義的連線／佇列組合，其長時間等待閾值預設為 60 秒：
+您可以在應用程式的 `config/horizon.php` 設定檔中設定多少秒算作「長時間等待」。這個檔案中的 `waits` 設定選項讓您可以控制每個連線／佇列組合的長時間等待臨界值。任何未定義的連線／佇列組合，其長時間等待臨界值預設為 60 秒：
 
 ```php
 'waits' => [
@@ -760,7 +760,7 @@ public function boot(): void
 ],
 ```
 
-將佇列的閾值設為 `0` 會停用該佇列的長時間等待通知。
+將佇列的臨界值設為 `0` 會停用該佇列的長時間等待通知。
 
 <a name="metrics"></a>
 ## 指標

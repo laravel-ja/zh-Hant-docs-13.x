@@ -51,7 +51,7 @@ echo url()->query('/posts?sort=latest', ['sort' => 'oldest']);
 // http://example.com/posts?sort=oldest
 ```
 
-您也可以將值的陣列傳遞為查詢參數。這些值會在產生的 URL 中正確設定索引鍵並編碼：
+您也可以將值的陣列作為查詢參數傳遞。這些值會在產生的 URL 中正確設定索引鍵並編碼：
 
 ```php
 echo $url = url()->query('/posts', ['columns' => ['title', 'body']]);
@@ -87,7 +87,7 @@ echo URL::current();
 <a name="accessing-the-previous-url"></a>
 #### 存取上一個 URL
 
-有時，了解使用者是從哪個上一個 URL 前來會很有幫助。您可以透過 `url` 輔助函式的 `previous` 與 `previousPath` 方法來存取上一個 URL：
+有時，了解使用者先前造訪的 URL 會很有幫助。您可以透過 `url` 輔助函式的 `previous` 與 `previousPath` 方法來存取上一個 URL：
 
 ```php
 // Get the full URL for the previous request...
@@ -262,7 +262,7 @@ use App\Http\Controllers\HomeController;
 $url = action([HomeController::class, 'index']);
 ```
 
-如果控制器方法接受路由參數，您可以將路由參數的關聯式陣列傳遞為該函式的第二個引數：
+如果控制器方法接受路由參數，您可以將路由參數的關聯式陣列作為第二個引數傳遞給該函式：
 
 ```php
 $url = action([UserController::class, 'profile'], ['id' => 1]);
@@ -323,7 +323,7 @@ Route::get('/{locale}/posts', function () {
 })->name('post.index');
 ```
 
-每次呼叫 `route` 輔助函式時都必須傳遞 `locale` 相當麻煩。因此，您可以使用 `URL::defaults` 方法來為此參數定義一個在目前請求期間一律套用的預設值。您可能會想在[路由中介層](/docs/{{version}}/middleware#assigning-middleware-to-routes)中呼叫此方法，以便存取目前的請求：
+每次呼叫 `route` 輔助函式時都必須傳遞 `locale`，相當麻煩。因此，您可以使用 `URL::defaults` 方法來為此參數定義一個在目前請求期間一律套用的預設值。您可能會想在[路由中介層](/docs/{{version}}/middleware#assigning-middleware-to-routes)中呼叫此方法，以便存取目前的請求：
 
 ```php
 <?php

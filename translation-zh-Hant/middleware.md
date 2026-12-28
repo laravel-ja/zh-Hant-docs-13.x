@@ -118,7 +118,7 @@ class AfterMiddleware
 <a name="global-middleware"></a>
 ### 全域中介層
 
-如果您想要讓某個中介層在每次對您應用程式的 HTTP 請求期間都執行，您可以將它附加到您應用程式 `bootstrap/app.php` 檔案中的全域中介層堆疊：
+如果您希望某個中介層在每次傳入您應用程式的 HTTP 請求時都執行，可以將它附加到您應用程式 `bootstrap/app.php` 檔案中的全域中介層堆疊：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -130,7 +130,7 @@ use App\Http\Middleware\EnsureTokenIsValid;
 
 提供給 `withMiddleware` 閉包的 `$middleware` 物件是 `Illuminate\Foundation\Configuration\Middleware` 的執行個體，負責管理指派給您應用程式路由的中介層。`append` 方法會將中介層加到全域中介層清單的末端。如果您想將中介層加到清單的開頭，應該使用 `prepend` 方法。
 
-如果某個中介層需要在 Laravel 預設全域中介層堆疊中的特定位置執行，您可以使用 `insertBefore` 與 `insertAfter` 方法。這兩個方法都接受堆疊中已有的、您想要以其為定位基準的中介層，接著是您想要插入的中介層：
+如果某個中介層需要在 Laravel 預設全域中介層堆疊中的特定位置執行，您可以使用 `insertBefore` 與 `insertAfter` 方法。這兩個方法的第一個引數是堆疊中已有、作為定位基準的中介層，第二個引數則是您想要插入的中介層：
 
 ```php
 use App\Http\Middleware\SanitizeInput;
@@ -228,7 +228,7 @@ Route::withoutMiddleware([EnsureTokenIsValid::class])->group(function () {
 <a name="middleware-groups"></a>
 ### 中介層群組
 
-有時您可能想將數個中介層分組在單一鍵值下，使它們更容易指派給路由。您可以在您應用程式的 `bootstrap/app.php` 檔案中使用 `appendToGroup` 方法達成：
+有時您可能想將數個中介層分組在單一索引鍵下，使它們更容易指派給路由。您可以在您應用程式的 `bootstrap/app.php` 檔案中使用 `appendToGroup` 方法達成：
 
 ```php
 use App\Http\Middleware\First;
@@ -285,7 +285,7 @@ Laravel 內含預先定義的 `web` 與 `api` 中介層群組，其中包含您�
 
 </div>
 
-如果您想附加或前置中介層到這些群組，您可以在您應用程式的 `bootstrap/app.php` 檔案中使用 `web` 與 `api` 方法。`web` 與 `api` 方法是 `appendToGroup` 方法的便利替代方案：
+如果您想在這些群組的結尾或開頭加入中介層，您可以在您應用程式的 `bootstrap/app.php` 檔案中使用 `web` 與 `api` 方法。`web` 與 `api` 方法是 `appendToGroup` 方法的便利替代方案：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;

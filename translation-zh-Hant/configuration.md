@@ -86,7 +86,7 @@ Laravel 預設的 `.env` 檔案包含一些常見的設定值，這些值可能�
 
 </div>
 
-如果您需要定義含有空格值的環境變數，可以將值以雙引號括住：
+如果您需要定義值中含有空格的環境變數，可以將值以雙引號括住：
 
 ```ini
 APP_NAME="My Application"
@@ -101,7 +101,7 @@ APP_NAME="My Application"
 'debug' => (bool) env('APP_DEBUG', false),
 ```
 
-傳遞給 `env` 函式的第二個值是「預設值」。如果指定的索引鍵沒有對應的環境變數存在，就會傳回此值。
+傳遞給 `env` 函式的第二個值是「預設值」。如果指定的索引鍵沒有對應的環境變數，就會傳回此值。
 
 <a name="determining-the-current-environment"></a>
 ### 判斷目前的環境
@@ -193,7 +193,7 @@ APP_URL=eyJpdiI6...
 php artisan env:encrypt --readable --key=3UVsEgGVK36XN82KKeyLFMhvosbZN1aF
 ```
 
-如果加密檔案不存在，將會建立它。更新現有檔案時，請提供建立該檔案時使用的相同加密金鑰與加密演算法。如果無法解密該檔案，指令將會失敗，且不會覆寫該檔案。
+如果加密檔案不存在，將會建立該檔案。更新現有檔案時，請提供建立該檔案時使用的相同加密金鑰與加密演算法。如果無法解密該檔案，指令將會失敗，且不會覆寫該檔案。
 
 若要重新加密所有值，請使用 `--force` 選項。這可讓您變更加密金鑰，或取代無效的加密檔案：
 
@@ -239,7 +239,7 @@ php artisan env:decrypt --force
 <a name="accessing-configuration-values"></a>
 ## 存取設定值
 
-您可以在應用程式的任何位置，使用 `Config` 門面或全域 `config` 函式輕鬆存取設定值。設定值可以使用「點」語法存取，其中包含您想存取的檔案名稱與選項。您也可以指定預設值，如果設定選項不存在，就會傳回該預設值：
+您可以在應用程式的任何位置，使用 `Config` 門面或全域 `config` 函式輕鬆存取設定值。設定值可以使用「點記法」存取，其中包含您想存取的檔案名稱與選項。您也可以指定預設值，如果設定選項不存在，就會傳回該預設值：
 
 ```php
 use Illuminate\Support\Facades\Config;
@@ -307,7 +307,7 @@ php artisan config:publish --all
 <a name="debug-mode"></a>
 ## 除錯模式
 
-`config/app.php` 設定檔中的 `debug` 選項決定實際上向使用者顯示多少有關錯誤的資訊。根據預設，此選項會設定為依照 `APP_DEBUG` 環境變數的值，該變數儲存在您的 `.env` 檔案中。
+`config/app.php` 設定檔中的 `debug` 選項決定實際上向使用者顯示多少有關錯誤的資訊。根據預設，此選項會遵循 `APP_DEBUG` 環境變數的值，該變數儲存在您的 `.env` 檔案中。
 
 > [!WARNING]
 > 在本機開發時，您應該將 `APP_DEBUG` 環境變數設為 `true`。**在您的正式環境中，此值應一律為 `false`。如果該變數在正式環境中設為 `true`，您將承擔向應用程式終端使用者暴露機密設定值的風險。**
@@ -364,7 +364,7 @@ php artisan down --with-secret
 <a name="maintenance-mode-on-multiple-servers"></a>
 #### 在多部伺服器上使用維護模式
 
-根據預設，Laravel 會使用以檔案為基礎的系統來判斷您的應用程式是否處於維護模式。這表示若要啟用維護模式，必須在代管您應用程式的每部伺服器上執行 `php artisan down` 指令。
+根據預設，Laravel 會使用以檔案為基礎的系統來判斷您的應用程式是否處於維護模式。這表示若要啟用維護模式，必須在託管您應用程式的每部伺服器上執行 `php artisan down` 指令。
 
 或者，Laravel 提供以快取為基礎的方法來處理維護模式。此方法只需要在一部伺服器上執行 `php artisan down` 指令。若要使用此方法，請修改應用程式 `.env` 檔案中的維護模式變數。您應該選擇所有伺服器都能存取的快取 `store`。這可確保每部伺服器上的維護模式狀態保持一致：
 
@@ -376,7 +376,7 @@ APP_MAINTENANCE_STORE=database
 <a name="pre-rendering-the-maintenance-mode-view"></a>
 #### 預先渲染維護模式視圖
 
-如果您在部署期間使用 `php artisan down` 指令，當您的 Composer 相依套件或其他基礎結構元件正在更新時，使用者存取應用程式仍可能偶爾遇到錯誤。會發生這種情況，是因為 Laravel 框架必須啟動相當大部分，才能判斷您的應用程式是否處於維護模式，並使用範本引擎渲染維護模式視圖。
+如果您在部署期間使用 `php artisan down` 指令，當您的 Composer 相依套件或其他基礎結構元件正在更新時，使用者存取應用程式仍可能偶爾遇到錯誤。會發生這種情況，是因為 Laravel 框架有相當大的部分必須啟動，才能判斷您的應用程式是否處於維護模式，並使用範本引擎渲染維護模式視圖。
 
 因此，Laravel 允許您預先渲染維護模式視圖，該視圖會在請求週期一開始時傳回。此視圖會在應用程式的任何相依套件載入之前渲染。您可以使用 `down` 指令的 `render` 選項預先渲染您選擇的範本：
 
@@ -413,4 +413,4 @@ php artisan up
 <a name="alternatives-to-maintenance-mode"></a>
 #### 維護模式的替代方案
 
-由於維護模式需要您的應用程式停機數秒鐘，請考慮在像是 [Laravel Cloud](https://cloud.laravel.com) 這樣的全代管平台上執行您的應用程式，以達成使用 Laravel 的零停機部署。
+由於維護模式需要您的應用程式停機數秒鐘，請考慮在像是 [Laravel Cloud](https://cloud.laravel.com) 這樣的全代管平台上執行您的應用程式，以透過 Laravel 達成零停機部署。

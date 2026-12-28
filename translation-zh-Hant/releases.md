@@ -7,7 +7,7 @@
 <a name="versioning-scheme"></a>
 ## 版本編號方案
 
-Laravel 及其其他第一方套件遵循[語意化版本](https://semver.org)。框架的主要版本每年發佈一次（約在第一季），而次要版本與修補版本則可能每週發佈。次要版本與修補版本**絕不**應包含破壞性變更。
+Laravel 與其他第一方套件遵循[語意化版本](https://semver.org)。框架的主要版本每年發佈一次（約在第一季），而次要版本與修補版本則可能每週發佈。次要版本與修補版本**絕不**應包含破壞性變更。
 
 當您的應用程式或套件引用 Laravel 框架或其元件時，您應該一律使用類似 `^13.0` 的版本限制條件，因為 Laravel 的主要版本確實包含破壞性變更。不過，我們致力於始終確保您能在一天或更短的時間內升級至新的主要版本。
 
@@ -67,7 +67,7 @@ Laravel 13.x 要求最低的 PHP 版本為 8.3。
 
 Laravel 13 推出第一方 [Laravel AI SDK](https://laravel.com/ai)，為文字產生、工具呼叫代理、嵌入、音訊、圖片與向量儲存整合提供統一的 API。
 
-透過 AI SDK，您可以建構不依賴特定服務提供者的 AI 功能，同時維持一致且符合 Laravel 習慣的開發者體驗。
+透過 AI SDK，您可以建構不依賴特定服務提供者的 AI 功能，同時維持一致且符合 Laravel 原生風格的開發者體驗。
 
 例如，只需一次呼叫即可向基本代理發出提示：
 
@@ -101,7 +101,7 @@ $audio = Audio::of('I love coding with Laravel.')->generate();
 $rawContent = (string) $audio;
 ```
 
-而針對語意搜尋與擷取工作流程，您可以直接從字串產生嵌入：
+而針對語意搜尋與檢索工作流程，您可以直接從字串產生嵌入：
 
 ```php
 use Illuminate\Support\Str;
@@ -166,12 +166,12 @@ class CommentController
 <a name="cache-touch"></a>
 ### 快取 TTL 延長
 
-Laravel 現在已內建 [`Cache::touch(...)`](/docs/{{version}}/cache)，可讓您延長現有快取項目的 TTL，而不必擷取並重新儲存其值。
+Laravel 現在已內建 [`Cache::touch(...)`](/docs/{{version}}/cache)，可讓您延長現有快取項目的 TTL，而不必取得並重新儲存其值。
 
 <a name="semantic-search"></a>
 ### 語意／向量搜尋
 
-Laravel 13 透過原生向量查詢支援、嵌入工作流程，以及記載於[搜尋](/docs/{{version}}/search#semantic-vector-search)、[查詢](/docs/{{version}}/queries#vector-similarity-clauses)與 [AI SDK](/docs/{{version}}/ai-sdk#embeddings) 的相關 API，進一步深化其語意搜尋方案。
+Laravel 13 透過原生向量查詢支援、嵌入工作流程，以及記載於[搜尋](/docs/{{version}}/search#semantic-vector-search)、[查詢](/docs/{{version}}/queries#vector-similarity-clauses)與 [AI SDK](/docs/{{version}}/ai-sdk#embeddings) 的相關 API，進一步深化其語意搜尋故事。
 
 這些功能讓您能使用 PostgreSQL + `pgvector` 輕鬆建構 AI 驅動的搜尋體驗，包括直接針對由字串產生的嵌入進行相似度搜尋。
 

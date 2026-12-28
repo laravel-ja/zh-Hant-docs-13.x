@@ -20,7 +20,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-Laravel 提供流暢的圖片處理 API，讓您可以使用貫穿整個框架的相同富表達力慣例來調整圖片大小、裁剪、編碼與儲存圖片。Laravel 的圖片功能由 [Intervention Image](https://image.intervention.io/) 提供，並支援 GD 與 Imagick PHP 擴充功能。
+Laravel 提供流暢的圖片處理 API，讓您可以使用與整個框架一致、表達力豐富的慣例來調整圖片大小、裁剪、編碼與儲存圖片。Laravel 的圖片功能由 [Intervention Image](https://image.intervention.io/) 提供，並支援 GD 與 Imagick PHP 擴充功能。
 
 當您處理上傳的檔案、儲存在 Laravel [檔案系統磁碟](/docs/{{version}}/filesystem)上的檔案、本機檔案、遠端 URL 或原始圖片位元組時，圖片 API 非常實用：
 
@@ -105,7 +105,7 @@ $file = $image->file();
 <a name="storage-files"></a>
 ### 儲存空間中的檔案
 
-您可以使用 `fromStorage` 方法，從儲存在應用程式其中一個[檔案系統磁碟](/docs/{{version}}/filesystem)上的檔案建立圖片執行個體。第一個引數是檔案路徑，第二個引數則是磁碟名稱：
+您可以使用 `fromStorage` 方法，從儲存在應用程式的其中一個[檔案系統磁碟](/docs/{{version}}/filesystem)上的檔案建立圖片執行個體。第一個引數是檔案路徑，第二個引數則是磁碟名稱：
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -250,7 +250,7 @@ $image = $image->optimize();
 $image = $image->optimize(format: 'jpg', quality: 85);
 ```
 
-您可以將處理過的圖片內容取得為位元組字串、Base64 編碼字串或 data URI：
+您可以將處理過的圖片內容以位元組字串、Base64 編碼字串或 data URI 的形式取得：
 
 ```php
 $bytes = $image->toBytes();
@@ -325,7 +325,7 @@ $dominantColor = $image->dominantColor();
 <a name="custom-image-drivers"></a>
 ### 自訂圖片驅動程式
 
-Laravel 的圖片管理器延伸了 Laravel 基礎的 `Illuminate\Support\Manager` 類別。這表示您可以使用圖片管理器與 `Image` 門面上提供的 `extend` 方法來註冊自訂圖片驅動程式。
+Laravel 的圖片管理器延伸了 Laravel 的基底 `Illuminate\Support\Manager` 類別。這表示您可以使用圖片管理器與 `Image` 門面上提供的 `extend` 方法來註冊自訂圖片驅動程式。
 
 自訂圖片驅動程式應實作 `Illuminate\Contracts\Image\Driver` 介面。`process` 方法會接收原始圖片內容，以及應套用至圖片的有序 `Illuminate\Image\ImagePipeline`，並應傳回處理過的圖片位元組。`dimensions` 方法應傳回圖片的寬度與高度，而 `dominantColor` 方法則應以十六進位字串傳回圖片的平均色彩：
 

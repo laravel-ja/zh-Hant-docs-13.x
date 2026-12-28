@@ -48,7 +48,7 @@ $this->artisan('inspire')->assertFailed();
 <a name="input-output-expectations"></a>
 ## 輸入 / 輸出預期
 
-Laravel 可讓您使用 `expectsQuestion` 方法輕鬆「模擬」主控台指令的使用者輸入。此外，您還可以使用 `assertExitCode` 和 `expectsOutput` 方法來指定您預期主控台指令輸出的結束代碼與文字。例如，請考慮以下的主控台指令：
+Laravel 可讓您使用 `expectsQuestion` 方法輕鬆「模擬」主控台指令的使用者輸入。此外，您還可以使用 `assertExitCode` 和 `expectsOutput` 方法，指定您預期的結束代碼，以及主控台指令應輸出的文字。例如，請考慮以下的主控台指令：
 
 ```php
 Artisan::command('question', function () {
@@ -169,7 +169,7 @@ public function test_console_command(): void
 <a name="confirmation-expectations"></a>
 #### 確認預期
 
-當撰寫的指令預期以「是」或「否」回答的形式進行確認時，您可以使用 `expectsConfirmation` 方法：
+當您撰寫需要以「是」或「否」回答進行確認的指令時，您可以使用 `expectsConfirmation` 方法：
 
 ```php
 $this->artisan('module:import')

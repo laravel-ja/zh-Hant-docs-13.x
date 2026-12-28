@@ -54,7 +54,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-如果您的結構描述是最新的，`Illuminate\Foundation\Testing\RefreshDatabase` trait 並不會遷移您的資料庫。它反而只會在資料庫交易內執行測試。因此，未使用此 trait 的測試案例新增到資料庫的任何記錄，仍可能存在於資料庫中。
+如果您的結構描述是最新的，`Illuminate\Foundation\Testing\RefreshDatabase` trait 並不會遷移您的資料庫，而是只會在資料庫交易內執行測試。因此，未使用此 trait 的測試案例新增到資料庫的任何記錄，仍可能存在於資料庫中。
 
 如果您想要完全重設資料庫，可以改用 `Illuminate\Foundation\Testing\DatabaseMigrations` 或 `Illuminate\Foundation\Testing\DatabaseTruncation` trait。不過，這兩個選項都比 `RefreshDatabase` trait 慢上許多。
 
@@ -206,7 +206,7 @@ Laravel 為您的 [Pest](https://pestphp.com) 或 [PHPUnit](https://phpunit.de) 
 $this->assertDatabaseCount('users', 5);
 ```
 
-您也可以傳遞資料表及其預期記錄數量的陣列，一次斷言多個資料表的數量。可以使用模型類別名稱來取代資料表名稱：
+您也可以傳遞包含資料表及其預期記錄數量的陣列，一次斷言多個資料表的數量。可以使用模型類別名稱來取代資料表名稱：
 
 ```php
 $this->assertDatabaseCount([
@@ -227,7 +227,7 @@ $this->assertDatabaseEmpty('users');
 <a name="assert-database-has"></a>
 #### assertDatabaseHas
 
-斷言資料庫中的資料表包含符合指定索引鍵／值查詢條件約束的記錄：
+斷言資料庫中的資料表包含符合指定索引鍵／值查詢條件的記錄：
 
 ```php
 $this->assertDatabaseHas('users', [
@@ -238,7 +238,7 @@ $this->assertDatabaseHas('users', [
 <a name="assert-database-missing"></a>
 #### assertDatabaseMissing
 
-斷言資料庫中的資料表不含符合指定索引鍵／值查詢條件約束的記錄：
+斷言資料庫中的資料表不含符合指定索引鍵／值查詢條件的記錄：
 
 ```php
 $this->assertDatabaseMissing('users', [

@@ -23,7 +23,7 @@
 <a name="meet-laravel"></a>
 ## 認識 Laravel
 
-Laravel 是一個網頁應用程式框架，具有富有表現力且優雅的語法。網頁框架為建立應用程式提供了結構與起點，讓您能夠專注於打造出色的作品，而由我們來處理細節。
+Laravel 是一個語法優雅且富有表現力的網頁應用程式框架。網頁框架為建立應用程式提供了結構與起點，讓您能夠專注於打造出色的作品，而由我們來處理細節。
 
 Laravel 致力於提供出色的開發者體驗，同時提供強大的功能，例如完善的相依性注入、富有表現力的資料庫抽象層、佇列與排程任務、單元與整合測試等。
 
@@ -48,7 +48,7 @@ Laravel 具備極佳的可擴充性。拜 PHP 天生易於擴充之賜，加上 
 
 #### 代理就緒的框架
 
-Laravel 旗幟鮮明的慣例與定義完善的結構，使其成為使用 Cursor、Claude Code 等工具進行 [AI 輔助開發](/docs/{{version}}/ai) 的理想框架。當您要求 AI 代理新增控制器時，它確切知道該放在哪裡。當您需要新的遷移時，命名慣例與檔案位置都是可預期的。這種一致性消除了在較具彈性的框架中經常讓 AI 工具出錯的猜測成分。
+Laravel 有主見的慣例與定義完善的結構，使其成為使用 Cursor、Claude Code 等工具進行 [AI 輔助開發](/docs/{{version}}/ai) 的理想框架。當您要求 AI 代理新增控制器時，它很清楚該放在哪裡。當您需要新的遷移時，命名慣例與檔案位置都是可預期的。這種一致性消除了在較具彈性的框架中經常讓 AI 工具出錯的猜測成分。
 
 除了檔案組織之外，Laravel 富有表現力的語法與完整的說明文件，也為 AI 代理提供了產生準確、道地程式碼所需的情境資訊。像是 Eloquent 關聯、表單請求與中介層等功能都遵循代理能夠可靠理解並重現的模式。結果就是 AI 產生的程式碼看起來像是由經驗豐富的 Laravel 開發者所撰寫，而不是由通用的 PHP 程式碼片段拼湊而成。
 
@@ -66,7 +66,7 @@ Laravel 匯集了 PHP 生態系統中最優秀的套件，提供最穩健且對�
 
 如果您使用的是 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) 或 [OpenCode](https://opencode.ai) 之類的 AI 編碼代理，您可以先用一個提示開始，讓代理在動到您的專案之前，先取得 Laravel 專屬的教戰手冊。
 
-下方的提示會告訴代理哪裡可以找到 Laravel 的安裝指引、該優先處理什麼，以及在您尚未做出選擇時如何做出合理的預設決定。請將此內容貼到您的代理中即可開始：
+下方的提示會告訴代理哪裡可以找到 Laravel 的安裝指引、該優先處理什麼，以及在您尚未做出選擇時，如何設定合理的預設值。請將此內容貼到您的代理中即可開始：
 
 ```text
 I'm building a new Laravel application.
@@ -120,7 +120,7 @@ laravel --version
 
 輸出應該以 `Laravel CLI` 開頭。如果它印出其他安裝程式的版本，表示在您的 `PATH` 上有另一個目錄排在 `~/.laravel/bin` 前面。您可以在 macOS 與 Linux 上執行 `which -a laravel`，或在 Windows 的 PowerShell 中執行 `Get-Command laravel -All`，來檢查 `PATH` 上的每個 `laravel` 二進位檔。
 
-若要在 macOS 與 Linux 上讓新的 Laravel CLI 排在前面，請將安裝程式加到您 shell 設定檔（例如 `~/.zshrc` 或 `~/.bashrc`）中的 `PATH` 行，移到任何 Herd 或 Composer 的 `PATH` 項目之後。如果您透過 Composer 安裝了較舊的安裝程式且不再需要它，也可以使用 `composer global remove laravel/installer` 將其移除。在 Windows 上，請在使用者 `Path` 環境變數中，將 `%USERPROFILE%\.laravel\bin` 移到 Herd 或 Composer 目錄的上方。然後開啟新的終端機並再次執行 `laravel --version` 來確認。
+若要在 macOS 與 Linux 上讓新的 Laravel CLI 排在前面，請將安裝程式加到您 shell 設定檔（例如 `~/.zshrc` 或 `~/.bashrc`）中的 `PATH` 行移到任何 Herd 或 Composer 的 `PATH` 項目下方。如果您透過 Composer 安裝了較舊的安裝程式且不再需要它，也可以使用 `composer global remove laravel/installer` 將其移除。在 Windows 上，請在使用者 `Path` 環境變數中，將 `%USERPROFILE%\.laravel\bin` 移到 Herd 或 Composer 目錄的上方。然後開啟新的終端機並再次執行 `laravel --version` 來確認。
 
 > [!NOTE]
 > 若您想要功能完整、圖形化的 PHP 安裝與管理體驗，請參閱 [Laravel Herd](#installation-using-herd)。
@@ -142,7 +142,7 @@ npm install && npm run build
 composer run dev
 ```
 
-啟動開發伺服器之後，您可以在網頁瀏覽器中透過 [http://localhost:8000](http://localhost:8000) 存取您的應用程式。接著，您就可以[開始了解 Laravel 生態系統的後續步驟](#next-steps)。當然，您可能也想[設定資料庫](#databases-and-migrations)並執行必要的遷移。
+啟動開發伺服器之後，您可以在網頁瀏覽器中透過 [http://localhost:8000](http://localhost:8000) 存取您的應用程式。接著，您就可以[展開您在 Laravel 生態系統中的後續步驟](#next-steps)。當然，您可能也想[設定資料庫](#databases-and-migrations)並執行必要的遷移。
 
 > [!NOTE]
 > 若您希望在開發 Laravel 應用程式時能有好的開始，可以考慮使用我們的其中一個[入門套件](/docs/{{version}}/starter-kits)。Laravel 的入門套件為您的新 Laravel 應用程式提供後端與前端身分驗證骨架。
@@ -222,7 +222,7 @@ cd my-app
 herd open
 ```
 
-當然，您一律可以透過 Herd 的 UI 來管理已停放的目錄與其他 PHP 設定，只要從系統匣中的 Herd 功能表開啟即可。
+當然，您隨時可以透過 Herd 的 UI 來管理已停放的目錄與其他 PHP 設定，只要從系統匣中的 Herd 功能表開啟即可。
 
 您可以查閱 [Herd 說明文件](https://herd.laravel.com/docs)，進一步了解 Herd。
 
@@ -289,7 +289,7 @@ composer require laravel/boost --dev
 php artisan boost:install
 ```
 
-安裝程式會自動偵測您的 IDE 與 AI 代理，讓您選擇適合專案的功能。Boost 會尊重既有的專案慣例，且預設不會強制套用特定風格的規則。
+安裝程式會自動偵測您的 IDE 與 AI 代理，讓您選擇加入適合專案的功能。Boost 會尊重既有的專案慣例，且預設不會強制套用特定風格的規則。
 
 > [!NOTE]
 > 若要進一步了解 Boost，請參閱 [GitHub 上的 Laravel Boost 儲存庫](https://github.com/laravel/boost)。

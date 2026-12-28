@@ -138,7 +138,7 @@ form.setValidationTimeout(3000);
 > [!WARNING]
 > 表單輸入項只有在內容變更且收到驗證回應後，才會顯示為有效或無效。
 
-如果您使用 Precognition 驗證表單輸入項的子集，手動清除錯誤可能會有幫助。您可以使用表單的 `forgetError` 函式來達成：
+如果您使用 Precognition 驗證表單輸入項的子集，手動清除錯誤可能會有幫助。您可以使用表單的 `forgetError` 函式來達到此目的：
 
 ```html
 <input
@@ -293,7 +293,7 @@ form.setValidationTimeout(3000);
 > [!WARNING]
 > 表單輸入項只有在內容變更且收到驗證回應後，才會顯示為有效或無效。
 
-如果您使用 Precognition 驗證表單輸入項的子集，手動清除錯誤可能會有幫助。您可以使用表單的 `forgetError` 函式來達成：
+如果您使用 Precognition 驗證表單輸入項的子集，手動清除錯誤可能會有幫助。您可以使用表單的 `forgetError` 函式來達到此目的：
 
 ```jsx
 <input
@@ -532,7 +532,7 @@ form.setValidationTimeout(3000);
 <a name="configuring-axios"></a>
 ### 設定 Axios
 
-Precognition 驗證函式庫使用 [Axios](https://github.com/axios/axios) HTTP 用戶端將請求傳送至您應用程式的後端。為了方便起見，您的應用程式可以視需要自訂 Axios 執行個體。例如，使用 `laravel-precognition-vue` 函式庫時，您可以在應用程式的 `resources/js/app.js` 檔案中，為每個傳出的請求新增額外的請求標頭：
+Precognition 驗證程式庫使用 [Axios](https://github.com/axios/axios) HTTP 用戶端將請求傳送至您應用程式的後端。為了方便起見，您的應用程式可以視需要自訂 Axios 執行個體。例如，使用 `laravel-precognition-vue` 程式庫時，您可以在應用程式的 `resources/js/app.js` 檔案中，為每個傳出的請求新增額外的請求標頭：
 
 ```js
 import { client } from 'laravel-precognition-vue';

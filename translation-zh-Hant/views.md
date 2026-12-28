@@ -43,7 +43,7 @@ Route::get('/', function () {
 <a name="writing-views-in-react-svelte-or-vue"></a>
 ### 以 React / Svelte / Vue 撰寫視圖
 
-許多開發者已開始偏好使用 React、Svelte 或 Vue 來撰寫範本，而不是透過 Blade 以 PHP 撰寫前端範本。拜 [Inertia](https://inertiajs.com/) 之賜，Laravel 讓這件事變得毫不費力；Inertia 是一個函式庫，能輕鬆地將您的 React / Svelte / Vue 前端與 Laravel 後端串接起來，而不需要面對建置 SPA 時常見的複雜性。
+許多開發者已開始偏好使用 React、Svelte 或 Vue 來撰寫範本，而不是透過 Blade 以 PHP 撰寫前端範本。拜 [Inertia](https://inertiajs.com/) 之賜，Laravel 讓這件事變得毫不費力；Inertia 是一個程式庫，能輕鬆地將您的 React / Svelte / Vue 前端與 Laravel 後端串接起來，而不需要面對建置 SPA 時常見的複雜性。
 
 我們的 [React、Svelte 與 Vue 應用程式入門套件](/docs/{{version}}/starter-kits) 為您的下一個由 Inertia 驅動的 Laravel 應用程式提供了絕佳的起點。
 
@@ -79,7 +79,7 @@ return View::make('greeting', ['name' => 'James']);
 <a name="nested-view-directories"></a>
 ### 巢狀視圖目錄
 
-視圖也可以巢狀放置在 `resources/views` 目錄的子目錄中。可以使用「點」記法來參照巢狀視圖。例如，如果您的視圖儲存在 `resources/views/admin/profile.blade.php`，您可以從應用程式的路由／控制器將它傳回，如下所示：
+視圖也可以巢狀放置在 `resources/views` 目錄的子目錄中。可以使用「點記法」來參照巢狀視圖。例如，如果您的視圖儲存在 `resources/views/admin/profile.blade.php`，您可以從應用程式的路由／控制器將它傳回，如下所示：
 
 ```php
 return view('admin.profile', $data);
@@ -285,7 +285,7 @@ View::creator('profile', ProfileCreator::class);
 <a name="optimizing-views"></a>
 ## 最佳化視圖
 
-預設情況下，Blade 範本視圖會視需要編譯。當執行會渲染視圖的請求時，Laravel 會判斷視圖的編譯版本是否存在。如果檔案存在，Laravel 接著會判斷未編譯視圖的修改時間是否晚於已編譯視圖。如果編譯後的視圖不存在，或未編譯的視圖已被修改，Laravel 就會重新編譯該視圖。
+預設情況下，Blade 範本視圖會視需要編譯。當有請求需要渲染視圖時，Laravel 會判斷視圖的編譯版本是否存在。如果檔案存在，Laravel 接著會判斷未編譯視圖的修改時間是否晚於已編譯視圖。如果編譯後的視圖不存在，或未編譯的視圖已被修改，Laravel 就會重新編譯該視圖。
 
 在請求期間編譯視圖可能會對效能造成輕微的負面影響，因此 Laravel 提供了 `view:cache` Artisan 指令，用來預先編譯應用程式所使用的所有視圖。為了提升效能，您可能會希望在部署流程中執行此指令：
 

@@ -2,10 +2,10 @@
 
 - [簡介](#introduction)
 - [設定](#configuration)
-    - [本地驅動程式](#the-local-driver)
+    - [本機驅動程式](#the-local-driver)
     - [公開磁碟](#the-public-disk)
     - [驅動程式先決條件](#driver-prerequisites)
-    - [範圍限制、唯讀與讀穿式檔案系統](#scoped-and-read-only-filesystems)
+    - [限定範圍、唯讀與讀穿式檔案系統](#scoped-and-read-only-filesystems)
     - [Amazon S3 相容檔案系統](#amazon-s3-compatible-filesystems)
 - [取得磁碟執行個體](#obtaining-disk-instances)
     - [隨選磁碟](#on-demand-disks)
@@ -29,12 +29,12 @@
 <a name="introduction"></a>
 ## 簡介
 
-Laravel 歸功於 Frank de Jonge 所開發的優秀 [Flysystem](https://github.com/thephpleague/flysystem) PHP 套件，提供了強大的檔案系統抽象層。Laravel 的 Flysystem 整合為操作本機檔案系統、SFTP 與 Amazon S3 提供了簡單的驅動程式。更棒的是，由於每個系統的 API 都維持不變，在您的本機開發機器與正式伺服器之間切換這些儲存選項可說是非常簡單。
+拜 Frank de Jonge 所開發的優秀 [Flysystem](https://github.com/thephpleague/flysystem) PHP 套件之賜，Laravel 提供了強大的檔案系統抽象層。Laravel 的 Flysystem 整合為操作本機檔案系統、SFTP 與 Amazon S3 提供了簡單的驅動程式。更棒的是，由於每個系統的 API 都維持不變，在您的本機開發機器與正式伺服器之間切換這些儲存選項可說是非常簡單。
 
 <a name="configuration"></a>
 ## 設定
 
-Laravel 的檔案系統設定檔位於 `config/filesystems.php`。在此檔案中，您可以設定所有的檔案系統「磁碟」。每個磁碟代表特定的儲存驅動程式與儲存位置。設定檔中包含了每個支援的驅動程式的設定範例，以便您修改設定來反映您的儲存偏好與憑證。
+Laravel 的檔案系統設定檔位於 `config/filesystems.php`。在此檔案中，您可以設定所有的檔案系統「磁碟」。每個磁碟代表特定的儲存驅動程式與儲存位置。設定檔中包含了每個支援的驅動程式的設定範例，以便您修改設定來反映您的儲存偏好與認證資料。
 
 `local` 驅動程式會與儲存在執行 Laravel 應用程式之伺服器上的本機檔案互動，而 `sftp` 儲存驅動程式則用於以 SSH 金鑰為基礎的 FTP。`s3` 驅動程式用於寫入 Amazon 的 S3 雲端儲存服務。
 
@@ -42,7 +42,7 @@ Laravel 的檔案系統設定檔位於 `config/filesystems.php`。在此檔案�
 > 您可以設定任意數量的磁碟，甚至可以有多個使用相同驅動程式的磁碟。
 
 <a name="the-local-driver"></a>
-### 本地驅動程式
+### 本機驅動程式
 
 使用 `local` 驅動程式時，所有的檔案操作都相對於您在 `filesystems` 設定檔中定義的 `root` 目錄。根據預設，此值會設為 `storage/app/private` 目錄。因此，下列方法會寫入 `storage/app/private/example.txt`：
 
@@ -98,7 +98,7 @@ php artisan storage:unlink
 composer require league/flysystem-aws-s3-v3 "^3.0" --with-all-dependencies
 ```
 
-`config/filesystems.php` 設定檔中包含了 S3 磁碟的設定陣列。一般而言，您應該使用下列由 `config/filesystems.php` 設定檔所參照的環境變數來設定您的 S3 資訊與憑證：
+`config/filesystems.php` 設定檔中包含了 S3 磁碟的設定陣列。一般而言，您應該使用下列由 `config/filesystems.php` 設定檔所參照的環境變數來設定您的 S3 資訊與認證資料：
 
 ```ini
 AWS_ACCESS_KEY_ID=<your-key-id>
@@ -177,15 +177,15 @@ Laravel 的 Flysystem 整合與 SFTP 搭配良好；不過，框架預設的 `co
 ```
 
 <a name="scoped-and-read-only-filesystems"></a>
-### 範圍限制、唯讀與讀穿式檔案系統
+### 限定範圍、唯讀與讀穿式檔案系統
 
-範圍限制磁碟可讓您定義一個檔案系統，其中所有路徑都會自動加上指定的路徑前綴。在建立範圍限制的檔案系統磁碟之前，您需要透過 Composer 套件管理員安裝額外的 Flysystem 套件：
+限定範圍磁碟可讓您定義一個檔案系統，其中所有路徑都會自動加上指定的路徑前綴。在建立限定範圍的檔案系統磁碟之前，您需要透過 Composer 套件管理員安裝額外的 Flysystem 套件：
 
 ```shell
 composer require league/flysystem-path-prefixing "^3.0"
 ```
 
-您可以透過定義使用 `scoped` 驅動程式的磁碟，為任何現有的檔案系統磁碟建立路徑範圍限制的執行個體。例如，您可以建立一個磁碟，將現有的 `s3` 磁碟限制在特定的路徑前綴，如此一來，使用您範圍限制磁碟的每個檔案操作都會使用該指定前綴：
+您可以透過定義使用 `scoped` 驅動程式的磁碟，為任何現有的檔案系統磁碟建立路徑限定範圍的執行個體。例如，您可以建立一個磁碟，將現有的 `s3` 磁碟限制在特定的路徑前綴，如此一來，使用您限定範圍磁碟的每個檔案操作都會使用該指定前綴：
 
 ```php
 's3-videos' => [
@@ -221,14 +221,14 @@ composer require league/flysystem-read-only "^3.0"
 ],
 ```
 
-寫入與目錄清單會以主要磁碟為目標。檔案是否存在與中繼資料的檢查則會使用任一個磁碟，而不會將檔案複製到主要磁碟。如果將備援檔案複製到主要磁碟失敗，根據預設讀取仍會成功。若改為要擲出例外，請將 `throw_on_promotion_failure` 設定選項設為 `true`。
+寫入與目錄列表會以主要磁碟為目標。檔案是否存在與中繼資料的檢查則會使用任一個磁碟，而不會將檔案複製到主要磁碟。如果將備援檔案複製到主要磁碟失敗，根據預設讀取仍會成功。若要改為擲出例外，請將 `throw_on_promotion_failure` 設定選項設為 `true`。
 
 <a name="amazon-s3-compatible-filesystems"></a>
 ### Amazon S3 相容檔案系統
 
 根據預設，應用程式的 `filesystems` 設定檔會包含 `s3` 磁碟的磁碟設定。除了使用此磁碟與 [Amazon S3](https://aws.amazon.com/s3/) 互動之外，您還可以用它與任何相容於 S3 的檔案儲存服務互動，例如 [RustFS](https://github.com/rustfs/rustfs)、[DigitalOcean Spaces](https://www.digitalocean.com/products/spaces/)、[Vultr Object Storage](https://www.vultr.com/products/object-storage/)、[Cloudflare R2](https://www.cloudflare.com/developer-platform/products/r2/) 或 [Hetzner Cloud Storage](https://www.hetzner.com/storage/object-storage/)。
 
-一般而言，在將磁碟的憑證更新為與您打算使用的服務憑證相符之後，您只需要更新 `endpoint` 設定選項的值即可。此選項的值通常是透過 `AWS_ENDPOINT` 環境變數定義：
+一般而言，在將磁碟的認證資料更新為與您打算使用的服務認證資料相符之後，您只需要更新 `endpoint` 設定選項的值即可。此選項的值通常是透過 `AWS_ENDPOINT` 環境變數定義：
 
 ```php
 'endpoint' => env('AWS_ENDPOINT', 'https://rustfs:9000'),
@@ -237,7 +237,7 @@ composer require league/flysystem-read-only "^3.0"
 <a name="obtaining-disk-instances"></a>
 ## 取得磁碟執行個體
 
-`Storage` 門面可用來與您設定的任何磁碟互動。例如，您可以使用門面上的 `put` 方法，在預設磁碟上儲存頭像。如果您在呼叫 `Storage` 門面上的方法時未先呼叫 `disk` 方法，該方法會自動傳遞至預設磁碟：
+`Storage` 門面可用來與您設定的任何磁碟互動。例如，您可以使用門面上的 `put` 方法，在預設磁碟上儲存頭像。如果您在呼叫 `Storage` 門面上的方法時未先呼叫 `disk` 方法，該方法呼叫會自動轉發至預設磁碟：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -675,7 +675,7 @@ $name = $file->getClientOriginalName();
 $extension = $file->getClientOriginalExtension();
 ```
 
-不過，請記住，`getClientOriginalName` 與 `getClientOriginalExtension` 方法被認為是不安全的，因為檔名與副檔名可能會被惡意使用者偽造。因此，您通常應該偏好使用 `hashName` 與 `extension` 方法來取得指定檔案上傳的名稱與副檔名：
+不過，請記住，`getClientOriginalName` 與 `getClientOriginalExtension` 方法被認為是不安全的，因為檔名與副檔名可能會被惡意使用者竄改。因此，您通常應該偏好使用 `hashName` 與 `extension` 方法來取得指定檔案上傳的名稱與副檔名：
 
 ```php
 $file = $request->file('avatar');
@@ -827,7 +827,7 @@ Storage::deleteDirectory($directory);
 <a name="testing"></a>
 ## 測試
 
-`Storage` 門面的 `fake` 方法可讓您輕鬆地產生模擬磁碟，搭配 `Illuminate\Http\UploadedFile` 類別的檔案產生工具，可大幅簡化檔案上傳的測試。例如：
+`Storage` 門面的 `fake` 方法可讓您輕鬆地產生模擬磁碟，搭配 `Illuminate\Http\UploadedFile` 類別的檔案產生公用程式，可大幅簡化檔案上傳的測試。例如：
 
 ```php tab=Pest
 <?php

@@ -56,10 +56,10 @@ php vendor/bin/envoy
 @endtask
 ```
 
-如您所見，`@servers` 陣列定義在檔案頂端，讓您可以透過任務宣告的 `on` 選項來參照這些伺服器。`@servers` 宣告應一律放在單一行中。在您的 `@task` 宣告中，您應放置當任務被叫用時，應在您的伺服器上執行的 shell 指令。
+如您所見，`@servers` 陣列定義在檔案頂端，讓您可以透過任務宣告的 `on` 選項來參照這些伺服器。`@servers` 宣告應一律放在單一行中。在您的 `@task` 宣告中，您應放置任務被叫用時要在您的伺服器上執行的 shell 指令。
 
 <a name="local-tasks"></a>
-#### 本地任務
+#### 本機任務
 
 您可以將伺服器的 IP 位址指定為 `127.0.0.1`，以強制指令碼在您的本機電腦上執行：
 
@@ -155,7 +155,7 @@ php vendor/bin/envoy run deploy --branch=master
 <a name="stories"></a>
 ### 故事
 
-故事會將一組任務群組在一個方便的名稱之下。例如，`deploy` 故事可以透過在其定義中列出任務名稱，來執行 `update-code` 與 `install-dependencies` 任務：
+故事會以一個方便的名稱將一組任務集合起來。例如，`deploy` 故事可以在其定義中列出任務名稱，藉此執行 `update-code` 與 `install-dependencies` 任務：
 
 ```blade
 @servers(['web' => ['user@192.168.1.1']])
@@ -185,7 +185,7 @@ php vendor/bin/envoy run deploy
 <a name="completion-hooks"></a>
 ### Hooks
 
-當任務與故事執行時，會執行多個 hook。Envoy 支援的 hook 類型為 `@before`、`@after`、`@error`、`@success` 與 `@finished`。這些 hook 中的所有程式碼都會被解譯為 PHP 並在本機執行，而不是在您的任務所互動的遠端伺服器上執行。
+當任務與故事執行時，會執行多個 hook。Envoy 支援的 hook 類型為 `@before`、`@after`、`@error`、`@success` 與 `@finished`。這些 hook 中的所有程式碼都會被解譯為 PHP 並在本機執行，而不是在與您的任務互動的遠端伺服器上執行。
 
 您可以視需要定義任意數量的上述每種 hook。它們會依其在您的 Envoy 指令碼中出現的順序執行。
 
@@ -242,7 +242,7 @@ php vendor/bin/envoy run deploy
 <a name="completion-finished"></a>
 #### `@finished`
 
-在所有任務都執行完畢之後（無論結束狀態為何），所有 `@finished` hook 都會執行。`@finished` hook 會接收已完成任務的狀態碼，該狀態碼可以是 `null` 或大於等於 `0` 的 `integer`：
+在所有任務都執行完畢之後（無論結束狀態為何），所有 `@finished` hook 都會執行。`@finished` hook 會接收已完成任務的結束狀態碼，該結束狀態碼可以是 `null` 或大於等於 `0` 的 `integer`：
 
 ```blade
 @finished
@@ -264,7 +264,7 @@ php vendor/bin/envoy run deploy
 <a name="confirming-task-execution"></a>
 ### 確認任務執行
 
-如果您想要在您的伺服器上執行特定任務之前被提示確認，您應該在您的任務宣告中新增 `confirm` 指令。此選項對於具破壞性的操作特別有用：
+如果您想要在伺服器上執行特定任務前先出現確認提示，您應該在任務宣告中新增 `confirm` 指令。此選項對於具破壞性的操作特別有用：
 
 ```blade
 @task('deploy', ['on' => 'web', 'confirm' => true])

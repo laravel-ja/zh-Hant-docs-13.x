@@ -46,7 +46,7 @@ Scout 也內含 [Algolia](https://www.algolia.com/)、[Meilisearch](https://www.
 <a name="installation"></a>
 ## 安裝
 
-首先，請透過 Composer 套件管理員安裝 Scout：
+首先，請透過 Composer 套件管理器安裝 Scout：
 
 ```shell
 composer require laravel/scout
@@ -116,7 +116,7 @@ Scout::makeSearchableUsing(MakeSearchableUniquely::class);
 Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
 ```
 
-這些任務使用 Laravel 的[唯一任務鎖](/docs/{{version}}/queues#unique-jobs)，在已有相符任務排隊時，避免為相同的可搜尋模型記錄派送重複的佇列索引操作。
+這些任務使用 Laravel 的[唯一任務鎖](/docs/{{version}}/queues#unique-jobs)，在已有相符任務排入佇列時，避免為相同的可搜尋模型記錄派送重複的佇列索引操作。
 
 <a name="job-attempts-and-backoff"></a>
 #### 任務嘗試與退避
@@ -139,7 +139,7 @@ Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
 <a name="algolia"></a>
 ### Algolia
 
-使用 Algolia 驅動程式時，您應在 `config/scout.php` 設定檔中設定 Algolia 的 `id` 與 `secret` 憑證。設定好憑證後，您還需要透過 Composer 套件管理員安裝 Algolia PHP SDK：
+使用 Algolia 驅動程式時，您應在 `config/scout.php` 設定檔中設定 Algolia 的 `id` 與 `secret` 認證資料。設定好認證資料後，您還需要透過 Composer 套件管理器安裝 Algolia PHP SDK：
 
 ```shell
 composer require algolia/algoliasearch-client-php
@@ -150,13 +150,13 @@ composer require algolia/algoliasearch-client-php
 
 [Meilisearch](https://www.meilisearch.com) 是快速且開源的搜尋引擎，支援全文、語意與混合搜尋。如果您不確定如何在本機安裝 Meilisearch，可以使用 [Laravel Sail](/docs/{{version}}/sail#meilisearch)，這是 Laravel 官方支援的 Docker 開發環境。在正式環境中，您可以[自行託管](https://www.meilisearch.com/docs/learn/self_hosted/getting_started_with_self_hosted_meilisearch) Meilisearch，或使用 [Meilisearch Cloud](https://www.meilisearch.com/cloud)。
 
-使用 Meilisearch 驅動程式時，您需要透過 Composer 套件管理員安裝 Meilisearch PHP SDK：
+使用 Meilisearch 驅動程式時，您需要透過 Composer 套件管理器安裝 Meilisearch PHP SDK：
 
 ```shell
 composer require meilisearch/meilisearch-php http-interop/http-factory-guzzle
 ```
 
-接著，請在應用程式的 `.env` 檔案中設定 `SCOUT_DRIVER` 環境變數，以及 Meilisearch 的 `host` 與 `key` 憑證：
+接著，請在應用程式的 `.env` 檔案中設定 `SCOUT_DRIVER` 環境變數，以及 Meilisearch 的 `host` 與 `key` 認證資料：
 
 ```ini
 SCOUT_DRIVER=meilisearch
@@ -173,13 +173,13 @@ MEILISEARCH_KEY=masterKey
 
 您可以[自行託管](https://typesense.org/docs/guide/install-typesense.html#option-2-local-machine-self-hosting) Typesense，或使用 [Typesense Cloud](https://cloud.typesense.org)。
 
-若要搭配 Scout 開始使用 Typesense，請透過 Composer 套件管理員安裝 Typesense PHP SDK：
+若要搭配 Scout 開始使用 Typesense，請透過 Composer 套件管理器安裝 Typesense PHP SDK：
 
 ```shell
 composer require typesense/typesense-php
 ```
 
-接著，請在應用程式的 .env 檔案中設定 `SCOUT_DRIVER` 環境變數，以及 Typesense 的主機與 API 金鑰憑證：
+接著，請在應用程式的 .env 檔案中設定 `SCOUT_DRIVER` 環境變數，以及 Typesense 的主機與 API 金鑰等認證資料：
 
 ```ini
 SCOUT_DRIVER=typesense
@@ -266,7 +266,7 @@ class Post extends Model
 
 此模型的可搜尋陣列會包含文章的 `title` 與 `body`、其 `meta` JSON 欄位中的 `subtitle`、作者名稱，以及其標籤名稱的清單。Scout 會在為模型建立索引之前，預先載入 `author` 與 `tags` 關聯。使用[資料庫引擎](#database-engine)時，關聯欄位會對關聯模型的資料表以「where exists」查詢來搜尋。
 
-`SearchUsing` 屬性會被繼承，因此延伸 `Post` 的模型將以相同的欄位進行搜尋。
+`SearchUsing` 屬性會被繼承，因此繼承 `Post` 的模型將以相同的欄位進行搜尋。
 
 關聯欄位與 JSON 欄位會以巢狀物件的形式建立索引，因此上述的可搜尋陣列會包含一個帶有 `name` 鍵的 `author` 物件。如果您想改以扁平的名稱建立索引，請使用字串鍵給予它別名：
 
@@ -655,13 +655,13 @@ php artisan scout:sync-index-settings
 <a name="algolia-identifying-users"></a>
 #### 識別使用者
 
-Scout 讓您在使用 Algolia 時自動識別使用者。將已驗證的使用者與搜尋操作建立關聯，在 Algolia 儀表板中檢視搜尋分析時可能會有幫助。您可以將應用程式 `.env` 檔案中的 `SCOUT_IDENTIFY` 環境變數定義為 `true` 來啟用使用者識別：
+Scout 讓您在使用 Algolia 時自動識別使用者。將通過身分驗證的使用者與搜尋操作建立關聯，在 Algolia 儀表板中檢視搜尋分析時可能會有幫助。您可以將應用程式 `.env` 檔案中的 `SCOUT_IDENTIFY` 環境變數定義為 `true` 來啟用使用者識別：
 
 ```ini
 SCOUT_IDENTIFY=true
 ```
 
-啟用此功能也會將請求的 IP 位址與您已驗證使用者的主要識別碼傳遞給 Algolia，讓這些資料與該使用者所做的任何搜尋請求建立關聯。
+啟用此功能也會將請求的 IP 位址與您通過身分驗證之使用者的主要識別碼傳遞給 Algolia，讓這些資料與該使用者所做的任何搜尋請求建立關聯。
 
 <a name="meilisearch-configuration"></a>
 ### Meilisearch
@@ -985,7 +985,7 @@ php artisan scout:flush "App\Models\Post"
 <a name="modifying-the-import-query"></a>
 #### 修改匯入查詢
 
-如果您想修改用來擷取所有模型以進行批次匯入的查詢，可以在模型上定義 `makeAllSearchableUsing` 方法。這是加入匯入模型前可能需要的任何關聯預先載入的好地方：
+如果您想修改用來擷取所有模型以進行批次匯入的查詢，可以在模型上定義 `makeAllSearchableUsing` 方法。若要在匯入模型前加入可能需要的任何關聯預先載入，這裡是很好的位置：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1219,7 +1219,7 @@ $articles = Article::search('staying cool in the summer')
     ->get();
 ```
 
-當所選引擎支援時，您可以提供最低相似度門檻：
+當所選引擎支援時，您可以提供最低相似度臨界值：
 
 ```php
 $articles = Article::search('renewable energy storage')
@@ -1376,7 +1376,7 @@ $orders = Order::search('Star Trek')->onlyTrashed()->get();
 ```
 
 > [!NOTE]
-> 當軟刪除的模型使用 `forceDelete` 被永久刪除時，Scout 會自動將其從搜尋索引移除。
+> 當軟刪除的模型透過 `forceDelete` 被永久刪除時，Scout 會自動將其從搜尋索引移除。
 
 <a name="customizing-engine-searches"></a>
 ### 自訂引擎搜尋
@@ -1406,7 +1406,7 @@ Order::search(
 <a name="writing-the-engine"></a>
 #### 撰寫引擎
 
-如果 Scout 內建的搜尋引擎不符合您的需求，您可以撰寫自己的自訂引擎並向 Scout 註冊。您的引擎應延伸 `Laravel\Scout\Engines\Engine` 抽象類別。此抽象類別包含您的自訂引擎必須實作的八個方法：
+如果 Scout 內建的搜尋引擎不符合您的需求，您可以撰寫自己的自訂引擎並向 Scout 註冊。您的引擎應繼承 `Laravel\Scout\Engines\Engine` 抽象類別。此抽象類別包含您的自訂引擎必須實作的八個方法：
 
 ```php
 use Laravel\Scout\Builder;
@@ -1421,7 +1421,7 @@ abstract public function getTotalCount($results);
 abstract public function flush($model);
 ```
 
-您可能會發現檢視 `Laravel\Scout\Engines\AlgoliaEngine` 類別上這些方法的實作很有幫助。此類別將為您提供一個良好的起點，學習如何在您自己的引擎中實作這些方法。
+您可能會發現檢視 `Laravel\Scout\Engines\AlgoliaEngine` 類別上這些方法的實作很有幫助。此類別將為您提供良好的起點，讓您學習如何在您自己的引擎中實作這些方法。
 
 <a name="registering-the-engine"></a>
 #### 註冊引擎

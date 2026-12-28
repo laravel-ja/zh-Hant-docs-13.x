@@ -23,7 +23,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-Laravel 圍繞 [Guzzle HTTP 用戶端](http://docs.guzzlephp.org/en/stable/) 提供了具表達力且精簡的 API，讓您能快速發出對外的 HTTP 請求，與其他 Web 應用程式進行通訊。Laravel 對 Guzzle 的包裝器著重於最常見的使用情境，並提供絕佳的開發者體驗。
+Laravel 為 [Guzzle HTTP 用戶端](http://docs.guzzlephp.org/en/stable/) 提供了一套具表達力且精簡的 API，讓您能快速發出對外的 HTTP 請求，與其他 Web 應用程式進行通訊。Laravel 對 Guzzle 的包裝器著重於最常見的使用情境，並提供絕佳的開發者體驗。
 
 <a name="making-requests"></a>
 ## 發出請求
@@ -196,13 +196,13 @@ $response = Http::withHeaders([
 ]);
 ```
 
-您可以使用 `accept` 方法來指定應用程式預期在回應您的請求時所收到的內容類型：
+您可以使用 `accept` 方法來指定應用程式預期在您的請求回應中收到的內容類型：
 
 ```php
 $response = Http::accept('application/json')->get('http://example.com/users');
 ```
 
-為了方便起見，您可以使用 `acceptJson` 方法，快速指定應用程式預期在回應您的請求時收到 `application/json` 內容類型：
+為了方便起見，您可以使用 `acceptJson` 方法，快速指定應用程式預期在您的請求回應中收到 `application/json` 內容類型：
 
 ```php
 $response = Http::acceptJson()->get('http://example.com/users');
@@ -223,7 +223,7 @@ $response = Http::withHeaders([
 <a name="authentication"></a>
 ### 身分驗證
 
-您可以分別使用 `withBasicAuth` 與 `withDigestAuth` 方法來指定基本驗證與摘要驗證的認證資訊：
+您可以分別使用 `withBasicAuth` 與 `withDigestAuth` 方法來指定基本驗證與摘要驗證的認證資料：
 
 ```php
 // Basic authentication...
@@ -427,7 +427,7 @@ return Http::truncateExceptionsAt(240)->post(/* ... */);
 <a name="guzzle-middleware"></a>
 ### Guzzle 中介層
 
-由於 Laravel 的 HTTP 用戶端是由 Guzzle 提供動力，您可以善用 [Guzzle 中介層](https://docs.guzzlephp.org/en/stable/handlers-and-middleware.html) 來操作對外發出的請求或檢查傳入的回應。若要操作對外發出的請求，請透過 `withRequestMiddleware` 方法註冊 Guzzle 中介層：
+由於 Laravel 的 HTTP 用戶端以 Guzzle 為基礎，您可以善用 [Guzzle 中介層](https://docs.guzzlephp.org/en/stable/handlers-and-middleware.html) 來操作對外發出的請求或檢查傳入的回應。若要操作對外發出的請求，請透過 `withRequestMiddleware` 方法註冊 Guzzle 中介層：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -660,7 +660,7 @@ $batch->hasFailures();
 <a name="deferring-batches"></a>
 #### 延後批次
 
-叫用 `defer` 方法時，請求批次不會立即執行。相反地，Laravel 會在目前應用程式請求的 HTTP 回應已傳送給使用者之後才執行批次，讓您的應用程式保持快速且即時回應的感受：
+叫用 `defer` 方法時，請求批次不會立即執行。相反地，Laravel 會在目前應用程式請求的 HTTP 回應已傳送給使用者之後才執行批次，讓您的應用程式感覺快速且反應靈敏：
 
 ```php
 use Illuminate\Http\Client\Batch;
@@ -757,7 +757,7 @@ Http::fake([
 ]);
 ```
 
-再次呼叫 `fake` 不會取代您已經註冊的存根。新存根會新增在現有存根之後，而第一個符合請求 URL 的存根會提供回應。因此，如果測試模擬了某個 URL，之後又以相同的 URL 模式呼叫 `fake`，先前的存根會繼續回應。每個符合的存根在每次請求時仍會被叫用，因此即使先前的存根已提供回應，為相同 URL 註冊的 [回應序列](#faking-response-sequences) 仍會被消耗。
+再次呼叫 `fake` 不會取代您已經註冊的存根。新存根會新增在現有存根之後，而第一個符合請求 URL 的存根會提供回應。因此，如果測試模擬了某個 URL，之後又以相同的 URL 模式呼叫 `fake`，先前的存根會繼續回應。每個符合的存根在每次請求時仍會被叫用，因此即使先前的存根已提供回應，為相同 URL 註冊的 [回應序列](#faking-response-sequences) 仍會被取用。
 
 <a name="faking-connection-exceptions"></a>
 #### 模擬例外
@@ -795,7 +795,7 @@ Http::fake([
 ]);
 ```
 
-當回應序列中的所有回應都被消耗完畢後，任何進一步的請求都會使回應序列擲出例外。如果您想指定序列為空時應傳回的預設回應，可以使用 `whenEmpty` 方法：
+當回應序列中的所有回應都被取用完畢後，任何進一步的請求都會使回應序列擲出例外。如果您想指定序列為空時應傳回的預設回應，可以使用 `whenEmpty` 方法：
 
 ```php
 Http::fake([

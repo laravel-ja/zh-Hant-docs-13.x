@@ -59,7 +59,7 @@ class User extends Model
 
 所有存取器方法都會傳回 `Attribute` 執行個體，該執行個體定義屬性將如何被存取，以及（選擇性地）如何被變更。在此範例中，我們只定義屬性將如何被存取。為此，我們將 `get` 引數提供給 `Attribute` 類別的建構函式。
 
-如您所見，欄位的原始值會傳遞給存取器，讓您可以操作並傳回該值。若要存取存取器的值，您只需存取模型執行個體上的 `first_name` 屬性：
+如您所見，欄位的原始值會傳遞給存取器，讓您可以操作並傳回該值。若要取得存取器的值，您只需存取模型執行個體上的 `first_name` 屬性：
 
 ```php
 use App\Models\User;
@@ -177,7 +177,7 @@ $user = User::find(1);
 $user->first_name = 'Sally';
 ```
 
-在此範例中，會以值 `Sally` 呼叫 `set` 回呼。然後，變更器會對名稱套用 `strtolower` 函式，並將其結果值設定到模型的內部 `$attributes` 陣列中。
+在此範例中，`set` 回呼會收到 `Sally` 這個值。然後，變更器會對名稱套用 `strtolower` 函式，並將其結果值設定到模型的內部 `$attributes` 陣列中。
 
 <a name="mutating-multiple-attributes"></a>
 #### 變更多個屬性
@@ -321,7 +321,7 @@ class User extends Model
 <a name="array-and-json-casting"></a>
 ### 陣列與 JSON 轉型
 
-當處理以序列化 JSON 儲存的欄位時，`array` 轉型特別有用。例如，如果您的資料庫有一個包含序列化 JSON 的 `JSON` 或 `TEXT` 欄位類型，為該屬性新增 `array` 轉型後，當您在 Eloquent 模型上存取它時，就會自動將該屬性反序列化為 PHP 陣列：
+當處理以序列化 JSON 儲存的欄位時，`array` 轉型特別有用。例如，如果您的資料庫有一個包含序列化 JSON 的 `JSON` 或 `TEXT` 欄位型別，為該屬性新增 `array` 轉型後，當您在 Eloquent 模型上存取它時，就會自動將該屬性反序列化為 PHP 陣列：
 
 ```php
 <?php
@@ -400,7 +400,7 @@ $user = User::find(1);
 $user->options['key'] = $value;
 ```
 
-為了解決這個問題，Laravel 提供了 `AsArrayObject` 轉型，可將您的 JSON 屬性轉型為 [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php) 類別。此功能採用了 Laravel 的[自訂轉型](#custom-casts)機制來實作，讓 Laravel 能聰明地快取並轉換被修改的物件，使個別項目可以被修改而不會觸發 PHP 錯誤。若要使用 `AsArrayObject` 轉型，只需將其指派給屬性：
+為了解決這個問題，Laravel 提供了 `AsArrayObject` 轉型，可將您的 JSON 屬性轉型為 [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php) 類別。此功能採用了 Laravel 的[自訂轉型](#custom-casts)機制來實作，讓 Laravel 能智慧地快取並轉換被修改的物件，使個別項目可以被修改而不會觸發 PHP 錯誤。若要使用 `AsArrayObject` 轉型，只需將其指派給屬性：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -436,7 +436,7 @@ protected function casts(): array
 }
 ```
 
-預設情況下，將 `null` 指派給使用 `AsArrayObject` 或 `AsCollection` 轉型的屬性時，會在資料庫中儲存 JSON 的 `null` 值。如果您希望將 `null` 值改為儲存為原生 SQL 的 `NULL` 值，可以在定義轉型時呼叫 `nullable` 方法：
+預設情況下，將 `null` 指派給使用 `AsArrayObject` 或 `AsCollection` 轉型的屬性時，會在資料庫中儲存 JSON 的 `null` 值。如果您希望 `null` 值改以原生 SQL 的 `NULL` 值儲存，可以在定義轉型時呼叫 `nullable` 方法：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsCollection;
@@ -612,7 +612,7 @@ return $user->uuid;
 <a name="date-casting"></a>
 ### 日期轉型
 
-預設情況下，Eloquent 會將 `created_at` 與 `updated_at` 欄位轉型為 [Carbon](https://github.com/briannesbitt/Carbon) 執行個體，它延伸了 PHP 的 `DateTime` 類別，並提供各式各樣實用的方法。您可以透過在模型的 `casts` 方法中定義額外的日期轉型，來轉型其他日期屬性。通常，日期應使用 `datetime` 或 `immutable_datetime` 轉型型別來轉型。
+預設情況下，Eloquent 會將 `created_at` 與 `updated_at` 欄位轉型為 [Carbon](https://github.com/briannesbitt/Carbon) 執行個體，它繼承了 PHP 的 `DateTime` 類別，並提供各式各樣實用的方法。您可以透過在模型的 `casts` 方法中定義額外的日期轉型，來轉型其他日期屬性。通常，日期應使用 `datetime` 或 `immutable_datetime` 轉型型別來轉型。
 
 定義 `date` 或 `datetime` 轉型時，您也可以指定日期的格式。當[模型序列化為陣列或 JSON](/docs/{{version}}/eloquent-serialization)時，將使用此格式：
 
@@ -659,9 +659,9 @@ class Flight extends Model
 <a name="date-casting-and-timezones"></a>
 #### 日期轉型、序列化與時區
 
-預設情況下，`date` 與 `datetime` 轉型會將日期序列化為 UTC 的 ISO-8601 日期字串（`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`），無論應用程式的 `timezone` 設定選項中指定了什麼時區。我們強烈建議您一律使用此序列化格式，並將應用程式的日期儲存在 UTC 時區，而不要變更應用程式 `timezone` 設定選項的預設值 `UTC`。在整個應用程式中一致使用 UTC 時區，將可與其他以 PHP 與 JavaScript 撰寫的日期操作程式庫達到最高程度的互通性。
+預設情況下，`date` 與 `datetime` 轉型會將日期序列化為 UTC 的 ISO-8601 日期字串（`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`），無論應用程式的 `timezone` 設定選項中指定了什麼時區。我們強烈建議您一律使用此序列化格式，並讓應用程式 `timezone` 設定選項維持預設的 `UTC`，將應用程式的日期儲存在 UTC 時區。在整個應用程式中一致使用 UTC 時區，將可與其他以 PHP 與 JavaScript 撰寫的日期操作程式庫達到最高程度的互通性。
 
-如果對 `date` 或 `datetime` 轉型套用自訂格式（例如 `datetime:Y-m-d H:i:s`），日期序列化時將使用 Carbon 執行個體的內部時區。通常，這會是應用程式 `timezone` 設定選項中指定的時區。然而，重要的是，`created_at` 與 `updated_at` 這類 `timestamp` 欄位不在此行為範圍內，無論應用程式的時區設定為何，它們一律以 UTC 格式化。
+如果對 `date` 或 `datetime` 轉型套用自訂格式（例如 `datetime:Y-m-d H:i:s`），日期序列化時將使用 Carbon 執行個體的內部時區。通常，這會是應用程式 `timezone` 設定選項中指定的時區。然而，值得注意的是，`created_at` 與 `updated_at` 這類 `timestamp` 欄位不適用此行為，無論應用程式的時區設定為何，它們一律以 UTC 格式化。
 
 <a name="enum-casting"></a>
 ### 列舉轉型
@@ -765,7 +765,7 @@ Laravel 有各式各樣內建且實用的轉型型別；不過，您偶爾可能
 php artisan make:cast AsJson
 ```
 
-所有自訂轉型類別都會實作 `CastsAttributes` 介面。實作此介面的類別必須定義 `get` 與 `set` 方法。`get` 方法負責將來自資料庫的原始值轉換為轉型值，而 `set` 方法應將轉型值轉換為可儲存於資料庫的原始值。作為範例，我們將重新實作內建的 `json` 轉型型別作為自訂轉型型別：
+所有自訂轉型類別都會實作 `CastsAttributes` 介面。實作此介面的類別必須定義 `get` 與 `set` 方法。`get` 方法負責將來自資料庫的原始值轉換為轉型值，而 `set` 方法應將轉型值轉換為可儲存於資料庫的原始值。作為範例，我們將以自訂轉型型別重新實作內建的 `json` 轉型型別：
 
 ```php
 <?php
@@ -837,7 +837,7 @@ class User extends Model
 <a name="value-object-casting"></a>
 ### 值物件轉型
 
-您並非只能將值轉型為基本型別。您也可以將值轉型為物件。定義將值轉型為物件的自訂轉型，與轉型為基本型別非常類似；不過，如果您的值物件包含多個資料庫欄位，`set` 方法必須傳回一組鍵／值配對的陣列，用來設定模型上可儲存的原始值。如果您的值物件只影響單一欄位，則只需傳回可儲存的值即可。
+您並非只能將值轉型為基本型別。您也可以將值轉型為物件。定義將值轉型為物件的自訂轉型，與轉型為基本型別非常類似；不過，如果您的值物件包含多個資料庫欄位，`set` 方法必須傳回由鍵／值配對組成的陣列，用來設定模型上可儲存的原始值。如果您的值物件只影響單一欄位，則只需傳回可儲存的值即可。
 
 作為範例，我們將定義一個自訂轉型類別，將多個模型值轉型為單一 `Address` 值物件。我們假設 `Address` 值物件有兩個公開屬性：`lineOne` 與 `lineTwo`：
 
@@ -928,7 +928,7 @@ class AsAddress implements CastsAttributes
 <a name="array-json-serialization"></a>
 ### 陣列 / JSON 序列化
 
-當使用 `toArray` 與 `toJson` 方法將 Eloquent 模型轉換為陣列或 JSON 時，只要您的自訂轉型值物件實作 `Illuminate\Contracts\Support\Arrayable` 與 `JsonSerializable` 介面，它們通常也會一起被序列化。然而，當使用第三方程式庫提供的值物件時，您可能無法將這些介面新增至該物件。
+當使用 `toArray` 與 `toJson` 方法將 Eloquent 模型轉換為陣列或 JSON 時，只要您的自訂轉型值物件實作 `Illuminate\Contracts\Support\Arrayable` 與 `JsonSerializable` 介面，它們通常也會一起被序列化。然而，當使用第三方程式庫提供的值物件時，您可能無法讓該物件實作這些介面。
 
 因此，您可以指定由自訂轉型類別負責序列化值物件。為此，您的自訂轉型類別應實作 `Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes` 介面。此介面表示您的類別應包含 `serialize` 方法，該方法應傳回值物件的序列化形式：
 

@@ -2,7 +2,7 @@
 
 - [簡介](#introduction)
     - [連線與佇列](#connections-vs-queues)
-    - [驅動程式注意事項與前置需求](#driver-prerequisites)
+    - [驅動程式注意事項與先決條件](#driver-prerequisites)
 - [建立任務](#creating-jobs)
     - [產生任務類別](#generating-job-classes)
     - [類別結構](#class-structure)
@@ -99,7 +99,7 @@ php artisan queue:work --queue=high,default
 ```
 
 <a name="driver-prerequisites"></a>
-### 驅動程式注意事項與前置需求
+### 驅動程式注意事項與先決條件
 
 <a name="database"></a>
 #### 資料庫
@@ -117,7 +117,7 @@ php artisan migrate
 
 若要使用 `redis` 佇列驅動程式，您應該在 `config/database.php` 設定檔中設定 Redis 資料庫連線。
 
-如果您的應用程式有多個執行個體共用同一部 Redis 伺服器，每個執行個體應該使用自己的[鍵前綴](/docs/{{version}}/redis#key-prefixes)或 Redis 資料庫。否則，某個執行個體的佇列工作者可能會處理另一個執行個體所派送的任務。
+如果您的應用程式有多個執行個體共用同一部 Redis 伺服器，每個執行個體應該使用自己的[鍵前置詞](/docs/{{version}}/redis#key-prefixes)或 Redis 資料庫。否則，某個執行個體的佇列工作者可能會處理另一個執行個體所派送的任務。
 
 > [!WARNING]
 > `redis` 佇列驅動程式不支援 `serializer` 與 `compression` 這兩個 Redis 選項。
@@ -141,7 +141,7 @@ php artisan migrate
 <a name="blocking"></a>
 ##### 阻塞
 
-使用 Redis 佇列時，您可以使用 `block_for` 設定選項來指定驅動程式在巡覽工作者迴圈並重新輪詢 Redis 資料庫之前，應該等待任務變為可用的時間長度。
+使用 Redis 佇列時，您可以使用 `block_for` 設定選項來指定驅動程式在逐一走訪工作者迴圈並重新輪詢 Redis 資料庫之前，應該等待任務變為可用的時間長度。
 
 根據您的佇列負載調整這個值，會比持續輪詢 Redis 資料庫以取得新任務更有效率。例如，您可以將值設為 `5`，表示驅動程式在等待任務變為可用時應該阻塞五秒：
 
@@ -162,7 +162,7 @@ php artisan migrate
 <a name="sqs-overflow-storage"></a>
 #### SQS 溢位儲存
 
-Amazon SQS 會限制佇列訊息酬載的最大大小。如果您需要派送的任務酬載可能超過這個限制，您可以設定 Laravel 將過大的 SQS 酬載儲存在快取儲存區中，改由 SQS 傳送指標。若要啟用此功能，請在您的 SQS 佇列連線設定中新增一個 `overflow` 陣列：
+Amazon SQS 會限制佇列訊息酬載的最大大小。如果您需要派送的任務酬載可能超過這個限制，您可以設定 Laravel 將過大的 SQS 酬載儲存在快取存放區中，改由 SQS 傳送指標。若要啟用此功能，請在您的 SQS 佇列連線設定中新增一個 `overflow` 陣列：
 
 ```php
 'sqs' => [
@@ -184,12 +184,12 @@ Amazon SQS 會限制佇列訊息酬載的最大大小。如果您需要派送的
 ],
 ```
 
-啟用溢位儲存後，Laravel 會將至少 1 MB 的酬載儲存在所設定的快取儲存區中。如果 `always` 選項為 `true`，每個 SQS 酬載都會被儲存在快取儲存區中，不論其大小為何。由於佇列任務在處理時需要從快取儲存區取回自己的酬載，您應該選擇一個能將酬載保留到工作者處理完畢的儲存區。依預設，儲存的酬載會在對應任務成功處理並從 SQS 刪除之後一併刪除。
+啟用溢位儲存後，Laravel 會將至少 1 MB 的酬載儲存在所設定的快取存放區中。如果 `always` 選項為 `true`，每個 SQS 酬載都會被儲存在快取存放區中，不論其大小為何。由於佇列任務在處理時需要從快取存放區取回自己的酬載，您應該選擇一個能將酬載保留到工作者處理完畢的存放區。依預設，儲存的酬載會在對應任務成功處理並從 SQS 刪除之後一併刪除。
 
-如果 `flush_on_clear` 選項為 `true`，當 `queue:clear` 指令清除 SQS 佇列時，所設定的溢位快取儲存區會被清空。由於清空快取儲存區可能會移除該儲存區中的所有項目，因此啟用此選項時，您應該將 SQS 溢位儲存設定為使用專用的快取儲存區。
+如果 `flush_on_clear` 選項為 `true`，當 `queue:clear` 指令清除 SQS 佇列時，所設定的溢位快取存放區會被清空。由於清空快取存放區可能會移除該存放區中的所有項目，因此啟用此選項時，您應該將 SQS 溢位儲存設定為使用專用的快取存放區。
 
 <a name="other-driver-prerequisites"></a>
-#### 其他驅動程式前置需求
+#### 其他驅動程式先決條件
 
 下列佇列驅動程式需要以下相依套件。這些相依套件可以透過 Composer 套件管理員安裝：
 
@@ -500,7 +500,7 @@ class UpdateSearchIndex implements ShouldQueue
 }
 ```
 
-您可以透過在任務上定義 `debounceVia` 方法來自訂用於去抖追蹤的快取儲存區：
+您可以透過在任務上定義 `debounceVia` 方法來自訂用於去抖追蹤的快取存放區：
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -615,7 +615,7 @@ public function middleware(): array
 ```
 
 > [!NOTE]
-> 任務中介層也可以指派給[可佇列的事件監聽器](/docs/{{version}}/events#queued-event-listeners)、[郵件](/docs/{{version}}/mail#queueing-mail)與[通知](/docs/{{version}}/notifications#queueing-notifications)。
+> 任務中介層也可以指派給[可排入佇列的事件監聽器](/docs/{{version}}/events#queued-event-listeners)、[郵件](/docs/{{version}}/mail#queueing-mail)與[通知](/docs/{{version}}/notifications#queueing-notifications)。
 
 <a name="rate-limiting"></a>
 ### 速率限制
@@ -764,7 +764,7 @@ public function middleware(): array
 }
 ```
 
-`WithoutOverlapping` 中介層是由 Laravel 的原子鎖定功能提供支援。有時，您的任務可能會以一種鎖定未被釋放的方式意外失敗或逾時。因此，您可以使用 `expireAfter` 方法明確地定義鎖定的到期時間。例如，下列範例會指示 Laravel 在任務開始處理三分鐘後釋放 `WithoutOverlapping` 鎖定：
+`WithoutOverlapping` 中介層是由 Laravel 的原子鎖定功能提供支援。有時，您的任務可能會意外失敗或逾時，導致鎖定未被釋放。因此，您可以使用 `expireAfter` 方法明確地定義鎖定的到期時間。例如，下列範例會指示 Laravel 在任務開始處理三分鐘後釋放 `WithoutOverlapping` 鎖定：
 
 ```php
 /**
@@ -784,7 +784,7 @@ public function middleware(): array
 <a name="sharing-lock-keys"></a>
 #### 在任務類別之間共用鎖定鍵
 
-依預設，`WithoutOverlapping` 中介層只會避免相同類別的重疊任務。因此，即使兩個不同的任務類別使用相同的鎖定鍵，它們仍不會被避免重疊。不過，您可以使用 `shared` 方法指示 Laravel 將該鍵套用到所有任務類別：
+依預設，`WithoutOverlapping` 中介層只會避免相同類別的重疊任務。因此，即使兩個不同的任務類別使用相同的鎖定鍵，它們仍可能會發生重疊。不過，您可以使用 `shared` 方法指示 Laravel 將該鍵套用到所有任務類別：
 
 ```php
 use Illuminate\Queue\Middleware\WithoutOverlapping;
@@ -846,7 +846,7 @@ public function retryUntil(): DateTime
 
 中介層接受的第一個建構函式引數是任務在被節流之前可以擲出的例外數量，而第二個建構函式引數是在任務被節流之後、再次被嘗試之前應該經過的秒數。在上述程式碼範例中，如果任務連續擲出 10 個例外，我們會等待 5 分鐘才再次嘗試該任務，並受 30 分鐘的時間上限約束。
 
-當任務擲出例外但尚未達到例外門檻時，該任務通常會立即被重試。不過，您可以在將中介層附加到任務時呼叫 `backoff` 方法，指定這類任務應該延遲的分鐘數：
+當任務擲出例外但尚未達到例外臨界值時，該任務通常會立即被重試。不過，您可以在將中介層附加到任務時呼叫 `backoff` 方法，指定這類任務應該延遲的分鐘數：
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
@@ -884,7 +884,7 @@ public function middleware(): array
 }
 ```
 
-在內部，這個中介層使用 Laravel 的快取系統來實作速率限制，並以任務的類別名稱作為快取的「鍵」。您可以在將中介層附加到任務時呼叫 `by` 方法來覆寫這個鍵。如果您有多個任務與同一個第三方服務互動，並希望它們共用一個共同的節流「桶子」以確保遵守單一共用限制，這可能會很有用：
+在內部，這個中介層使用 Laravel 的快取系統來實作速率限制，並以任務的類別名稱作為快取的「鍵」。您可以在將中介層附加到任務時呼叫 `by` 方法來覆寫這個鍵。如果您有多個任務與同一個第三方服務互動，並希望它們共用一個共同的節流「儲存桶」以確保遵守單一共用限制，這可能會很有用：
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
@@ -1256,7 +1256,7 @@ class SyncPodcasts implements PreparesForDispatch, ShouldQueue
 
 當 `after_commit` 選項為 `true` 時，您可以在資料庫交易中派送任務；不過，Laravel 會等到開啟中的父資料庫交易都已提交之後，才實際派送該任務。當然，如果目前沒有開啟任何資料庫交易，任務就會立即被派送。
 
-如果交易因為該交易期間發生的例外而回復，則在該交易期間派送的任務將會被捨棄。
+如果交易因為該交易期間發生的例外而回溯，則在該交易期間派送的任務將會被捨棄。
 
 > [!NOTE]
 > 將 `after_commit` 設定選項設為 `true` 也會讓任何佇列式事件監聽器、郵件、通知與廣播事件，在所有開啟中的資料庫交易提交之後才被派送。
@@ -1582,7 +1582,7 @@ Queue::forward([
 > [!NOTE]
 > 依預設，Laravel 只會嘗試任務一次。如果您的任務使用了像是 `WithoutOverlapping` 或 `RateLimited` 之類的中介層，或者您手動釋放任務，您可能需要透過 `tries` 選項提高允許的嘗試次數。
 
-指定任務可以被嘗試次數上限的一種方式，是透過 Artisan 命令列上的 `--tries` 參數。這會套用到工作者處理的所有任務，除非正在處理的任務指定了它可以被嘗試的次數：
+指定任務可被嘗試的次數上限的一種方式，是透過 Artisan 命令列上的 `--tries` 選項。這會套用到工作者處理的所有任務，除非正在處理的任務指定了它可以被嘗試的次數：
 
 ```shell
 php artisan queue:work --tries=3
@@ -1760,7 +1760,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 
 通常，您大致知道自己預期佇列任務需要花多久時間。因此，Laravel 讓您可以指定一個「逾時」值。依預設，逾時值為 60 秒。如果任務的處理時間超過逾時值所指定的秒數，處理該任務的工作者就會以錯誤結束。通常，工作者會由[在伺服器上設定的處理程序管理員](#supervisor-configuration)自動重新啟動。
 
-任務可以執行的最大秒數可以使用 Artisan 命令列上的 `--timeout` 參數來指定：
+任務可以執行的最大秒數可以使用 Artisan 命令列上的 `--timeout` 選項來指定：
 
 ```shell
 php artisan queue:work --timeout=30
@@ -1856,9 +1856,9 @@ class ProcessSubscriptionRenewal implements ShouldQueue
 <a name="fair-queues"></a>
 #### 公平佇列
 
-如果您使用的是 SQS 標準佇列，設定訊息群組會啟用公平佇列。換句話說，一旦您指派了群組，SQS 就會使用它們來維持各租用戶／工作負載之間的公平傳遞。不需要額外的 Laravel 設定。
+如果您使用的是 SQS 標準佇列，設定訊息群組會啟用公平佇列。換句話說，一旦您指派了群組，SQS 就會使用它們來維持各租戶／工作負載之間的公平傳遞。不需要額外的 Laravel 設定。
 
-除了在派送時呼叫 `onGroup` 之外，您也可以直接在任務上定義 `messageGroup` 方法：
+您也可以在任務上直接定義 `messageGroup` 方法，而不必在派送時呼叫 `onGroup`：
 
 ```php
 <?php
@@ -1889,7 +1889,7 @@ class ProcessOrder implements ShouldQueue
 
 使用 FIFO 佇列時，您也需要在監聽器、郵件與通知上定義訊息群組。或者，您可以將這些物件的佇列執行個體派送到非 FIFO 的佇列。
 
-若要為[佇列式事件監聽器](/docs/{{version}}/events#queued-event-listeners)定義訊息群組，請在監聽器上定義 `messageGroup` 方法。您也可以選擇性地定義 `deduplicator` 方法，它會收到事件，並應該回傳一個產生去重 ID 的閉包：
+若要為[佇列式事件監聽器](/docs/{{version}}/events#queued-event-listeners)定義訊息群組，請在監聽器上定義 `messageGroup` 方法。您也可以選擇性地定義 `deduplicator` 方法，它會收到事件，並應該回傳一個產生去除重複 ID 的閉包：
 
 ```php
 <?php
@@ -1949,7 +1949,7 @@ $user->notify($invoicePaid);
 <a name="queue-failover"></a>
 ### 佇列容錯移轉
 
-`failover` 佇列驅動程式在將任務推送到佇列時提供自動容錯移轉功能。如果 `failover` 設定中的主要佇列連線因為任何原因而失敗，Laravel 會自動嘗試將任務推送到清單中下一個已設定的連線。這對於在佇列可靠性至關重要的生產環境中確保高可用性特別有用。
+`failover` 佇列驅動程式在將任務推送到佇列時提供自動容錯移轉功能。如果 `failover` 設定中的主要佇列連線因為任何原因而失敗，Laravel 會自動嘗試將任務推送到清單中下一個已設定的連線。這對於在佇列可靠性至關重要的正式環境中確保高可用性特別有用。
 
 若要設定容錯移轉佇列連線，請指定 `failover` 驅動程式，並提供一個依序嘗試的連線名稱陣列。依預設，Laravel 會在您應用程式的 `config/queue.php` 設定檔中包含一個容錯移轉設定範例：
 
@@ -1988,7 +1988,7 @@ php artisan queue:work database
 <a name="error-handling"></a>
 ### 錯誤處理
 
-如果任務在處理期間擲出例外，該任務會自動被釋放回佇列，以便再次被嘗試。任務會持續被釋放，直到已嘗試應用程式所允許的最大次數為止。嘗試次數上限是由 `queue:work` Artisan 指令所使用的 `--tries` 參數所定義。或者，嘗試次數上限也可以在任務類別本身定義。有關執行佇列工作者的更多資訊[可以在下方找到](#running-the-queue-worker)。
+如果任務在處理期間擲出例外，該任務會自動被釋放回佇列，以便再次被嘗試。任務會持續被釋放，直到已嘗試應用程式所允許的最大次數為止。嘗試次數上限是由 `queue:work` Artisan 指令所使用的 `--tries` 選項所定義。或者，嘗試次數上限也可以在任務類別本身定義。有關執行佇列工作者的更多資訊[可以在下方找到](#running-the-queue-worker)。
 
 <a name="manually-releasing-a-job"></a>
 #### 手動釋放任務
@@ -2286,7 +2286,7 @@ Bus::chain([
 <a name="adding-jobs-to-batches"></a>
 ### 將任務加入批次
 
-有時，從批次中的某個任務內將額外任務加入該批次可能會很有用。當您需要在一個 Web 請求期間派送數千個任務，而這可能耗時太久時，這個模式會很有用。因此，您也許會想改為派送一批初始的「載入」任務，讓它們為批次注入更多任務：
+有時，從批次中的某個任務內將額外任務加入該批次可能會很有用。當您需要在一個 Web 請求期間派送數千個任務，而這可能耗時太久時，這個模式會很有用。因此，您也許會想改為派送一批初始的「載入」任務，讓它們為批次填入更多任務：
 
 ```php
 $batch = Bus::batch([
@@ -2298,7 +2298,7 @@ $batch = Bus::batch([
 })->name('Import Contacts')->dispatch();
 ```
 
-在這個範例中，我們會使用 `LoadImportBatch` 任務來為批次注入額外的任務。若要達成這點，我們可以使用批次執行個體上的 `add` 方法，該執行個體可以透過任務的 `batch` 方法存取：
+在這個範例中，我們會使用 `LoadImportBatch` 任務來為批次填入額外的任務。若要達成這點，我們可以使用批次執行個體上的 `add` 方法，該執行個體可以透過任務的 `batch` 方法存取：
 
 ```php
 use App\Jobs\ImportContacts;
@@ -2589,7 +2589,7 @@ php artisan queue:work
 ```
 
 > [!NOTE]
-> 若要讓 `queue:work` 處理程序永久在背景執行，您應該使用像是 [Supervisor](#supervisor-configuration) 的處理程序監控器，以確保佇列工作者不會停止執行。
+> 若要讓 `queue:work` 處理程序永久在背景執行，您應該使用像是 [Supervisor](#supervisor-configuration) 的處理程序監視器，以確保佇列工作者不會停止執行。
 
 如果您希望指令的輸出包含已處理的任務 ID、連線名稱與佇列名稱，可以在叫用 `queue:work` 指令時加入 `-v` 旗標：
 
@@ -2688,7 +2688,7 @@ php artisan queue:work --force
 php artisan queue:work --memory=60%
 ```
 
-以百分比為基礎的上限需要一個有限的 PHP `memory_limit`。如果 PHP 的記憶體上限是無限的（`-1`），請改用 MB 為單位的上限。像是 [Supervisor](#supervisor-configuration) 的處理程序監控器可以在工作者結束後自動重新啟動它。
+以百分比為基礎的上限需要一個有限的 PHP `memory_limit`。如果 PHP 的記憶體上限是無限的（`-1`），請改用 MB 為單位的上限。像是 [Supervisor](#supervisor-configuration) 的處理程序監視器可以在工作者結束後自動重新啟動它。
 
 常駐佇列工作者在處理每個任務之前不會「重新啟動」框架。因此，您應該在每個任務完成後釋放任何佔用大量資源的物件。例如，如果您正在使用 [GD 函式庫](https://www.php.net/manual/en/book.image.php)進行[圖片操作](/docs/{{version}}/images)，您應該在處理完圖片後使用 `imagedestroy` 釋放記憶體。
 
@@ -2777,7 +2777,7 @@ class ImportProducts implements ShouldQueue, Interruptible
 }
 ```
 
-`interrupted` 方法只會在任務正在執行時工作者收到處理程序訊號時被叫用。它不能取代[逾時](#worker-timeouts)或任務的 [`failed` 方法](#cleaning-up-after-failed-jobs)。
+只有在任務正在執行時工作者收到處理程序訊號，才會叫用 `interrupted` 方法。它不能取代[逾時](#worker-timeouts)或任務的 [`failed` 方法](#cleaning-up-after-failed-jobs)。
 
 <a name="job-expirations-and-timeouts"></a>
 ### 任務到期與逾時
@@ -2793,7 +2793,7 @@ class ImportProducts implements ShouldQueue, Interruptible
 <a name="worker-timeouts"></a>
 #### 工作者逾時
 
-`queue:work` Artisan 指令提供一個 `--timeout` 選項。依預設，`--timeout` 值為 60 秒。如果任務的處理時間超過逾時值所指定的秒數，處理該任務的工作者就會以錯誤結束。通常，工作者會由[在伺服器上設定的處理程序管理員](#supervisor-configuration)自動重新啟動：
+`queue:work` Artisan 指令提供一個 `--timeout` 選項。依預設，`--timeout` 值為 60 秒。如果任務的處理時間超過逾時值所指定的秒數，處理該任務的工作者就會以錯誤結束。通常，工作者會由[在伺服器上設定的處理程序管理器](#supervisor-configuration)自動重新啟動：
 
 ```shell
 php artisan queue:work --timeout=60
@@ -2877,14 +2877,14 @@ public function boot(): void
 <a name="supervisor-configuration"></a>
 ## Supervisor 設定
 
-在生產環境中，您需要一種方式讓您的 `queue:work` 處理程序持續執行。`queue:work` 處理程序可能因為各種原因而停止執行，例如超出工作者逾時，或執行了 `queue:restart` 指令。
+在正式環境中，您需要一種方式讓您的 `queue:work` 處理程序持續執行。`queue:work` 處理程序可能因為各種原因而停止執行，例如超出工作者逾時，或執行了 `queue:restart` 指令。
 
-基於這個原因，您需要設定一個處理程序監控器，能夠偵測您的 `queue:work` 處理程序何時結束並自動重新啟動它們。此外，處理程序監控器還可以讓您指定想要同時執行多少個 `queue:work` 處理程序。Supervisor 是 Linux 環境中常用的處理程序監控器，我們將在下列說明文件中討論如何設定它。
+基於這個原因，您需要設定一個處理程序監視器，能夠偵測您的 `queue:work` 處理程序何時結束並自動重新啟動它們。此外，處理程序監視器還可以讓您指定想要同時執行多少個 `queue:work` 處理程序。Supervisor 是 Linux 環境中常用的處理程序監視器，我們將在下列說明文件中討論如何設定它。
 
 <a name="installing-supervisor"></a>
 #### 安裝 Supervisor
 
-Supervisor 是 Linux 作業系統的處理程序監控器，會在您的 `queue:work` 處理程序失敗時自動重新啟動它們。若要在 Ubuntu 上安裝 Supervisor，您可以使用下列指令：
+Supervisor 是 Linux 作業系統的處理程序監視器，會在您的 `queue:work` 處理程序失敗時自動重新啟動它們。若要在 Ubuntu 上安裝 Supervisor，您可以使用下列指令：
 
 ```shell
 sudo apt-get install supervisor
@@ -2946,7 +2946,7 @@ php artisan make:queue-failed-table
 php artisan migrate
 ```
 
-執行[佇列工作者](#running-the-queue-worker)處理程序時，您可以使用 `queue:work` 指令上的 `--tries` 參數來指定任務應該被嘗試的次數上限。如果您沒有為 `--tries` 選項指定值，任務只會被嘗試一次，或依任務類別的 `Tries` 屬性所指定的次數：
+執行[佇列工作者](#running-the-queue-worker)處理程序時，您可以使用 `queue:work` 指令上的 `--tries` 選項來指定任務應該被嘗試的次數上限。如果您沒有為 `--tries` 選項指定值，任務只會被嘗試一次，或依任務類別的 `Tries` 屬性所指定的次數：
 
 ```shell
 php artisan queue:work redis --tries=3
@@ -3051,7 +3051,7 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 > [!WARNING]
-> 在叫用 `failed` 方法之前，會先將任務重新具現化為新的執行個體；因此，在 `handle` 方法內可能已發生的任何類別屬性修改都會遺失。
+> 在叫用 `failed` 方法之前，會先具現化一個新的任務執行個體；因此，在 `handle` 方法內可能已發生的任何類別屬性修改都會遺失。
 
 失敗的任務不一定是遇到未處理例外的任務。當任務已耗盡所有允許的嘗試次數時，也可能被視為失敗。這些嘗試可能以幾種方式被消耗：
 
@@ -3113,7 +3113,7 @@ php artisan queue:forget 91401d2c-0784-4f43-824c-34f94a33c24d
 php artisan queue:flush
 ```
 
-`queue:flush` 指令會從您的佇列中移除所有失敗任務記錄，不論該失敗任務有多舊。您可以使用 `--hours` 選項，只刪除在幾小時前或更早失敗的任務：
+`queue:flush` 指令會從您的佇列中移除所有失敗任務記錄，不論該失敗任務有多舊。您可以使用 `--hours` 選項，只刪除在指定小時數之前或更早失敗的任務：
 
 ```shell
 php artisan queue:flush --hours=48
@@ -3251,15 +3251,15 @@ php artisan queue:clear redis --queue=emails
 <a name="monitoring-your-queues"></a>
 ## 監控您的佇列
 
-如果您的佇列突然湧入大量任務，它可能會不堪負荷，導致任務需要等待很長時間才能完成。如果您願意，Laravel 可以在佇列任務數量超過指定門檻時警示您。
+如果您的佇列突然湧入大量任務，它可能會不堪負荷，導致任務需要等待很長時間才能完成。如果您願意，Laravel 可以在佇列任務數量超過指定臨界值時警示您。
 
-若要開始使用，您應該將 `queue:monitor` 指令[安排為每分鐘執行](/docs/{{version}}/scheduling)。這個指令接受您希望監控的佇列名稱，以及您想要的任務數量門檻：
+若要開始使用，您應該將 `queue:monitor` 指令[安排為每分鐘執行](/docs/{{version}}/scheduling)。這個指令接受您希望監控的佇列名稱，以及您想要的任務數量臨界值：
 
 ```shell
 php artisan queue:monitor redis:default,redis:deployments --max=100
 ```
 
-僅排程這個指令還不足以觸發通知來警示您佇列處於不堪負荷的狀態。當該指令遇到任務數量超過您門檻的佇列時，會派送一個 `Illuminate\Queue\Events\QueueBusy` 事件。您可以在應用程式的 `AppServiceProvider` 中監聽這個事件，以便向您或您的開發團隊傳送通知：
+僅排程這個指令還不足以觸發通知來警示您佇列處於不堪負荷的狀態。當該指令遇到任務數量超過您臨界值的佇列時，會派送一個 `Illuminate\Queue\Events\QueueBusy` 事件。您可以在應用程式的 `AppServiceProvider` 中監聽這個事件，以便向您或您的開發團隊傳送通知：
 
 ```php
 use App\Notifications\QueueHasLongWaitTime;
@@ -3671,7 +3671,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-使用 `Queue` [門面](/docs/{{version}}/facades)上的 `looping` 方法，您可以指定在工作者嘗試從佇列取得任務之前執行的回呼。例如，您可能會註冊一個閉包，用來回復先前失敗的任務所遺留下來的任何交易：
+使用 `Queue` [門面](/docs/{{version}}/facades)上的 `looping` 方法，您可以指定在工作者嘗試從佇列取得任務之前執行的回呼。例如，您可能會註冊一個閉包，用來回溯先前失敗的任務所遺留下來的任何交易：
 
 ```php
 use Illuminate\Support\Facades\DB;

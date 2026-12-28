@@ -70,7 +70,7 @@ php artisan schedule:list
 
 除了排程閉包之外，您也可以排程 [Artisan 指令](/docs/{{version}}/artisan)與系統指令。例如，您可以使用 `command` 方法，以指令的名稱或類別來排程 Artisan 指令。
 
-使用指令的類別名稱排程 Artisan 指令時，您可以傳入一個陣列，包含在叫用指令時應提供給指令的額外命令列引數：
+使用指令的類別名稱排程 Artisan 指令時，您可以傳入一個陣列，其中包含叫用指令時應提供給該指令的額外命令列引數：
 
 ```php
 use App\Console\Commands\SendEmailsCommand;
@@ -177,7 +177,7 @@ Schedule::exec('node /home/forge/script.js')->daily();
 | `->twiceMonthly(1, 16, '13:00');`  | 每月 1 日與 16 日 13:00 執行任務。                       |
 | `->lastDayOfMonth('15:00');`       | 在每月最後一天 15:00 執行任務。                          |
 | `->quarterly();`                   | 每季第一天 00:00 執行任務。                              |
-| `->quarterlyOn(4, '14:00');`       | 每季 4 日 14:00 執行任務。                               |
+| `->quarterlyOn(4, '14:00');`       | 每季的第 4 天 14:00 執行任務。                            |
 | `->yearly();`                      | 每年第一天 00:00 執行任務。                              |
 | `->yearlyOn(6, 1, '17:00');`       | 每年 6 月 1 日 17:00 執行任務。                          |
 | `->timezone('America/New_York');`  | 設定任務的時區。                                         |
@@ -303,7 +303,7 @@ Schedule::command('emails:send')
 <a name="timezones"></a>
 ### 時區
 
-使用 `timezone` 方法，您可以指定排程任務的時間應在指定的時區內解讀：
+使用 `timezone` 方法，您可以指定排程任務的時間應在哪個時區解讀：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -437,7 +437,7 @@ Schedule::command('emails:send')->evenInMaintenanceMode();
 <a name="pausing-scheduled-tasks"></a>
 ### 暫停排程任務
 
-您可以使用 `schedule:pause` Artisan 指令，在不變更已部署程式碼的情況下，暫時暫停排程任務的處理：
+您可以使用 `schedule:pause` Artisan 指令，在不變更已部署程式碼的情況下，暫時停止排程任務的處理：
 
 ```shell
 php artisan schedule:pause
@@ -513,7 +513,7 @@ Schedule::command('users:delete')->everyTenSeconds()->runInBackground();
 <a name="interrupting-sub-minute-tasks"></a>
 #### 中斷分鐘內任務
 
-當定義了分鐘內任務時，`schedule:run` 指令會在叫用後執行完整整分鐘，因此您在部署應用程式時有時需要中斷該指令。否則，已在執行中的 `schedule:run` 指令執行個體會繼續使用您應用程式先前部署的程式碼，直到目前分鐘結束。
+當定義了分鐘內任務時，`schedule:run` 指令會在叫用後執行整整一分鐘，因此您在部署應用程式時有時需要中斷該指令。否則，已在執行中的 `schedule:run` 指令執行個體會繼續使用您應用程式先前部署的程式碼，直到目前分鐘結束。
 
 若要中斷進行中的 `schedule:run` 叫用，您可以將 `schedule:interrupt` 指令加入應用程式的部署指令碼。此指令應在應用程式完成部署之後叫用：
 
@@ -602,7 +602,7 @@ Schedule::command('emails:send')
     });
 ```
 
-如果您的指令有可用的輸出，您可以在 `after`、`onSuccess` 或 `onFailure` Hook 中，透過在 Hook 閉包定義的 `$output` 引數上型別提示 `Illuminate\Support\Stringable` 執行個體來存取它：
+如果您的指令有可用的輸出，您可以將 `after`、`onSuccess` 或 `onFailure` Hook 的閉包定義中的 `$output` 引數型別提示為 `Illuminate\Support\Stringable` 執行個體，藉此存取輸出：
 
 ```php
 use Illuminate\Support\Stringable;

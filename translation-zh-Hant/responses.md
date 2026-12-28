@@ -64,7 +64,7 @@ Route::get('/home', function () {
 <a name="eloquent-models-and-collections"></a>
 #### Eloquent 模型與集合
 
-您也可以直接從路由與控制器傳回 [Eloquent ORM](/docs/{{version}}/eloquent) 模型與集合。這麼做時，Laravel 會自動將模型與集合轉換為 JSON 回應，同時尊重模型的[隱藏屬性](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json)：
+您也可以直接從路由與控制器傳回 [Eloquent ORM](/docs/{{version}}/eloquent) 模型與集合。這麼做時，Laravel 會自動將模型與集合轉換為 JSON 回應，同時尊重模型的[隱藏的屬性](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json)：
 
 ```php
 use App\Models\User;
@@ -108,7 +108,7 @@ return response($content)->withoutHeader(['X-Debug', 'X-Powered-By']);
 <a name="cache-control-middleware"></a>
 #### 快取控制中介層
 
-Laravel 包含一個 `cache.headers` 中介層，可用於快速為一組路由設定 `Cache-Control` 標頭。指令應以對應的快取控制指令的「蛇形命名法」（snake case）等價形式提供，並以分號分隔。若在指令清單中指定 `etag`，回應內容的 xxh128 雜湊會自動設定為 ETag 識別碼：
+Laravel 包含一個 `cache.headers` 中介層，可用於快速為一組路由設定 `Cache-Control` 標頭。指令應以對應快取控制指令的蛇形命名法（snake case）等價形式提供，並以分號分隔。若在指令清單中指定 `etag`，回應內容的 xxh128 雜湊會自動設定為 ETag 識別碼：
 
 ```php
 Route::middleware('cache.headers:public;max_age=30;s_maxage=300;stale_while_revalidate=600;etag')->group(function () {
@@ -680,7 +680,7 @@ const stream = useStream("chat");
 </div>
 ```
 
-每次使用 `useStream` hook 時，都會產生隨機的 `id` 來識別串流。此 ID 會透過 `X-STREAM-ID` 標頭隨每個請求傳回伺服器。當從多個元件取用相同的串流時，您可以提供自己的 `id` 來讀取和寫入該串流：
+每次使用 `useStream` hook 時，都會產生隨機的 `id` 來識別串流。此 ID 會透過 `X-STREAM-ID` 標頭隨每個請求一併送回伺服器。當從多個元件取用相同的串流時，您可以提供自己的 `id` 來讀取和寫入該串流：
 
 ```tsx tab=React
 // App.tsx
@@ -783,7 +783,7 @@ const stream = useStream("chat", { id });
 <a name="streamed-json-responses"></a>
 ### 串流 JSON 回應
 
-如果您需要逐步串流 JSON 資料，您可以使用 `streamJson` 方法。此方法特別適用於需要以 JavaScript 能夠輕鬆解析的格式，逐步傳送給瀏覽器的大型資料集：
+如果您需要逐步串流 JSON 資料，您可以使用 `streamJson` 方法。此方法特別適用於需要以 JavaScript 能輕鬆解析的格式逐步傳送給瀏覽器的大型資料集：
 
 ```php
 use App\Models\User;
@@ -889,7 +889,7 @@ const loadUsers = () => {
 <a name="event-streams"></a>
 ### 事件串流（SSE）
 
-`eventStream` 方法可用於傳回伺服器傳送事件（SSE）串流回應，其內容類型為 `text/event-stream`。`eventStream` 方法接受一個閉包，該閉包應在回應可用時將回應[讓出](https://www.php.net/manual/en/language.generators.overview.php)到串流中：
+`eventStream` 方法可用於傳回伺服器傳送事件（SSE）串流回應，其內容類型為 `text/event-stream`。`eventStream` 方法接受一個閉包，該閉包應在回應可用時，將回應[讓出](https://www.php.net/manual/en/language.generators.overview.php)給串流：
 
 ```php
 Route::get('/chat', function () {
@@ -1099,7 +1099,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-`macro` 函式接受名稱作為第一個引數，並接受閉包作為第二個引數。當從 `ResponseFactory` 實作或 `response` 輔助函式呼叫巨集名稱時，巨集的閉包將會執行：
+`macro` 函式接受名稱作為第一個引數，並接受閉包作為第二個引數。當從 `ResponseFactory` 實作或 `response` 輔助函式呼叫巨集名稱時，巨集的閉包將會被執行：
 
 ```php
 return response()->caps('foo');

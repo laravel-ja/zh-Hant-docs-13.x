@@ -9,15 +9,15 @@
 <a name="introduction"></a>
 ## 簡介
 
-Laravel 內含簡單易用的速率限制抽象機制，搭配您應用程式的 [快取](cache)，提供了一種簡單的方式來限制任何動作在指定時間範圍內的執行次數。
+Laravel 內含簡單易用的速率限制抽象機制，搭配您的應用程式 [快取](cache)，提供了一種簡單的方式來限制任何動作在指定時間範圍內的執行次數。
 
 > [!NOTE]
-> 如果您有興趣的是限制傳入 HTTP 請求的速率，請參閱[速率限制器中間層說明文件](/docs/{{version}}/routing#rate-limiting)。
+> 如果您想限制傳入的 HTTP 請求速率，請參閱[速率限制器中間層的說明文件](/docs/{{version}}/routing#rate-limiting)。
 
 <a name="cache-configuration"></a>
 ### 快取設定
 
-一般而言，速率限制器會使用您應用程式 `cache` 設定檔中 `default` 索引鍵所定義的預設應用程式快取。不過，您可以藉由在應用程式 `cache` 設定檔中定義 `limiter` 索引鍵，來指定速率限制器應使用哪一個快取驅動程式：
+一般而言，速率限制器會使用您的應用程式 `cache` 設定檔中 `default` 索引鍵所定義的預設應用程式快取。不過，您可以藉由在應用程式 `cache` 設定檔中定義 `limiter` 索引鍵，來指定速率限制器應使用哪一個快取驅動程式：
 
 ```php
 'default' => env('CACHE_STORE', 'database'),
@@ -104,7 +104,7 @@ if (RateLimiter::remaining('send-message:'.$user->id, $perMinute = 5)) {
 }
 ```
 
-如果您想將特定速率限制器索引鍵的值遞增多於一，您可以將所需數量提供給 `increment` 方法：
+如果您想將特定速率限制器索引鍵的值一次遞增超過 1，您可以將所需的數量傳給 `increment` 方法：
 
 ```php
 RateLimiter::increment('send-message:'.$user->id, amount: 5);
@@ -113,7 +113,7 @@ RateLimiter::increment('send-message:'.$user->id, amount: 5);
 <a name="determining-limiter-availability"></a>
 #### 判斷限制器的可用性
 
-當索引鍵已無剩餘嘗試次數時，`availableIn` 方法會傳回距離有更多嘗試次數可用還剩多少秒：
+當索引鍵已無剩餘嘗試次數時，`availableIn` 方法會傳回還需多少秒才會有更多可用的嘗試次數：
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;

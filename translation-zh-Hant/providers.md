@@ -12,7 +12,7 @@
 
 服務提供者是所有 Laravel 應用程式啟動程序的核心場所。您自己的應用程式，以及 Laravel 的所有核心服務，都是透過服務提供者進行啟動的。
 
-但是，我們所說的「啟動」是什麼意思？一般而言，我們指的是**註冊**事物，包括註冊服務容器繫結、事件監聽器、中介層，甚至路由。服務提供者是設定應用程式的核心場所。
+但是，我們所說的「啟動」是什麼意思？一般而言，我們指的是**註冊**各種項目，包括註冊服務容器繫結、事件監聽器、中介層，甚至路由。服務提供者是設定應用程式的核心場所。
 
 Laravel 在內部使用了數十個服務提供者來啟動其核心服務，例如郵件傳送器、佇列、快取等。這些提供者中有許多是「延後」提供者，意思是它們不會在每個請求時都載入，而只會在實際需要它們所提供的服務時才載入。
 
@@ -24,7 +24,7 @@ Laravel 在內部使用了數十個服務提供者來啟動其核心服務，例
 <a name="writing-service-providers"></a>
 ## 撰寫服務提供者
 
-所有服務提供者都繼承 `Illuminate\Support\ServiceProvider` 類別。大多數服務提供者都包含 `register` 與 `boot` 方法。在 `register` 方法中，您應該**只將事物繫結到[服務容器](/docs/{{version}}/container)**。您絕不應該嘗試在 `register` 方法中註冊任何事件監聽器、路由或任何其他功能。
+所有服務提供者都繼承 `Illuminate\Support\ServiceProvider` 類別。大多數服務提供者都包含 `register` 與 `boot` 方法。在 `register` 方法中，您應該**只將各類項目繫結到[服務容器](/docs/{{version}}/container)**。您絕不應該嘗試在 `register` 方法中註冊任何事件監聽器、路由或任何其他功能。
 
 Artisan CLI 可以透過 `make:provider` 指令產生新的服務提供者。Laravel 會自動將您的新服務提供者註冊到應用程式的 `bootstrap/providers.php` 檔案中：
 
@@ -35,9 +35,9 @@ php artisan make:provider RiakServiceProvider
 <a name="the-register-method"></a>
 ### register 方法
 
-如前所述，在 `register` 方法中，您應該只將事物繫結到[服務容器](/docs/{{version}}/container)。您絕不應該嘗試在 `register` 方法中註冊任何事件監聽器、路由或任何其他功能。否則，您可能會不小心使用到由尚未載入的服務提供者所提供的服務。
+如前所述，在 `register` 方法中，您應該只將各類項目繫結到[服務容器](/docs/{{version}}/container)。您絕不應該嘗試在 `register` 方法中註冊任何事件監聽器、路由或任何其他功能。否則，您可能會不小心使用到由尚未載入的服務提供者所提供的服務。
 
-讓我們看一個基本的服務提供者。在您服務提供者的任何方法中，您隨時都可以存取 `$app` 屬性，它提供了對服務容器的存取：
+讓我們看一個基本的服務提供者。在服務提供者的任何方法中，您一律可以使用 `$app` 屬性來存取服務容器：
 
 ```php
 <?php
@@ -67,7 +67,7 @@ class RiakServiceProvider extends ServiceProvider
 <a name="the-bindings-and-singletons-properties"></a>
 #### `bindings` 與 `singletons` 屬性
 
-如果您的服務提供者註冊了許多簡單的繫結，您可能會想使用 `bindings` 與 `singletons` 屬性，而不是手動註冊每個容器繫結。當架構載入服務提供者時，會自動檢查這些屬性並註冊它們的繫結：
+如果您的服務提供者註冊了許多簡單的繫結，您可能會想使用 `bindings` 與 `singletons` 屬性，而不是手動註冊每個容器繫結。當框架載入服務提供者時，會自動檢查這些屬性並註冊它們的繫結：
 
 ```php
 <?php
@@ -107,7 +107,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="the-boot-method"></a>
 ### boot 方法
 
-那麼，如果我們需要在服務提供者中註冊一個[視圖合成器](/docs/{{version}}/views#view-composers)呢？這應該在 `boot` 方法中完成。**此方法會在所有其他服務提供者都註冊完成後才被呼叫**，這表示您可以存取架構已註冊的所有其他服務：
+那麼，如果我們需要在服務提供者中註冊一個[視圖合成器](/docs/{{version}}/views#view-composers)呢？這應該在 `boot` 方法中完成。**此方法會在所有其他服務提供者都註冊完成後才被呼叫**，這表示您可以存取框架已註冊的所有其他服務：
 
 ```php
 <?php
@@ -132,9 +132,9 @@ class ComposerServiceProvider extends ServiceProvider
 ```
 
 <a name="boot-method-dependency-injection"></a>
-#### boot 方法的依賴注入
+#### boot 方法的相依性注入
 
-您可以為服務提供者的 `boot` 方法型別提示相依性。[服務容器](/docs/{{version}}/container)會自動注入您所需的任何相依性：
+您可以為服務提供者的 `boot` 方法進行相依性的型別提示。[服務容器](/docs/{{version}}/container)會自動注入您所需的任何相依性：
 
 ```php
 use Illuminate\Contracts\Routing\ResponseFactory;
@@ -163,7 +163,7 @@ return [
 ];
 ```
 
-當您叫用 `make:provider` Artisan 指令時，Laravel 會自動將產生的服務提供者加入 `bootstrap/providers.php` 檔案中。然而，如果您是手動建立服務提供者類別，則應手動將該服務提供者類別加入陣列：
+當您叫用 `make:provider` Artisan 指令時，Laravel 會自動將產生的服務提供者加入 `bootstrap/providers.php` 檔案中。然而，如果您手動建立了服務提供者類別，則應手動將該服務提供者類別加入陣列：
 
 ```php
 <?php

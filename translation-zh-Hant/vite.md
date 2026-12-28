@@ -47,7 +47,7 @@ Laravel 透過提供官方外掛與 Blade 指令，與 Vite 無縫整合，以�
 ## 安裝與設定
 
 > [!NOTE]
-> 下列說明文件將討論如何手動安裝與設定 Laravel Vite 外掛。不過，Laravel 的[入門套件](/docs/{{version}}/starter-kits)已經包含所有這些基礎結構，是開始使用 Laravel 與 Vite 最快的方式。
+> 下列說明文件將討論如何手動安裝與設定 Laravel Vite 外掛。不過，Laravel 的[入門套件](/docs/{{version}}/starter-kits)已經包含所有這些骨架，是開始使用 Laravel 與 Vite 最快的方式。
 
 <a name="installing-node"></a>
 ### 安裝 Node
@@ -185,7 +185,7 @@ export default defineConfig({
 });
 ```
 
-如果開發伺服器執行時，您對檔案的變更未反映在瀏覽器中，您可能還需要設定 Vite 的 [server.watch.usePolling 選項](https://vitejs.dev/config/server-options.html#server-watch)。
+如果開發伺服器執行期間，檔案的變更沒有反映在瀏覽器中，您可能還需要設定 Vite 的 [server.watch.usePolling 選項](https://vitejs.dev/config/server-options.html#server-watch)。
 
 <a name="loading-your-scripts-and-styles"></a>
 ### 載入您的指令碼與樣式
@@ -440,7 +440,7 @@ createInertiaApp({
 
 參照相對資源路徑時，請記得這些路徑是相對於參照它們的檔案。任何透過相對路徑參照的資源都會由 Vite 重新改寫、加上版本並綑綁。
 
-請考慮下列專案結構：
+請參考下列專案結構：
 
 ```text
 public/
@@ -453,7 +453,7 @@ resources/
     abigail.png
 ```
 
-下列範例示範 Vite 如何處理相對與絕對 URL：
+下列範例說明 Vite 如何處理相對與絕對 URL：
 
 ```html
 <!-- This asset is not handled by Vite and will not be included in the build -->
@@ -576,7 +576,7 @@ local('Brand Sans', {
 
 <div class="content-list" markdown="1">
 
-- `alias` 定義 Blade 的 `@fonts` 指令所使用的名稱，預設為字型家族的 slug。
+- `alias` 定義 Blade 的 `@fonts` 指令所使用的名稱，預設為字型家族的代稱（slug）。
 - `variable` 定義產生的 CSS 變數，預設為 `--font-{alias}`。
 - `weights` 定義應解析的遠端或 Fontsource 字型粗細，預設為 `[400]`。
 - `styles` 定義應解析的遠端或 Fontsource 字型樣式，預設為 `['normal']`。
@@ -790,18 +790,18 @@ public function boot(): void
 ASSET_URL=https://cdn.example.com
 ```
 
-設定資源 URL 之後，所有改寫後的資源 URL 都會加上設定值作為前綴：
+設定資源 URL 之後，所有改寫後的資源 URL 都會加上設定值作為前置詞：
 
 ```text
 https://cdn.example.com/build/assets/app.9dce8d17.js
 ```
 
-請記得，[絕對 URL 不會由 Vite 改寫](#url-processing)，因此不會加上前綴。
+請記得，[絕對 URL 不會由 Vite 改寫](#url-processing)，因此不會加上前置詞。
 
 <a name="environment-variables"></a>
 ## 環境變數
 
-您可以在應用程式的 `.env` 檔案中，為環境變數加上 `VITE_` 前綴，將環境變數注入 JavaScript：
+您可以在應用程式的 `.env` 檔案中，為環境變數加上 `VITE_` 前置詞，將環境變數注入 JavaScript：
 
 ```env
 VITE_SENTRY_DSN_PUBLIC=http://example.com
@@ -842,7 +842,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-如果您想為所有測試停用 Vite，可以在基礎 `TestCase` 類別的 `setUp` 方法中呼叫 `withoutVite` 方法：
+如果您想為所有測試停用 Vite，可以在基底 `TestCase` 類別的 `setUp` 方法中呼叫 `withoutVite` 方法：
 
 ```php
 <?php
@@ -983,7 +983,7 @@ export default defineConfig({
 });
 ```
 
-如有需要，您也可以自訂可找到 integrity 雜湊的資訊清單鍵：
+如有需要，您也可以自訂可找到 integrity 雜湊的資訊清單索引鍵：
 
 ```php
 use Illuminate\Support\Facades\Vite;
@@ -1078,7 +1078,7 @@ export default defineConfig({
 <a name="cors"></a>
 ### 開發伺服器跨來源資源共用（CORS）
 
-如果您在從 Vite 開發伺服器擷取資源時，在瀏覽器中遇到跨來源資源共用（CORS）問題，您可能需要授與自訂來源存取開發伺服器的權限。Vite 搭配 Laravel 外掛時，不需任何額外設定即可允許下列來源：
+如果您在從 Vite 開發伺服器擷取資源時，在瀏覽器中遇到跨來源資源共用（CORS）問題，您可能需要授予自訂來源存取開發伺服器的權限。Vite 搭配 Laravel 外掛時，不需任何額外設定即可允許下列來源：
 
 - `::1`
 - `127.0.0.1`

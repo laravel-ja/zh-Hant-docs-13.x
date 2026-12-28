@@ -47,12 +47,12 @@
 Laravel 包含 Eloquent，這是一個物件關聯對應器（ORM），讓您能愉快地與資料庫互動。使用 Eloquent 時，每個資料表都有對應的「模型」，用來與該資料表互動。除了從資料表擷取記錄之外，Eloquent 模型還可讓您插入、更新與刪除資料表中的記錄。
 
 > [!NOTE]
-> 開始之前，請務必在應用程式的 `config/database.php` 設定檔中設定資料庫連線。如需設定資料庫的詳細資訊，請參閱[資料庫設定文件](/docs/{{version}}/database#configuration)。
+> 開始之前，請務必在應用程式的 `config/database.php` 設定檔中設定資料庫連線。如需設定資料庫的詳細資訊，請參閱[資料庫設定說明文件](/docs/{{version}}/database#configuration)。
 
 <a name="generating-model-classes"></a>
 ## 產生模型類別
 
-首先，讓我們建立一個 Eloquent 模型。模型通常位於 `app\Models` 目錄，並延伸 `Illuminate\Database\Eloquent\Model` 類別。您可以使用 `make:model` [Artisan 指令](/docs/{{version}}/artisan)產生新模型：
+首先，讓我們建立一個 Eloquent 模型。模型通常位於 `app\Models` 目錄，並繼承 `Illuminate\Database\Eloquent\Model` 類別。您可以使用 `make:model` [Artisan 指令](/docs/{{version}}/artisan)產生新模型：
 
 ```shell
 php artisan make:model Flight
@@ -128,7 +128,7 @@ class Flight extends Model
 <a name="table-names"></a>
 ### 資料表名稱
 
-看過上面的範例後，您可能注意到我們沒有告訴 Eloquent 哪個資料表對應我們的 `Flight` 模型。依照慣例，類別的「蛇形命名」（"snake case"）複數名稱會作為資料表名稱，除非明確指定其他名稱。因此在此情況下，Eloquent 會假設 `Flight` 模型將記錄儲存在 `flights` 資料表中，而 `AirTrafficController` 模型會將記錄儲存在 `air_traffic_controllers` 資料表中。
+看過上面的範例後，您可能注意到我們沒有告訴 Eloquent 哪個資料表對應我們的 `Flight` 模型。依照慣例，類別的「蛇形命名法」（"snake case"）複數名稱會作為資料表名稱，除非明確指定其他名稱。因此在此情況下，Eloquent 會假設 `Flight` 模型將記錄儲存在 `flights` 資料表中，而 `AirTrafficController` 模型會將記錄儲存在 `air_traffic_controllers` 資料表中。
 
 如果您的模型所對應的資料表不符合此慣例，您可以使用 `Table` 屬性手動指定模型的資料表名稱：
 
@@ -534,7 +534,7 @@ DB::transaction(function () use ($flight) {
 
 如我們所見，`all` 與 `get` 等 Eloquent 方法會從資料庫擷取多筆記錄。然而，這些方法不會傳回純 PHP 陣列，而是傳回 `Illuminate\Database\Eloquent\Collection` 的實例。
 
-Eloquent 的 `Collection` 類別延伸 Laravel 基礎的 `Illuminate\Support\Collection` 類別，後者提供[各種實用方法](/docs/{{version}}/collections#available-methods)來操作資料集合。例如，`reject` 方法可根據所呼叫閉包的結果，從集合中移除模型：
+Eloquent 的 `Collection` 類別繼承 Laravel 基礎的 `Illuminate\Support\Collection` 類別，後者提供[各種實用方法](/docs/{{version}}/collections#available-methods)來操作資料集合。例如，`reject` 方法可根據所呼叫閉包的結果，從集合中移除模型：
 
 ```php
 $flights = Flight::where('destination', 'Paris')->get();
@@ -629,7 +629,7 @@ Flight::where('departed', true)
 > [!WARNING]
 > 由於 `cursor` 方法一次只在記憶體中保留一個 Eloquent 模型，因此無法預先載入關聯。如果您需要預先載入關聯，請考慮改用 [`lazy` 方法](#chunking-using-lazy-collections)。
 
-在內部，`cursor` 方法使用 PHP [generators](https://www.php.net/manual/en/language.generators.overview.php) 來實作此功能：
+在內部，`cursor` 方法使用 PHP [產生器](https://www.php.net/manual/en/language.generators.overview.php) 來實作此功能：
 
 ```php
 use App\Models\Flight;
@@ -693,7 +693,7 @@ return Destination::orderByDesc(
 <a name="retrieving-single-models"></a>
 ## 擷取單一模型 / 彙總
 
-除了擷取符合給定查詢的所有記錄外，您還可以使用 `find`、`first` 或 `firstWhere` 方法擷取單一記錄。這些方法不會傳回模型集合，而是傳回單一模型實例：
+除了擷取符合給定查詢的所有記錄外，您還可以使用 `find`、`first` 或 `firstWhere` 方法擷取單一記錄。這些方法不會傳回模型集合，而是傳回單一模型執行個體：
 
 ```php
 use App\Models\Flight;
@@ -812,7 +812,7 @@ $max = Flight::where('active', 1)->max('price');
 <a name="inserts"></a>
 ### 插入
 
-當然，使用 Eloquent 時，我們不只需要從資料庫擷取模型，還需要插入新記錄。幸運的是，Eloquent 讓這件事變得很簡單。若要將新記錄插入資料庫，您應實例化新的模型實例並在模型上設定屬性。然後，呼叫模型實例上的 `save` 方法：
+當然，使用 Eloquent 時，我們不只需要從資料庫擷取模型，還需要插入新記錄。幸運的是，Eloquent 讓這件事變得很簡單。若要將新記錄插入資料庫，您應建立新的模型執行個體並在模型上設定屬性。然後，呼叫模型執行個體上的 `save` 方法：
 
 ```php
 <?php
@@ -845,7 +845,7 @@ class FlightController extends Controller
 
 在此範例中，我們將傳入 HTTP 請求中的 `name` 欄位指派給 `App\Models\Flight` 模型實例的 `name` 屬性。當我們呼叫 `save` 方法時，將會在資料庫中插入一筆記錄。呼叫 `save` 方法時，模型的 `created_at` 與 `updated_at` 時間戳記會自動設定，因此不需要手動設定它們。
 
-如果您希望在資料庫交易中儲存模型，可以使用 `saveOrFail` 方法。如果在儲存期間擲出例外，交易將會自動復原：
+如果您希望在資料庫交易中儲存模型，可以使用 `saveOrFail` 方法。如果在儲存期間擲出例外，交易將會自動回溯：
 
 ```php
 $flight->saveOrFail();
@@ -861,7 +861,7 @@ $flight = Flight::create([
 ]);
 ```
 
-然而，在使用 `create` 方法之前，您需要在模型類別上指定 `Fillable` 或 `Guarded` 屬性。這些屬性是必要的，因為所有 Eloquent 模型預設都受到保護，免於大量指派弱點。如要進一步瞭解大量指派，請參閱[大量指派文件](#mass-assignment)。
+然而，在使用 `create` 方法之前，您需要在模型類別上指定 `Fillable` 或 `Guarded` 屬性。這些屬性是必要的，因為所有 Eloquent 模型預設都會受到保護，以防範大量指派漏洞。如要進一步瞭解大量指派，請參閱[大量指派文件](#mass-assignment)。
 
 <a name="updates"></a>
 ### 更新
@@ -878,7 +878,7 @@ $flight->name = 'Paris to London';
 $flight->save();
 ```
 
-如果您希望在資料庫交易中更新模型，可以使用 `updateOrFail` 方法。如果在更新期間擲出例外，交易將會自動復原：
+如果您希望在資料庫交易中更新模型，可以使用 `updateOrFail` 方法。如果在更新期間擲出例外，交易將會自動回溯：
 
 ```php
 $flight->updateOrFail(['name' => 'Paris to London']);
@@ -918,7 +918,7 @@ Flight::where('active', 1)
     ->update(['delayed' => 1]);
 ```
 
-`update` 方法期望一個由欄位與值配對組成的陣列，代表應更新的欄位。`update` 方法會傳回受影響的列數。
+`update` 方法期望一個由欄位與值配對組成的陣列，代表應更新的欄位。`update` 方法會傳回受影響的資料列數。
 
 > [!WARNING]
 > 透過 Eloquent 發出大量更新時，不會為被更新的模型觸發 `saving`、`saved`、`updating` 與 `updated` 模型事件。這是因為發出大量更新時，模型從未被實際擷取。
@@ -1037,9 +1037,9 @@ $flight = Flight::create([
 ]);
 ```
 
-然而，在使用 `create` 方法之前，您需要在模型類別上指定 `Fillable` 或 `Guarded` 屬性。這些屬性是必要的，因為所有 Eloquent 模型預設都受到保護，免於大量指派弱點。
+然而，在使用 `create` 方法之前，您需要在模型類別上指定 `Fillable` 或 `Guarded` 屬性。這些屬性是必要的，因為所有 Eloquent 模型預設都會受到保護，以防範大量指派漏洞。
 
-當使用者傳入非預期的 HTTP 請求欄位，而該欄位變更了您資料庫中未預期的欄位時，就會發生大量指派弱點。例如，惡意使用者可能透過 HTTP 請求傳送 `is_admin` 參數，該參數接著被傳遞到模型的 `create` 方法，讓使用者得以將自己升級為管理員。
+當使用者傳入非預期的 HTTP 請求欄位，而該欄位變更了您資料庫中未預期的欄位時，就會發生大量指派漏洞。例如，惡意使用者可能透過 HTTP 請求傳送 `is_admin` 參數，該參數接著被傳遞到模型的 `create` 方法，讓使用者得以將自己升級為管理員。
 
 因此，首先您應該定義哪些模型屬性要設為可大量指派。您可以使用模型上的 `Fillable` 屬性來完成。例如，讓我們將 `Flight` 模型的 `name` 屬性設為可大量指派：
 
@@ -1108,7 +1108,7 @@ class Flight extends Model
 <a name="mass-assignment-exceptions"></a>
 #### 大量指派例外
 
-依照預設，執行大量指派操作時，未包含在 `Fillable` 屬性中的屬性會被靜默捨棄。在正式環境中，這是預期的行為；然而，在本機開發期間，這可能會讓您困惑於為何模型變更沒有生效。
+依照預設，執行大量指派操作時，未包含在 `Fillable` 屬性中的屬性會被靜默捨棄。在正式環境中，這是預期的行為；然而，在本機開發期間，這可能會讓您感到困惑，不清楚為何模型變更沒有生效。
 
 如果您願意，可以呼叫 `preventSilentlyDiscardingAttributes` 方法，指示 Laravel 在嘗試填入不可填入的屬性時擲出例外。通常，此方法應在應用程式 `AppServiceProvider` 類別的 `boot` 方法中呼叫：
 
@@ -1152,7 +1152,7 @@ $flight = Flight::find(1);
 $flight->delete();
 ```
 
-如果您希望在資料庫交易中刪除模型，可以使用 `deleteOrFail` 方法。如果在刪除期間擲出例外，交易將會自動復原：
+如果您希望在資料庫交易中刪除模型，可以使用 `deleteOrFail` 方法。如果在刪除期間擲出例外，交易將會自動回溯：
 
 ```php
 $flight->deleteOrFail();
@@ -1264,7 +1264,7 @@ Flight::withTrashed()
     ->restore();
 ```
 
-`restore` 方法也可用於建構[關聯](/docs/{{version}}/eloquent-relationships)查詢時：
+在建構[關聯](/docs/{{version}}/eloquent-relationships)查詢時，也可以使用 `restore` 方法：
 
 ```php
 $flight->history()->restore();
@@ -1422,7 +1422,7 @@ class Flight extends Model
 <a name="replicating-models"></a>
 ## 複製模型
 
-您可以使用 `replicate` 方法，建立現有模型實例的未儲存副本。當您的模型實例共用許多相同屬性時，此方法特別有用：
+您可以使用 `replicate` 方法，建立現有模型執行個體的未儲存副本。當您的模型執行個體共用許多相同屬性時，此方法特別有用：
 
 ```php
 use App\Models\Address;
@@ -1524,7 +1524,7 @@ class User extends Model
 }
 ```
 
-或者，您可以覆寫模型的 `booted` 方法並呼叫模型的 `addGlobalScope` 方法，手動註冊全域範圍。`addGlobalScope` 方法接受您的範圍實例作為其唯一引數：
+或者，您可以覆寫模型的 `booted` 方法並呼叫模型的 `addGlobalScope` 方法，手動註冊全域範圍。`addGlobalScope` 方法接受您的範圍執行個體作為其唯一引數：
 
 ```php
 <?php
@@ -1616,7 +1616,7 @@ User::withoutGlobalScopesExcept([
 
 本地範圍可讓您定義常見的查詢條件集合，方便在整個應用程式中重複使用。例如，您可能需要經常擷取所有被視為「熱門」的使用者。若要定義範圍，請在 Eloquent 方法上新增 `Scope` 屬性。
 
-範圍應一律傳回相同的查詢建構器實例或 `void`：
+範圍應一律傳回相同的查詢建構器執行個體或 `void`：
 
 ```php
 <?php
@@ -1712,7 +1712,7 @@ $users = User::ofType('admin')->get();
 <a name="pending-attributes"></a>
 ### 待定屬性
 
-如果您想使用範圍來建立具有與限制範圍所用屬性相同的模型，可以在建構範圍查詢時使用 `withAttributes` 方法：
+如果您想使用範圍來建立具有與範圍限制所用屬性相同之屬性的模型，可以在建構範圍查詢時使用 `withAttributes` 方法：
 
 ```php
 <?php
@@ -1757,7 +1757,7 @@ $query->withAttributes([
 <a name="after-query-callbacks"></a>
 ### 查詢後回呼
 
-`afterQuery` 方法可讓您註冊一個閉包，該閉包會在查詢執行完成後，以查詢結果呼叫。這在[本地範圍](#local-scopes)中特別有用，因為它可讓範圍修改其擷取的模型：
+`afterQuery` 方法可讓您註冊一個閉包，該閉包會在查詢執行完成後被呼叫，並接收查詢的結果。這在[本地範圍](#local-scopes)中特別有用，因為它可讓範圍修改其擷取的模型：
 
 ```php
 #[Scope]
@@ -1803,7 +1803,7 @@ Eloquent 模型會派送數個事件，讓您可以掛接至模型生命週期�
 
 當從資料庫擷取現有模型時，會派送 `retrieved` 事件。當新模型第一次儲存時，會派送 `creating` 與 `created` 事件。當現有模型被修改並呼叫 `save` 方法時，會派送 `updating` / `updated` 事件。當模型被建立或更新時——即使模型的屬性未被變更——會派送 `saving` / `saved` 事件。以 `-ing` 結尾的事件名稱會在模型的任何變更被保存前派送，而以 `-ed` 結尾的事件則會在模型的變更被保存後派送。
 
-若要開始聆聽模型事件，請在 Eloquent 模型上定義 `$dispatchesEvents` 屬性。此屬性會將 Eloquent 模型生命週期的各個時點對應到您自己的[事件類別](/docs/{{version}}/events)。每個模型事件類別都應在其建構函式中接收受影響模型的實例：
+若要開始監聽模型事件，請在 Eloquent 模型上定義 `$dispatchesEvents` 屬性。此屬性會將 Eloquent 模型生命週期的各個時點對應到您自己的[事件類別](/docs/{{version}}/events)。每個模型事件類別都應在其建構函式中接收受影響模型的實例：
 
 ```php
 <?php
@@ -1839,7 +1839,7 @@ class User extends Authenticatable
 <a name="events-using-closures"></a>
 ### 使用閉包
 
-您可以使用閉包，而不使用自訂事件類別，這些閉包會在各種模型事件派送時執行。通常，您應在模型的 `booted` 方法中註冊這些閉包：
+您可以不使用自訂事件類別，改為註冊會在各種模型事件派送時執行的閉包。通常，您應在模型的 `booted` 方法中註冊這些閉包：
 
 ```php
 <?php
@@ -1862,7 +1862,7 @@ class User extends Model
 }
 ```
 
-如有需要，您可以在註冊模型事件時使用[可佇列匿名事件監聽器](/docs/{{version}}/events#queueable-anonymous-event-listeners)。這會指示 Laravel 使用應用程式的[佇列](/docs/{{version}}/queues)在背景執行模型事件監聽器：
+如有需要，您可以在註冊模型事件時使用[可排入佇列的匿名事件監聽器](/docs/{{version}}/events#queueable-anonymous-event-listeners)。這會指示 Laravel 使用應用程式的[佇列](/docs/{{version}}/queues)在背景執行模型事件監聽器：
 
 ```php
 use function Illuminate\Events\queueable;
@@ -1878,7 +1878,7 @@ static::created(queueable(function (User $user) {
 <a name="defining-observers"></a>
 #### 定義觀察器
 
-如果您要聆聽指定模型的許多事件，可以使用觀察器將所有監聽器群組到單一類別中。觀察器類別具有反映您想聆聽之 Eloquent 事件的方法名稱。這些方法各自接收受影響的模型作為其唯一引數。`make:observer` Artisan 指令是建立新觀察器類別最簡單的方式：
+如果您要監聽指定模型的許多事件，可以使用觀察器將所有監聽器群組到單一類別中。觀察器類別具有反映您想監聽之 Eloquent 事件的方法名稱。這些方法各自接收受影響的模型作為其唯一引數。`make:observer` Artisan 指令是建立新觀察器類別最簡單的方式：
 
 ```shell
 php artisan make:observer UserObserver --model=User
@@ -1966,12 +1966,12 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> 觀察器還可以聆聽其他事件，例如 `saving` 與 `retrieved`。這些事件在[事件](#events)文件中有說明。
+> 觀察器還可以監聽其他事件，例如 `saving` 與 `retrieved`。這些事件在[事件](#events)說明文件中有說明。
 
 <a name="observers-and-database-transactions"></a>
 #### 觀察器與資料庫交易
 
-當模型在資料庫交易中建立時，您可能希望指示觀察器只在資料庫交易提交後才執行其事件處理常式。您可以透過在觀察器上實作 `ShouldHandleEventsAfterCommit` 介面來達成此目的。如果資料庫交易未進行中，事件處理常式會立即執行：
+當模型在資料庫交易中建立時，您可能希望指示觀察器只在資料庫交易提交後才執行其事件處理常式。您可以透過在觀察器上實作 `ShouldHandleEventsAfterCommit` 介面來達成此目的。若目前沒有正在進行的資料庫交易，事件處理常式會立即執行：
 
 ```php
 <?php

@@ -40,7 +40,7 @@
 <a name="installation"></a>
 ## 安裝
 
-首先，使用 Composer 套件管理員將 Pennant 安裝到您的專案中：
+首先，使用 Composer 套件管理器將 Pennant 安裝到您的專案中：
 
 ```shell
 composer require laravel/pennant
@@ -52,7 +52,7 @@ composer require laravel/pennant
 php artisan vendor:publish --provider="Laravel\Pennant\PennantServiceProvider"
 ```
 
-最後，您應該執行應用程式的資料庫遷移。這會建立一個 `features` 資料表，Pennant 用它來支援其 `database` 驅動程式：
+最後，您應該執行應用程式的資料庫遷移。這會建立一個 `features` 資料表，Pennant 以它作為其 `database` 驅動程式的儲存基礎：
 
 ```shell
 php artisan migrate
@@ -423,7 +423,7 @@ public function boot(): void
 <a name="intercepting-feature-checks"></a>
 ### 攔截功能檢查
 
-有時候，在擷取特定功能的已儲存值之前，先執行一些記憶體內的檢查會很有用。想像您正在功能旗標後面開發新的 API，並且希望能夠停用新的 API，同時不遺失儲存空間中任何已解析的功能值。如果您發現新 API 中有錯誤，您可以輕鬆地為所有人（內部團隊成員除外）停用它、修正錯誤，然後為先前有權存取該功能的使用者重新啟用新的 API。
+有時候，在擷取特定功能的已儲存值之前，先執行一些記憶體內的檢查會很有用。想像您正在功能旗標的保護下開發新的 API，並且希望能夠停用新的 API，同時不遺失儲存空間中任何已解析的功能值。如果您發現新 API 中有錯誤，您可以輕鬆地為所有人（內部團隊成員除外）停用它、修正錯誤，然後為先前有權存取該功能的使用者重新啟用新的 API。
 
 您可以使用[以類別為基礎的功能](#class-based-features)的 `before` 方法來達成這一點。若有定義，`before` 方法一律會在從儲存空間擷取值之前於記憶體內執行。如果該方法傳回非 `null` 的值，在請求期間就會改用該值來代替功能已儲存的值：
 
@@ -462,7 +462,7 @@ class NewApi
 }
 ```
 
-您也可以使用這項功能來排程先前位於功能旗標後面的功能的全域推出：
+您也可以使用這項功能，為先前受功能旗標保護的功能排程全域推出：
 
 ```php
 <?php
@@ -517,7 +517,7 @@ return Feature::for($user)->active('new-api')
     : $this->resolveLegacyApiResponse($request);
 ```
 
-當然，功能範圍並不限於「使用者」。想像您建立了一套新的計費體驗，並正在將其推出給整個團隊，而不是個別使用者。也許您希望較舊的團隊推出得比新團隊慢。您的功能解析閉包可能看起來像下面這樣：
+當然，功能範圍並不限於「使用者」。想像您建立了一套新的計費體驗，並正在將其推出給整個團隊，而不是個別使用者。也許您希望最舊的團隊推出得比新團隊慢。您的功能解析閉包可能看起來像下面這樣：
 
 ```php
 use App\Models\Team;
@@ -625,7 +625,7 @@ Feature::define('new-api', fn (User|null $user) => match (true) {// [tl! add]
 
 Pennant 內建的 `array` 與 `database` 儲存驅動程式知道如何正確地為所有 PHP 資料型別以及 Eloquent 模型儲存範圍識別碼。然而，如果您的應用程式使用第三方 Pennant 驅動程式，該驅動程式可能不知道如何正確地為 Eloquent 模型或應用程式中的其他自訂型別儲存識別碼。
 
-有鑑於此，Pennant 允許您在應用程式中被用作 Pennant 範圍的物件上實作 `FeatureScopeable` 契約，以格式化要儲存的範圍值。
+有鑑於此，Pennant 允許您在應用程式中當作 Pennant 範圍使用的物件上實作 `FeatureScopeable` 契約，以格式化要儲存的範圍值。
 
 例如，想像您在單一應用程式中使用了兩個不同的功能驅動程式：內建的 `database` 驅動程式，以及第三方的「Flag Rocket」驅動程式。「Flag Rocket」驅動程式不知道如何正確地儲存 Eloquent 模型。相反地，它需要 `FlagRocketUser` 執行個體。透過實作 `FeatureScopeable` 契約所定義的 `toFeatureIdentifier`，我們可以自訂提供給應用程式所使用之每個驅動程式的可儲存範圍值：
 
@@ -675,7 +675,7 @@ Feature::useMorphMap();
 <a name="rich-feature-values"></a>
 ## 豐富的功能值
 
-到目前為止，我們主要將功能呈現為處於二元狀態，也就是它們不是「啟用」就是「未啟用」，但 Pennant 也允許您儲存豐富的值。
+到目前為止，我們主要將功能視為二元狀態，也就是它們不是「啟用」就是「未啟用」，但 Pennant 也允許您儲存豐富的值。
 
 例如，想像您正在為應用程式的「立即購買」按鈕測試三種新顏色。您可以從功能定義傳回字串，而不是傳回 `true` 或 `false`：
 
@@ -811,7 +811,7 @@ foreach ($users as $user) {
 }
 ```
 
-假設我們使用資料庫驅動程式，這段程式碼會在迴圈中為每位使用者執行一次資料庫查詢——可能執行數百次查詢。然而，使用 Pennant 的 `load` 方法，我們可以為一群使用者或範圍預先載入功能值，從而消除這個潛在的效能瓶頸：
+假設我們使用資料庫驅動程式，這段程式碼會在迴圈中為每位使用者執行一次資料庫查詢——可能執行數百次查詢。然而，使用 Pennant 的 `load` 方法，我們可以為一組使用者或範圍預先載入功能值，從而消除這個潛在的效能瓶頸：
 
 ```php
 Feature::for($users)->load(['notifications-beta']);
@@ -856,7 +856,7 @@ Feature::activate('new-api');
 Feature::for($user->team)->deactivate('billing-v2');
 ```
 
-您也可以透過在 `activate` 方法提供第二個引數，手動為功能設定豐富的值：
+您也可以在 `activate` 方法中提供第二個引數，手動為功能設定豐富的值：
 
 ```php
 Feature::activate('purchase-button', 'seafoam-green');
@@ -913,7 +913,7 @@ Feature::purge(['new-api', 'purchase-button']);
 Feature::purge();
 ```
 
-由於清除功能可以是應用程式部署流程的一部分，Pennant 包含一個 `pennant:purge` Artisan 指令，會從儲存空間清除提供的功能：
+由於清除功能可以是應用程式部署管線的一部分，Pennant 包含一個 `pennant:purge` Artisan 指令，會從儲存空間清除提供的功能：
 
 ```shell
 php artisan pennant:purge new-api
@@ -1102,7 +1102,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="defining-features-externally"></a>
 ### 從外部定義功能
 
-如果您的驅動程式是第三方功能旗標平台的包裝，您很可能會在平台上定義功能，而不是使用 Pennant 的 `Feature::define` 方法。如果是這種情況，您的自訂驅動程式也應該實作 `Laravel\Pennant\Contracts\DefinesFeaturesExternally` 介面：
+如果您的驅動程式是第三方功能旗標平台的包裝器，您很可能會在平台上定義功能，而不是使用 Pennant 的 `Feature::define` 方法。如果是這種情況，您的自訂驅動程式也應該實作 `Laravel\Pennant\Contracts\DefinesFeaturesExternally` 介面：
 
 ```php
 <?php
@@ -1140,7 +1140,7 @@ Pennant 會派送各種事件，這些事件在追蹤整個應用程式的功能
 
 ### `Laravel\Pennant\Events\UnknownFeatureResolved`
 
-此事件會在特定範圍的未知功能第一次被解析時派送。如果您原本打算移除某個功能旗標，卻不小心在應用程式中留下對它的零散參考，監聽此事件可能很有用：
+此事件會在特定範圍的未知功能第一次被解析時派送。如果您原本打算移除某個功能旗標，卻不小心在應用程式中留下對它的未預期參考，監聽此事件可能很有用：
 
 ```php
 <?php
@@ -1174,7 +1174,7 @@ class AppServiceProvider extends ServiceProvider
 
 當 `null` 範圍傳遞給[不支援 null](#nullable-scope) 的功能定義時，就會派送此事件。
 
-此情況會以優雅的方式處理，而功能會傳回 `false`。然而，如果您想要選擇退出此功能的預設優雅行為，您可以在應用程式的 `AppServiceProvider` 的 `boot` 方法中為此事件註冊監聽器：
+此情況會以優雅的方式處理，而功能會傳回 `false`。然而，如果您想要選擇不參與此功能的預設優雅行為，您可以在應用程式的 `AppServiceProvider` 的 `boot` 方法中為此事件註冊監聽器：
 
 ```php
 use Illuminate\Support\Facades\Log;

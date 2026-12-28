@@ -275,7 +275,7 @@ public function register(): void
 <a name="tagging"></a>
 ## 標籤
 
-Telescope 可讓您依「標籤」搜尋項目。通常，標籤是 Eloquent 模型類別名稱或已驗證的使用者 ID，Telescope 會自動將它們加入項目中。有時，您可能想要將自訂標籤附加到項目上。若要達成此目的，您可以使用 `Telescope::tag` 方法。`tag` 方法接受一個閉包，該閉包應傳回標籤的陣列。閉包傳回的標籤會與 Telescope 自動附加到項目的任何標籤合併。通常，您應在 `App\Providers\TelescopeServiceProvider` 類別的 `register` 方法中呼叫 `tag` 方法：
+Telescope 可讓您依「標籤」搜尋項目。通常，標籤是 Eloquent 模型類別名稱或已通過身分驗證的使用者 ID，Telescope 會自動將它們加入項目中。有時，您可能想要將自訂標籤附加到項目上。若要達成此目的，您可以使用 `Telescope::tag` 方法。`tag` 方法接受一個閉包，該閉包應傳回標籤的陣列。閉包傳回的標籤會與 Telescope 自動附加到項目的任何標籤合併。通常，您應在 `App\Providers\TelescopeServiceProvider` 類別的 `register` 方法中呼叫 `tag` 方法：
 
 ```php
 use Laravel\Telescope\EntryType;
@@ -330,12 +330,12 @@ Telescope「監視器」會在執行請求或主控台指令時收集應用程�
 <a name="cache-watcher"></a>
 ### 快取監視器
 
-快取監視器會在快取鍵被命中、未命中、更新與遺忘時記錄資料。
+快取監視器會在快取鍵被命中、未命中、更新與刪除時記錄資料。
 
 <a name="command-watcher"></a>
 ### 指令監視器
 
-指令監視器會在每次執行 Artisan 指令時記錄其引數、選項、結束代碼與輸出。如果您想讓該監視器排除某些指令不被記錄，可以在 `config/telescope.php` 檔案的 `ignore` 選項中指定該指令：
+指令監視器會在每次執行 Artisan 指令時記錄其引數、選項、結束代碼與輸出。如果您想讓該監視器不記錄某些指令，可以在 `config/telescope.php` 檔案的 `ignore` 選項中指定該指令：
 
 ```php
 'watchers' => [
@@ -360,12 +360,12 @@ Telescope「監視器」會在執行請求或主控台指令時收集應用程�
 <a name="exception-watcher"></a>
 ### 例外監視器
 
-例外監視器會記錄應用程式擲出的任何可報告例外的資料與堆疊追蹤。
+例外監視器會記錄應用程式擲出的任何可回報例外的資料與堆疊追蹤。
 
 <a name="gate-watcher"></a>
 ### 閘道監視器
 
-閘道監視器會記錄應用程式[閘道與原則](/docs/{{version}}/authorization)檢查的資料與結果。如果您想讓該監視器排除某些能力不被記錄，可以在 `config/telescope.php` 檔案的 `ignore_abilities` 選項中指定它們：
+閘道監視器會記錄應用程式[閘道與原則](/docs/{{version}}/authorization)檢查的資料與結果。如果您想讓該監視器不記錄某些能力，可以在 `config/telescope.php` 檔案的 `ignore_abilities` 選項中指定它們：
 
 ```php
 'watchers' => [
@@ -441,7 +441,7 @@ HTTP 用戶端監視器會記錄應用程式發出的[HTTP 用戶端請求](/doc
 <a name="notification-watcher"></a>
 ### 通知監視器
 
-通知監視器會記錄應用程式傳送的所有[通知](/docs/{{version}}/notifications)。如果通知觸發了電子郵件，且您已啟用郵件監視器，該電子郵件也會可在郵件監視器畫面上預覽。
+通知監視器會記錄應用程式傳送的所有[通知](/docs/{{version}}/notifications)。如果通知觸發了電子郵件，且您已啟用郵件監視器，該電子郵件也可以在郵件監視器畫面上預覽。
 
 <a name="query-watcher"></a>
 ### 查詢監視器
@@ -486,12 +486,12 @@ Redis 監視器會記錄應用程式執行的所有 [Redis](/docs/{{version}}/re
 <a name="view-watcher"></a>
 ### 視圖監視器
 
-視圖監視器會記錄渲染視圖時使用的[視圖](/docs/{{version}}/views)名稱、路徑、資料與「composers」。
+視圖監視器會記錄渲染視圖時使用的[視圖](/docs/{{version}}/views)名稱、路徑、資料與「視圖合成器」。
 
 <a name="displaying-user-avatars"></a>
 ## 顯示使用者頭像
 
-Telescope 儀表板會顯示在儲存給定項目時已驗證之使用者的頭像。根據預設，Telescope 會使用 Gravatar 網路服務擷取頭像。不過，您可以透過在 `App\Providers\TelescopeServiceProvider` 類別中註冊回呼來自訂頭像 URL。該回呼會接收使用者的 ID 與電子郵件地址，並應傳回使用者的頭像圖片 URL：
+Telescope 儀表板會顯示在儲存給定項目時已通過身分驗證之使用者的頭像。根據預設，Telescope 會使用 Gravatar 網路服務擷取頭像。不過，您可以透過在 `App\Providers\TelescopeServiceProvider` 類別中註冊回呼來自訂頭像 URL。該回呼會接收使用者的 ID 與電子郵件地址，並應傳回使用者的頭像圖片 URL：
 
 ```php
 use App\Models\User;

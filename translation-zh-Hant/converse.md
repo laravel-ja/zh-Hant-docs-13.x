@@ -89,7 +89,7 @@ php artisan converse:install
 
 安裝期間，指令會詢問您是否打算建構網頁聊天。回答是，會將 `assistant` 機器人註冊到 `web` 連線，並在使用 Vue 或 React 的 Inertia 應用程式中，建立[網頁聊天指南](#web-chat)所述聊天頁面的基本架構。回答否，則 `assistant` 不會有平台連線，直到您在 `routes/bot.php` 中加入連線為止。您也可以傳入 `--without-web` 來略過此提示。
 
-`Assistant` 代理使用 AI SDK 的預設服務提供者，因此請將您服務提供者的憑證（例如 `OPENAI_API_KEY`）加入 `.env`。若要設定其他服務提供者，請查看 [AI SDK 設定指南](/docs/{{version}}/ai-sdk#configuration)。
+`Assistant` 代理使用 AI SDK 的預設服務提供者，因此請將您服務提供者的認證資料（例如 `OPENAI_API_KEY`）加入 `.env`。若要設定其他服務提供者，請查看 [AI SDK 設定指南](/docs/{{version}}/ai-sdk#configuration)。
 
 安裝 Converse 後，您可以直接在終端機中以 `php artisan converse:chat assistant` 測試 `assistant` 機器人。若要深入瞭解終端機聊天的選項，請查看[從終端機聊天](#chatting-from-the-terminal)。
 
@@ -99,7 +99,7 @@ php artisan converse:install
 <a name="configuration"></a>
 ## 設定
 
-Converse 將其設定儲存在 `config/converse.php`。其中的 `connections` 陣列會將每個驅動程式與單一平台帳號的憑證配對，並在開始時為每個支援的平台提供一個連線：
+Converse 將其設定儲存在 `config/converse.php`。其中的 `connections` 陣列會將每個驅動程式與單一平台帳號的認證資料配對，並在開始時為每個支援的平台提供一個連線：
 
 ```php
 'connections' => [
@@ -201,21 +201,21 @@ try {
 <a name="database-and-cache"></a>
 ### 資料庫、快取與儲存
 
-Converse 會將討論串與訊息儲存在您應用程式的預設資料庫連線上，並使用預設的快取儲存體在機器人回答時鎖定每個討論串。快取儲存體必須支援[原子鎖](/docs/{{version}}/cache#atomic-locks)；若您在多部伺服器上執行佇列工作者，每個工作者都必須共用相同的快取儲存體。請設定 `CONVERSE_DB_CONNECTION` 與 `CONVERSE_CACHE_STORE` 來選擇不同的資料庫連線或快取儲存體：
+Converse 會將討論串與訊息儲存在您應用程式的預設資料庫連線上，並使用預設的快取存放區在機器人回答時鎖定每個討論串。快取存放區必須支援[原子鎖定](/docs/{{version}}/cache#atomic-locks)；若您在多部伺服器上執行佇列工作者，每個工作者都必須共用相同的快取存放區。請設定 `CONVERSE_DB_CONNECTION` 與 `CONVERSE_CACHE_STORE` 來選擇不同的資料庫連線或快取存放區：
 
 ```ini
 CONVERSE_DB_CONNECTION=pgsql
 CONVERSE_CACHE_STORE=redis
 ```
 
-Converse 會將[使用者傳送的檔案](#attachments)儲存到您應用程式的預設檔案系統磁碟。由於佇列工作者會在處理訊息時儲存每個檔案，而您的網頁伺服器之後可能會將它提供給瀏覽器，這兩個程序必須都能存取同一個磁碟。當您的佇列工作者與網頁伺服器在不同的伺服器上執行時（例如在 [Laravel Cloud](https://cloud.laravel.com) 上），請將附件儲存在物件儲存體中，例如 S3 bucket。
+Converse 會將[使用者傳送的檔案](#attachments)儲存到您應用程式的預設檔案系統磁碟。由於佇列工作者會在處理訊息時儲存每個檔案，而您的網頁伺服器之後可能會將它提供給瀏覽器，這兩個程序必須都能存取同一個磁碟。當您的佇列工作者與網頁伺服器在不同的伺服器上執行時（例如在 [Laravel Cloud](https://cloud.laravel.com) 上），請將附件儲存在物件儲存體中，例如 S3 儲存桶。
 
 <a name="platforms"></a>
 ## 平台
 
-Converse 隨附 Slack、Telegram、GitHub 與 Microsoft Teams 的驅動程式。每個平台都需要自己的憑證，並會將 Webhook 傳送到公開的 HTTPS URL，例如您的 [Laravel Cloud](https://cloud.laravel.com) 網域，或來自 [Laravel Herd](https://herd.laravel.com)、[Expose](https://expose.dev) 或 [Ngrok](https://ngrok.com/) 的通道。
+Converse 隨附 Slack、Telegram、GitHub 與 Microsoft Teams 的驅動程式。每個平台都需要自己的認證資料，並會將 Webhook 傳送到公開的 HTTPS URL，例如您的 [Laravel Cloud](https://cloud.laravel.com) 網域，或來自 [Laravel Herd](https://herd.laravel.com)、[Expose](https://expose.dev) 或 [Ngrok](https://ngrok.com/) 的通道。
 
-執行 `converse:setup` Artisan 指令來連接平台，並將其憑證寫入您本機的 `.env` 檔案。如果 Webhook URL 指向已部署的環境，請將這些變數一併複製到您的正式環境。您可以在 URL 變更時隨時重新執行 `converse:setup`；當多個機器人共用一個連線時，請傳入 `--bot`。
+執行 `converse:setup` Artisan 指令來連接平台，並將其認證資料寫入您本機的 `.env` 檔案。如果 Webhook URL 指向已部署的環境，請將這些變數一併複製到您的正式環境。您可以在 URL 變更時隨時重新執行 `converse:setup`；當多個機器人共用一個連線時，請傳入 `--bot`。
 
 <a name="slack"></a>
 ### Slack
@@ -419,13 +419,13 @@ GITHUB_PRIVATE_KEY=file:///path/to/your-app.private-key.pem
 
 issue 或 pull request 的內文是其討論串中的第一則訊息。pull request 的 **Files changed** 分頁上的留言會形成個別的討論串，因此您機器人的回覆會顯示在它所回應的審查留言之下。Converse 會將 `@{slug}` 與 `@{slug}[bot]` 都視為提及，其中 `{slug}` 是您 GitHub App 的 slug。
 
-GitHub 會將留言渲染為 GitHub Flavored Markdown。Converse 會將純文字字串以字面文字發佈，因此 Markdown 字元會被跳脫，而 `@` 帳號名稱也不會通知任何人。若要格式化留言或提及使用者，請傳送 [`Markdown` 執行個體](#sending-messages)。Converse 也會將[卡片](#cards)渲染為 Markdown，把連結按鈕轉為連結，並將其他控制項轉為粗體標籤。
+GitHub 會將留言渲染為 GitHub Flavored Markdown。Converse 會將純文字字串以字面文字發佈，因此 Markdown 字元會被跳脫，而 `@` handle 也不會通知任何人。若要格式化留言或提及使用者，請傳送 [`Markdown` 執行個體](#sending-messages)。Converse 也會將[卡片](#cards)渲染為 Markdown，把連結按鈕轉為連結，並將其他控制項轉為粗體標籤。
 
 由於 GitHub 不支援互動式按鈕，[工具核准](#tool-approvals)請求會要求使用者以 `approve` 或 `reject` 等字詞回覆。回覆可以提及機器人，例如 `@support approve`。
 
 在 GitHub 上，事件的[使用者](#bot-events) `id` 方法會傳回作者的 GitHub 登入名稱，例如 `taylorotwell`。
 
-您的機器人可以新增與移除 GitHub 支援的八種回應，它們對應到下列 `Emoji` 列舉案例：`ThumbsUp`、`ThumbsDown`、`Laugh`、`Thinking`、`Heart`、`Party`、`Rocket` 與 `Eyes`。GitHub 不會將回應事件傳遞給您的機器人，而且雖然您的機器人可編輯 issue 或 pull request 的內文，卻無法刪除它。若要查看 GitHub 支援的其他功能，請參閱[支援功能](#capabilities)表。
+您的機器人可以新增與移除 GitHub 支援的八種回應，它們對應到下列 `Emoji` 列舉成員：`ThumbsUp`、`ThumbsDown`、`Laugh`、`Thinking`、`Heart`、`Party`、`Rocket` 與 `Eyes`。GitHub 不會將回應事件傳遞給您的機器人，而且雖然您的機器人可編輯 issue 或 pull request 的內文，卻無法刪除它。若要查看 GitHub 支援的其他功能，請參閱[支援功能](#capabilities)表。
 
 <a name="microsoft-teams"></a>
 ### Microsoft Teams
@@ -438,12 +438,12 @@ GitHub 會將留言渲染為 GitHub Flavored Markdown。Converse 會將純文字
 php artisan converse:setup teams
 ```
 
-您需要一個可以上傳自訂 Teams 應用程式的 Microsoft 365 帳號。此指令無法為您設定機器人的傳訊端點，因此會顯示您的 Webhook URL，並引導您在 [Teams Developer Portal](https://dev.teams.microsoft.com/bots) 中建立機器人。在您貼上機器人 ID、用戶端密鑰與租用戶 ID 後，此指令會以 Microsoft Entra 檢查它們，並將 `TEAMS_CLIENT_ID`、`TEAMS_CLIENT_SECRET` 與 `TEAMS_TENANT_ID` 寫入 `.env`。
+您需要一個可以上傳自訂 Teams 應用程式的 Microsoft 365 帳號。此指令無法為您設定機器人的傳訊端點，因此會顯示您的 Webhook URL，並引導您在 [Teams Developer Portal](https://dev.teams.microsoft.com/bots) 中建立機器人。在您貼上機器人 ID、用戶端密鑰與租戶 ID 後，此指令會以 Microsoft Entra 檢查它們，並將 `TEAMS_CLIENT_ID`、`TEAMS_CLIENT_SECRET` 與 `TEAMS_TENANT_ID` 寫入 `.env`。
 
 <a name="configuring-microsoft-teams-manually"></a>
 #### 手動設定 Microsoft Teams
 
-如果您偏好自行設定機器人，請在 [Teams Developer Portal](https://dev.teams.microsoft.com/bots) 中開啟 **Tools > Bot management** 並建立新的機器人。在 **Configure** 之下，選擇 **HTTPS endpoint** 並輸入您機器人的 [Webhook URL](#webhooks)，例如 `https://example.com/converse/support/teams`。在 **Client secrets** 之下，新增密鑰並複製其值。然後將機器人 ID、密鑰與您的 Microsoft Entra 租用戶 ID 加入 `.env`：
+如果您偏好自行設定機器人，請在 [Teams Developer Portal](https://dev.teams.microsoft.com/bots) 中開啟 **Tools > Bot management** 並建立新的機器人。在 **Configure** 之下，選擇 **HTTPS endpoint** 並輸入您機器人的 [Webhook URL](#webhooks)，例如 `https://example.com/converse/support/teams`。在 **Client secrets** 之下，新增密鑰並複製其值。然後將機器人 ID、密鑰與您的 Microsoft Entra 租戶 ID 加入 `.env`：
 
 ```ini
 TEAMS_CLIENT_ID=00000000-0000-0000-0000-000000000000
@@ -454,7 +454,7 @@ TEAMS_TENANT_ID=00000000-0000-0000-0000-000000000000
 若要向機器人傳送訊息，請在 Developer Portal 的 **Apps > App features > Bot** 之下將它加入 Teams 應用程式，並選擇 **Preview in Teams**。
 
 > [!WARNING]
-> 當 `TEAMS_TENANT_ID` 為空時，機器人是多租用戶的，會接受來自任何安裝它的 Microsoft 365 組織的訊息。請設定租用戶 ID 以將機器人限制在您自己的組織。
+> 當 `TEAMS_TENANT_ID` 為空時，機器人是多租戶的，會接受來自任何安裝它的 Microsoft 365 組織的訊息。請設定租戶 ID 以將機器人限制在您自己的組織。
 
 <a name="microsoft-teams-platform-differences"></a>
 #### Microsoft Teams 平台差異
@@ -926,7 +926,7 @@ Converse::agent('support', SupportAgent::class)
 
 如果代理判斷沒有什麼可報告的（例如被要求發佈失敗的部署，但沒有任何部署失敗），Converse 不會傳送訊息。當代理確實發佈訊息時，使用者可以在該討論串中回覆，而不需要提及機器人。
 
-排程預設使用您應用程式的地區設定時區。請在 `.env` 中設定 `CONVERSE_SCHEDULES_TIMEZONE` 來變更每個排程的預設值，或在單一排程上串接 `timezone`：
+排程預設使用您應用程式的時區。請在 `.env` 中設定 `CONVERSE_SCHEDULES_TIMEZONE` 來變更每個排程的預設值，或在單一排程上串接 `timezone`：
 
 ```php
 ->weekdays()
@@ -1065,7 +1065,7 @@ public function handleCommand(Command $command): void
 }
 ```
 
-由於每個平台對表情符號的命名方式不同，請使用 `is` 將回應與 `Emoji` 列舉的案例進行比較：
+由於每個平台對表情符號的命名方式不同，請使用 `is` 將回應與 `Emoji` 列舉成員進行比較：
 
 ```php
 use Laravel\Converse\BotEvents\Reaction;
@@ -1093,7 +1093,7 @@ php artisan vendor:publish --tag=converse-account-migrations
 php artisan migrate
 ```
 
-該遷移檔案會將應用程式使用者儲存在 `morphs` 欄中。如果您的使用者使用 UUID 或 ULID 主鍵，請在執行遷移前，於發佈的遷移檔案中將其改為 `uuidMorphs` 或 `ulidMorphs`。
+該遷移檔案會將應用程式使用者儲存在 `morphs` 欄位中。如果您的使用者使用 UUID 或 ULID 主鍵，請在執行遷移前，於發佈的遷移檔案中將其改為 `uuidMorphs` 或 `ulidMorphs`。
 
 一旦平台帳號完成連結，[機器人事件](#bot-events)的 `account` 方法會傳回擁有該帳號的應用程式使用者；若尚未有人連結該帳號，則傳回 `null`：
 
@@ -1257,7 +1257,7 @@ Converse::agent('support', SupportAgent::class)
     ->connection('slack');
 ```
 
-您的處理常式會接收其已實作契約所涵蓋的每種事件類型。代理則繼續接收所有其餘的提及、直接訊息、已訂閱討論串與機器人開啟討論串中的訊息、按鈕點擊，以及[排程](#scheduled-turns)或[提示](#prompting-agents)輪次。如果您的處理常式實作 `HandlesFallback`，`handleFallback` 只會接收處理常式與代理都未認領的事件。
+您的處理常式會接收其已實作契約所涵蓋的每種事件類型。代理則繼續接收所有其餘的提及、直接訊息、已訂閱討論串與機器人開啟的討論串中的訊息、按鈕點擊，以及[排程](#scheduled-turns)或[提示](#prompting-agents)輪次。如果您的處理常式實作 `HandlesFallback`，`handleFallback` 只會接收處理常式與代理都未認領的事件。
 
 請記住，`HandlesMessages` 會接住其他處理常式契約都未認領的每則訊息，包括提及與直接訊息。如果您的處理常式實作 `HandlesMessages`，代理將只會回應按鈕點擊以及排程或提示輪次。
 
@@ -1353,7 +1353,7 @@ $thread->edit($messageId, 'All done!');
 $thread->addReaction($messageId, Emoji::ThumbsUp);
 ```
 
-除了 `Emoji` 列舉案例之外，回應方法也接受表情符號字元或簡碼，例如 `'👀'` 或 `'eyes'`。每個平台都會限制機器人可使用的回應。`ThumbsUp`、`ThumbsDown`、`Heart`、`Party` 與 `Eyes` 在 Slack、Telegram 與 GitHub 上皆可使用。
+除了 `Emoji` 列舉成員之外，回應方法也接受表情符號字元或簡碼，例如 `'👀'` 或 `'eyes'`。每個平台都會限制機器人可使用的回應。`ThumbsUp`、`ThumbsDown`、`Heart`、`Party` 與 `Eyes` 在 Slack、Telegram 與 GitHub 上皆可使用。
 
 > [!NOTE]
 > Telegram 允許您的機器人對每則訊息只能有一個回應，因此新增的回應會取代先前的回應。
@@ -1439,7 +1439,7 @@ if ($thread->supports(Capability::EditMessage)) {
 }
 ```
 
-此表顯示哪些平台支援最常見的 `Capability` 列舉案例：
+此表顯示哪些平台支援最常見的 `Capability` 列舉成員：
 
 <div class="overflow-auto">
 
@@ -1502,7 +1502,7 @@ Slack 會在通知中顯示備援文字，而其他平台會在卡片沒有可�
 | `Text` | 一段 Markdown 文字。 |
 | `Image` | 含選用替代文字的圖片。 |
 | `Fields` 與 `Field` | 成對的標籤與值。 |
-| `Table` | 標題列、資料列與選用的標題文字。 |
+| `Table` | 表頭、資料列與選用的說明文字。 |
 | `Section` | 一組元素。 |
 | `Divider` | 分隔線。 |
 | `Link` | 連結。 |
@@ -1543,7 +1543,7 @@ public function handleAction(Action $action): void
 }
 ```
 
-若要將點擊轉送到其他應用程式而不是在您的機器人中處理，請以公開的 HTTPS URL 呼叫 `withCallbackUrl`。Converse 會從佇列任務發佈每次點擊，而串接 `once` 只會傳遞第一次點擊：
+若要將點擊轉送到其他應用程式而不是在您的機器人中處理，請以公開的 HTTPS URL 呼叫 `withCallbackUrl`。Converse 會從佇列任務送出每次點擊，而串接 `once` 只會傳遞第一次點擊：
 
 ```php
 use Laravel\Converse\Cards\Button;
@@ -1556,7 +1556,7 @@ Button::make('approve-refund')
 
 每個回呼請求都會傳送包含 `type`、`actionId`、`value`、`user`、`threadId`、`messageId` 與 `deliveryId` 的 JSON 主體。`deliveryId` 值也會出現在 `Converse-Delivery` 標頭中，且在重試之間保持一致，讓您可以去除重複的傳遞。
 
-Converse 會快取回呼按鈕 30 天。在 `once` 按鈕首次被點擊之後，或按鈕過期之後，點擊會改以一般的 `Action` 事件回到您的機器人，因此 `handleAction` 應忽略它不預期的動作 ID。
+Converse 會快取回呼按鈕 30 天。在 `once` 按鈕首次被點擊之後，或按鈕過期之後，點擊會改以一般的 `Action` 事件回到您的機器人，因此 `handleAction` 應忽略未預期的動作 ID。
 
 Converse 會使用 `CONVERSE_CALLBACKS_SIGNING_SECRET` 為每個回呼請求簽章，該變數必須設定為專用的隨機密鑰。在沒有此密鑰的情況下傳送回呼按鈕會擲出 `InvalidActionCallbackException`。如果接收的應用程式也使用 Converse，請將 `converse.signed` 中介層附加到該端點。當簽章無效、時間戳記相差超過五分鐘，或 nonce 被重複使用時，`converse.signed` 會以 `403` 回應。請在 `routes/api.php` 中定義該路由，或讓它豁免 CSRF 保護，因為 Converse 不會傳送 CSRF 權杖：
 
@@ -1684,7 +1684,7 @@ foreach ($message->unavailableAttachments() as $attachment) {
 GitHub 不會將附件傳送給機器人，因此 `attachments` 在 GitHub 上一律傳回空集合。
 
 > [!WARNING]
-> 由於這些檔案是由使用者上傳，Converse 拒絕將它們儲存在公開的磁碟上。當您的佇列工作者與網頁伺服器在不同的伺服器上執行時，請使用 [S3 等物件儲存體](#database-and-cache)，讓兩個程序都能存取這些檔案。
+> 由於這些檔案是由使用者上傳，Converse 拒絕將它們儲存在公開的磁碟上。當您的佇列工作者與網頁伺服器在不同的伺服器上執行時，請使用 [S3 等物件儲存體](#database-and-cache)，讓兩個處理程序都能存取這些檔案。
 
 若要從您的機器人傳送檔案，請將 `Attachment` 執行個體與選用的說明文字傳給 `sendAttachment`：
 
@@ -1884,11 +1884,11 @@ import { renderStreamingMarkdown } from "@laravel/converse-vue";
 <a name="scrolling-the-transcript"></a>
 #### 捲動訊息紀錄
 
-與大多數 AI 聊天介面一樣，`Chat` 可以將每個新的使用者提示捲動到訊息紀錄的頂端，並在回覆於下方串流時將其固定在該處。使用者會從第一行開始閱讀答案，而不必追逐畫面底端。
+與大多數 AI 聊天介面一樣，`Chat` 可以將每個新的使用者提示捲動到訊息紀錄的頂端，並在回覆於下方串流時將其固定在該處。使用者會從第一行開始閱讀答案，而不必一直捲動到畫面底部。
 
 若要啟用此行為，請將 `composer.container` 作為 `ref` 附加到您可捲動的訊息紀錄元素上，將 `promptAttribute` 加入每個使用者訊息元素，並在訊息紀錄末端放置一個具有 `composer.spacerStyle` 的空元素。此間隔元素會在底部建立足夠的空間，讓最新的提示能捲動到頂端。
 
-由於捲動的是訊息紀錄容器而不是頁面，全頁聊天會將可捲動容器放在表單上方，並置於填滿視口的 flex 直行中。`converse:install` 建立的聊天基本架構已採用此版面配置：
+由於捲動的是訊息紀錄容器而不是頁面，全頁聊天會將可捲動容器放在表單上方，並置於填滿視埠的 flex 直向容器中。`converse:install` 建立的聊天基本架構已採用此版面配置：
 
 ```tsx tab=React
 import { promptAttribute } from "@laravel/converse-react";
@@ -2019,7 +2019,7 @@ RateLimiter::for('converse-stream', function (Request $request) {
 <a name="limiting-turns"></a>
 #### 限制輪次
 
-由於每個輪次都可能呼叫您的 AI 服務提供者，Converse 會將每個使用者在其所有討論串中、每個機器人每分鐘限制為 10 個輪次。由於[訪客](#allowing-guests)可能開啟新的工作階段來重設其各工作階段的計數器，Converse 也會將共用同一個 IP 位址的所有訪客，限制為每個機器人每分鐘 30 個輪次。被拒絕的請求（例如重複的請求或在討論串被鎖定時傳送的訊息）不計入此限制。若要自訂此限制，請在 `AppServiceProvider` 的 `boot` 方法中定義 `converse-send` [速率限制器](/docs/{{version}}/routing#rate-limiting)：
+由於每個輪次都可能呼叫您的 AI 服務提供者，Converse 會將每個使用者在其所有討論串中、每個機器人每分鐘限制為 10 個輪次。由於[訪客](#allowing-guests)可能開啟新的工作階段來重設其每個工作階段的計數器，Converse 也會將共用同一個 IP 位址的所有訪客，限制為每個機器人每分鐘 30 個輪次。被拒絕的請求（例如重複的請求或在討論串被鎖定時傳送的訊息）不計入此限制。若要自訂此限制，請在 `AppServiceProvider` 的 `boot` 方法中定義 `converse-send` [速率限制器](/docs/{{version}}/routing#rate-limiting)：
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -2056,7 +2056,7 @@ RateLimiter::for('converse-send', function (Request $request) {
 <p v-if="waitingSeconds !== null">Sending again in {{ waitingSeconds }}s.</p>
 ```
 
-Converse 也會將每個使用者在其所有討論串中、每個機器人的同時執行輪次上限設為 3，超過該上限時會以 `429` 與 `concurrent_turn_limit` 錯誤碼回應。您可以在 `config/converse.php` 中 `web` 連線上的 `concurrent_turns` 變更此上限：
+Converse 也會將每個使用者在其所有討論串中、每個機器人的並行執行輪次上限設為 3，超過該上限時會以 `429` 與 `concurrent_turn_limit` 錯誤碼回應。您可以在 `config/converse.php` 中 `web` 連線上的 `concurrent_turns` 變更此上限：
 
 ```php
 'web' => [
@@ -2066,7 +2066,7 @@ Converse 也會將每個使用者在其所有討論串中、每個機器人的�
 ],
 ```
 
-將 `concurrent_turns` 設為 `0` 可允許無限的同時輪次。請勿將 Laravel 的 `throttle` 中介層加入 `web` 連線的 `middleware` 陣列，因為它也會限制串流、取消與檔案下載請求。
+將 `concurrent_turns` 設為 `0` 可允許無限的並行輪次。請勿將 Laravel 的 `throttle` 中介層加入 `web` 連線的 `middleware` 陣列，因為它也會限制串流、取消與檔案下載請求。
 
 <a name="paginating-messages"></a>
 ### 分頁訊息
@@ -2345,7 +2345,7 @@ function pickedFiles(event: Event): File[] {
 </p>
 ```
 
-由於瀏覽器僅從檔名推斷 MIME 類型，composer 會讓文字檔與未回報 MIME 類型的檔案通過到伺服器，由 Converse 檢查檔案內容。
+由於瀏覽器僅從檔名推斷 MIME 類型，composer 會讓文字檔與未回報 MIME 類型的檔案傳遞到伺服器，由 Converse 檢查檔案內容。
 
 您也可以直接將檔案傳給 `send`，而訊息可以只包含檔案而沒有文字：
 
@@ -2353,9 +2353,9 @@ function pickedFiles(event: Event): File[] {
 send("Here is the receipt.", { files: [file] });
 ```
 
-附加的檔案會立即以 `file` 段落的形式出現在使用者的訊息上。其 `url` 屬性對新傳送的檔案保存瀏覽器物件的 URL，對已儲存的檔案保存簽章的下載 URL。簽章 URL 只有討論串的擁有者可以存取，且預設在一天後過期，或在 `config/converse.php` 的 `attachments` 陣列中的 `url_ttl` 秒後過期。瀏覽器會內嵌顯示圖片、音訊與影片，並下載其他檔案類型。
+附加的檔案會立即以 `file` 段落的形式出現在使用者的訊息上。其 `url` 屬性對新傳送的檔案保存瀏覽器的物件 URL（object URL），對已儲存的檔案保存簽章的下載 URL。簽章 URL 只有討論串的擁有者可以存取，且預設在一天後過期，或在 `config/converse.php` 的 `attachments` 陣列中的 `url_ttl` 秒後過期。瀏覽器會內嵌顯示圖片、音訊與影片，並下載其他檔案類型。
 
-Converse 會將瀏覽器上傳的檔案儲存到您的附件磁碟，與[其他平台的附件](#attachments)並列。處理常式透過 `$message->attachments()` 讀取它們，而[代理](#ai-agents)會將它們作為提示附件接收。由於您的佇列工作者會寫入每個檔案，而您的網頁伺服器會將它提供回瀏覽器，當它們在不同的伺服器上執行時，請設定 [S3 等物件儲存體](#database-and-cache)。
+Converse 會將瀏覽器上傳的檔案儲存到您的附件磁碟，與[其他平台的附件](#attachments)存放在一起。處理常式透過 `$message->attachments()` 讀取它們，而[代理](#ai-agents)會將它們作為提示附件接收。由於您的佇列工作者會寫入每個檔案，而您的網頁伺服器會將它提供回瀏覽器，當它們在不同的伺服器上執行時，請設定 [S3 等物件儲存體](#database-and-cache)。
 
 伺服器也會強制執行您的[附件限制](#attachments)，以 `422` 回應拒絕無效的上傳。`validationErrors` 會在 `files.0`、`files.1` 等之下列出每個檔案的錯誤，並在 `files` 之下列出整次上傳的錯誤（例如超過檔案數量）。由於只有一般訊息可以攜帶檔案，將檔案附加到[核准回應](#approving-tools-in-the-browser)或斜線指令也會以 `422` 回應驗證失敗。
 
@@ -2450,7 +2450,7 @@ Converse 會在網頁輪次因核准而暫停時派送 `WebApprovalRequested`，
 <Chat :chat :on-tool-result="() => router.reload({ only: ['todos'] })">
 ```
 
-此回呼會收到工具呼叫段落，其中包含 `toolName`、`input`、`output`、`errorText` 與 `state`，其值為 `complete`、`error` 或 `denied`。對於需要[核准](#approving-tools-in-the-browser)的工具，`onToolResult` 會在使用者解決核准之後執行。
+此回呼會收到工具呼叫段落，其中包含 `toolName`、`input`、`output`、`errorText` 與 `state`，其值為 `complete`、`error` 或 `denied`。對於需要[核准](#approving-tools-in-the-browser)的工具，`onToolResult` 會在使用者處理完核准之後執行。
 
 `onFinish` 回呼會在每個輪次結束時收到機器人的訊息。由於因核准而暫停也會結束目前的輪次，`message.status` 可能是 `awaiting_approval`：
 
@@ -2462,7 +2462,7 @@ Converse 會在網頁輪次因核准而暫停時派送 `WebApprovalRequested`，
 <Chat :chat :on-finish="(message) => console.log(message.content)">
 ```
 
-這兩個回呼也會在聊天讀取從其他分頁或裝置傳送的輪次後為它們觸發，例如在呼叫 [`sync`](#sending-messages-from-the-browser) 之後。如果某個分頁在那些事件被[修剪](#pruning-threads)之後重新連線，聊天會從已儲存的訊息紀錄追趕，而不會呼叫這兩個回呼。
+這兩個回呼也會在聊天讀取從其他分頁或裝置傳送的輪次後為它們觸發，例如在呼叫 [`sync`](#sending-messages-from-the-browser) 之後。如果某個分頁在那些事件被[修剪](#pruning-threads)之後重新連線，聊天會從已儲存的訊息紀錄追上進度，而不會呼叫這兩個回呼。
 
 對於較低層級的整合，`onEvent` 會在每個原始 AG-UI 事件串流進來時接收它。
 
@@ -2526,7 +2526,7 @@ Converse 會在網頁輪次因核准而暫停時派送 `WebApprovalRequested`，
 'guard' => 'admin',
 ```
 
-如果網頁聊天的範圍應該不是 `User` 模型（例如是 `TeamMember`），請在 `AppServiceProvider` 的 `boot` 方法中以 `Converse::resolveUsersUsing` 註冊閉包。該閉包會接收傳入的 `Request` 與 web 連線的名稱：
+如果網頁聊天應限定於 `User` 模型以外的對象（例如 `TeamMember`），請在 `AppServiceProvider` 的 `boot` 方法中以 `Converse::resolveUsersUsing` 註冊閉包。該閉包會接收傳入的 `Request` 與 web 連線的名稱：
 
 ```php
 use App\Models\TeamMember;
@@ -2601,7 +2601,7 @@ Converse::agent('billing', BillingAgent::class)
     ->allowGuests(false);
 ```
 
-由於每個 web 連線會註冊各自的路由與選項，您也可以定義一個限制更嚴格的專用 `guest` 連線（例如同時輪次較少），而讓已登入的使用者留在 `web`：
+由於每個 web 連線會註冊各自的路由與選項，您也可以定義一個限制更嚴格的專用 `guest` 連線（例如並行輪次較少），而讓已登入的使用者留在 `web`：
 
 ```php
 'guest' => [
@@ -2626,7 +2626,7 @@ Converse::agent('sales', SalesAgent::class)
 <a name="building-your-own-chat"></a>
 ### 建立您自己的聊天介面
 
-`Chat` 元件是渲染網頁聊天的建議方式。在底層，它包裝了 React 中的 `useChat` hook 與 Vue 中的 composable，它們在不渲染標記的情況下公開相同的聊天狀態與動作。當您想要完全控制元件結構，自行連接 composer 與[訊息紀錄捲動](#scrolling-the-transcript)時，請直接呼叫 `useChat`：
+`Chat` 元件是渲染網頁聊天的建議方式。在底層，它包裝了 React 中的 `useChat` hook 與 Vue 中的 composable，它們在不渲染標記的情況下公開相同的聊天狀態與動作。當您想要完全控制元件結構，自行串接 composer 與[訊息紀錄捲動](#scrolling-the-transcript)時，請直接呼叫 `useChat`：
 
 ```tsx tab=React
 import { useChat, type ChatPayload } from "@laravel/converse-react";
@@ -2679,7 +2679,7 @@ public function boot(): void
 ],
 ```
 
-請延伸 `Laravel\Converse\Drivers\Driver`，並實作 `events`（將傳入的 Webhook 酬載轉為機器人事件）與 `sendMessage`。若要接收 Webhook，還需實作 `ReceivesWebhooks`，並在 `verify` 中驗證請求的真實性：
+請繼承 `Laravel\Converse\Drivers\Driver`，並實作 `events`（將傳入的 Webhook 酬載轉為機器人事件）與 `sendMessage`。若要接收 Webhook，還需實作 `ReceivesWebhooks`，並在 `verify` 中驗證請求的真實性：
 
 ```php
 <?php
@@ -2724,7 +2724,7 @@ class DiscordDriver extends Driver implements ReceivesWebhooks
 
 驅動程式的連線設定可在 `$this->config` 上取得。
 
-在 `events` 中，為每則傳入的訊息產生一個機器人事件。使用 `withId` 附加平台上的訊息 ID、使用 `withEventId` 附加事件 ID，讓 Converse 可以去重複的 Webhook；並為機器人自己傳送的訊息在 `User` 上傳入 `isSelf: true`，讓 Converse 忽略它們：
+在 `events` 中，為每則傳入的訊息產生一個機器人事件。使用 `withId` 附加平台上的訊息 ID、使用 `withEventId` 附加事件 ID，讓 Converse 可以去除重複的 Webhook；並為機器人自己傳送的訊息在 `User` 上傳入 `isSelf: true`，讓 Converse 忽略它們：
 
 ```php
 use DateTimeImmutable;
@@ -2757,7 +2757,7 @@ public function events(array $payload): iterable
 
 </div>
 
-您也可以實作 `ProvidesSetup`，讓 `php artisan converse:setup` 能以互動方式設定您的平台。其 `setup` 方法會收到 `Laravel\Converse\Setup` 輔助函式，並可使用 [Laravel Prompts](/docs/{{version}}/prompts) 來收集憑證：
+您也可以實作 `ProvidesSetup`，讓 `php artisan converse:setup` 能以互動方式設定您的平台。其 `setup` 方法會收到 `Laravel\Converse\Setup` 輔助函式，並可使用 [Laravel Prompts](/docs/{{version}}/prompts) 來收集認證資料：
 
 ```php
 use Laravel\Converse\Setup;
@@ -2847,7 +2847,7 @@ public function test_the_bot_replies_to_a_mention(): void
 }
 ```
 
-機器人必須已經註冊在該事件的連線上。字串斷言會比對任何包含指定文字的已記錄訊息，卡片會比對其備援文字，附件會在沒有說明文字時比對其說明文字或檔名，而暫時性訊息會被記錄為已傳送的訊息。fake 提供下列斷言：
+機器人必須已經註冊在該事件的連線上。字串斷言會比對任何包含指定文字的已記錄訊息，卡片會比對其備援文字，附件會比對其說明文字，若沒有說明文字則比對檔名，而暫時性訊息會被記錄為已傳送的訊息。fake 提供下列斷言：
 
 ```php
 use Laravel\Converse\Enums\Emoji;
@@ -2949,7 +2949,7 @@ $fake = Converse::fake()
 <a name="testing-web-chats"></a>
 ### 測試網頁聊天
 
-由於[網頁聊天](#web-chat)會透過 HTTP 接收訊息，請以已通過身分驗證的使用者身分向機器人的 `web` 路由發佈訊息來測試，並從 `Converse::chat` 讀取產生的訊息：
+由於[網頁聊天](#web-chat)會透過 HTTP 接收訊息，請以已通過身分驗證的使用者身分對機器人的 `web` 路由發送 POST 請求來測試，並從 `Converse::chat` 讀取產生的訊息：
 
 ```php tab=Pest
 use App\Ai\Agents\Assistant;

@@ -73,7 +73,7 @@ Laravel 提供數個與身分驗證相關的套件。在繼續之前，我們會
 <a name="laravels-built-in-browser-authentication-services"></a>
 #### Laravel 內建的瀏覽器身分驗證服務
 
-Laravel 包含內建的身分驗證與工作階段服務，通常透過 `Auth` 與 `Session` 門面來存取。這些功能會為從網頁瀏覽器發起的請求提供以 Cookie 為基礎的身分驗證。它們提供方法，讓您驗證使用者的認證資料並驗證該使用者。此外，這些服務會自動將適當的身分驗證資料儲存在使用者的工作階段中，並發行使用者的工作階段 Cookie。本說明文件包含如何使用這些服務的討論。
+Laravel 包含內建的身分驗證與工作階段服務，通常透過 `Auth` 與 `Session` 門面來存取。這些功能會為從網頁瀏覽器發起的請求提供以 Cookie 為基礎的身分驗證。它們提供的方法可讓您驗證使用者的認證資料，並讓該使用者通過身分驗證。此外，這些服務會自動將適當的身分驗證資料儲存在使用者的工作階段中，並發行使用者的工作階段 Cookie。本說明文件中說明了這些服務的使用方法。
 
 **應用程式入門套件**
 
@@ -90,7 +90,7 @@ Passport 是 OAuth2 身分驗證服務提供者，提供各種 OAuth2「授予�
 
 **Sanctum**
 
-為了因應 OAuth2 的複雜性與開發人員的困惑，我們著手打造一個更簡單、更精簡的身分驗證套件，能夠同時處理來自網頁瀏覽器的第一方網頁請求，以及透過權杖發出的 API 請求。這個目標隨著 [Laravel Sanctum](/docs/{{version}}/sanctum) 的推出而實現。對於除了 API 之外還提供第一方網頁介面的應用程式、由與後端 Laravel 應用程式分開存在的單頁應用程式 (SPA) 所驅動的應用程式，或提供行動用戶端的應用程式，都應將 Sanctum 視為首選且推薦的身分驗證套件。
+為了因應 OAuth2 的複雜性與開發人員的困惑，我們著手打造一個更簡單、更精簡的身分驗證套件，能夠同時處理來自網頁瀏覽器的第一方網頁請求，以及透過權杖發出的 API 請求。這個目標在 [Laravel Sanctum](/docs/{{version}}/sanctum) 推出後得以實現。除了 API 之外還提供第一方網頁介面、由獨立於後端 Laravel 應用程式的單頁應用程式 (SPA) 驅動，或提供行動用戶端的應用程式，都應將 Sanctum 視為首選且推薦的身分驗證套件。
 
 Laravel Sanctum 是混合式網頁 / API 身分驗證套件，可以管理您應用程式的整個身分驗證程序。之所以可行，是因為當以 Sanctum 為基礎的應用程式收到請求時，Sanctum 會先判斷請求是否包含參照已驗證工作階段的工作階段 Cookie。Sanctum 透過呼叫我們先前討論的 Laravel 內建身分驗證服務來完成此事。如果請求不是透過工作階段 Cookie 進行身分驗證，Sanctum 會檢查請求中是否有 API 權杖。如果存在 API 權杖，Sanctum 會使用該權杖驗證請求。若要深入了解此程序，請參閱 Sanctum 的[「運作方式」](/docs/{{version}}/sanctum#how-it-works)說明文件。
 
@@ -178,7 +178,7 @@ if (Auth::check()) {
 <a name="protecting-routes"></a>
 ### 保護路由
 
-[路由中介層](/docs/{{version}}/middleware)可用來僅允許已驗證的使用者存取指定路由。Laravel 隨附一個 `auth` 中介層，它是 `Illuminate\Auth\Middleware\Authenticate` 類別的[中介層別名](/docs/{{version}}/middleware#middleware-aliases)。由於此外中介層已由 Laravel 在內部設定別名，您只需要將該中介層附加到路由定義即可：
+[路由中介層](/docs/{{version}}/middleware)可用來僅允許已驗證的使用者存取指定路由。Laravel 隨附一個 `auth` 中介層，它是 `Illuminate\Auth\Middleware\Authenticate` 類別的[中介層別名](/docs/{{version}}/middleware#middleware-aliases)。由於此中介層已由 Laravel 在內部設定別名，您只需要將該中介層附加到路由定義即可：
 
 ```php
 Route::get('/flights', function () {
@@ -314,7 +314,7 @@ if (Auth::attempt([
 > [!NOTE]
 > 在這些範例中，`email` 並非必要選項，僅用作範例。您應使用資料庫資料表中對應「使用者名稱」的欄位名稱。
 
-`attemptWhen` 方法接受閉包作為其第二個引數，可在實際驗證使用者之前，對可能的使用者執行更廣泛的檢查。該閉包會接收可能的使用者，並應傳回 `true` 或 `false`，以表示該使用者是否可通過驗證：
+`attemptWhen` 方法接受閉包作為其第二個引數，可在實際驗證使用者之前，對該使用者執行更全面的檢查。該閉包會接收該使用者，並應傳回 `true` 或 `false`，以表示該使用者是否可通過驗證：
 
 ```php
 if (Auth::attemptWhen([
@@ -675,7 +675,7 @@ public function boot(): void
 ],
 ```
 
-最後，您可以將身分驗證中介層指派給路由時參照該守衛：
+最後，當您將身分驗證中介層指派給路由時，可以參照該守衛：
 
 ```php
 Route::middleware('auth:api')->group(function () {
@@ -766,11 +766,11 @@ interface UserProvider
 
 `updateRememberToken` 方法會以新的 `$token` 更新 `$user` 執行個體的 `remember_token`。當使用者透過「記住我」成功驗證，或使用者登出時，會為使用者指派新的權杖。
 
-`retrieveByCredentials` 方法會接收在嘗試向應用程式進行身分驗證時，傳遞給 `Auth::attempt` 方法的認證資料陣列。此方法接著應「查詢」基礎的持續性儲存空間，找出符合這些認證資料的使用者。通常，此方法會執行帶有「where」條件的查詢，搜尋「使用者名稱」符合 `$credentials['username']` 值的使用者記錄。此方法應傳回 `Authenticatable` 的實作。**此方法不應嘗試進行任何密碼驗證或身分驗證。**
+`retrieveByCredentials` 方法會接收在嘗試向應用程式進行身分驗證時，傳遞給 `Auth::attempt` 方法的認證資料陣列。此方法接著應「查詢」底層的持續性儲存空間，找出符合這些認證資料的使用者。通常，此方法會執行帶有「where」條件的查詢，搜尋「使用者名稱」符合 `$credentials['username']` 值的使用者記錄。此方法應傳回 `Authenticatable` 的實作。**此方法不應嘗試進行任何密碼驗證或身分驗證。**
 
 `validateCredentials` 方法應將指定的 `$user` 與 `$credentials` 進行比較，以驗證使用者。例如，此方法通常會使用 `Hash::check` 方法，將 `$user->getAuthPassword()` 的值與 `$credentials['password']` 的值進行比較。此方法應傳回 `true` 或 `false`，以指出密碼是否有效。
 
-如有需要且受支援，`rehashPasswordIfRequired` 方法應重新雜湊指定 `$user` 的密碼。例如，此方法通常會使用 `Hash::needsRehash` 方法，判斷 `$credentials['password']` 值是否需要重新雜湊。如果密碼需要重新雜湊，此方法應使用 `Hash::make` 方法重新雜湊密碼，並更新基礎持續性儲存空間中的使用者記錄。
+如有需要且受支援，`rehashPasswordIfRequired` 方法應重新雜湊指定 `$user` 的密碼。例如，此方法通常會使用 `Hash::needsRehash` 方法，判斷 `$credentials['password']` 值是否需要重新雜湊。如果密碼需要重新雜湊，此方法應使用 `Hash::make` 方法重新雜湊密碼，並更新底層持續性儲存空間中的使用者記錄。
 
 <a name="the-authenticatable-contract"></a>
 ### Authenticatable 契約

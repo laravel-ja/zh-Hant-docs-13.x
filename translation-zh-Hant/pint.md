@@ -73,19 +73,19 @@ Pint 會顯示它所更新之所有檔案的完整清單。您在叫用 Pint 時
 ./vendor/bin/pint --test
 ```
 
-如果您希望 Pint 只修改根據 Git 與所提供分支不同的檔案，您可以使用 `--diff=[branch]` 選項。這可以在您的 CI 環境（例如 GitHub Actions）中有效運用，只檢查新增或修改的檔案以節省時間：
+如果您希望 Pint 只修改依 Git 判斷與所提供分支不同的檔案，您可以使用 `--diff=[branch]` 選項。這可以在您的 CI 環境（例如 GitHub Actions）中有效運用，只檢查新增或修改的檔案以節省時間：
 
 ```shell
 ./vendor/bin/pint --diff=main
 ```
 
-如果您希望 Pint 只修改根據 Git 具有未提交變更的檔案，您可以使用 `--dirty` 選項：
+如果您希望 Pint 只修改依 Git 判斷具有未提交變更的檔案，您可以使用 `--dirty` 選項：
 
 ```shell
 ./vendor/bin/pint --dirty
 ```
 
-如果您希望 Pint 修正任何有程式碼風格錯誤的檔案，但若修正了任何錯誤也以非零的結束代碼結束，您可以使用 `--repair` 選項：
+如果您希望 Pint 修正任何有程式碼風格錯誤的檔案，並在修正了任何錯誤時傳回非零的結束代碼，您可以使用 `--repair` 選項：
 
 ```shell
 ./vendor/bin/pint --repair
@@ -111,7 +111,7 @@ Pint 會顯示它所更新之所有檔案的完整清單。您在叫用 Pint 時
 <a name="presets"></a>
 ### 預設集
 
-預設集定義了一組可用來修正您程式碼中程式碼風格問題的規則。根據預設，Pint 使用 `laravel` 預設集，它會依照 Laravel 有主見的程式碼風格來修正問題。不過，您可以提供 `--preset` 選項給 Pint 來指定不同的預設集：
+預設集定義了一組規則，可用來修正您程式碼中的風格問題。根據預設，Pint 使用 `laravel` 預設集，它會依照 Laravel 有主見的程式碼風格來修正問題。不過，您可以提供 `--preset` 選項給 Pint 來指定不同的預設集：
 
 ```shell
 ./vendor/bin/pint --preset psr12
@@ -130,7 +130,7 @@ Pint 目前支援的預設集為：`laravel`、`per`、`psr12`、`symfony` 與 `
 <a name="rules"></a>
 ### 規則
 
-規則是風格指南，Pint 會使用它們來修正您程式碼中的程式碼風格問題。如前所述，預設集是預先定義好的規則群組，應該最適合大多數 PHP 專案，因此您通常不需要擔心它們所包含的各個規則。
+規則是風格指南，Pint 會使用它們來修正您程式碼中的風格問題。如前所述，預設集是預先定義好的規則群組，應該最適合大多數 PHP 專案，因此您通常不需要擔心它們所包含的各個規則。
 
 不過，如果您願意，您可以在 `pint.json` 檔案中啟用或停用特定規則，或使用 `empty` 預設集並從頭開始定義規則：
 
@@ -148,7 +148,7 @@ Pint 目前支援的預設集為：`laravel`、`per`、`psr12`、`symfony` 與 `
 }
 ```
 
-Pint 建立於 [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) 之上。因此，您可以使用它的任何規則來修正您專案中的程式碼風格問題：[PHP CS Fixer Configurator](https://mlocati.github.io/php-cs-fixer-configurator)。
+Pint 建立於 [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) 之上。因此，您可以使用 PHP CS Fixer 的任何規則來修正您專案中的程式碼風格問題：[PHP CS Fixer Configurator](https://mlocati.github.io/php-cs-fixer-configurator)。
 
 <a name="custom-rules"></a>
 #### 自訂規則
@@ -200,7 +200,7 @@ Pint 建立於 [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) 之�
 public function posts(): HasMany
 ```
 
-單行註解與不含 `@` 註解的區塊註解會完全移除。如果您希望保留特定的註解，您可以在其開頭加上 `@note`、`@warning` 或 `@todo`：
+單行註解與不含 `@` 註解的區塊註解會被完全移除。如果您希望保留特定的註解，您可以在其開頭加上 `@note`、`@warning` 或 `@todo`：
 
 ```php
 // @note This comment will be preserved.

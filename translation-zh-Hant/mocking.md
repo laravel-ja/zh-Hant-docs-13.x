@@ -71,7 +71,7 @@ $mock = $this->partialMock(Service::class, function (MockInterface $mock) {
 });
 ```
 
-同樣地，如果您想要對某個物件進行[間諜](http://docs.mockery.io/en/latest/reference/spies.html)（spy）觀察，Laravel 的基底測試案例類別提供了 `spy` 方法，作為 `Mockery::spy` 方法便利的包裝。間諜與模擬類似；然而，間諜會記錄它與受測程式碼之間的任何互動，讓您可以在程式碼執行後進行斷言：
+同樣地，如果您想要對某個物件進行[間諜](http://docs.mockery.io/en/latest/reference/spies.html)（spy）觀察，Laravel 的基底測試案例類別提供了 `spy` 方法，作為 `Mockery::spy` 方法的便利包裝。間諜與模擬類似；然而，間諜會記錄它與受測程式碼之間的任何互動，讓您可以在程式碼執行後進行斷言：
 
 ```php
 use App\Service;
@@ -158,7 +158,7 @@ class UserControllerTest extends TestCase
 <a name="facade-spies"></a>
 ### 門面間諜
 
-如果您想要對某個門面進行[間諜](http://docs.mockery.io/en/latest/reference/spies.html)（spy），您可以在對應的門面上呼叫 `spy` 方法。間諜與模擬類似；然而，間諜會記錄它與受測程式碼之間的任何互動，讓您可以在程式碼執行後進行斷言：
+如果您想要對某個門面進行[間諜](http://docs.mockery.io/en/latest/reference/spies.html)（spy）觀察，您可以在對應的門面上呼叫 `spy` 方法。間諜與模擬類似；然而，間諜會記錄它與受測程式碼之間的任何互動，讓您可以在程式碼執行後進行斷言：
 
 ```php tab=Pest
 <?php

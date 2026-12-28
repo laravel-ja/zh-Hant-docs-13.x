@@ -25,16 +25,16 @@
     - [撰寫訊息](#writing-the-message)
     - [自訂元件](#customizing-the-components)
 - [資料庫通知](#database-notifications)
-    - [前置需求](#database-prerequisites)
+    - [先決條件](#database-prerequisites)
     - [格式化資料庫通知](#formatting-database-notifications)
     - [存取通知](#accessing-the-notifications)
     - [將通知標記為已讀](#marking-notifications-as-read)
 - [廣播通知](#broadcast-notifications)
-    - [前置需求](#broadcast-prerequisites)
+    - [先決條件](#broadcast-prerequisites)
     - [格式化廣播通知](#formatting-broadcast-notifications)
     - [監聽通知](#listening-for-notifications)
 - [SMS 通知](#sms-notifications)
-    - [前置需求](#sms-prerequisites)
+    - [先決條件](#sms-prerequisites)
     - [格式化 SMS 通知](#formatting-sms-notifications)
     - [自訂「From」號碼](#customizing-the-from-number)
     - [新增用戶端參考](#adding-a-client-reference)
@@ -45,7 +45,7 @@
     - [Slack 互動性](#slack-interactivity)
     - [路由 Slack 通知](#routing-slack-notifications)
     - [通知外部 Slack 工作區](#notifying-external-slack-workspaces)
-- [將通知在地化](#localizing-notifications)
+- [將通知本地化](#localizing-notifications)
 - [測試](#testing)
 - [通知事件](#notification-events)
 - [自訂管道](#custom-channels)
@@ -452,7 +452,7 @@ public function afterSending(object $notifiable, string $channel, mixed $respons
 <a name="on-demand-notifications"></a>
 ### 隨選通知
 
-有時您可能需要將通知傳送給未儲存為應用程式「使用者」的物件。使用 `Notification` 門面的 `route` 方法，您可以在傳送通知之前指定臨時的通知路由資訊：
+有時您可能需要將通知傳送給未儲存為應用程式「使用者」的人。使用 `Notification` 門面的 `route` 方法，您可以在傳送通知之前指定臨時的通知路由資訊：
 
 ```php
 use Illuminate\Broadcasting\Channel;
@@ -953,7 +953,7 @@ This is the panel content.
 <a name="table-component"></a>
 #### 表格元件
 
-表格元件可讓您將 Markdown 表格轉換為 HTML 表格。這個元件以其內容接受 Markdown 表格。表格欄位的對齊方式可使用預設的 Markdown 表格對齊語法來支援：
+表格元件可讓您將 Markdown 表格轉換為 HTML 表格。這個元件接受 Markdown 表格作為其內容。表格欄位的對齊方式可透過預設的 Markdown 表格對齊語法來支援：
 
 ```blade
 <x-mail::table>
@@ -1001,7 +1001,7 @@ public function toMail(object $notifiable): MailMessage
 ## 資料庫通知
 
 <a name="database-prerequisites"></a>
-### 前置需求
+### 先決條件
 
 `database` 通知管道會將通知資訊儲存在資料庫資料表中。這個資料表會包含通知類型等資訊，以及描述通知的 JSON 資料結構。
 
@@ -1019,7 +1019,7 @@ php artisan migrate
 <a name="formatting-database-notifications"></a>
 ### 格式化資料庫通知
 
-如果通知支援儲存在資料庫資料表中，您應該在通知類別上定義 `toDatabase` 或 `toArray` 方法。這個方法會接收 `$notifiable` 實體，並應回傳一個純 PHP 陣列。回傳的陣列會編碼為 JSON，並儲存在 `notifications` 資料表的 `data` 欄中。讓我們看一個 `toArray` 方法的範例：
+如果通知支援儲存在資料庫資料表中，您應該在通知類別上定義 `toDatabase` 或 `toArray` 方法。這個方法會接收 `$notifiable` 實體，並應回傳一個純 PHP 陣列。回傳的陣列會編碼為 JSON，並儲存在 `notifications` 資料表的 `data` 欄位中。讓我們看一個 `toArray` 方法的範例：
 
 ```php
 /**
@@ -1036,7 +1036,7 @@ public function toArray(object $notifiable): array
 }
 ```
 
-當通知儲存在應用程式的資料庫中時，`type` 欄預設會設為通知的類別名稱，而 `read_at` 欄會是 `null`。不過，您可以透過在通知類別中定義 `databaseType` 與 `initialDatabaseReadAtValue` 方法來自訂這個行為：
+當通知儲存在應用程式的資料庫中時，`type` 欄位預設會設為通知的類別名稱，而 `read_at` 欄位會是 `null`。不過，您可以透過在通知類別中定義 `databaseType` 與 `initialDatabaseReadAtValue` 方法來自訂這個行為：
 
 ```php
 use Illuminate\Support\Carbon;
@@ -1061,7 +1061,7 @@ public function initialDatabaseReadAtValue(): ?Carbon
 <a name="todatabase-vs-toarray"></a>
 #### `toDatabase` 與 `toArray` 的差異
 
-`toArray` 方法也會被 `broadcast` 管道用來決定要廣播哪些資料給您由 JavaScript 驅動的前端。如果您希望為 `database` 與 `broadcast` 管道提供兩種不同的陣列表示法，應該定義 `toDatabase` 方法，而不是 `toArray` 方法。
+`toArray` 方法也會被 `broadcast` 管道用來決定要對您的 JavaScript 前端廣播哪些資料。如果您希望為 `database` 與 `broadcast` 管道提供兩種不同的陣列表示法，應該定義 `toDatabase` 方法，而不是 `toArray` 方法。
 
 <a name="accessing-the-notifications"></a>
 ### 存取通知
@@ -1102,7 +1102,7 @@ foreach ($user->readNotifications as $notification) {
 <a name="marking-notifications-as-read"></a>
 ### 將通知標記為已讀
 
-通常，您會希望在使用者檢視通知時，將通知標記為「已讀」。`Illuminate\Notifications\Notifiable` trait 提供了 `markAsRead` 方法，會更新通知資料庫記錄上的 `read_at` 欄：
+通常，您會希望在使用者檢視通知時，將通知標記為「已讀」。`Illuminate\Notifications\Notifiable` trait 提供了 `markAsRead` 方法，會更新通知資料庫記錄上的 `read_at` 欄位：
 
 ```php
 $user = App\Models\User::find(1);
@@ -1136,14 +1136,14 @@ $user->notifications()->delete();
 ## 廣播通知
 
 <a name="broadcast-prerequisites"></a>
-### 前置需求
+### 先決條件
 
-在廣播通知之前，您應該設定好並熟悉 Laravel 的[事件廣播](/docs/{{version}}/broadcasting)服務。事件廣播提供了一種方式，讓您由 JavaScript 驅動的前端可以回應伺服器端的 Laravel 事件。
+在廣播通知之前，您應該設定好並熟悉 Laravel 的[事件廣播](/docs/{{version}}/broadcasting)服務。事件廣播提供了一種方式，讓您的 JavaScript 前端可以回應伺服器端的 Laravel 事件。
 
 <a name="formatting-broadcast-notifications"></a>
 ### 格式化廣播通知
 
-`broadcast` 管道會使用 Laravel 的[事件廣播](/docs/{{version}}/broadcasting)服務來廣播通知，讓您由 JavaScript 驅動的前端能即時接收通知。如果通知支援廣播，您可以在通知類別上定義 `toBroadcast` 方法。這個方法會接收 `$notifiable` 實體，並應回傳一個 `BroadcastMessage` 執行個體。如果 `toBroadcast` 方法不存在，系統會使用 `toArray` 方法來收集應廣播的資料。回傳的資料會編碼為 JSON，並廣播給您由 JavaScript 驅動的前端。讓我們看一個 `toBroadcast` 方法的範例：
+`broadcast` 管道會使用 Laravel 的[事件廣播](/docs/{{version}}/broadcasting)服務來廣播通知，讓您的 JavaScript 前端能即時接收通知。如果通知支援廣播，您可以在通知類別上定義 `toBroadcast` 方法。這個方法會接收 `$notifiable` 實體，並應回傳一個 `BroadcastMessage` 執行個體。如果 `toBroadcast` 方法不存在，系統會使用 `toArray` 方法來收集應廣播的資料。回傳的資料會編碼為 JSON，並廣播給您的 JavaScript 前端。讓我們看一個 `toBroadcast` 方法的範例：
 
 ```php
 use Illuminate\Notifications\Messages\BroadcastMessage;
@@ -1201,7 +1201,7 @@ Echo.private('App.Models.User.' + userId)
 <a name="using-react-or-vue"></a>
 #### 使用 React、Vue 或 Svelte
 
-Laravel Echo 包含 React、Vue 與 Svelte 的 hook，讓監聽通知變得輕鬆簡單。首先，請叫用 `useEchoNotification` hook，它用於監聽通知。當使用它的元件卸載時，`useEchoNotification` hook 會自動離開頻道：
+Laravel Echo 包含 React、Vue 與 Svelte 的 hook，讓監聽通知變得輕鬆簡單。首先，請叫用 `useEchoNotification` hook，它用於監聽通知。當取用的元件卸載時，`useEchoNotification` hook 會自動離開頻道：
 
 ```js tab=React
 import { useEchoNotification } from "@laravel/echo-react";
@@ -1333,7 +1333,7 @@ class User extends Authenticatable
 ## SMS 通知
 
 <a name="sms-prerequisites"></a>
-### 前置需求
+### 先決條件
 
 Laravel 中的 SMS 通知傳送功能是由 [Vonage](https://www.vonage.com/)（前身為 Nexmo）提供。在您可以透過 Vonage 傳送通知之前，需要安裝 `laravel/vonage-notification-channel` 與 `guzzlehttp/guzzle` 套件：
 
@@ -1408,7 +1408,7 @@ public function toVonage(object $notifiable): VonageMessage
 <a name="adding-a-client-reference"></a>
 ### 新增用戶端參考
 
-如果您想追蹤每位使用者、團隊或用戶端的費用，可以為通知新增「用戶端參考」。Vonage 可讓您使用這個用戶端參考產生報表，以便更了解特定客戶的 SMS 使用情況。用戶端參考可以是任何最長 40 個字元的字串：
+如果您想追蹤每位使用者、團隊或客戶的費用，可以為通知新增「用戶端參考」。Vonage 可讓您使用這個用戶端參考產生報表，以便更了解特定客戶的 SMS 使用情況。用戶端參考可以是任何最長 40 個字元的字串：
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1456,7 +1456,7 @@ class User extends Authenticatable
 ## Slack 通知
 
 <a name="slack-prerequisites"></a>
-### 前置需求
+### 先決條件
 
 在傳送 Slack 通知之前，您應該透過 Composer 安裝 Slack 通知管道：
 
@@ -1520,7 +1520,7 @@ public function toSlack(object $notifiable): SlackMessage
 <a name="using-slacks-block-kit-builder-template"></a>
 #### 使用 Slack 的 Block Kit Builder 範本
 
-您可以使用 Slack 的 Block Kit Builder 產生的原始 JSON 酬載傳遞給 `usingBlockKitTemplate` 方法，而不使用流暢的訊息建構方法來建構您的 Block Kit 訊息：
+您可以將 Slack 的 Block Kit Builder 產生的原始 JSON 酬載提供給 `usingBlockKitTemplate` 方法，而不使用流暢的訊息建構方法來建構您的 Block Kit 訊息：
 
 ```php
 use Illuminate\Notifications\Slack\SlackMessage;
@@ -1762,9 +1762,9 @@ $user->notify(new InvoicePaid($invoice));
 <a name="testing"></a>
 ## 測試
 
-您可以使用 `Notification` 門面的 `fake` 方法來防止通知被傳送。通常，傳送通知與您實際測試的程式碼無關。大多數情況下，只要斷言 Laravel 被指示要傳送某則通知就足夠了。
+您可以使用 `Notification` 門面的 `fake` 方法來防止通知被傳送。通常，傳送通知與您實際測試的程式碼無關。大多數情況下，只要能斷言 Laravel 收到傳送某則通知的指示就足夠了。
 
-呼叫 `Notification` 門面的 `fake` 方法之後，您可以接著斷言通知已被指示傳送給使用者，甚至檢查通知收到的資料：
+呼叫 `Notification` 門面的 `fake` 方法之後，您可以接著斷言已指示要將通知傳送給使用者，甚至檢查通知所收到的資料：
 
 ```php tab=Pest
 <?php
@@ -1860,7 +1860,7 @@ Notification::assertSentTo(
 Notification::assertSentTo($user, OrderShipped::class, ['order' => $order]);
 ```
 
-所有指定的屬性都必須相符。數值會以嚴格相等來比較，而 Eloquent 模型則使用其 `is` 方法來比較。您也可以將預期屬性值的陣列作為第二個引數傳遞給 `assertSentOnDemand`。
+所有指定的屬性都必須相符。屬性值會以嚴格相等來比較，而 Eloquent 模型則使用其 `is` 方法來比較。您也可以將預期屬性值的陣列作為第二個引數傳遞給 `assertSentOnDemand`。
 
 <a name="testing-on-demand-notifications"></a>
 #### 隨選通知

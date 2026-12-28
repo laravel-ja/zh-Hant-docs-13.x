@@ -137,7 +137,7 @@ if (Gate::none(['update-post', 'delete-post'], $post)) {
 <a name="authorizing-or-throwing-exceptions"></a>
 #### 授權或擲出例外
 
-如果您想要嘗試授權某個動作，並在使用者不允許執行指定動作時自動擲出 `Illuminate\Auth\Access\AuthorizationException`，您可以使用 `Gate` 門面的 `authorize` 方法。`AuthorizationException` 的執行個體會由 Laravel 自動轉換為 403 HTTP 回應：
+如果您想要嘗試授權某個動作，並在使用者未獲允許執行指定動作時自動擲出 `Illuminate\Auth\Access\AuthorizationException`，您可以使用 `Gate` 門面的 `authorize` 方法。`AuthorizationException` 的執行個體會由 Laravel 自動轉換為 403 HTTP 回應：
 
 ```php
 Gate::authorize('update-post', $post);
@@ -199,7 +199,7 @@ if ($response->allowed()) {
 }
 ```
 
-使用 `Gate::authorize` 方法時，若動作未獲授權，該方法會擲出 `AuthorizationException`，而授權回應所提供的錯誤訊息將會傳播至 HTTP 回應：
+使用 `Gate::authorize` 方法時，若動作未獲授權，該方法會擲出 `AuthorizationException`，而授權回應所提供的錯誤訊息將會傳遞至 HTTP 回應：
 
 ```php
 Gate::authorize('edit-settings');
@@ -292,7 +292,7 @@ Gate::denyIf(fn (User $user) => $user->banned());
 <a name="generating-policies"></a>
 ### 產生原則
 
-原則是將授權邏輯圍繞特定模型或資源組織起來的類別。例如，如果您的應用程式是一個部落格，您可能會有一個 `App\Models\Post` 模型，以及對應的 `App\Policies\PostPolicy` 來授權建立或更新文章等使用者動作。
+原則是用來圍繞特定模型或資源組織授權邏輯的類別。例如，如果您的應用程式是一個部落格，您可能會有一個 `App\Models\Post` 模型，以及對應的 `App\Policies\PostPolicy` 來授權建立或更新文章等使用者動作。
 
 您可以使用 `make:policy` Artisan 指令來產生原則。產生的原則會放在 `app/Policies` 目錄中。如果您的應用程式沒有此目錄，Laravel 會為您建立它：
 
@@ -433,7 +433,7 @@ if ($response->allowed()) {
 }
 ```
 
-使用 `Gate::authorize` 方法時，若動作未獲授權，該方法會擲出 `AuthorizationException`，而授權回應所提供的錯誤訊息將會傳播至 HTTP 回應：
+使用 `Gate::authorize` 方法時，若動作未獲授權，該方法會擲出 `AuthorizationException`，而授權回應所提供的錯誤訊息將會傳遞至 HTTP 回應：
 
 ```php
 Gate::authorize('update', $post);

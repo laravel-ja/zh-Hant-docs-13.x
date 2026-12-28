@@ -28,7 +28,7 @@
 <a name="laravel-php-requirements"></a>
 ### Laravel PHP 需求
 
-Laravel 13 需要 PHP 8.3 或更高版本。您的伺服器必須執行受支援的 PHP 版本，並具備 Laravel 框架所需的 PHP 擴充功能。
+Laravel 13 需要 PHP 8.3 或更高版本。您的伺服器必須執行支援的 PHP 版本，並具備 Laravel 框架所需的 PHP 擴充功能。
 
 對 Laravel 13 而言，最低的 PHP 需求為：
 
@@ -164,7 +164,7 @@ php artisan config:cache
 這個指令會將 Laravel 的所有設定檔合併為單一快取檔案，大幅減少框架在載入設定值時必須往返檔案系統的次數。
 
 > [!WARNING]
-> 如果您在部署流程中執行 `config:cache` 指令，您應確保只在設定檔內呼叫 `env` 函式。設定一經快取後，`.env` 檔案將不會被載入，而所有針對 `.env` 變數對 `env` 函式的呼叫都會傳回 `null`。
+> 如果您在部署流程中執行 `config:cache` 指令，您應確保只在設定檔內呼叫 `env` 函式。設定一經快取後，`.env` 檔案將不會被載入，而所有以 `env` 函式讀取 `.env` 變數的呼叫都會傳回 `null`。
 
 <a name="caching-events"></a>
 ### 快取事件
@@ -195,13 +195,13 @@ php artisan route:cache
 php artisan view:cache
 ```
 
-這個指令會預先編譯您所有的 Blade 視圖，使其不需要視需要編譯，進而提升每個傳回視圖之請求的效能。
+這個指令會預先編譯您所有的 Blade 視圖，使其不須視需要編譯，進而提升每個傳回視圖之請求的效能。
 
 <a name="reloading-services"></a>
 ## 重新載入服務
 
 > [!NOTE]
-> 當部署到 [Laravel Cloud](https://cloud.laravel.com) 時，不需要使用 `reload` 指令，因為所有服務的優雅重新載入會自動處理。
+> 當部署到 [Laravel Cloud](https://cloud.laravel.com) 時，不需要使用 `reload` 指令，因為系統會自動處理所有服務的優雅重新載入。
 
 部署應用程式的新版本後，任何長時間執行的服務（例如佇列工作者、Laravel Reverb 或 Laravel Octane）都應重新載入／重新啟動，以使用新的程式碼。Laravel 提供了單一的 `reload` Artisan 指令，會終止這些服務：
 
@@ -245,7 +245,7 @@ Laravel 內建了一個健康檢查路由，可用來監控應用程式的狀態
 
 如果您想要一個專為 Laravel 調校、全代管且可自動擴充的部署平台，請參考 [Laravel Cloud](https://cloud.laravel.com)。Laravel Cloud 是一個強健的 Laravel 部署平台，提供代管運算、資料庫、快取與物件儲存。
 
-在 Cloud 上啟動您的 Laravel 應用程式，體驗可擴充的簡潔性所帶來的魅力。Laravel Cloud 由 Laravel 的創作者精心調校，能與框架無縫搭配運作，讓您可以照常撰寫 Laravel 應用程式，就像您習慣的一樣。
+在 Cloud 上啟動您的 Laravel 應用程式，愛上可輕鬆擴充的簡單美好。Laravel Cloud 由 Laravel 的創作者精心調校，能與框架無縫搭配運作，讓您可以照常撰寫 Laravel 應用程式，就像您習慣的一樣。
 
 <a name="laravel-forge"></a>
 #### Laravel Forge

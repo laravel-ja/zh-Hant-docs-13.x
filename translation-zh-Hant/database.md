@@ -17,7 +17,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-幾乎每個現代網頁應用程式都會與資料庫互動。Laravel 讓您使用原始 SQL、[流暢的查詢建構器](/docs/{{version}}/queries)和 [Eloquent ORM](/docs/{{version}}/eloquent)，輕鬆地與各種支援的資料庫互動。目前，Laravel 為五種資料庫提供官方支援：
+幾乎每個現代網頁應用程式都會與資料庫互動。Laravel 讓您使用原始 SQL、[流暢的查詢建構器](/docs/{{version}}/queries)和 [Eloquent ORM](/docs/{{version}}/eloquent)，輕鬆地與各種支援的資料庫互動。目前，Laravel 為五種資料庫提供第一方支援：
 
 <div class="content-list" markdown="1">
 
@@ -73,7 +73,7 @@ DB_FOREIGN_KEYS=false
 mysql://root:password@127.0.0.1/forge?charset=UTF-8
 ```
 
-這些 URL 通常遵循標準的結構慣例：
+這些 URL 通常遵循標準的結構描述慣例：
 
 ```html
 driver://username:password@host:port/database?options
@@ -189,7 +189,7 @@ $users = DB::connection()->usingWritePdo(fn ($connection) => $connection->table(
 
 許多託管 PostgreSQL 供應商會透過 PgBouncer 或連線代理等服務，提供交易模式的連線集區。這些集區非常適合應用程式查詢，但某些結構描述操作、遷移和維護指令需要直接的資料庫連線。
 
-若要在 PostgreSQL 中使用交易集區，請照常設定集區連線，並透過 `direct` 設定選項提供直接連線的詳細資料：
+若要在 PostgreSQL 中使用交易集區，請照常設定集區式連線，並透過 `direct` 設定選項提供直接連線的詳細資料：
 
 ```php
 'pgsql' => [
@@ -206,9 +206,9 @@ $users = DB::connection()->usingWritePdo(fn ($connection) => $connection->table(
 ],
 ```
 
-當 PostgreSQL 連線設定為集區模式時，Laravel 會自動為集區連線啟用模擬的預備陳述式。直接連線會繼承 `direct` 設定中未明確指定的任何選項，且預設使用原生預備陳述式。
+當 PostgreSQL 連線設定為集區模式時，Laravel 會自動為集區式連線啟用模擬的預備陳述式。直接連線會繼承 `direct` 設定中未明確指定的任何選項，且預設使用原生預備陳述式。
 
-Laravel 會自動使用直接連線來執行遷移、結構描述傾印與還原、`db:wipe`、`db:show` 和 `db:table`。當啟用集區模式且已設定直接連線時，`db` 指令預設也會使用直接連線；您可以改為傳遞 `--pooled` 選項來連線至集區連線：
+Laravel 會自動使用直接連線來執行遷移、結構描述傾印與還原、`db:wipe`、`db:show` 和 `db:table`。當啟用集區模式且已設定直接連線時，`db` 指令預設也會使用直接連線；您可以改為傳遞 `--pooled` 選項來連線至集區式連線：
 
 ```shell
 php artisan db --pooled
@@ -311,7 +311,7 @@ DB::insert('insert into users (id, name) values (?, ?)', [1, 'Marc']);
 <a name="running-an-update-statement"></a>
 #### 執行更新陳述式
 
-`update` 方法應使用於更新資料庫中現有的記錄。此方法會傳回陳述式所影響的資料列數：
+`update` 方法應使用於更新資料庫中現有的記錄。此方法會傳回受影響的資料列數：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -447,7 +447,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="monitoring-cumulative-query-time"></a>
 ### 監控累計查詢時間
 
-現代網頁應用程式常見的效能瓶頸之一，是花費在查詢資料庫的時間。所幸，當 Laravel 在單一請求期間花費過多時間查詢資料庫時，可以叫用您選擇的閉包或回呼。若要開始使用，請將查詢時間臨界值（以毫秒為單位）與閉包提供給 `whenQueryingForLongerThan` 方法。您可以在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中叫用此方法：
+現代網頁應用程式常見的效能瓶頸之一，是花費在查詢資料庫的時間。所幸，當應用程式在單一請求期間花費過多時間查詢資料庫時，Laravel 可以叫用您選擇的閉包或回呼。若要開始使用，請將查詢時間臨界值（以毫秒為單位）與閉包提供給 `whenQueryingForLongerThan` 方法。您可以在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中叫用此方法：
 
 ```php
 <?php

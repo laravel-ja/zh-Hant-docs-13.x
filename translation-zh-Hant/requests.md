@@ -218,7 +218,7 @@ $token = $request->bearerToken();
 $ipAddress = $request->ip();
 ```
 
-如果您想擷取 IP 位址陣列，包括由代理轉送的用戶端 IP 位址，您可以使用 `ips` 方法。「原始」用戶端 IP 位址會位於陣列最後：
+如果您想擷取 IP 位址陣列，包括所有由代理轉送的用戶端 IP 位址，您可以使用 `ips` 方法。「原始」用戶端 IP 位址會位於陣列最後：
 
 ```php
 $ipAddresses = $request->ips();
@@ -229,7 +229,7 @@ $ipAddresses = $request->ips();
 <a name="content-negotiation"></a>
 ### 內容協商
 
-Laravel 提供多種方法，透過 `Accept` 標頭檢查傳入請求所請求的內容類型。首先，`getAcceptableContentTypes` 方法會傳回包含請求可接受之所有內容類型的陣列：
+Laravel 提供多種方法，透過 `Accept` 標頭檢查傳入請求所要求的內容類型。首先，`getAcceptableContentTypes` 方法會傳回包含請求可接受之所有內容類型的陣列：
 
 ```php
 $contentTypes = $request->getAcceptableContentTypes();
@@ -344,7 +344,7 @@ $name = $request->input('products.0.name');
 $names = $request->input('products.*.name');
 ```
 
-您可以呼叫 `input` 方法而不傳遞任何引數，以關聯陣列形式擷取所有輸入值：
+您可以呼叫 `input` 方法而不傳遞任何引數，以關聯式陣列形式擷取所有輸入值：
 
 ```php
 $input = $request->input();
@@ -359,13 +359,13 @@ $input = $request->input();
 $name = $request->query('name');
 ```
 
-如果請求的查詢字串值資料不存在，將傳回此方法的第二個引數：
+如果所請求的查詢字串值不存在，將傳回此方法的第二個引數：
 
 ```php
 $name = $request->query('name', 'Helen');
 ```
 
-您可以呼叫 `query` 方法而不傳遞任何引數，以關聯陣列形式擷取所有查詢字串值：
+您可以呼叫 `query` 方法而不傳遞任何引數，以關聯式陣列形式擷取所有查詢字串值：
 
 ```php
 $query = $request->query();
@@ -374,7 +374,7 @@ $query = $request->query();
 <a name="retrieving-json-input-values"></a>
 #### 擷取 JSON 輸入值
 
-將 JSON 請求傳送至您的應用程式時，只要請求的 `Content-Type` 標頭正確設定為 `application/json`，您就可以透過 `input` 方法存取 JSON 資料。您甚至可以使用「點」語法擷取巢狀於 JSON 陣列 / 物件中的值：
+將 JSON 請求傳送至您的應用程式時，只要請求的 `Content-Type` 標頭正確設定為 `application/json`，您就可以透過 `input` 方法存取 JSON 資料。您甚至可以使用「點」記法擷取巢狀於 JSON 陣列 / 物件中的值：
 
 ```php
 $name = $request->input('user.name');
@@ -512,7 +512,7 @@ $products = $request->enums('products', Product::class);
 <a name="retrieving-model-input-values"></a>
 #### 擷取模型輸入值
 
-使用[表單請求](/docs/{{version}}/validation#form-request-validation)時，您可以使用請求輸入中存在的識別碼擷取 Eloquent 模型。`model` 方法若輸入為空或沒有相符的記錄則傳回 `null`，而 `modelOrFail` 方法會擲出 `Illuminate\Database\Eloquent\ModelNotFoundException`。如果輸入值是指識別碼的陣列，您可以使用 `models` 方法擷取相符記錄的 Eloquent 集合：
+使用[表單請求](/docs/{{version}}/validation#form-request-validation)時，您可以使用請求輸入中存在的識別碼擷取 Eloquent 模型。`model` 方法若輸入為空或沒有相符的記錄則傳回 `null`，而 `modelOrFail` 方法會擲出 `Illuminate\Database\Eloquent\ModelNotFoundException`。如果輸入值是識別碼組成的陣列，您可以使用 `models` 方法擷取相符記錄的 Eloquent 集合：
 
 ```php
 use App\Models\User;
@@ -524,7 +524,7 @@ $user = $request->modelOrFail('user_id', User::class);
 $users = $request->models('user_ids', User::class);
 ```
 
-如果您省略模型類別，Laravel 會從輸入索引鍵猜測它，移除任何 `_id` 或 `_ids` 後綴，並將剩餘名稱轉換為其單數「Studly」大小寫形式。模型會從您應用程式的 `Models` 命名空間解析，若不存在此模型，則退回應用程式的根命名空間：
+如果您省略模型類別，Laravel 會從輸入索引鍵猜測它，移除任何 `_id` 或 `_ids` 後綴，並將剩餘名稱轉換為其單數「Studly」大小寫形式。模型會從您應用程式的 `Models` 命名空間解析，若不存在此模型，則改為從應用程式的根命名空間解析：
 
 ```php
 $user = $request->model('user_id'); // App\Models\User
@@ -629,7 +629,7 @@ if ($request->filled('name')) {
 }
 ```
 
-如果您想判斷某個值是否缺失於請求中或是空字串，您可以使用 `isNotFilled` 方法：
+如果您想判斷某個值是否不存在於請求中或為空字串，您可以使用 `isNotFilled` 方法：
 
 ```php
 if ($request->isNotFilled('name')) {
@@ -661,7 +661,7 @@ $request->whenFilled('name', function (string $input) {
 });
 ```
 
-可以傳遞第二個閉包給 `whenFilled` 方法，若指定值不是「已填入」時將執行該閉包：
+可以傳遞第二個閉包給 `whenFilled` 方法，若指定值未填入時將執行該閉包：
 
 ```php
 $request->whenFilled('name', function (string $input) {
@@ -703,7 +703,7 @@ $request->mergeIfMissing(['votes' => 0]);
 <a name="old-input"></a>
 ### 舊輸入
 
-Laravel 允許您在下一個請求期間保留來自上一個請求的輸入。此功能對於在偵測到驗證錯誤後重新填入表單特別有用。然而，如果您使用 Laravel 內建的[驗證功能](/docs/{{version}}/validation)，您可能不需要直接手動使用這些工作階段輸入閃存方法，因為 Laravel 的某些內建驗證設施會自動呼叫它們。
+Laravel 允許您在下一個請求期間保留來自上一個請求的輸入。此功能對於在偵測到驗證錯誤後重新填入表單特別有用。然而，如果您使用 Laravel 內建的[驗證功能](/docs/{{version}}/validation)，您可能不需要直接手動使用這些工作階段輸入閃存方法，因為 Laravel 的某些內建驗證機制會自動呼叫它們。
 
 <a name="flashing-input-to-the-session"></a>
 #### 將輸入閃存至工作階段
@@ -725,7 +725,7 @@ $request->flashExcept('password');
 <a name="flashing-input-then-redirecting"></a>
 #### 閃存輸入然後重新導向
 
-由於您經常會想將輸入閃存到工作階段然後重新導向到上一頁，您可以使用 `withInput` 方法，輕鬆地將輸入閃存串接到重新導向：
+由於您經常會想將輸入閃存到工作階段然後重新導向回上一頁，您可以使用 `withInput` 方法，輕鬆地將輸入閃存串接到重新導向：
 
 ```php
 return redirect('/form')->withInput();
@@ -758,7 +758,7 @@ Laravel 也提供全域的 `old` 輔助函式。如果您在 [Blade 範本](/doc
 <a name="retrieving-cookies-from-requests"></a>
 #### 從請求擷取 Cookie
 
-Laravel 框架建立的所有 Cookie 都會加密並使用驗證碼簽章，這表示如果 Cookie 已被用戶端變更，將被視為無效。若要從請求擷取 Cookie 值，請在 `Illuminate\Http\Request` 執行個體上使用 `cookie` 方法：
+Laravel 框架建立的所有 Cookie 都會加密並使用認證碼簽章，這表示如果 Cookie 已被用戶端變更，將被視為無效。若要從請求擷取 Cookie 值，請在 `Illuminate\Http\Request` 執行個體上使用 `cookie` 方法：
 
 ```php
 $value = $request->cookie('name');
@@ -871,7 +871,7 @@ $path = $request->photo->store('images');
 $path = $request->photo->store('images', 's3');
 ```
 
-如果您不想自動產生檔案名稱，您可以使用 `storeAs` 方法，其接受路徑、檔案名稱與磁碟名稱作為參數：
+如果您不想自動產生檔案名稱，您可以使用 `storeAs` 方法，其接受路徑、檔案名稱與磁碟名稱作為引數：
 
 ```php
 $path = $request->photo->storeAs('images', 'filename.jpg');
@@ -912,12 +912,12 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 ```
 
 > [!NOTE]
-> 如果您使用 AWS Elastic Load Balancing，`headers` 值應為 `Request::HEADER_X_FORWARDED_AWS_ELB`。如果您的負載平衡器使用來自 [RFC 7239](https://www.rfc-editor.org/rfc/rfc7239#section-4) 的標準 `Forwarded` 標頭，`headers` 值應為 `Request::HEADER_FORWARDED`。如需可用於 `headers` 值的常數更多資訊，請參閱 Symfony 關於[信任代理](https://symfony.com/doc/current/deployment/proxies.html)的說明文件。
+> 如果您使用 AWS Elastic Load Balancing，`headers` 值應為 `Request::HEADER_X_FORWARDED_AWS_ELB`。如果您的負載平衡器使用來自 [RFC 7239](https://www.rfc-editor.org/rfc/rfc7239#section-4) 的標準 `Forwarded` 標頭，`headers` 值應為 `Request::HEADER_FORWARDED`。如需更多關於可用於 `headers` 值的常數的資訊，請參閱 Symfony 關於[信任代理](https://symfony.com/doc/current/deployment/proxies.html)的說明文件。
 
 <a name="trusting-all-proxies"></a>
 #### 信任所有代理
 
-如果您使用 Amazon AWS 或其他「雲端」負載平衡器供應商，您可能不知道實際平衡器的 IP 位址。在這種情況下，您可以使用 `*` 來信任所有代理：
+如果您使用 Amazon AWS 或其他「雲端」負載平衡器供應商，您可能不知道實際負載平衡器的 IP 位址。在這種情況下，您可以使用 `*` 來信任所有代理：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

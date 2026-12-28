@@ -263,7 +263,7 @@ php artisan pulse:check
 ```
 
 > [!NOTE]
-> 若要讓 `pulse:check` 處理程序永久在背景中執行，您應該使用像是 Supervisor 的處理程序監控工具，以確保該指令不會停止執行。
+> 若要讓 `pulse:check` 處理程序永久在背景中執行，您應該使用像是 Supervisor 的處理程序監視器，以確保該指令不會停止執行。
 
 由於 `pulse:check` 指令是長時間執行的處理程序，若未重新啟動，它將不會看到您程式碼庫的變更。您應該在應用程式的部署過程中呼叫 `pulse:restart` 指令來優雅地重新啟動它：
 
@@ -309,7 +309,7 @@ Recorders\CacheInteractions::class => [
 <a name="queues-recorder"></a>
 #### 佇列
 
-`Queues` 記錄器會擷取應用程式佇列的資訊，以便顯示在[佇列](#queues-card)。
+`Queues` 記錄器會擷取應用程式佇列的資訊，以便顯示在[佇列](#queues-card)卡片上。
 
 您可以選擇性地調整[取樣率](#sampling)與忽略的任務模式。
 
@@ -415,7 +415,7 @@ Recorders\SlowRequests::class => [
 <a name="servers-recorder"></a>
 #### 伺服器
 
-`Servers` 記錄器會擷取為您的應用程式提供動力之伺服器的 CPU、記憶體與儲存空間使用量，以便顯示在[伺服器](#servers-card)卡片上。此記錄器需要在您希望監控的每一部伺服器上執行 [pulse:check 指令](#capturing-entries)。
+`Servers` 記錄器會擷取支撐您應用程式的伺服器的 CPU、記憶體與儲存空間使用量，以便顯示在[伺服器](#servers-card)卡片上。此記錄器需要在您希望監控的每一部伺服器上執行 [pulse:check 指令](#capturing-entries)。
 
 每部回報的伺服器都必須有唯一的名稱。預設情況下，Pulse 會使用 PHP 的 `gethostname` 函式所傳回的值。如果您希望自訂此名稱，您可以設定 `PULSE_SERVER_NAME` 環境變數：
 
@@ -442,7 +442,7 @@ Pulse 設定檔也允許您自訂所監控的目錄。
 <a name="filtering"></a>
 ### 篩選
 
-如我們所見，許多[記錄器](#recorders)提供透過設定，依傳入項目的值（例如請求的 URL）來「忽略」項目的能力。但有時候，依其他因素（例如目前驗證的使用者）來篩選記錄可能會很有用。若要篩選掉這些記錄，您可以傳遞一個閉包給 Pulse 的 `filter` 方法。通常，`filter` 方法應該在應用程式 `AppServiceProvider` 的 `boot` 方法中呼叫：
+如我們所見，許多[記錄器](#recorders)提供透過設定，依傳入項目的值（例如請求的 URL）來「忽略」項目的能力。但有時候，依其他因素（例如目前通過身分驗證的使用者）來篩選記錄可能會很有用。若要篩選掉這些記錄，您可以傳遞一個閉包給 Pulse 的 `filter` 方法。通常，`filter` 方法應該在應用程式 `AppServiceProvider` 的 `boot` 方法中呼叫：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -471,7 +471,7 @@ Pulse 的設計目標是能直接放入現有的應用程式，而不需要任�
 <a name="using-a-different-database"></a>
 ### 使用不同的資料庫
 
-對於高流量的應用程式，您可能偏好使用專用的資料庫連線給 Pulse，以避免影響您的應用程式資料庫。
+對於高流量的應用程式，您可能偏好為 Pulse 使用專用的資料庫連線，以避免影響您的應用程式資料庫。
 
 您可以透過設定 `PULSE_DB_CONNECTION` 環境變數，來自訂 Pulse 所使用的[資料庫連線](/docs/{{version}}/database#configuration)。
 
@@ -507,7 +507,7 @@ php artisan pulse:work
 ```
 
 > [!NOTE]
-> 若要讓 `pulse:work` 處理程序永久在背景中執行，您應該使用像是 Supervisor 的處理程序監控工具，以確保 Pulse 工作者不會停止執行。
+> 若要讓 `pulse:work` 處理程序永久在背景中執行，您應該使用像是 Supervisor 的處理程序監視器，以確保 Pulse 工作者不會停止執行。
 
 由於 `pulse:work` 指令是長時間執行的處理程序，若未重新啟動，它將不會看到您程式碼庫的變更。您應該在應用程式的部署過程中呼叫 `pulse:restart` 指令來優雅地重新啟動它：
 
@@ -642,7 +642,7 @@ laravel({
 <a name="custom-card-styling-css"></a>
 #### CSS 檔案
 
-對於其他使用情況，包括包含在套件中的 Pulse 卡片，您可以指示 Pulse 載入額外的樣式表，方法是在您的 Livewire 元件上定義 `css` 方法，傳回您的 CSS 檔案路徑：
+對於其他使用情況，包括位於套件中的 Pulse 卡片，您可以指示 Pulse 載入額外的樣式表，方法是在您的 Livewire 元件上定義 `css` 方法，傳回您的 CSS 檔案路徑：
 
 ```php
 class TopSellers extends Card

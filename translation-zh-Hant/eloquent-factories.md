@@ -139,7 +139,7 @@ class FlightFactory extends Factory
 <a name="factory-states"></a>
 ### 工廠狀態
 
-狀態操作方法可讓您定義可套用至模型工廠的獨立修改，並以任意組合套用。例如，您的 `Database\Factories\UserFactory` 工廠可能包含 `suspended` 狀態方法，用來修改其中一個預設屬性值。
+狀態操作方法可讓您定義個別的修改，並以任意組合套用至模型工廠。例如，您的 `Database\Factories\UserFactory` 工廠可能包含 `suspended` 狀態方法，用來修改其中一個預設屬性值。
 
 狀態轉換方法通常會呼叫 Laravel 基底工廠類別提供的 `state` 方法。`state` 方法接受閉包，該閉包會收到為工廠定義的原始屬性陣列，並應傳回要修改的屬性陣列：
 
@@ -199,7 +199,7 @@ class UserFactory extends Factory
 }
 ```
 
-您也可以在狀態方法內註冊工廠回呼，以執行特定於給定狀態的其他工作：
+您也可以在狀態方法內註冊工廠回呼，以執行特定狀態專屬的其他工作：
 
 ```php
 use App\Models\User;
@@ -316,7 +316,7 @@ $users = User::factory()
 
 在此範例中，將會建立五位 `admin` 值為 `Y` 的使用者，以及五位 `admin` 值為 `N` 的使用者。
 
-如有必要，您可以將閉包包含為序列值。每次序列需要新值時，就會叫用該閉包：
+如有必要，您可以將閉包作為序列值。每次序列需要新值時，就會叫用該閉包：
 
 ```php
 use Illuminate\Database\Eloquent\Factories\Sequence;
@@ -369,7 +369,7 @@ $user = User::factory()
     ->create();
 ```
 
-依照慣例，當將 `Post` 模型傳遞給 `has` 方法時，Laravel 會假設 `User` 模型必須有一個定義該關聯的 `posts` 方法。如有必要，您可以明確指定想要操作的關聯名稱：
+依照慣例，將 `Post` 模型傳遞給 `has` 方法時，Laravel 會假設 `User` 模型必須有一個定義該關聯的 `posts` 方法。如有必要，您可以明確指定想要操作的關聯名稱：
 
 ```php
 $user = User::factory()
@@ -536,7 +536,7 @@ $user = User::factory()
     ->create();
 ```
 
-如果您已經有想要附加至正在建立模型的模型執行個體，可以將這些模型執行個體傳遞給 `hasAttached` 方法。在此範例中，相同的三個角色會附加至全部三位使用者：
+如果您已經有想要附加至您正在建立之模型的模型執行個體，可以將這些模型執行個體傳遞給 `hasAttached` 方法。在此範例中，相同的三個角色會附加至全部三位使用者：
 
 ```php
 $roles = Role::factory()->count(3)->create();
@@ -666,7 +666,7 @@ Ticket::factory()
 
 如果您有屬於共同使用者或團隊的模型，您可能會發現 `recycle` 方法特別有用。
 
-`recycle` 方法也接受現有模型的集合。當集合提供給 `recycle` 方法時，工廠需要該類型的模型時，就會從集合中隨機選擇一個模型：
+`recycle` 方法也接受現有模型的集合。當將集合提供給 `recycle` 方法時，工廠每次需要該類型的模型，就會從集合中隨機選擇一個模型：
 
 ```php
 Ticket::factory()

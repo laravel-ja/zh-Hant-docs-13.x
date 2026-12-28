@@ -28,7 +28,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-為了讓您在建置新的 Laravel 應用程式時能有好的開始，我們很樂意提供[應用程式入門套件](https://laravel.com/starter-kits)。這些入門套件讓您在建置下一個 Laravel 應用程式時能有好的開始，並包含註冊與驗證應用程式使用者所需的路由、控制器與視圖。入門套件使用 [Laravel Fortify](/docs/{{version}}/fortify) 來提供身分驗證。
+為了讓您在建置新的 Laravel 應用程式時能有好的開始，我們很樂意提供[應用程式入門套件](https://laravel.com/starter-kits)。這些入門套件讓您在建置下一個 Laravel 應用程式時能有好的開始，並包含註冊應用程式使用者與進行身分驗證所需的路由、控制器與視圖。入門套件使用 [Laravel Fortify](/docs/{{version}}/fortify) 來提供身分驗證。
 
 雖然歡迎您使用這些入門套件，但它們並非必要。您可以只安裝一份全新的 Laravel，從頭開始建置自己的應用程式。無論選擇哪一種方式，我們都知道您會打造出很棒的成果！
 
@@ -117,7 +117,7 @@ composer create-project laravel/agent-kit my-agent
 
 我們的 React 入門套件使用 Inertia 3、React 19、Tailwind 4 與 [shadcn/ui](https://ui.shadcn.com) 建置。如同我們所有的入門套件，所有後端與前端程式碼都存在於您的應用程式中，以允許完整自訂。
 
-大部分的程式碼位於 `resources/js` 目錄中。您可以自由修改任何程式碼，以自訂應用程式的外觀與行為：
+大部分的前端程式碼位於 `resources/js` 目錄中。您可以自由修改任何程式碼，以自訂應用程式的外觀與行為：
 
 ```text
 resources/js/
@@ -135,7 +135,7 @@ resources/js/
 npx shadcn@latest add switch
 ```
 
-在此範例中，該命令會將 Switch 元件發佈至 `resources/js/components/ui/switch.tsx`。元件發佈之後，您就可以在任何頁面中使用它：
+在此範例中，該指令會將 Switch 元件發佈至 `resources/js/components/ui/switch.tsx`。元件發佈之後，您就可以在任何頁面中使用它：
 
 ```jsx
 import { Switch } from "@/components/ui/switch"
@@ -188,7 +188,7 @@ import AuthLayoutTemplate from '@/layouts/auth/auth-split-layout'; // [tl! add]
 
 我們的 Svelte 入門套件使用 Inertia 3、Svelte 5、Tailwind 與 [shadcn-svelte](https://www.shadcn-svelte.com/) 建置。如同我們所有的入門套件，所有後端與前端程式碼都存在於您的應用程式中，以允許完整自訂。
 
-大部分的程式碼位於 `resources/js` 目錄中。您可以自由修改任何程式碼，以自訂應用程式的外觀與行為：
+大部分的前端程式碼位於 `resources/js` 目錄中。您可以自由修改任何程式碼，以自訂應用程式的外觀與行為：
 
 ```text
 resources/js/
@@ -254,7 +254,7 @@ import AuthLayout from '@/layouts/auth/AuthSplitLayout.svelte'; // [tl! add]
 
 我們的 Vue 入門套件使用 Inertia 3、Vue 3 Composition API、Tailwind 與 [shadcn-vue](https://www.shadcn-vue.com/) 建置。如同我們所有的入門套件，所有後端與前端程式碼都存在於您的應用程式中，以允許完整自訂。
 
-大部分的程式碼位於 `resources/js` 目錄中。您可以自由修改任何程式碼，以自訂應用程式的外觀與行為：
+大部分的前端程式碼位於 `resources/js` 目錄中。您可以自由修改任何程式碼，以自訂應用程式的外觀與行為：
 
 ```text
 resources/js/
@@ -323,7 +323,7 @@ import AuthLayout from '@/layouts/auth/AuthSplitLayout.vue'; // [tl! add]
 
 我們的 Livewire 入門套件使用 Livewire 4、Tailwind 與 [Flux UI](https://fluxui.dev/) 建置。如同我們所有的入門套件，所有後端與前端程式碼都存在於您的應用程式中，以允許完整自訂。
 
-大部分的程式碼位於 `resources/views` 目錄中。您可以自由修改任何程式碼，以自訂應用程式的外觀與行為：
+大部分的前端程式碼位於 `resources/views` 目錄中。您可以自由修改任何程式碼，以自訂應用程式的外觀與行為：
 
 ```text
 resources/views
@@ -458,7 +458,7 @@ public function create(array $input): User
 
 入門套件內建雙因素驗證 (2FA)，讓使用者可以使用任何相容於 TOTP 的驗證器應用程式來保護其帳戶。2FA 預設會透過應用程式 `config/fortify.php` 設定檔中的 `Features::twoFactorAuthentication()` 啟用。
 
-`confirm` 選項要求使用者在 2FA 完全啟用之前先驗證一組代碼，而 `confirmPassword` 則要求在啟用或停用 2FA 之前先確認密碼。如需更多詳細資訊，請參閱 [Fortify 的雙因素驗證說明文件](/docs/{{version}}/fortify#two-factor-authentication)。
+`confirm` 選項要求使用者在 2FA 完全啟用之前先驗證一組驗證碼，而 `confirmPassword` 則要求在啟用或停用 2FA 之前先確認密碼。如需更多詳細資訊，請參閱 [Fortify 的雙因素驗證說明文件](/docs/{{version}}/fortify#two-factor-authentication)。
 
 <a name="rate-limiting"></a>
 ### 速率限制
@@ -477,11 +477,11 @@ RateLimiter::for('login', function ($request) {
 <a name="teams"></a>
 ## 團隊
 
-React、Svelte、Vue 與 Livewire 入門套件也可以產生為支援團隊功能。啟用團隊功能後，每位使用者會屬於一個或多個團隊，並擁有目前的團隊。在註冊期間，新使用者會自動獲得一個個人團隊。入門套件也包含團隊管理畫面，可用來建立團隊、在團隊之間切換、邀請成員以及更新團隊詳細資料。
+React、Svelte、Vue 與 Livewire 入門套件也可以在產生時加入團隊支援。啟用團隊功能後，每位使用者會屬於一個或多個團隊，並擁有目前的團隊。在註冊期間，新使用者會自動獲得一個個人團隊。入門套件也包含團隊管理畫面，可用來建立團隊、在團隊之間切換、邀請成員以及更新團隊詳細資料。
 
-當路由的範圍限定於目前的團隊時，目前團隊的 slug 會包含在 URL 中。例如，儀表板路由會變成 `/{current_team}/dashboard`，而團隊管理頁面則使用像是 `settings/teams/{team}` 的路由。使用 `{current_team}` 與 `{team}` 路由參數時，入門套件會在允許存取路由之前，自動確認已驗證的使用者屬於所請求的團隊。
+當路由的範圍限定於目前的團隊時，目前團隊的 slug 會包含在 URL 中。例如，儀表板路由會變成 `/{current_team}/dashboard`，而團隊管理頁面則使用像是 `settings/teams/{team}` 的路由。使用 `{current_team}` 與 `{team}` 路由參數時，入門套件會在允許存取路由之前，自動確認通過身分驗證的使用者屬於所請求的團隊。
 
-為了讓產生可辨識團隊的 URL 更加方便，入門套件會為已驗證使用者目前的團隊註冊 URL 預設值。這可讓像是 `route('dashboard')` 這類輔助函式的呼叫自動包含目前團隊的 slug。當使用者登入、註冊或切換團隊時，入門套件會更新目前的團隊並重新整理這些 URL 預設值，讓產生的連結持續使用正確的團隊情境。
+為了讓產生包含團隊資訊的 URL 更加方便，入門套件會為已驗證使用者目前的團隊註冊 URL 預設值。這可讓像是 `route('dashboard')` 這類輔助函式的呼叫自動包含目前團隊的 slug。當使用者登入、註冊或切換團隊時，入門套件會更新目前的團隊並重新整理這些 URL 預設值，讓產生的連結持續使用正確的團隊情境。
 
 在建立或重新命名團隊時，入門套件也會防止使用者選擇可能產生不安全或衝突路由區段的保留名稱。例如，可能會與 `settings`、`login` 或 `dashboard` 等路由前綴衝突的名稱不得使用。
 
@@ -506,7 +506,7 @@ React、Svelte、Vue 與 Livewire 入門套件也可以產生為支援團隊功�
 <a name="configuring-your-workos-starter-kit"></a>
 ### 設定您的 WorkOS 入門套件
 
-使用由 WorkOS 驅動的入門套件建立新應用程式之後，您應該在應用程式的 `.env` 檔案中設定 `WORKOS_CLIENT_ID`、`WORKOS_API_KEY` 與 `WORKOS_REDIRECT_URL` 環境變數。這些變數應與您應用程式在 WorkOS 儀表板中提供給您的值相符：
+使用由 WorkOS 驅動的入門套件建立新應用程式之後，您應該在應用程式的 `.env` 檔案中設定 `WORKOS_CLIENT_ID`、`WORKOS_API_KEY` 與 `WORKOS_REDIRECT_URL` 環境變數。這些變數應與 WorkOS 儀表板中為您的應用程式提供的值相符：
 
 ```ini
 WORKOS_CLIENT_ID=your-client-id
@@ -519,7 +519,7 @@ WORKOS_REDIRECT_URL="${APP_URL}/authenticate"
 <a name="configuring-authkit-authentication-methods"></a>
 #### 設定 AuthKit 身分驗證方法
 
-使用由 WorkOS 驅動的入門套件時，我們建議您在應用程式的 WorkOS AuthKit 組態設定中停用「Email + Password」身分驗證，讓使用者只能透過社群身分驗證服務提供者、通行密鑰、「Magic Auth」與 SSO 進行身分驗證。這可讓您的應用程式完全避免處理使用者密碼。
+使用由 WorkOS 驅動的入門套件時，我們建議您在應用程式的 WorkOS AuthKit 設定中停用「Email + Password」身分驗證，讓使用者只能透過社群身分驗證服務提供者、通行密鑰、「Magic Auth」與 SSO 進行身分驗證。這可讓您的應用程式完全避免處理使用者密碼。
 
 <a name="configuring-authkit-session-timeouts"></a>
 #### 設定 AuthKit 工作階段逾時
@@ -544,7 +544,7 @@ composer dev:ssr
 <a name="community-maintained-starter-kits"></a>
 ### 社群維護的入門套件
 
-使用 Laravel 安裝程式建立新的 Laravel 應用程式時，您可以將任何在 Packagist 上可用的社群維護入門套件提供給 `--using` 旗標：
+使用 Laravel 安裝程式建立新的 Laravel 應用程式時，您可以透過 `--using` 旗標指定 Packagist 上任何可用的社群維護入門套件：
 
 ```shell
 laravel new my-app --using=example/starter-kit
@@ -553,7 +553,7 @@ laravel new my-app --using=example/starter-kit
 <a name="creating-starter-kits"></a>
 #### 建立入門套件
 
-為了確保您的入門套件可供其他人使用，您需要將其發佈至 [Packagist](https://packagist.org)。您的入門套件應在其 `.env.example` 檔案中定義所需的環境變數，而任何必要的安裝後命令則應列在入門套件 `composer.json` 檔案的 `post-create-project-cmd` 陣列中。
+為了確保您的入門套件可供其他人使用，您需要將其發佈至 [Packagist](https://packagist.org)。您的入門套件應在其 `.env.example` 檔案中定義所需的環境變數，而任何必要的安裝後指令則應列在入門套件 `composer.json` 檔案的 `post-create-project-cmd` 陣列中。
 
 <a name="faqs"></a>
 ### 常見問題

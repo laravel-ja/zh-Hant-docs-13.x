@@ -12,9 +12,9 @@
 <a name="introduction"></a>
 ## 簡介
 
-Laravel 在設計時就考量到測試。事實上，[Pest](https://pestphp.com) 與 [PHPUnit](https://phpunit.de) 的測試支援已內建其中，而且您的應用程式也已經設定好 `phpunit.xml` 檔案。此框架還附帶了方便的輔助方法，讓您能夠以具表達力的方式測試您的應用程式。
+Laravel 在設計時就考量到測試。事實上，[Pest](https://pestphp.com) 與 [PHPUnit](https://phpunit.de) 的測試支援已內建其中，而且您的應用程式也已經設定好 `phpunit.xml` 檔案。此框架還附帶了方便的輔助方法，讓您能夠清楚地表達並測試您的應用程式。
 
-預設情況下，您應用程式的 `tests` 目錄包含兩個目錄：`Feature` 與 `Unit`。單元測試是專注於程式碼中極小且獨立部分的測試。事實上，大多數單元測試可能只專注於單一方法。您 "Unit" 測試目錄中的測試不會啟動您的 Laravel 應用程式，因此無法存取您應用程式的資料庫或其他框架服務。
+預設情況下，您應用程式的 `tests` 目錄包含兩個目錄：`Feature` 與 `Unit`。單元測試是專注於程式碼中極小且獨立部分的測試。事實上，大多數單元測試可能只專注於單一方法。您「Unit」測試目錄中的測試不會啟動您的 Laravel 應用程式，因此無法存取您應用程式的資料庫或其他框架服務。
 
 功能測試可以測試您程式碼中較大的部分，包括數個物件之間如何互動，甚至是對 JSON 端點發出完整的 HTTP 請求。**一般而言，您大部分的測試應該是功能測試。這類測試最能讓您確信您的系統整體而言正按預期運作。**
 
@@ -30,7 +30,7 @@ Laravel 在設計時就考量到測試。事實上，[Pest](https://pestphp.com)
 <a name="the-env-testing-environment-file"></a>
 #### `.env.testing` 環境檔案
 
-此外，您可以在專案根目錄中建立 `.env.testing` 檔案。當執行 Pest 與 PHPUnit 測試，或是以 `--env=testing` 選項執行 Artisan 指令時，此檔案將會取代 `.env` 檔案來使用。
+此外，您可以在專案根目錄中建立 `.env.testing` 檔案。當執行 Pest 與 PHPUnit 測試，或是以 `--env=testing` 選項執行 Artisan 指令時，將會改用此檔案，而不使用 `.env` 檔案。
 
 <a name="creating-tests"></a>
 ## 建立測試
@@ -135,7 +135,7 @@ php artisan test --testsuite=Feature --stop-on-failure
 <a name="running-tests-in-parallel"></a>
 ### 平行執行測試
 
-預設情況下，Laravel 與 Pest / PHPUnit 會在單一處理程序中依序執行您的測試。不過，您可以透過在多個處理程序之間同時執行測試，大幅減少執行測試所需的時間。首先，您應該將 `brianium/paratest` Composer 套件安裝為 "dev" 相依套件。然後，在執行 `test` Artisan 指令時加入 `--parallel` 選項：
+預設情況下，Laravel 與 Pest / PHPUnit 會在單一處理程序中依序執行您的測試。不過，您可以透過在多個處理程序之間同時執行測試，大幅減少執行測試所需的時間。首先，您應該將 `brianium/paratest` Composer 套件安裝為「dev」相依套件。然後，在執行 `test` Artisan 指令時加入 `--parallel` 選項：
 
 ```shell
 composer require brianium/paratest --dev
@@ -214,7 +214,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="accessing-the-parallel-testing-token"></a>
 #### 存取平行測試權杖
 
-如果您想從應用程式測試程式碼中的任何其他位置存取目前的平行處理程序 "token"，可以使用 `token` 方法。此權杖是單一測試處理程序的唯一字串識別碼，可用來在平行測試處理程序之間區隔資源。例如，Laravel 會自動將此權杖附加到每個平行測試處理程序所建立之測試資料庫的結尾：
+如果您想從應用程式測試程式碼中的任何其他位置存取目前的平行處理程序「權杖」，可以使用 `token` 方法。此權杖是單一測試處理程序的唯一字串識別碼，可用來在平行測試處理程序之間區隔資源。例如，Laravel 會自動將此權杖附加到每個平行測試處理程序所建立之測試資料庫的結尾：
 
     $token = ParallelTesting::token();
 
@@ -242,7 +242,7 @@ php artisan test --coverage --min=80.3
 <a name="profiling-tests"></a>
 ### 效能剖析測試
 
-Artisan 測試執行器也包含一個方便的機制，可列出您應用程式中執行最慢的測試。以 `--profile` 選項叫用 `test` 指令，就會為您呈現最慢的十個測試清單，讓您輕鬆調查哪些測試可以改進，以加快測試套件的執行速度：
+Artisan 測試執行器也包含一個方便的機制，可列出您應用程式中執行最慢的測試。以 `--profile` 選項叫用 `test` 指令，就會為您呈現最慢的十個測試清單，讓您輕鬆找出哪些測試可以改進，以加快測試套件的執行速度：
 
 ```shell
 php artisan test --profile
@@ -251,7 +251,7 @@ php artisan test --profile
 <a name="configuration-caching"></a>
 ## 設定快取
 
-執行測試時，Laravel 會為每個個別測試方法啟動應用程式。如果沒有快取的設定檔案，您應用程式中的每個設定檔案都必須在測試開始時載入。若要在單次執行中建立設定一次並將其重複用於所有測試，您可以使用 `Illuminate\Foundation\Testing\WithCachedConfig` trait：
+執行測試時，Laravel 會為每個個別測試方法啟動應用程式。如果沒有快取的設定檔案，您應用程式中的每個設定檔案都必須在測試開始時載入。若要建立一次設定，並在同一輪執行的所有測試中重複使用，您可以使用 `Illuminate\Foundation\Testing\WithCachedConfig` trait：
 
 ```php tab=Pest
 <?php

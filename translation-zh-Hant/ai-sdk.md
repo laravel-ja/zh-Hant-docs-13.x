@@ -9,7 +9,7 @@
     - [服務提供者支援](#provider-support)
 - [代理](#agents)
     - [提示](#prompting)
-    - [對話內容](#conversation-context)
+    - [對話情境](#conversation-context)
     - [結構化輸出](#structured-output)
     - [附件](#attachments)
     - [串流](#streaming)
@@ -45,9 +45,9 @@
     - [從集合中選擇](#choosing-from-collections)
 - [檔案](#files)
     - [在對話中使用已儲存的檔案](#using-stored-files-in-conversations)
-- [向量儲存](#vector-stores)
-    - [將檔案加入儲存](#adding-files-to-stores)
-    - [列出儲存中的文件](#listing-store-documents)
+- [向量存放區](#vector-stores)
+    - [將檔案加入存放區](#adding-files-to-stores)
+    - [列出存放區中的文件](#listing-store-documents)
 - [使用量](#usage)
 - [容錯移轉](#failover)
 - [測試](#testing)
@@ -59,7 +59,7 @@
     - [重新排序](#testing-reranking)
     - [分類](#testing-classification)
     - [檔案](#testing-files)
-    - [向量儲存](#testing-vector-stores)
+    - [向量存放區](#testing-vector-stores)
 - [事件](#events)
 
 <a name="introduction"></a>
@@ -93,7 +93,7 @@ php artisan migrate
 <a name="configuration"></a>
 ### 設定
 
-您可以在應用程式的 `config/ai.php` 設定檔中定義 AI 服務提供者的憑證，或是在應用程式的 `.env` 檔案中定義為環境變數：
+您可以在應用程式的 `config/ai.php` 設定檔中定義 AI 服務提供者的認證資料，或是在應用程式的 `.env` 檔案中定義為環境變數：
 
 ```ini
 ANTHROPIC_API_KEY=
@@ -147,7 +147,7 @@ XAI_API_KEY=
 <a name="openai-compatible-providers"></a>
 ### 與 OpenAI 相容的服務提供者
 
-如果您使用的是與 OpenAI 相容的 API，例如 LM Studio、vLLM、Together、Fireworks 或本機閘道，您可以設定 `openai-compatible` 服務提供者。`url` 選項為必填，而 `key` 選項為選填，提供時會以 bearer token 傳送：
+如果您使用的是與 OpenAI 相容的 API，例如 LM Studio、vLLM、Together、Fireworks 或本機閘道，您可以設定 `openai-compatible` 服務提供者。`url` 選項為必填，而 `key` 選項為選填，提供時會以 Bearer 權杖傳送：
 
 ```php
 'providers' => [
@@ -180,7 +180,7 @@ agent()->prompt('What is Laravel?', provider: 'local', model: 'local-model');
 ],
 ```
 
-您可以在設定中定義 `headers` 陣列，為該服務提供者送出的每個請求加入自訂 HTTP 標頭。當端點除了 bearer token 之外還需要額外的識別或身分驗證標頭時，這會很有用：
+您可以在設定中定義 `headers` 陣列，為該服務提供者送出的每個請求加入自訂 HTTP 標頭。當端點除了 Bearer 權杖之外還需要額外的識別或身分驗證標頭時，這會很有用：
 
 ```php
 'local' => [
@@ -256,7 +256,7 @@ agent()->prompt('What is Laravel?', provider: 'local', model: 'local-model');
 <a name="on-demand-providers"></a>
 ### 隨選服務提供者
 
-有時您可能需要使用未定義在應用程式設定檔中的服務提供者憑證，例如在多租用戶應用程式中為每個租用戶儲存在資料庫裡的 API 金鑰。您可以使用 `Ai::build` 方法從設定陣列建立服務提供者。該陣列的結構應該與應用程式 `config/ai.php` 設定檔中的服務提供者項目相同：
+有時您可能需要使用未定義在應用程式設定檔中的服務提供者認證資料，例如在多租用戶應用程式中為每個租用戶儲存在資料庫裡的 API 金鑰。您可以使用 `Ai::build` 方法從設定陣列建立服務提供者。該陣列的結構應該與應用程式 `config/ai.php` 設定檔中的服務提供者項目相同：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -333,7 +333,7 @@ Lab::Gemini;
 <a name="agents"></a>
 ## 代理
 
-代理是在 Laravel AI SDK 中與 AI 服務提供者互動的基本建構區塊。每個代理都是一個專用的 PHP 類別，封裝了與大型語言模型互動所需的指示、對話內容、工具與輸出結構定義。您可以將代理視為專精的助理 —— 銷售教練、文件分析器、支援機器人 —— 您只需設定一次，就能在整個應用程式中依需要向它下提示。
+代理是在 Laravel AI SDK 中與 AI 服務提供者互動的基本建構區塊。每個代理都是一個專用的 PHP 類別，封裝了與大型語言模型互動所需的指示、對話情境、工具與輸出結構描述。您可以將代理視為專精的助理 —— 銷售教練、文件分析器、支援機器人 —— 您只需設定一次，就能在整個應用程式中依需要向它下提示。
 
 您可以透過 `make:agent` Artisan 指令建立代理：
 
@@ -343,7 +343,7 @@ php artisan make:agent SalesCoach
 php artisan make:agent SalesCoach --structured
 ```
 
-在產生的代理類別中，您可以定義系統提示／指示、訊息內容、可用工具與輸出結構定義（若適用）：
+在產生的代理類別中，您可以定義系統提示／指示、訊息內容、可用工具與輸出結構描述（若適用）：
 
 ```php
 <?php
@@ -480,9 +480,9 @@ $response->raw?->json('usage.cost');
 > **注意：** 在串流回應時、使用 Bedrock 服務提供者時（它透過 AWS SDK 而非 HTTP 用戶端執行 API 呼叫）、完全由[快取](#caching-embeddings)提供的嵌入、序列化後的回應，以及模擬回應（除非透過 `withRawResponse` 明確提供），`raw` 屬性會是 `null`。
 
 <a name="conversation-context"></a>
-### 對話內容
+### 對話情境
 
-如果您的代理實作了 `Conversational` 介面，您可以使用 `messages` 方法回傳先前的對話內容（若適用）：
+如果您的代理實作了 `Conversational` 介面，您可以使用 `messages` 方法回傳先前的對話情境（若適用）：
 
 ```php
 /**
@@ -557,7 +557,7 @@ $response = (new SalesCoach)->forUser($user)->prompt('Hello!');
 $conversationId = $response->conversationId;
 ```
 
-對話 ID 會傳回在回應上，您可以將其儲存以供日後參照。如果您想使用 Eloquent 取出使用者的所有對話，可以將 `HasConversations` trait 加入您的使用者模型：
+對話 ID 會隨回應一併傳回，您可以將其儲存以供日後參照。如果您想使用 Eloquent 擷取使用者的所有對話，可以將 `HasConversations` trait 加入您的使用者模型：
 
 ```php
 <?php
@@ -597,7 +597,7 @@ $response = (new SalesCoach)
     ->prompt('Hello!');
 ```
 
-使用 `RemembersConversations` trait 時，先前的訊息會自動載入，並在下提示時包含在對話內容中。每次互動後，新訊息（使用者與助理雙方）會自動儲存。每個回應也會包含所儲存之對話與訊息的 ID：
+使用 `RemembersConversations` trait 時，先前的訊息會自動載入，並在下提示時包含在對話情境中。每次互動後，新訊息（使用者與助理雙方）會自動儲存。每個回應也會包含所儲存之對話與訊息的 ID：
 
 ```php
 $response->conversationId;
@@ -660,7 +660,7 @@ $participant = $conversation->participant;
 <a name="inspecting-stored-conversations"></a>
 #### 檢視已儲存的對話
 
-向使用者顯示對話時，您通常需要訊息 ID、時間戳記與工具呼叫等詳細資訊。您可以從服務容器解析對話儲存庫，以讀取已儲存的訊息，而不必直接查詢 AI SDK 的資料表：
+向使用者顯示對話時，您通常需要訊息 ID、時間戳記與工具呼叫等詳細資訊。您可以從服務容器解析對話存放區，以讀取已儲存的訊息，而不必直接查詢 AI SDK 的資料表：
 
 ```php
 use Laravel\Ai\Contracts\ConversationStore;
@@ -697,7 +697,7 @@ $message->toolResults();
 
 `status` 屬性包含一個 `Laravel\Ai\Enums\MessageStatus` 執行個體。中途失敗的輪次會以 `Failed` 儲存，並保留它已經完成的步驟，因此在失敗之前執行過的工具呼叫仍會留在歷史記錄中。當對話繼續時，任何沒有記錄結果的工具呼叫都會以「已中斷」標記傳送給模型，因為 Laravel 無法判斷它是否執行過。
 
-在透過應用程式前端提供的 ID 繼續對話之前，您應該驗證該對話是否為指定的參與者儲存：
+在透過應用程式前端提供的 ID 繼續對話之前，您應該驗證該對話是否屬於指定的參與者：
 
 ```php
 abort_unless($store->conversationBelongsTo(
@@ -705,7 +705,7 @@ abort_unless($store->conversationBelongsTo(
 ), 403);
 ```
 
-如果最近一輪暫停並等待[工具核准](#human-tool-approval)，您可以在重新載入頁面後呈現其待處理的工具呼叫，而不必恢復執行：
+如果最近一輪暫停並等待[工具核准](#human-tool-approval)，您可以在重新載入頁面後渲染其待定的工具呼叫，而不必恢復執行：
 
 ```php
 foreach ($store->pendingApprovalsFor($conversationId) as $approval) {
@@ -713,7 +713,7 @@ foreach ($store->pendingApprovalsFor($conversationId) as $approval) {
 }
 ```
 
-這些方法由 `PaginatesConversations`、`VerifiesConversationOwnership` 與 `ResolvesPendingApprovals` 契約定義。內建的資料庫儲存庫實作了這三者，而自訂儲存庫可以只實作它需要的契約。
+這些方法由 `PaginatesConversations`、`VerifiesConversationOwnership` 與 `ResolvesPendingApprovals` 契約定義。內建的資料庫存放區實作了這三者，而自訂存放區可以只實作它需要的契約。
 
 <a name="structured-output"></a>
 ### 結構化輸出
@@ -814,7 +814,7 @@ public function schema(JsonSchema $schema): array
 }
 ```
 
-如果某個值可能符合數種結構定義中的其中一種，請使用 `anyOf` 方法：
+如果某個值可能符合數種結構描述中的其中一種，請使用 `anyOf` 方法：
 
 ```php
 public function schema(JsonSchema $schema): array
@@ -999,12 +999,12 @@ Route::post('/chat', function (Request $request) {
 });
 ```
 
-如果請求包含[核准決定](#human-tool-approval)，代理會使用這些決定來恢復執行。否則，代理會以該請求最新的使用者訊息與附件下提示。`protocol` 方法會傳回用戶端所使用的協定。
+如果請求包含[核准決定](#human-tool-approval)，代理會使用這些決定來恢復執行。否則，代理會以該請求最新的使用者訊息與附件作為提示。`protocol` 方法會傳回用戶端所使用的協定。
 
 > [!NOTE]
 > 實作 `Conversational` 介面的代理會自行載入歷史記錄，因此可以省略 `withMessages` 方法。
 
-`AgentUserInteraction::chat` 方法為 AG-UI 用戶端提供相同的 API，另外還提供請求的 thread 與 run ID：
+`AgentUserInteraction::chat` 方法為 AG-UI 用戶端提供相同的 API，另外還提供請求的討論串與 run ID：
 
 ```php
 use Laravel\Ai\AgentUserInteraction\AgentUserInteraction;
@@ -1194,7 +1194,7 @@ public function tools(): iterable
 <a name="runtime-tool-overrides"></a>
 #### 執行階段工具覆寫
 
-`withTools` 方法可用來取代代理執行個體所宣告的工具。這對於依租用戶區分或由功能旗標控制的工具集很有用：
+`withTools` 方法可用來取代代理執行個體所宣告的工具。這對於依租戶區分或由功能旗標控制的工具集很有用：
 
 ```php
 $response = (new SupportAgent)
@@ -1213,7 +1213,7 @@ $response = (new SupportAgent)
 <a name="validating-tool-arguments"></a>
 #### 驗證工具引數
 
-雖然工具的結構定義會限制模型可以提供的引數，您仍可以使用請求的 `validate` 方法來驗證傳入的引數：
+雖然工具的結構描述會限制模型可以提供的引數，您仍可以使用請求的 `validate` 方法來驗證傳入的引數：
 
 ```php
 public function handle(Request $request): Stringable|string
@@ -1281,9 +1281,9 @@ public function tools(): iterable
 }
 ```
 
-第一個引數是 Eloquent 模型類別，第二個引數是包含向量嵌入的欄。
+第一個引數是 Eloquent 模型類別，第二個引數是包含向量嵌入的欄位。
 
-您也可以提供介於 `0.0` 與 `1.0` 之間的最低相似度門檻，以及用來自訂查詢的閉包：
+您也可以提供介於 `0.0` 與 `1.0` 之間的最低相似度臨界值，以及用來自訂查詢的閉包：
 
 ```php
 SimilaritySearch::usingModel(
@@ -1325,7 +1325,7 @@ SimilaritySearch::usingModel(Document::class, 'embedding')
 <a name="deferred-tool-loading"></a>
 ### 延遲載入工具
 
-預設情況下，代理公開的每個工具都會隨每次請求傳送給服務提供者。當代理提供大量工具時，這會消耗 token，並可能降低模型選擇工具的準確度。在 OpenAI、Azure 或 Anthropic 上使用 `ToolSearch` 服務提供者工具，您可以延遲工具定義，讓服務提供者只在需要時才載入它們：
+預設情況下，代理公開的每個工具都會隨每次請求傳送給服務提供者。當代理提供大量工具時，這會消耗詞元，並可能降低模型選擇工具的準確度。在 OpenAI、Azure 或 Anthropic 上使用 `ToolSearch` 服務提供者工具，您可以延遲工具定義，讓服務提供者只在需要時才載入它們：
 
 ```php
 use App\Ai\Tools\RefundOrder;
@@ -1449,7 +1449,7 @@ public function tools(): iterable
 }
 ```
 
-關於建立與驗證 MCP 用戶端的更多資訊（包括 bearer token 與 OAuth），請參閱 [MCP 用戶端文件](/docs/{{version}}/mcp#client)。
+關於建立 MCP 用戶端與進行身分驗證的更多資訊（包括 Bearer 權杖與 OAuth），請參閱 [MCP 用戶端文件](/docs/{{version}}/mcp#client)。
 
 <a name="skills"></a>
 ### 技能
@@ -1579,7 +1579,7 @@ public function tools(): iterable
 <a name="file-search"></a>
 #### 檔案搜尋
 
-`FileSearch` 服務提供者工具讓代理搜尋[檔案](#files)，這些檔案儲存在[向量儲存](#vector-stores)中。這透過讓代理在您上傳的文件中搜尋相關資訊，實現了檢索增強生成（RAG）。
+`FileSearch` 服務提供者工具讓代理搜尋[檔案](#files)，這些檔案儲存在[向量存放區](#vector-stores)中。這透過讓代理在您上傳的文件中搜尋相關資訊，實現了檢索增強生成（RAG）。
 
 **支援的服務提供者：** OpenAI、Azure、Gemini、xAI
 
@@ -1594,7 +1594,7 @@ public function tools(): iterable
 }
 ```
 
-您可以提供多個向量儲存 ID，以跨多個儲存搜尋：
+您可以提供多個向量存放區 ID，以跨多個存放區搜尋：
 
 ```php
 new FileSearch(stores: ['store_1', 'store_2']);
@@ -1624,7 +1624,7 @@ new FileSearch(stores: ['store_id'], where: fn (FileSearchQuery $query) =>
 <a name="code-execution"></a>
 #### 程式碼執行
 
-`CodeExecution` 服務提供者工具讓代理在 AI 服務提供者託管的沙箱中執行程式碼。這對於執行計算與分析資料很有用。
+`CodeExecution` 服務提供者工具讓代理在 AI 服務提供者託管的沙箱環境中執行程式碼。這對於執行計算與分析資料很有用。
 
 **支援的服務提供者：** Anthropic、OpenAI、Azure、Gemini、xAI、Groq
 
@@ -1637,7 +1637,7 @@ public function tools(): iterable
 }
 ```
 
-使用 OpenAI 或 Azure 時，您可以透過服務提供者選項讓[已儲存的檔案](#files)可供沙箱使用：
+使用 OpenAI 或 Azure 時，您可以透過服務提供者選項讓[已儲存的檔案](#files)可供沙箱環境使用：
 
 ```php
 (new CodeExecution)->withProviderOptions([
@@ -1725,7 +1725,7 @@ class RefundsAgent implements Agent, CanActAsTool, HasTools
 > [!WARNING]
 > 子代理目前不支援需要[人工核准](#human-tool-approval)的工具。如果子代理的工具需要核准，子代理會暫停。然而父代理會收到一般的工具結果並繼續執行，而不會通知您的應用程式有待核准的項目。請在頂層代理上註冊需要核准的工具。
 
-當父代理正在[串流](#streaming)時，其子代理也會串流，除非它們產生[結構化輸出](#structured-output)。對於串流的子代理，父代理會發出預備的 `ToolResult` 事件，其中包含子代理迄今產生的文字。工具呼叫的最終結果會接在這些事件之後，因此您在逐一走訪事件時可以略過預備事件：
+當父代理正在[串流](#streaming)時，其子代理也會串流，除非它們產生[結構化輸出](#structured-output)。對於串流的子代理，父代理會發出預備的 `ToolResult` 事件，其中包含子代理迄今產生的文字。工具呼叫的最終結果會接在這些事件之後，因此您在手動逐一走訪事件時可以略過預備事件：
 
 ```php
 use Laravel\Ai\Streaming\Events\ToolResult;
@@ -1873,7 +1873,7 @@ public function handle(PendingStep $step, Closure $next)
 <a name="stopping-runs"></a>
 #### 停止執行
 
-若要在下一次模型呼叫之前結束代理的執行，請使用 `Stop` 中介層。例如，您可以在使用者按下「停止」按鈕時，或執行達到輸入 token 預算時停止執行。回應會保留已完成的步驟與它們合併的使用量：
+若要在下一次模型呼叫之前結束代理的執行，請使用 `Stop` 中介層。例如，您可以在使用者按下「停止」按鈕時，或執行達到輸入詞元預算時停止執行。回應會保留已完成的步驟與它們合併的使用量：
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -1941,7 +1941,7 @@ $response = agent(
 您可以使用 PHP 屬性來設定代理的文字產生選項。可用的屬性如下：
 
 - `MaxSteps`：代理在使用工具時可採用的最大步驟數。
-- `MaxTokens`：模型可產生的最大 token 數。
+- `MaxTokens`：模型可產生的最大詞元數。
 - `Model`：代理應使用的模型。
 - `Provider`：代理要使用的 AI 服務提供者（或用於容錯移轉的多個服務提供者）。
 - `Temperature`：產生時使用的取樣溫度（0.0 至 1.0）。
@@ -2093,7 +2093,7 @@ $response->usage->cacheReadInputTokens;
 $response->usage->cacheWriteInputTokens;
 ```
 
-這兩個計數都是輸入 token 總數的子集，[使用量文件](#usage)中有進一步說明。
+這兩個計數都是輸入詞元總數的子集，[使用量說明文件](#usage)中有進一步說明。
 
 `anthropic` 與 `bedrock` 服務提供者只在有要求時才快取。`CacheInstructions` 與 `CacheToolDefinitions` 屬性會在代理的指示與工具定義結尾放置快取中斷點，讓每次對話都從快取讀取該前綴，而不再重新寫入：
 
@@ -2111,7 +2111,7 @@ class SalesCoach implements Agent
 }
 ```
 
-如果您的指示在每次請求時都會變更（例如指示中內嵌了目前日期），請只使用 `CacheToolDefinitions`。快取每次請求都會變更的前綴，會在每次建立新的快取項目，因此您付費寫入快取卻永遠不會重複使用它。
+如果您的指示在每次請求時都會變更（例如指示中內嵌了目前日期），請只使用 `CacheToolDefinitions`。快取每次請求都會變更的前綴，每次都會建立新的快取項目，因此您付費寫入快取卻永遠不會重複使用它。
 
 不支援這些屬性的服務提供者會忽略它們，因此代理在使用[容錯移轉](#failover)時可以安全地宣告它們。
 
@@ -2242,7 +2242,7 @@ $response = (new FileAssistant)
 ```
 
 > [!WARNING]
-> 暫停的輪次是以其對話與待處理的工具呼叫來比對，而不是以暫停它們的參與者來比對。因此，您的應用程式應該在恢復對話之前授權存取該對話（如[完整核准流程](#complete-approval-flow)所示），或使用對話儲存庫的 `conversationBelongsTo` 方法驗證存取權。
+> 暫停的輪次是以其對話與待處理的工具呼叫來比對，而不是以暫停它們的參與者來比對。因此，您的應用程式應該在恢復對話之前授權存取該對話（如[完整核准流程](#complete-approval-flow)所示），或使用對話存放區的 `conversationBelongsTo` 方法驗證存取權。
 
 布林值 `true` 與 `false` 可以作為核准與拒絕的簡寫。每個待處理的工具呼叫都必須收到一個決定。未知、缺少或先前已解決的工具呼叫 ID 都會導致擲出 `ApprovalMismatchException`。您可以使用 `approveRemaining` 或 `rejectRemaining` 方法，為沒有明確決定的呼叫提供預設值：
 
@@ -2256,7 +2256,7 @@ $response = (new FileAssistant)
     ->prompt($decisions);
 ```
 
-附有結果的拒絕（例如 `Decision::reject('Not approved.')`）會傳回給模型，讓它可以繼續回應。沒有結果的拒絕會在記錄該拒絕之後停止產生迴圈。
+附有結果的拒絕（例如 `Decision::reject('Not approved.')`）會傳回給模型，讓它可以繼續回應。沒有結果的拒絕會在記錄該拒絕之後停止生成迴圈。
 
 `prompt`、`stream`、`queue`、`broadcast`、`broadcastNow` 與 `broadcastOnQueue` 方法皆支援工具核准。
 
@@ -2277,7 +2277,7 @@ return (new FileAssistant)
 
 對於佇列處理的代理，產生的回應會傳給 `then` 回呼，而 Laravel 也會派送 `ToolApprovalRequested` 事件。
 
-Laravel 會在要求模型繼續之前，先儲存已核准工具的結果。如果之後產生失敗，該核准已經被解決。請以一般的文字提示繼續對話，而不要再次提交相同的核准決定。
+Laravel 會在要求模型繼續之前，先儲存已核准工具的結果。如果之後生成失敗，該核准已經被解決。請以一般的文字提示繼續對話，而不要再次提交相同的核准決定。
 
 <a name="complete-approval-flow"></a>
 ### 完整核准流程
@@ -2628,12 +2628,12 @@ Document::fromUpload($request->file('report'));
 ```
 
 > [!NOTE]
-> VoyageAI 不允許在單一請求中混用遠端 URL 媒體與 Base64 編碼媒體。本機、已儲存與上傳的檔案會以 Base64 編碼的內容傳送，而文字輸入可以與任一種媒體來源合併使用。請參閱服務提供者的文件，以確認可用的多模態模型與輸入。
+> VoyageAI 不允許在單一請求中混用遠端 URL 媒體與 Base64 編碼媒體。本機、已儲存與上傳的檔案會以 Base64 編碼的內容傳送，而文字輸入可以與任一種媒體來源合併使用。請參閱服務提供者的說明文件，以確認可用的多模態模型與輸入。
 
 <a name="querying-embeddings"></a>
 ### 查詢嵌入
 
-產生嵌入之後，您通常會將它們儲存在資料庫的 `vector` 欄中，以便日後查詢。Laravel 透過 `pgvector` 擴充功能在 PostgreSQL 上，以及在 MariaDB 上，原生支援向量欄。開始時，請在遷移中定義 `vector` 欄並指定維度數量：
+產生嵌入之後，您通常會將它們儲存在資料庫的 `vector` 欄位中，以便日後查詢。Laravel 透過 `pgvector` 擴充功能在 PostgreSQL 上，以及在 MariaDB 上，原生支援向量欄位。開始時，請在遷移中定義 `vector` 欄位並指定維度數量：
 
 ```php
 Schema::ensureVectorExtensionExists();
@@ -2647,13 +2647,13 @@ Schema::create('documents', function (Blueprint $table) {
 });
 ```
 
-您也可以加入向量索引來加速相似度搜尋。在向量欄上呼叫 `index` 時，Laravel 會自動建立使用餘弦距離的 HNSW 索引：
+您也可以加入向量索引來加速相似度搜尋。在向量欄位上呼叫 `index` 時，Laravel 會自動建立使用餘弦距離的 HNSW 索引：
 
 ```php
 $table->vector('embedding', dimensions: 1536)->index();
 ```
 
-在 Eloquent 模型上，您應該使用 `AsVector` 轉型來轉換向量欄：
+在 Eloquent 模型上，您應該使用 `AsVector` 轉型來轉換向量欄位：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsVector;
@@ -2698,7 +2698,7 @@ $documents = Document::query()
     ->get();
 ```
 
-如果您想讓代理能將相似度搜尋作為工具執行，請查看[相似度搜尋](#similarity-search)工具的文件。
+如果您想讓代理能將相似度搜尋作為工具執行，請查看[相似度搜尋](#similarity-search)工具的說明文件。
 
 > [!NOTE]
 > 向量查詢目前支援使用 `pgvector` 擴充功能的 PostgreSQL 連線，或 MariaDB 11.7 以上版本使用其原生向量支援。
@@ -2818,7 +2818,7 @@ $reranked = $posts->rerank(
 > [!WARNING]
 > 分類功能目前為實驗性，其 API 可能在 AI SDK 未來的次要版本中變更。
 
-分類讓您可以針對指定的字串或資料陣列提出一組固定的問題，並為每個問題收到帶有機率佐證的具型別答案，而不是自由形式的文字。這對於路由、內容審核與評分很有用，因為您需要將答案與門檻比較，或在測試中對它做出斷言。
+分類讓您可以針對指定的字串或資料陣列提出一組固定的問題，並為每個問題收到帶有機率佐證的具型別答案，而不是自由形式的文字。這對於路由、內容審核與評分很有用，因為您需要將答案與臨界值比較，或在測試中對它做出斷言。
 
 `Laravel\Ai\Classification` 類別可用來分類內容。每個問題都會被指定一個鍵，而對應的答案可以使用該鍵從回應中取得：
 
@@ -2848,7 +2848,7 @@ $result = Classification::of($supportRequest)
     ->classify();
 ```
 
-`Boolean` 問題會傳回答案為「真」的機率。`isTrue` 方法可用來判斷該機率是否達到指定的門檻，門檻預設為 `0.5`：
+`Boolean` 問題會傳回答案為「真」的機率。`isTrue` 方法可用來判斷該機率是否達到指定的臨界值，臨界值預設為 `0.5`：
 
 ```php
 $result['urgent']->probability;             // 0.94
@@ -2876,7 +2876,7 @@ $result['frustration']->probabilities;  // [0.12, 0.52, 0.36]
 
 提供給 `Boolean` 問題的判斷準則、提供給 `Choice` 問題的選項描述，以及提供給 `Score` 問題的等級，在單一句子不足以說明時都可以是陣列。`Choice` 問題至少需要兩個選項，而 `Score` 問題至少需要兩個等級。
 
-回應可以被走訪、計數，並以陣列方式存取。此外，`answer` 方法可用來取得單一答案，而 `collect` 方法會將所有答案以[集合](/docs/{{version}}/collections)形式傳回：
+回應可以迭代、計數，並以陣列方式存取。此外，`answer` 方法可用來取得單一答案，而 `collect` 方法會將所有答案以[集合](/docs/{{version}}/collections)形式傳回：
 
 ```php
 $result->answer('urgent');
@@ -2889,7 +2889,7 @@ $result->meta->provider;
 <a name="classifying-images"></a>
 ### 分類圖片
 
-使用 OpenAI、與 OpenAI 相容、Gemini、TypeSafe 或 OpenRouter 服務提供者時，可以將圖片作為 `of` 方法的第二個引數傳入，與指定的內容一起分類。圖片可以使用與[附件相同的檔案類別](#attachments)建立：
+使用 OpenAI、OpenAI 相容、Gemini、TypeSafe 或 OpenRouter 服務提供者時，可以將圖片作為 `of` 方法的第二個引數傳入，與指定的內容一起分類。圖片可以使用與[附件相同的檔案類別](#attachments)建立：
 
 ```php
 use Laravel\Ai\Classification;
@@ -2964,7 +2964,7 @@ $priority = collect(Priority::cases())->decide(
 );
 ```
 
-當字串集合以字串作為鍵時，其鍵會作為選項，其值會作為描述，並傳回所選的鍵。如果有提供 `threshold` 且所選選項的機率低於該門檻，則傳回 `null`：
+當字串集合以字串作為鍵時，其鍵會作為選項，其值會作為描述，並傳回所選的鍵。如果有提供 `threshold` 且所選選項的機率低於該臨界值，則傳回 `null`：
 
 ```php
 $department = collect([
@@ -3110,9 +3110,9 @@ $response = (new ImageAnalyzer)->prompt(
 ```
 
 <a name="vector-stores"></a>
-## 向量儲存
+## 向量存放區
 
-向量儲存讓您可以建立可搜尋的檔案集合，用於檢索增強生成（RAG）。`Laravel\Ai\Stores` 類別提供建立、取得與刪除向量儲存的方法：
+向量存放區讓您可以建立可搜尋的檔案集合，用於檢索增強生成（RAG）。`Laravel\Ai\Stores` 類別提供建立、取得與刪除向量存放區的方法：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3130,7 +3130,7 @@ $store = Stores::create(
 return $store->id;
 ```
 
-若要依 ID 取得既有的向量儲存，請使用 `get` 方法：
+若要依 ID 取得既有的向量存放區，請使用 `get` 方法：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3143,7 +3143,7 @@ $store->fileCounts;
 $store->ready;
 ```
 
-若要刪除向量儲存，請在 `Stores` 類別或儲存執行個體上使用 `delete` 方法：
+若要刪除向量存放區，請在 `Stores` 類別或存放區執行個體上使用 `delete` 方法：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3158,9 +3158,9 @@ $store->delete();
 ```
 
 <a name="adding-files-to-stores"></a>
-### 將檔案加入儲存
+### 將檔案加入存放區
 
-取得向量儲存之後，您可以使用 `add` 方法將[檔案](#files)加入其中。加入儲存的檔案會自動被索引，以供[檔案搜尋服務提供者工具](#file-search)進行語意搜尋：
+取得向量存放區之後，您可以使用 `add` 方法將[檔案](#files)加入其中。加入存放區的檔案會自動被索引，以供[檔案搜尋服務提供者工具](#file-search)進行語意搜尋：
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -3181,11 +3181,11 @@ $document->id;
 $document->fileId;
 ```
 
-> **注意：** 通常將先前已儲存的檔案加入向量儲存時，傳回的文件 ID 會與檔案先前指派的 ID 相同；不過，有些向量儲存服務提供者可能會傳回新的、不同的「文件 ID」。因此，建議您一律將兩個 ID 都儲存在資料庫中，以便日後參照。
+> **注意：** 通常將先前已儲存的檔案加入向量存放區時，傳回的文件 ID 會與檔案先前指派的 ID 相同；不過，有些向量儲存服務提供者可能會傳回新的、不同的「文件 ID」。因此，建議您一律將兩個 ID 都儲存在資料庫中，以便日後參照。
 
-將檔案加入 Gemini 儲存時，Laravel 會等待匯入完成，以便在呼叫傳回時文件即可搜尋。如果匯入失敗或超過五分鐘，會擲出 `Laravel\Ai\Exceptions\AiException`，因此您可能希望從[佇列任務](/docs/{{version}}/queues)加入 Gemini 檔案。
+將檔案加入 Gemini 存放區時，Laravel 會等待匯入完成，以便在呼叫傳回時文件即可搜尋。如果匯入失敗或超過五分鐘，會擲出 `Laravel\Ai\Exceptions\AiException`，因此您可能希望從[佇列任務](/docs/{{version}}/queues)加入 Gemini 檔案。
 
-將檔案加入儲存時，您可以附加中繼資料到檔案上。這些中繼資料之後可在使用[檔案搜尋服務提供者工具](#file-search)時用來篩選搜尋結果：
+將檔案加入存放區時，您可以附加中繼資料到檔案上。這些中繼資料之後可在使用[檔案搜尋服務提供者工具](#file-search)時用來篩選搜尋結果：
 
 ```php
 $store->add(Document::fromPath('/path/to/document.pdf'), metadata: [
@@ -3195,24 +3195,24 @@ $store->add(Document::fromPath('/path/to/document.pdf'), metadata: [
 ]);
 ```
 
-若要從儲存中移除檔案，請使用 `remove` 方法：
+若要從存放區中移除檔案，請使用 `remove` 方法：
 
 ```php
 $store->remove('file_id');
 ```
 
-從向量儲存移除檔案並不會將其從服務提供者的[檔案儲存](#files)中移除。若要同時從向量儲存移除檔案並從檔案儲存永久刪除，請使用 `deleteFile` 引數：
+從向量存放區移除檔案並不會將其從服務提供者的[檔案儲存](#files)中移除。若要同時從向量存放區移除檔案並從檔案儲存永久刪除，請使用 `deleteFile` 引數：
 
 ```php
 $store->remove('file_abc123', deleteFile: true);
 ```
 
 <a name="listing-store-documents"></a>
-### 列出儲存中的文件
+### 列出存放區中的文件
 
 **支援的服務提供者：** OpenAI、Azure、Gemini
 
-若要列出儲存中的文件，請使用 `documents` 方法。此方法會傳回[延遲集合](/docs/{{version}}/collections#lazy-collections)，因此只有在您走訪集合時才會向服務提供者請求每一頁文件：
+若要列出存放區中的文件，請使用 `documents` 方法。此方法會傳回[延遲集合](/docs/{{version}}/collections#lazy-collections)，因此只有在您走訪集合時才會向服務提供者請求每一頁文件：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3229,7 +3229,7 @@ foreach ($store->documents() as $document) {
 
 `status` 屬性是 `Laravel\Ai\Enums\StoreDocumentStatus` 列舉值，可能為 `Completed`、`Pending` 或 `Failed`，或在服務提供者未回報狀態時為 `null`。您可以使用 `completed` 方法判斷服務提供者是否已完成文件的處理。加入檔案時附加的任何中繼資料會以陣列形式傳回。
 
-文件的 ID 不一定與建立它的檔案 ID 相同，因此您應該將文件本身或其 `id` 傳入 `remove` 方法。Gemini 不會傳回原始檔案的 ID，因此 Gemini 儲存的 `fileId` 屬性會是 `null`。
+文件的 ID 不一定與建立它的檔案 ID 相同，因此您應該將文件本身或其 `id` 傳入 `remove` 方法。Gemini 不會傳回原始檔案的 ID，因此 Gemini 存放區的 `fileId` 屬性會是 `null`。
 
 由於移除文件會改變服務提供者傳回的頁面，您應該在移除之前使用 `collect` 方法收集想要移除的文件：
 
@@ -3246,7 +3246,7 @@ $store->documents()
 <a name="usage"></a>
 ## 使用量
 
-每個回應都包含一個 `usage` 屬性，內含服務提供者回報的 token 計數。輸入與輸出計數都是總計，因此被計為快取或推理 token 的 token 也會包含在它們所屬的總計中：
+每個回應都包含一個 `usage` 屬性，內含服務提供者回報的詞元計數。輸入與輸出計數都是總計，因此被計為快取或推理詞元的詞元也會包含在它們所屬的總計中：
 
 ```php
 $response = (new SalesCoach)->prompt('Analyze this sales transcript...');
@@ -3274,10 +3274,10 @@ $response->usage->uncachedInputTokens(); // Input tokens that were neither read 
 
 | 能力 | 使用量物件 | 增加 |
 |---|---|---|
-| 文字、分類 | `TextUsage` | 快取讀取、快取寫入與推理 token |
+| 文字、分類 | `TextUsage` | 快取讀取、快取寫入與推理詞元 |
 | 圖片 | `ImageUsage` | `imageInputTokens` 與 `imageOutputTokens` |
 | 轉錄 | `TranscriptionUsage` | `audioSeconds`，轉錄音訊的長度 |
-| 重新排序 | `RerankingUsage` | `searchUnits`，有些服務提供者以此而非 token 計費 |
+| 重新排序 | `RerankingUsage` | `searchUnits`，有些服務提供者以此而非詞元計費 |
 | 音訊、嵌入 | `Usage` | |
 
 </div>
@@ -3296,7 +3296,7 @@ Transcription::fromPath('/home/laravel/meeting.mp3')->generate()->usage->audioSe
 <a name="failover"></a>
 ## 容錯移轉
 
-下提示或產生其他媒體時，您可以提供服務提供者／模型陣列，以便在主要服務提供者發生服務中斷或速率限制時，自動容錯移轉到備援服務提供者／模型：
+進行提示或產生其他媒體時，您可以提供服務提供者／模型陣列，以便在主要服務提供者發生服務中斷或速率限制時，自動容錯移轉到備援服務提供者／模型：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -3314,7 +3314,7 @@ $image = Image::of('A donut sitting on the kitchen counter')
 
 只有擲出 `FailoverableException` 時才會發生容錯移轉 —— 例如速率限制（`RateLimitedException`）、服務提供者超載或無法使用（`ProviderOverloadedException`），或額度不足（`InsufficientCreditsException`）。一般錯誤（例如驗證錯誤或錯誤的請求）不會觸發容錯移轉。
 
-當您傳入單純的服務提供者清單（例如 `[Lab::OpenAI, Lab::Anthropic]`）時，每個服務提供者都會使用其預設模型。若要為容錯移轉鏈中的每個服務提供者指定特定模型，請傳入以服務提供者為鍵的關聯陣列，並使用 `Lab` 列舉的 `value` 作為鍵（列舉案例無法直接作為 PHP 陣列鍵）：
+當您傳入單純的服務提供者清單（例如 `[Lab::OpenAI, Lab::Anthropic]`）時，每個服務提供者都會使用其預設模型。若要為容錯移轉鏈中的每個服務提供者指定特定模型，請傳入以服務提供者為鍵的關聯陣列，並使用 `Lab` 列舉的 `value` 作為鍵（列舉成員無法直接作為 PHP 陣列鍵）：
 
 ```php
 use Laravel\Ai\Enums\Lab;
@@ -3331,7 +3331,7 @@ $response = (new SalesCoach)->prompt(
 <a name="testing"></a>
 ## 測試
 
-當模擬佇列式的圖片、音訊、轉錄或嵌入產生時，任何註冊在佇列產生上的 `then` 回呼都會以模擬回應被叫用，讓您可以測試回呼中包含的邏輯。如果您希望這些回呼不被叫用，也可以使用 `Queue::fake()` 模擬佇列。
+當模擬佇列處理的圖片、音訊、轉錄或嵌入產生時，任何註冊在佇列產生上的 `then` 回呼都會以模擬回應被叫用，讓您可以測試回呼中包含的邏輯。如果您希望這些回呼不被叫用，也可以使用 `Queue::fake()` 模擬佇列。
 
 <a name="testing-agents"></a>
 ### 代理
@@ -3404,7 +3404,7 @@ foreach ($response as $event) {
 $response->reasoning; // 'They asked about pricing.'
 ```
 
-> **注意：** 當對傳回結構化輸出的代理叫用 `Agent::fake()` 且未明確提供模擬輸出時，Laravel 會自動產生符合代理所定義輸出結構定義的模擬資料。
+> **注意：** 當對傳回結構化輸出的代理叫用 `Agent::fake()` 且未明確提供模擬輸出時，Laravel 會自動產生符合代理所定義輸出結構描述的模擬資料。
 
 向代理下提示之後，您可以對收到的提示做出斷言：
 
@@ -3424,7 +3424,7 @@ SalesCoach::assertNotPrompted('Missing prompt');
 SalesCoach::assertNeverPrompted();
 ```
 
-斷言核准繼續時，您可以檢視提示的核准決定：
+斷言核准後的延續時，您可以檢查提示的核准決定：
 
 ```php
 use Laravel\Ai\Approvals\Decisions;
@@ -3831,9 +3831,9 @@ Files::assertNothingDeleted();
 ```
 
 <a name="testing-vector-stores"></a>
-### 向量儲存
+### 向量存放區
 
-向量儲存操作可以透過在 `Stores` 類別上叫用 `fake` 方法來模擬。模擬儲存也會自動模擬[檔案操作](#files)：
+向量存放區操作可以透過在 `Stores` 類別上叫用 `fake` 方法來模擬。模擬存放區也會自動模擬[檔案操作](#files)：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3841,7 +3841,7 @@ use Laravel\Ai\Stores;
 Stores::fake();
 ```
 
-儲存操作被模擬之後，您可以對建立或刪除的儲存做出斷言：
+存放區操作被模擬之後，您可以對建立或刪除的存放區做出斷言：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3861,7 +3861,7 @@ Stores::assertNotCreated('Other Store');
 Stores::assertNothingCreated();
 ```
 
-若要對儲存刪除做出斷言，您可以提供儲存 ID：
+若要對存放區刪除做出斷言，您可以提供存放區 ID：
 
 ```php
 Stores::assertDeleted('store_id');
@@ -3869,7 +3869,7 @@ Stores::assertNotDeleted('other_store_id');
 Stores::assertNothingDeleted();
 ```
 
-若要斷言檔案已加入或從儲存中移除，請在指定的 `Store` 執行個體上使用斷言方法：
+若要斷言檔案已加入或從存放區中移除，請在指定的 `Store` 執行個體上使用斷言方法：
 
 ```php
 Stores::fake();
@@ -3888,7 +3888,7 @@ $store->assertNotAdded('other_file_id');
 $store->assertNotRemoved('other_file_id');
 ```
 
-如果檔案在單一請求中同時儲存到服務提供者的[檔案儲存](#files)並加入向量儲存，您可能不知道該檔案在服務提供者上的 ID。在這種情況下，您可以將閉包傳入 `assertAdded` 方法，以對加入檔案的內容做出斷言：
+如果檔案在單一請求中同時儲存到服務提供者的[檔案儲存](#files)並加入向量存放區，您可能不知道該檔案在服務提供者上的 ID。在這種情況下，您可以將閉包傳入 `assertAdded` 方法，以對加入檔案的內容做出斷言：
 
 ```php
 use Laravel\Ai\Contracts\Files\StorableFile;
@@ -3900,7 +3900,7 @@ $store->assertAdded(fn (StorableFile $file) => $file->name() === 'hello.txt');
 $store->assertAdded(fn (StorableFile $file) => $file->content() === 'Hello, World!');
 ```
 
-當儲存操作被模擬時，加入儲存的檔案會由儲存的 `documents` 方法傳回，而移除的檔案則不會。您也可以使用 `withDocuments` 方法以文件預先填入模擬的儲存，該方法接受檔案 ID 或 `StoreDocument` 執行個體：
+當存放區操作被模擬時，加入存放區的檔案會由存放區的 `documents` 方法傳回，而移除的檔案則不會。您也可以使用 `withDocuments` 方法以文件預先填入模擬的存放區，該方法接受檔案 ID 或 `StoreDocument` 執行個體：
 
 ```php
 use Laravel\Ai\Enums\StoreDocumentStatus;

@@ -128,7 +128,7 @@ php=php@8.2
 <a name="database"></a>
 #### 資料庫
 
-如果您的應用程式需要資料庫，請參考 [DBngin](https://dbngin.com)，它提供免費、一體成形的資料庫管理工具，包含 MySQL、PostgreSQL 與 Redis。安裝 DBngin 之後，您可以使用 `root` 使用者名稱，並以空字串作為密碼，連線至 `127.0.0.1` 上的資料庫。
+如果您的應用程式需要資料庫，請參考 [DBngin](https://dbngin.com)，它提供免費、多合一的資料庫管理工具，包含 MySQL、PostgreSQL 與 Redis。安裝 DBngin 之後，您可以使用 `root` 使用者名稱，並以空字串作為密碼，連線至 `127.0.0.1` 上的資料庫。
 
 <a name="resetting-your-installation"></a>
 #### 重設您的安裝
@@ -221,7 +221,7 @@ valet unlink
 valet secure laravel
 ```
 
-若要「取消保護」網站並還原為透過純 HTTP 提供其流量，請使用 `unsecure` 指令。與 `secure` 指令一樣，此指令接受您想要取消保護的主機名稱：
+若要「取消保護」網站並還原為透過純 HTTP 提供服務，請使用 `unsecure` 指令。與 `secure` 指令一樣，此指令接受您想要取消保護的主機名稱：
 
 ```shell
 valet unsecure laravel
@@ -321,7 +321,7 @@ valet set-ngrok-token YOUR_TOKEN_HERE
 
 根據預設，Valet 會將傳入流量限制在內部 `127.0.0.1` 介面，以免您的開發機器暴露在來自網際網路的安全風險中。
 
-如果您希望讓區域網路上的其他裝置透過您機器的 IP 位址（例如：`192.168.1.10/application.test`）存取您機器上的 Valet 網站，您需要手動編輯該網站適當的 Nginx 設定檔，以移除 `listen` 指令上的限制。您應該移除連接埠 80 與 443 的 `listen` 指令上的 `127.0.0.1:` 前綴。
+如果您希望讓區域網路上的其他裝置透過您機器的 IP 位址（例如：`192.168.1.10/application.test`）存取您機器上的 Valet 網站，您需要手動編輯該網站適當的 Nginx 設定檔，以移除 `listen` 指令上的限制。您應該移除連接埠 80 與 443 的 `listen` 指令上的 `127.0.0.1:` 前置詞。
 
 如果您尚未對專案執行 `valet secure`，您可以透過編輯 `/usr/local/etc/nginx/valet/valet.conf` 檔案，為所有非 HTTPS 網站開啟網路存取。不過，如果您是透過 HTTPS 為專案網站提供服務（您已為該網站執行 `valet secure`），則應編輯 `~/.config/valet/Nginx/app-name.test` 檔案。
 
@@ -384,12 +384,12 @@ valet proxies
 
 完成自訂 Valet 驅動程式後，請依照 `FrameworkValetDriver.php` 的命名慣例，將其放置於 `~/.config/valet/Drivers` 目錄中。例如，如果您要為 WordPress 撰寫自訂 valet 驅動程式，您的檔名應為 `WordPressValetDriver.php`。
 
-讓我們來看看您的自訂 Valet 驅動程式應實作的每個方法的範例實作。
+讓我們來看看自訂 Valet 驅動程式應實作的每個方法的範例。
 
 <a name="the-serves-method"></a>
 #### `serves` 方法
 
-`serves` 方法應在您的驅動程式應處理傳入請求時傳回 `true`。否則，該方法應傳回 `false`。因此，在此方法內，您應嘗試判斷指定的 `$sitePath` 是否包含您試圖提供服務之類型的專案。
+若您的驅動程式應處理傳入請求，`serves` 方法就應傳回 `true`。否則，該方法應傳回 `false`。因此，在此方法內，您應嘗試判斷指定的 `$sitePath` 是否包含您試圖提供服務之類型的專案。
 
 例如，假設我們正在撰寫一個 `WordPressValetDriver`。我們的 `serves` 方法可能如下所示：
 
@@ -430,7 +430,7 @@ public function isStaticFile(string $sitePath, string $siteName, string $uri)
 <a name="the-frontcontrollerpath-method"></a>
 #### `frontControllerPath` 方法
 
-`frontControllerPath` 方法應傳回應用程式「前端控制器」的完整路徑，通常是一個 "index.php" 檔案或等效檔案：
+`frontControllerPath` 方法應傳回應用程式「前端控制器」的完整路徑，通常是一個「index.php」檔案或等效檔案：
 
 ```php
 /**
@@ -445,7 +445,7 @@ public function frontControllerPath(string $sitePath, string $siteName, string $
 <a name="local-drivers"></a>
 ### 本機驅動程式
 
-如果您想為單一應用程式定義自訂 Valet 驅動程式，請在應用程式的根目錄中建立 `LocalValetDriver.php` 檔案。您的自訂驅動程式可以繼承基礎的 `ValetDriver` 類別，或繼承現有的應用程式專屬驅動程式，例如 `LaravelValetDriver`：
+如果您想為單一應用程式定義自訂 Valet 驅動程式，請在應用程式的根目錄中建立 `LocalValetDriver.php` 檔案。您的自訂驅動程式可以繼承基底 `ValetDriver` 類別，或繼承現有的應用程式專屬驅動程式，例如 `LaravelValetDriver`：
 
 ```php
 use Valet\Drivers\LaravelValetDriver;
@@ -550,7 +550,7 @@ class LocalValetDriver extends LaravelValetDriver
 
 #### `~/.composer/vendor/laravel/valet/cli/stubs/secure.valet.conf`
 
-此檔案是用於為您的網站建置 SSL 憑證的預設 Nginx 設定。
+此檔案是用於為您的網站建立 SSL 憑證的預設 Nginx 設定。
 
 <a name="disk-access"></a>
 ### 磁碟存取

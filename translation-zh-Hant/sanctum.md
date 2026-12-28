@@ -42,7 +42,7 @@ Laravel Sanctum 的這項功能，是將使用者的 API 權杖儲存在單一�
 <a name="how-it-works-spa-authentication"></a>
 #### SPA 身分驗證
 
-其次，Sanctum 的存在是為了提供簡單的方式，來驗證需要與 Laravel 驅動的 API 通訊的單頁應用程式（SPA）。這些 SPA 可能與您的 Laravel 應用程式位於同一個儲存庫，也可能是完全獨立的儲存庫，例如使用 Next.js 或 Nuxt 建立的 SPA。
+其次，Sanctum 的存在是為了提供簡單的方式，對需要與 Laravel 驅動的 API 通訊的單頁應用程式（SPA）進行身分驗證。這些 SPA 可能與您的 Laravel 應用程式位於同一個儲存庫，也可能是完全獨立的儲存庫，例如使用 Next.js 或 Nuxt 建立的 SPA。
 
 針對此功能，Sanctum 不使用任何形式的權杖。取而代之的是，Sanctum 使用 Laravel 內建的以 Cookie 為基礎的工作階段身分驗證服務。通常，Sanctum 會利用 Laravel 的 `web` 身分驗證守衛來完成這件事。這提供了 CSRF 保護、工作階段身分驗證的好處，也能防止身分驗證認證資料透過 XSS 外洩。
 
@@ -60,7 +60,7 @@ Laravel Sanctum 的這項功能，是將使用者的 API 權杖儲存在單一�
 php artisan install:api
 ```
 
-接下來，如果您打算使用 Sanctum 來驗證 SPA，請參閱本說明文件的 [SPA 身分驗證](#spa-authentication) 一節。
+接下來，如果您打算使用 Sanctum 來對 SPA 進行身分驗證，請參閱本說明文件的 [SPA 身分驗證](#spa-authentication) 一節。
 
 <a name="configuration"></a>
 ## 設定
@@ -103,7 +103,7 @@ public function boot(): void
 <a name="issuing-api-tokens"></a>
 ### 簽發 API 權杖
 
-Sanctum 可讓您簽發 API 權杖 / 個人存取權杖，用來驗證對您應用程式發出的 API 請求。使用 API 權杖發出請求時，權杖應以 `Bearer` 權杖的形式包含在 `Authorization` 標頭中。
+Sanctum 可讓您簽發 API 權杖 / 個人存取權杖，用來對向您的應用程式發出的 API 請求進行身分驗證。使用 API 權杖發出請求時，權杖應以 `Bearer` 權杖的形式包含在 `Authorization` 標頭中。
 
 若要開始為使用者簽發權杖，您的 User 模型應該使用 `Laravel\Sanctum\HasApiTokens` trait：
 
@@ -265,7 +265,7 @@ Schedule::command('sanctum:prune-expired --hours=24')->daily();
 <a name="spa-authentication"></a>
 ## SPA 身分驗證
 
-Sanctum 的存在也是為了提供簡單的方法，來驗證需要與 Laravel 驅動的 API 通訊的單頁應用程式（SPA）。這些 SPA 可能與您的 Laravel 應用程式位於同一個儲存庫，也可能是完全獨立的儲存庫。
+Sanctum 的存在也是為了提供簡單的方法，對需要與 Laravel 驅動的 API 通訊的單頁應用程式（SPA）進行身分驗證。這些 SPA 可能與您的 Laravel 應用程式位於同一個儲存庫，也可能是完全獨立的儲存庫。
 
 針對此功能，Sanctum 不使用任何形式的權杖。取而代之的是，Sanctum 使用 Laravel 內建的以 Cookie 為基礎的工作階段身分驗證服務。這種身分驗證方式提供了 CSRF 保護、工作階段身分驗證的好處，也能防止身分驗證認證資料透過 XSS 外洩。
 
@@ -299,7 +299,7 @@ Sanctum 的存在也是為了提供簡單的方法，來驗證需要與 Laravel 
 <a name="cors-and-cookies"></a>
 #### CORS 與 Cookie
 
-如果您從在獨立子網域上執行的 SPA 向應用程式進行身分驗證時遇到問題，您可能設定錯了 CORS（跨來源資源共用）或工作階段 Cookie 設定。
+如果您的 SPA 執行在獨立的子網域上，而您在向應用程式進行身分驗證時遇到問題，您可能設定錯了 CORS（跨來源資源共用）或工作階段 Cookie 設定。
 
 `config/cors.php` 設定檔預設不會發佈。如果您需要自訂 Laravel 的 CORS 選項，您應該使用 `config:publish` Artisan 指令發佈完整的 `cors` 設定檔：
 
@@ -316,7 +316,7 @@ axios.defaults.withCredentials = true;
 axios.defaults.withXSRFToken = true;
 ```
 
-最後，您應確保應用程式的工作階段 Cookie 網域設定支援根網域的任何子網域。您可以在應用程式 `config/session.php` 設定檔中，在網域前加上開頭的 `.` 來完成這件事：
+最後，您應確保應用程式的工作階段 Cookie 網域設定支援根網域的任何子網域。您可以在應用程式 `config/session.php` 設定檔中，在網域開頭加上 `.` 來完成這件事：
 
 ```php
 'domain' => '.domain.com',
@@ -328,7 +328,7 @@ axios.defaults.withXSRFToken = true;
 <a name="csrf-protection"></a>
 #### CSRF 保護
 
-為了驗證您的 SPA，您 SPA 的「登入」頁面應先向 `/sanctum/csrf-cookie` 端點發出請求，以初始化應用程式的 CSRF 保護：
+為了對您的 SPA 進行身分驗證，您 SPA 的「登入」頁面應先向 `/sanctum/csrf-cookie` 端點發出請求，以初始化應用程式的 CSRF 保護：
 
 ```js
 axios.get('/sanctum/csrf-cookie').then(response => {
@@ -368,7 +368,7 @@ Route::get('/user', function (Request $request) {
 <a name="authorizing-private-broadcast-channels"></a>
 ### 授權私有廣播頻道
 
-如果您的 SPA 需要向[私人 / 在場廣播頻道](/docs/{{version}}/broadcasting#authorizing-channels)進行身分驗證，您應該從應用程式 `bootstrap/app.php` 檔案中的 `withRouting` 方法移除 `channels` 項目。取而代之的是，您應該叫用 `withBroadcasting` 方法，以便為應用程式的廣播路由指定正確的中介層：
+如果您的 SPA 需要向[私有 / 在場廣播頻道](/docs/{{version}}/broadcasting#authorizing-channels)進行身分驗證，您應該從應用程式 `bootstrap/app.php` 檔案中的 `withRouting` 方法移除 `channels` 項目。取而代之的是，您應該叫用 `withBroadcasting` 方法，以便為應用程式的廣播路由指定正確的中介層：
 
 ```php
 return Application::configure(basePath: dirname(__DIR__))
@@ -413,12 +413,12 @@ window.Echo = new Echo({
 <a name="mobile-application-authentication"></a>
 ## 行動應用程式身分驗證
 
-您也可以使用 Sanctum 權杖來驗證行動應用程式對 API 發出的請求。驗證行動應用程式請求的程序與驗證第三方 API 請求類似；不過，在簽發 API 權杖的方式上有一些細微差異。
+您也可以使用 Sanctum 權杖，對行動應用程式向 API 發出的請求進行身分驗證。行動應用程式請求的身分驗證程序與第三方 API 請求類似；不過，在簽發 API 權杖的方式上有一些細微差異。
 
 <a name="issuing-mobile-api-tokens"></a>
 ### 簽發 API 權杖
 
-若要開始，請建立一個接受使用者電子郵件 / 使用者名稱、密碼與裝置名稱的路由，然後將這些認證資料兌換成新的 Sanctum 權杖。提供給此端點的「裝置名稱」僅供參考，可以是您想要的任何值。一般而言，裝置名稱值應該是使用者能夠辨識的名稱，例如「Nuno 的 iPhone 17」。
+若要開始，請建立一個接受使用者電子郵件 / 使用者名稱、密碼與裝置名稱的路由，然後以這些認證資料換取新的 Sanctum 權杖。提供給此端點的「裝置名稱」僅供參考，可以是您想要的任何值。一般而言，裝置名稱值應該是使用者能夠辨識的名稱，例如「Nuno 的 iPhone 17」。
 
 通常，您會從行動應用程式的「登入」畫面向權杖端點發出請求。該端點會傳回純文字 API 權杖，接著可以將其儲存在行動裝置上，並用來發出其他 API 請求：
 
@@ -479,7 +479,7 @@ $user->tokens()->where('id', $tokenId)->delete();
 <a name="testing"></a>
 ## 測試
 
-在測試期間，可以使用 `Sanctum::actingAs` 方法來驗證使用者，並指定應授予其權杖哪些能力：
+在測試期間，可以使用 `Sanctum::actingAs` 方法對使用者進行身分驗證，並指定應授予其權杖哪些能力：
 
 ```php tab=Pest
 use App\Models\User;

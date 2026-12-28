@@ -39,7 +39,7 @@
 <a name="paginating-query-builder-results"></a>
 ### 為查詢建構器結果分頁
 
-有幾種方法可以為項目分頁。最簡單的方法是使用[查詢建構器](/docs/{{version}}/queries)或 [Eloquent 查詢](/docs/{{version}}/eloquent)上的 `paginate` 方法。`paginate` 方法會根據使用者目前檢視的頁面，自動處理查詢的「limit」與「offset」設定。預設情況下，目前頁面會根據 HTTP 請求上的 `page` 查詢字串引數值來偵測。Laravel 會自動偵測此值，也會自動將它插入分頁器產生的連結中。
+有幾種方法可以為項目分頁。最簡單的方法是使用[查詢建構器](/docs/{{version}}/queries)或 [Eloquent 查詢](/docs/{{version}}/eloquent)上的 `paginate` 方法。`paginate` 方法會根據使用者目前檢視的頁面，自動處理查詢的「limit」與「offset」設定。預設情況下，會根據 HTTP 請求上的 `page` 查詢字串引數值來偵測目前頁面。Laravel 會自動偵測此值，也會自動將它插入分頁器產生的連結中。
 
 在此範例中，傳遞給 `paginate` 方法的唯一引數是您希望「每頁」顯示的項目數量。在這個情況下，讓我們指定每頁顯示 `15` 個項目：
 
@@ -121,7 +121,7 @@ $users = User::where('votes', '>', 100)->paginate(
 <a name="cursor-pagination"></a>
 ### 游標分頁
 
-`paginate` 與 `simplePaginate` 會使用 SQL「offset」子句建立查詢，而游標分頁則是建構「where」子句，比較查詢中所包含已排序欄位的值，在 Laravel 的所有分頁方法中提供最有效率的資料庫效能。這種分頁方法特別適合大型資料集與「無限」捲動的使用者介面。
+`paginate` 與 `simplePaginate` 會使用 SQL「offset」子句建立查詢，而游標分頁則是建構「where」子句，比較查詢中所包含的已排序欄位值，在 Laravel 的所有分頁方法中提供最有效率的資料庫效能。這種分頁方法特別適合大型資料集與「無限」捲動的使用者介面。
 
 以偏移為基礎的分頁會在分頁器產生的 URL 查詢字串中包含頁碼，相較之下，以游標為基礎的分頁會在查詢字串中放置「cursor」字串。游標是一個編碼字串，包含下一個分頁查詢應該開始分頁的位置以及應該分頁的方向：
 
@@ -161,21 +161,21 @@ select * from users where id > 15 order by id asc limit 15;
 然而，游標分頁有以下限制：
 
 - 與 `simplePaginate` 一樣，游標分頁只能用來顯示「下一頁」與「上一頁」連結，不支援產生含頁碼的連結。
-- 它要求排序必須基於至少一個唯一欄位，或一組唯一的欄位組合。不支援含有 `null` 值的欄位。
+- 它要求排序必須基於至少一個唯一欄位，或多個欄位組成的唯一組合。不支援含有 `null` 值的欄位。
 - 只有當「order by」子句中的查詢運算式已設定別名，且同時加入「select」子句時，才支援這些運算式。
 - 不支援帶有參數的查詢運算式。
 
 <a name="manually-creating-a-paginator"></a>
 ### 手動建立分頁器
 
-有時您可能希望手動建立分頁執行個體，並傳入一個您已經在記憶體中的項目陣列。您可以根據需求，建立 `Illuminate\Pagination\Paginator`、`Illuminate\Pagination\LengthAwarePaginator` 或 `Illuminate\Pagination\CursorPaginator` 執行個體來完成。
+有時您可能希望手動建立分頁執行個體，並傳入一個您已在記憶體中備妥的項目陣列。您可以根據需求，建立 `Illuminate\Pagination\Paginator`、`Illuminate\Pagination\LengthAwarePaginator` 或 `Illuminate\Pagination\CursorPaginator` 執行個體來完成。
 
 `Paginator` 與 `CursorPaginator` 類別不需要知道結果集中的項目總數；然而，正因如此，這些類別沒有方法可以擷取最後一頁的索引。`LengthAwarePaginator` 接受與 `Paginator` 幾乎相同的引數；不過，它需要結果集中項目總數的計數。
 
 換句話說，`Paginator` 對應查詢建構器上的 `simplePaginate` 方法，`CursorPaginator` 對應 `cursorPaginate` 方法，而 `LengthAwarePaginator` 對應 `paginate` 方法。
 
 > [!WARNING]
-> 手動建立分頁器執行個體時，您應該手動「切片」傳遞給分頁器的結果陣列。如果您不確定該怎麼做，請查看 [array_slice](https://secure.php.net/manual/en/function.array-slice.php) PHP 函式。
+> 手動建立分頁器執行個體時，您應該手動對傳遞給分頁器的結果陣列進行片段處理。如果您不確定該怎麼做，請查看 [array_slice](https://secure.php.net/manual/en/function.array-slice.php) PHP 函式。
 
 <a name="customizing-pagination-urls"></a>
 ### 自訂分頁 URL
@@ -231,7 +231,7 @@ $users = User::paginate(15)->fragment('users');
 
 呼叫 `paginate` 方法時，您會收到 `Illuminate\Pagination\LengthAwarePaginator` 的執行個體，而呼叫 `simplePaginate` 方法會傳回 `Illuminate\Pagination\Paginator` 的執行個體。最後，呼叫 `cursorPaginate` 方法會傳回 `Illuminate\Pagination\CursorPaginator` 的執行個體。
 
-這些物件提供數個描述結果集的方法。除了這些輔助方法之外，分頁器執行個體也是迭代器，可以像陣列一樣進行迴圈。因此，擷取結果之後，您可以使用 [Blade](/docs/{{version}}/blade) 顯示結果並渲染頁面連結：
+這些物件提供數個描述結果集的方法。除了這些輔助方法之外，分頁器執行個體也是迭代器，可以像陣列一樣迭代。因此，擷取結果之後，您可以使用 [Blade](/docs/{{version}}/blade) 顯示結果並渲染頁面連結：
 
 ```blade
 <div class="container">

@@ -8,14 +8,14 @@
 - [與 Redis 互動](#interacting-with-redis)
     - [交易](#transactions)
     - [管線化指令](#pipelining-commands)
-- [發布 / 訂閱](#pubsub)
+- [發佈 / 訂閱](#pubsub)
 
 <a name="introduction"></a>
 ## 簡介
 
-[Redis](https://redis.io) 是一個開放原始碼的進階鍵值儲存區。由於鍵可以包含[字串](https://redis.io/docs/latest/develop/data-types/strings/)、[雜湊](https://redis.io/docs/latest/develop/data-types/hashes/)、[清單](https://redis.io/docs/latest/develop/data-types/lists/)、[集合](https://redis.io/docs/latest/develop/data-types/sets/)與[有序集合](https://redis.io/docs/latest/develop/data-types/sorted-sets/)，它通常被稱為資料結構伺服器。
+[Redis](https://redis.io) 是一個開放原始碼的進階鍵值存放區。由於鍵可以包含[字串](https://redis.io/docs/latest/develop/data-types/strings/)、[雜湊](https://redis.io/docs/latest/develop/data-types/hashes/)、[清單](https://redis.io/docs/latest/develop/data-types/lists/)、[集合](https://redis.io/docs/latest/develop/data-types/sets/)與[有序集合](https://redis.io/docs/latest/develop/data-types/sorted-sets/)，它通常被稱為資料結構伺服器。
 
-在 Laravel 中使用 Redis 之前，我們建議您透過 PECL 安裝並使用 [PhpRedis](https://github.com/phpredis/phpredis) PHP 擴充功能。與「使用者空間」的 PHP 套件相比，此擴充功能的安裝較為複雜，但對於大量使用 Redis 的應用程式，可能帶來更好的效能。如果您使用 [Laravel Sail](/docs/{{version}}/sail)，此擴充功能已安裝在您的應用程式的 Docker 容器中。
+在 Laravel 中使用 Redis 之前，我們建議您透過 PECL 安裝並使用 [PhpRedis](https://github.com/phpredis/phpredis) PHP 擴充功能。與「使用者空間」的 PHP 套件相比，此擴充功能的安裝較為複雜，但對於大量使用 Redis 的應用程式，可能帶來更好的效能。如果您使用 [Laravel Sail](/docs/{{version}}/sail)，此擴充功能已安裝在您應用程式的 Docker 容器中。
 
 如果您無法安裝 PhpRedis 擴充功能，可以透過 Composer 安裝 `predis/predis` 套件。Predis 是一個完全以 PHP 撰寫的 Redis 用戶端，不需要任何額外的擴充功能：
 
@@ -85,7 +85,7 @@ composer require predis/predis
 <a name="key-prefixes"></a>
 #### 鍵前綴
 
-Laravel 會使用 Redis 設定的 `prefix` 選項，為儲存在 Redis 中的每個鍵加上前綴。根據預設，此前綴衍生自您應用程式的名稱。如果同一應用程式的多個執行個體共用一部 Redis 伺服器，例如裝載在同一部機器上的正式環境與預備環境，它們會使用相同的前綴，並讀取彼此的資料。例如，某個執行個體的佇列工作者可能會處理另一個執行個體所派送的任務。
+Laravel 會使用 Redis 設定的 `prefix` 選項，為儲存在 Redis 中的每個鍵加上前綴。根據預設，此前綴衍生自您應用程式的名稱。如果同一應用程式的多個執行個體共用一部 Redis 伺服器，例如託管在同一部機器上的正式環境與預備環境，它們會使用相同的前綴，並讀取彼此的資料。例如，某個執行個體的佇列工作者可能會處理另一個執行個體所派送的任務。
 
 為了避免這種情況，請使用 `REDIS_PREFIX` 環境變數為每個執行個體指定唯一的前綴，或使用 `REDIS_DB` 與 `REDIS_CACHE_DB` 環境變數，將每個執行個體指向各自的 Redis 資料庫：
 
@@ -411,7 +411,7 @@ Facades\Redis::transaction(function (Redis $redis) {
 
 `eval` 方法提供了另一種在單一原子操作中執行多個 Redis 指令的方式。不過，`eval` 方法的優點是可以在該操作期間與 Redis 鍵值互動並檢視它們。Redis 指令碼是以 [Lua 程式語言](https://www.lua.org)撰寫。
 
-`eval` 方法一開始可能有點嚇人，但我們會探討一個基本範例來打破僵局。`eval` 方法預期接受數個引數。首先，您應該將 Lua 指令碼（以字串形式）傳遞給該方法。其次，您應該傳遞該指令碼所互動的鍵數量（以整數形式）。第三，您應該傳遞這些鍵的名稱。最後，您可以傳遞指令碼內需要存取的任何其他額外引數。
+`eval` 方法一開始可能有點嚇人，但我們會探討一個基本範例來破冰。`eval` 方法預期接受數個引數。首先，您應該將 Lua 指令碼（以字串形式）傳遞給該方法。其次，您應該傳遞該指令碼所互動的鍵數量（以整數形式）。第三，您應該傳遞這些鍵的名稱。最後，您可以傳遞指令碼內需要存取的任何其他額外引數。
 
 在此範例中，我們會遞增一個計數器、檢視其新值，並在第一個計數器的值大於五時遞增第二個計數器。最後，我們將傳回第一個計數器的值：
 
@@ -433,7 +433,7 @@ LUA, 2, 'first-counter', 'second-counter');
 <a name="pipelining-commands"></a>
 ### 管線化指令
 
-有時您可能需要執行數十個 Redis 指令。與其為每個指令對 Redis 伺服器進行一次網路往返，您可以使用 `pipeline` 方法。`pipeline` 方法接受一個引數：一個會收到 Redis 執行個體的閉包。您可以向此 Redis 執行個體發出所有指令，而它們會同時傳送到 Redis 伺服器，以減少對伺服器的網路往返。這些指令仍會依照發出的順序執行：
+有時您可能需要執行數十個 Redis 指令。您可以不為每個指令都對 Redis 伺服器進行一次網路往返，而改用 `pipeline` 方法。`pipeline` 方法接受一個引數：一個會收到 Redis 執行個體的閉包。您可以向此 Redis 執行個體發出所有指令，而它們會同時傳送到 Redis 伺服器，以減少對伺服器的網路往返。這些指令仍會依照發出的順序執行：
 
 ```php
 use Redis;
@@ -447,9 +447,9 @@ Facades\Redis::pipeline(function (Redis $pipe) {
 ```
 
 <a name="pubsub"></a>
-## 發布 / 訂閱
+## 發佈 / 訂閱
 
-Laravel 為 Redis 的 `publish` 與 `subscribe` 指令提供了便利的介面。這些 Redis 指令可讓您監聽指定「頻道」上的訊息。您可以從另一個應用程式，甚至使用另一種程式語言，將訊息發布到該頻道，從而輕鬆地在應用程式與處理程序之間進行通訊。
+Laravel 為 Redis 的 `publish` 與 `subscribe` 指令提供了便利的介面。這些 Redis 指令可讓您監聽指定「頻道」上的訊息。您可以從另一個應用程式，甚至使用另一種程式語言，將訊息發佈到該頻道，從而輕鬆地在應用程式與處理程序之間進行通訊。
 
 首先，讓我們使用 `subscribe` 方法設定頻道監聽器。我們會將此方法呼叫放在 [Artisan 指令](/docs/{{version}}/artisan)中，因為呼叫 `subscribe` 方法會啟動一個長時間執行的處理程序：
 
@@ -489,7 +489,7 @@ class RedisSubscribe extends Command
 }
 ```
 
-現在，我們可以使用 `publish` 方法將訊息發布到頻道：
+現在，我們可以使用 `publish` 方法將訊息發佈到頻道：
 
 ```php
 use Illuminate\Support\Facades\Redis;

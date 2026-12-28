@@ -24,7 +24,7 @@ Laravel 會先序列化指定的閉包，並將其派送至一個隱藏的 Artis
 composer require spatie/fork
 ```
 
-`sync` 驅動程式主要在測試期間很有用，當您想要停用所有並行，並簡單地在父處理程序中依序執行指定的閉包時。
+當您想要停用所有並行，並簡單地在父處理程序中依序執行指定的閉包時，`sync` 驅動程式在測試期間特別有用。
 
 <a name="running-concurrent-tasks"></a>
 ## 執行並行任務
@@ -99,7 +99,7 @@ Concurrency::run([...], timeout: seconds(30));
 <a name="deferring-concurrent-tasks"></a>
 ## 延後並行任務
 
-如果您想要並行執行一組閉包陣列，但對這些閉包傳回的結果不感興趣，您應該考慮使用 `defer` 方法。當呼叫 `defer` 方法時，指定的閉包不會立即執行。取而代之的是，Laravel 會在 HTTP 回應已傳送給使用者之後，並行執行這些閉包：
+如果您想要並行執行一個閉包陣列，但對這些閉包傳回的結果不感興趣，您應該考慮使用 `defer` 方法。當呼叫 `defer` 方法時，指定的閉包不會立即執行。取而代之的是，Laravel 會在 HTTP 回應已傳送給使用者之後，並行執行這些閉包：
 
 ```php
 use App\Services\Metrics;

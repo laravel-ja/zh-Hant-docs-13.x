@@ -10,7 +10,7 @@
     - [建立資料表](#creating-tables)
     - [更新資料表](#updating-tables)
     - [重新命名 / 卸除資料表](#renaming-and-dropping-tables)
-- [欄](#columns)
+- [欄位](#columns)
     - [建立欄](#creating-columns)
     - [可用的欄類型](#available-column-types)
     - [欄修飾詞](#column-modifiers)
@@ -27,7 +27,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-遷移就像是資料庫的版本控制，讓您的團隊能夠定義並分享應用程式的資料庫結構描述定義。如果您曾經在從原始碼控制拉取變更之後，不得不請團隊成員手動將欄加入其本機資料庫結構描述，那麼您就遇到了資料庫遷移所解決的問題。
+遷移就像是資料庫的版本控制，讓您的團隊能夠定義並分享應用程式的資料庫結構描述。如果您曾經在從版本控制拉取變更之後，不得不請團隊成員手動將欄位加入其本機資料庫結構描述，那麼您就遇到了資料庫遷移所解決的問題。
 
 Laravel 的 `Schema` [門面](/docs/{{version}}/facades)提供與資料庫無關的支援，可在 Laravel 支援的所有資料庫系統中建立與操作資料表。通常，遷移會使用此門面來建立與修改資料庫資料表與欄。
 
@@ -68,7 +68,7 @@ php artisan schema:dump
 php artisan schema:dump --database=testing --prune
 ```
 
-您應該將資料庫結構描述檔案提交到原始碼控制，以便團隊中的其他新開發人員能夠快速建立應用程式的初始資料庫結構。
+您應該將資料庫結構描述檔案提交到版本控制，以便團隊中的其他新開發人員能夠快速建立應用程式的初始資料庫結構。
 
 > [!WARNING]
 > 遷移壓縮僅適用於 MariaDB、MySQL、PostgreSQL 與 SQLite 資料庫，並使用資料庫的命令列用戶端。
@@ -196,7 +196,7 @@ php artisan migrate --isolated
 <a name="forcing-migrations-to-run-in-production"></a>
 #### 強制在正式環境中執行遷移
 
-有些遷移操作具有破壞性，這表示它們可能會導致您遺失資料。為了保護您避免對正式資料庫執行這些指令，指令在執行前會提示您確認。若要強制指令在沒有提示的情況下執行，請使用 `--force` 旗標：
+有些遷移操作具有破壞性，這表示它們可能會導致您遺失資料。為了避免您對正式環境資料庫執行這些指令，系統會在指令執行前提示您確認。若要強制指令在沒有提示的情況下執行，請使用 `--force` 旗標：
 
 ```shell
 php artisan migrate --force
@@ -833,7 +833,7 @@ $table->json('options');
 <a name="column-method-jsonb"></a>
 #### `jsonb()` {.collection-method}
 
-`jsonb` 方法會建立對應於 `JSONB` 的欄：
+`jsonb` 方法會建立對應於 `JSONB` 的欄位：
 
 ```php
 $table->jsonb('options');
@@ -1217,7 +1217,7 @@ $table->year('birth_year');
 ```
 
 <a name="column-modifiers"></a>
-### 欄修飾詞
+### 欄位修飾詞
 
 除了上述的欄類型之外，在將欄加入資料庫資料表時，您還可以使用幾種欄「修飾詞」。例如，若要讓欄「可為空」，您可以使用 `nullable` 方法：
 
@@ -1230,7 +1230,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-下表包含所有可用的欄修飾詞。此清單不包含[索引修飾詞](#creating-indexes)：
+下表包含所有可用的欄位修飾詞。此清單不包含[索引修飾詞](#creating-indexes)：
 
 <div class="overflow-auto">
 
@@ -1292,7 +1292,7 @@ return new class extends Migration
 > 預設運算式的支援取決於您的資料庫驅動程式、資料庫版本與欄位類型。請參閱您資料庫的說明文件。
 
 <a name="column-order"></a>
-#### 欄順序
+#### 欄位順序
 
 使用 MariaDB 或 MySQL 資料庫時，`after` 方法可用於在結構描述中的現有欄之後新增欄：
 
@@ -1305,7 +1305,7 @@ $table->after('password', function (Blueprint $table) {
 ```
 
 <a name="instant-column-operations"></a>
-#### 立即欄操作
+#### 立即欄位操作
 
 使用 MySQL 時，您可以將 `instant` 修飾詞串接到欄定義上，表示該欄應使用 MySQL 的「instant」演算法來新增或修改。此演算法允許在不需要完整重建資料表的情況下執行某些結構描述變更，無論資料表大小為何，都能幾乎立即完成：
 
@@ -1335,7 +1335,7 @@ $table->string('name')->instant()->lock('none');
 ```
 
 <a name="modifying-columns"></a>
-### 修改欄
+### 修改欄位
 
 `change` 方法可讓您修改現有欄的類型與屬性。例如，您可能希望增加 `string` 欄的大小。為了實際了解 `change` 方法的用法，讓我們將 `name` 欄的大小從 25 增加到 50。為達成此目的，我們只需定義欄的新狀態，然後呼叫 `change` 方法：
 
@@ -1364,7 +1364,7 @@ $table->char('postal_code', 10)->unique(false)->change();
 ```
 
 <a name="postgresql-column-modifications"></a>
-#### PostgreSQL 欄修改
+#### PostgreSQL 欄位修改
 
 在 PostgreSQL 上變更欄的類型時，可以使用 `using` 修飾詞來指定用於轉型現有值的運算式：
 
@@ -1375,7 +1375,7 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="renaming-columns"></a>
-### 重新命名欄
+### 重新命名欄位
 
 若要重新命名欄，您可以使用結構描述建構器提供的 `renameColumn` 方法：
 
@@ -1386,7 +1386,7 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="dropping-columns"></a>
-### 卸除欄
+### 卸除欄位
 
 若要卸除欄，您可以使用結構描述建構器上的 `dropColumn` 方法：
 

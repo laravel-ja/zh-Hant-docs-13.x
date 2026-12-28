@@ -15,7 +15,7 @@
 <a name="csrf-explanation"></a>
 #### 漏洞說明
 
-如果您不熟悉跨站請求偽造，讓我們討論一個此漏洞如何被利用的範例。想像您的應用程式有一個 `/user/email` 路由，接受 `POST` 請求來變更已驗證使用者的電子郵件地址。此路由很可能預期 `email` 輸入欄位包含使用者想要開始使用的電子郵件地址。
+如果您不熟悉跨站請求偽造，讓我們透過一個範例來討論這個漏洞會如何被利用。想像您的應用程式有一個 `/user/email` 路由，接受 `POST` 請求來變更已驗證使用者的電子郵件地址。此路由很可能預期 `email` 輸入欄位包含使用者想要開始使用的電子郵件地址。
 
 若沒有 CSRF 保護，惡意網站可以建立一個指向您應用程式 `/user/email` 路由的 HTML 表單，並提交惡意使用者自己的電子郵件地址：
 
@@ -31,18 +31,18 @@
 
 如果惡意網站在頁面載入時自動提交該表單，惡意使用者只需要引誘您應用程式中不知情的使用者造訪其網站，該使用者的電子郵件地址就會在您的應用程式中被變更。
 
-為了防止此漏洞，我們需要檢查每個傳入的 `POST`、`PUT`、`PATCH`、`DELETE` 或 `QUERY` 請求，檢查其中是否含有惡意應用程式無法存取的機密工作階段值。
+為了防止此漏洞，我們需要檢查每個傳入的 `POST`、`PUT`、`PATCH`、`DELETE` 或 `QUERY` 請求中是否含有惡意應用程式無法存取的機密工作階段值。
 
 <a name="preventing-csrf-requests"></a>
 ## 防止 CSRF 請求
 
 `Illuminate\Foundation\Http\Middleware\PreventRequestForgery` [中介層](/docs/{{version}}/middleware)預設包含在 `web` 中介層群組中，並採用兩層方式保護您的應用程式免於跨站請求偽造。
 
-首先，此中介層會檢查瀏覽器的 `Sec-Fetch-Site` 標頭。現代瀏覽器會自動在每個請求上設定此標頭，指出請求是來自同源、同網站或跨站來源。如果標頭指出請求來自同源，該請求會立即被允許，無需進行任何權杖驗證。
+首先，此中介層會檢查瀏覽器的 `Sec-Fetch-Site` 標頭。現代瀏覽器會自動在每個請求上設定此標頭，指出請求是來自同源、同網站或跨站來源。如果標頭指出請求來自同源，就會立即允許該請求，無需進行任何權杖驗證。
 
-如果來源驗證未通過——例如，因為請求來自不會傳送 `Sec-Fetch-Site` 標頭的較舊瀏覽器，或因為連線不安全——中介層會退回傳統的 CSRF 權杖驗證。
+如果來源驗證未通過——例如，因為請求來自不會傳送 `Sec-Fetch-Site` 標頭的較舊瀏覽器，或因為連線不安全——中介層會改用傳統的 CSRF 權杖驗證作為備援。
 
-Laravel 會為應用程式所管理的每個作用中[使用者工作階段](/docs/{{version}}/session)自動產生 CSRF「權杖」。此權杖用來驗證已驗證的使用者確實是向應用程式提出請求的人。由於此權杖儲存在使用者的工作階段中，且每次重新產生工作階段時都會變更，惡意應用程式無法存取它。
+Laravel 會為應用程式所管理的每個作用中[使用者工作階段](/docs/{{version}}/session)自動產生 CSRF「權杖」。此權杖用來驗證已通過身分驗證的使用者，確實就是向應用程式提出請求的人。由於此權杖儲存在使用者的工作階段中，且每次重新產生工作階段時都會變更，惡意應用程式無法存取它。
 
 目前工作階段的 CSRF 權杖可以透過請求的工作階段或 `csrf_token` 輔助函式來存取：
 
@@ -72,12 +72,12 @@ Route::get('/token', function (Request $request) {
 <a name="csrf-tokens-and-spas"></a>
 #### CSRF 權杖與 SPA
 
-如果您正在建構使用 Laravel 作為 API 後端的 SPA，您應該查閱 [Laravel Sanctum 說明文件](/docs/{{version}}/sanctum)，了解如何驗證 API 以及防範 CSRF 漏洞。
+如果您正在建構使用 Laravel 作為 API 後端的 SPA，您應該查閱 [Laravel Sanctum 說明文件](/docs/{{version}}/sanctum)，了解如何向您的 API 進行身分驗證，以及防範 CSRF 漏洞。
 
 <a name="origin-verification"></a>
 ### 來源驗證
 
-如前所述，Laravel 的請求偽造中介層會先檢查 `Sec-Fetch-Site` 標頭，判斷請求是否來自同源。依預設，如果此檢查未通過，中介層會退回 CSRF 權杖驗證。
+如前所述，Laravel 的請求偽造中介層會先檢查 `Sec-Fetch-Site` 標頭，判斷請求是否來自同源。依預設，如果此檢查未通過，中介層會改用 CSRF 權杖驗證作為備援。
 
 然而，如果您想完全只依賴來源驗證，並徹底停用 CSRF 權杖備援，您可以在應用程式的 `bootstrap/app.php` 檔案中使用 `preventRequestForgery` 方法：
 
@@ -87,10 +87,10 @@ Route::get('/token', function (Request $request) {
 })
 ```
 
-使用僅來源模式時，未通過來源驗證的請求會收到 `403` HTTP 回應，而不是通常與 CSRF 權杖不符相關的 `419` 回應。
+使用僅來源驗證模式時，未通過來源驗證的請求會收到 `403` HTTP 回應，而不是通常代表 CSRF 權杖不符的 `419` 回應。
 
 > [!WARNING]
-> `Sec-Fetch-Site` 標頭僅由瀏覽器在安全（HTTPS）連線上傳送。如果您的應用程式未透過 HTTPS 提供服務，來源驗證將無法使用，中介層會退回 CSRF 權杖驗證。
+> `Sec-Fetch-Site` 標頭僅由瀏覽器在安全（HTTPS）連線上傳送。如果您的應用程式未透過 HTTPS 提供服務，來源驗證將無法使用，中介層會改用 CSRF 權杖驗證作為備援。
 
 如果您的應用程式需要接受來自子網域的請求（例如，`dashboard.example.com` 接受來自 `example.com` 的請求），您可以在同源請求之外，額外允許同網站請求：
 
@@ -144,4 +144,4 @@ $.ajaxSetup({
 
 Laravel 會將目前的 CSRF 權杖儲存在加密的 `XSRF-TOKEN` Cookie 中，此 Cookie 會隨框架產生的每個回應一併送出。您可以使用此 Cookie 的值來設定 `X-XSRF-TOKEN` 請求標頭。
 
-傳送此 Cookie 主要是為了開發者的便利，因為某些 JavaScript 框架與程式庫（例如 Angular 與 Axios）會在同源請求上自動將其值放入 `X-XSRF-TOKEN` 標頭。
+傳送此 Cookie 主要是為了方便開發者，因為某些 JavaScript 框架與程式庫（例如 Angular 與 Axios）會在同源請求上自動將其值放入 `X-XSRF-TOKEN` 標頭。

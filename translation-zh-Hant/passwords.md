@@ -79,7 +79,7 @@
 <a name="routing"></a>
 ## 路由
 
-為了正確實作支援使用者重設密碼的功能，我們需要定義數個路由。首先，我們需要一對路由來處理允許使用者透過其電子郵件地址請求密碼重設連結。其次，我們需要一對路由來處理在使用者造訪寄送給他們的密碼重設連結並完成密碼重設表單後，實際重設密碼的動作。
+為了正確實作支援使用者重設密碼的功能，我們需要定義數個路由。首先，我們需要一對路由，用於處理使用者透過其電子郵件地址請求密碼重設連結。其次，我們需要一對路由，用於處理使用者造訪寄送給他們的密碼重設連結並完成密碼重設表單後，實際重設密碼的動作。
 
 <a name="requesting-the-password-reset-link"></a>
 ### 請求密碼重設連結
@@ -121,7 +121,7 @@ Route::post('/forgot-password', function (Request $request) {
 
 在繼續之前，讓我們更詳細地檢視此路由。首先，會驗證請求的 `email` 屬性。接下來，我們將使用 Laravel 內建的「密碼代理程式」（透過 `Password` 門面）傳送密碼重設連結給使用者。密碼代理程式會負責依指定欄位（在此情況下為電子郵件地址）取得使用者，並透過 Laravel 內建的[通知系統](/docs/{{version}}/notifications)傳送密碼重設連結給使用者。
 
-`sendResetLink` 方法會傳回一個「狀態」代稱（slug）。此狀態可以使用 Laravel 的[在地化](/docs/{{version}}/localization)輔助函式進行翻譯，以便向使用者顯示關於其請求狀態的對使用者友善的訊息。密碼重設狀態的翻譯取決於應用程式的 `lang/{lang}/passwords.php` 語言檔案。每個可能的狀態代稱值，在 `passwords` 語言檔案中都有一個對應的項目。
+`sendResetLink` 方法會傳回一個「狀態」代稱（slug）。此狀態可以使用 Laravel 的[本地化](/docs/{{version}}/localization)輔助函式進行翻譯，以便向使用者顯示關於其請求狀態的易懂訊息。密碼重設狀態的翻譯取決於應用程式的 `lang/{lang}/passwords.php` 語言檔案。每個可能的狀態代稱值，在 `passwords` 語言檔案中都有一個對應的項目。
 
 > [!NOTE]
 > 根據預設，Laravel 應用程式骨架不包含 `lang` 目錄。如果您想要自訂 Laravel 的語言檔案，您可以透過 `lang:publish` Artisan 指令發佈它們。
@@ -188,9 +188,9 @@ Route::post('/reset-password', function (Request $request) {
 
 在繼續之前，讓我們更詳細地檢視此路由。首先，會驗證請求的 `token`、`email` 與 `password` 屬性。接下來，我們將使用 Laravel 內建的「密碼代理程式」（透過 `Password` 門面）來驗證密碼重設請求的認證資料。
 
-如果提供給密碼代理程式的權杖、電子郵件地址與密碼有效，則傳遞給 `reset` 方法的閉包將會被叫用。在此閉包中，它會接收使用者執行個體以及提供給密碼重設表單的純文字密碼，我們可以在其中更新資料庫中使用者的密碼。
+如果提供給密碼代理程式的權杖、電子郵件地址與密碼有效，則傳遞給 `reset` 方法的閉包將會被叫用。此閉包會接收使用者執行個體以及提供給密碼重設表單的純文字密碼，我們可以在其中更新資料庫中使用者的密碼。
 
-`reset` 方法會傳回一個「狀態」代稱（slug）。此狀態可以使用 Laravel 的[在地化](/docs/{{version}}/localization)輔助函式進行翻譯，以便向使用者顯示關於其請求狀態的對使用者友善的訊息。密碼重設狀態的翻譯取決於應用程式的 `lang/{lang}/passwords.php` 語言檔案。每個可能的狀態代稱值，在 `passwords` 語言檔案中都有一個對應的項目。如果您的應用程式不包含 `lang` 目錄，您可以使用 `lang:publish` Artisan 指令建立它。
+`reset` 方法會傳回一個「狀態」代稱（slug）。此狀態可以使用 Laravel 的[本地化](/docs/{{version}}/localization)輔助函式進行翻譯，以便向使用者顯示關於其請求狀態的易懂訊息。密碼重設狀態的翻譯取決於應用程式的 `lang/{lang}/passwords.php` 語言檔案。每個可能的狀態代稱值，在 `passwords` 語言檔案中都有一個對應的項目。如果您的應用程式不包含 `lang` 目錄，您可以使用 `lang:publish` Artisan 指令建立它。
 
 在繼續之前，您可能會想知道，在呼叫 `Password` 門面的 `reset` 方法時，Laravel 如何知道要從應用程式的資料庫取得使用者記錄。Laravel 密碼代理程式會利用您身分驗證系統的「使用者服務提供者」來取得資料庫記錄。密碼代理程式所使用的使用者服務提供者，設定在 `config/auth.php` 設定檔的 `passwords` 設定陣列中。若要深入了解如何撰寫自訂使用者服務提供者，請參閱[身分驗證說明文件](/docs/{{version}}/authentication#adding-custom-user-providers)。
 

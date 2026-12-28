@@ -1034,7 +1034,7 @@ $name = text(
 <a name="forms"></a>
 ## 表單
 
-您經常會有一系列依序顯示的提示，用來在執行其他動作之前收集資訊。您可以使用 `form` 函式建立一組群組化的提示，供使用者填寫：
+您經常會有一系列依序顯示的提示，用來在執行其他動作之前收集資訊。您可以使用 `form` 函式建立分組的提示，供使用者填寫：
 
 ```php
 use function Laravel\Prompts\form;
@@ -1195,7 +1195,7 @@ callout('Server Health Check', [
 <a name="tables"></a>
 ## 表格
 
-`table` 函式讓顯示多列與多欄的資料變得容易。您只需要提供欄名稱與表格的資料：
+`table` 函式讓顯示多個資料列與多個欄位的資料變得容易。您只需要提供欄位名稱與表格的資料：
 
 ```php
 use function Laravel\Prompts\table;
@@ -1240,7 +1240,7 @@ $users = progress(
 
 `progress` 函式的行為類似 map 函式，會傳回一個陣列，其中包含回呼每次迭代的傳回值。
 
-回呼也可以接受 `Laravel\Prompts\Progress` 執行個體，讓您在每次迭代時修改標籤與提示：
+回呼也可以接受 `Laravel\Prompts\Progress` 執行個體，讓您在每次迭代時修改標籤與提示文字：
 
 ```php
 $users = progress(
@@ -1257,7 +1257,7 @@ $users = progress(
 );
 ```
 
-有時，您可能需要更手動地控制進度條的推進方式。首先，定義處理程序將迭代的總步數。然後，在處理每個項目後透過 `advance` 方法推進進度條：
+有時，您可能需要以更手動的方式控制進度條的推進。首先，定義處理程序將迭代的總步數。然後，在處理每個項目後透過 `advance` 方法推進進度條：
 
 ```php
 $progress = progress(label: 'Updating users', steps: 10);
@@ -1297,9 +1297,9 @@ task(
 > `task` 函式需要 [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP 擴充功能才能讓旋轉指示器產生動畫。當此擴充功能無法使用時，會改為顯示靜態版本的任務。
 
 <a name="task-logging"></a>
-#### 記錄行
+#### 日誌行
 
-`line` 方法會將單一行日誌寫入任務的可捲動輸出區域：
+`line` 方法會將單筆日誌行寫入任務的可捲動輸出區域：
 
 ```php
 task(
@@ -1316,7 +1316,7 @@ task(
 <a name="task-status-messages"></a>
 #### 狀態訊息
 
-您可以使用 `success`、`warning` 與 `error` 方法來顯示狀態訊息。這些訊息會以固定且醒目的訊息形式出現在可捲動日誌區域的上方：
+您可以使用 `success`、`warning` 與 `error` 方法來顯示狀態訊息。這些訊息會固定且醒目地顯示在可捲動日誌區域的上方：
 
 ```php
 task(
@@ -1502,7 +1502,7 @@ clear();
 
 Laravel Prompts 支援 macOS、Linux，以及搭配 WSL 的 Windows。由於 Windows 版 PHP 的限制，目前無法在 WSL 之外的 Windows 上使用 Laravel Prompts。
 
-因此，Laravel Prompts 支援備援至其他替代實作，例如 [Symfony Console Question Helper](https://symfony.com/doc/current/components/console/helpers/questionhelper.html)。
+因此，Laravel Prompts 支援備援，可改用其他替代實作，例如 [Symfony Console Question Helper](https://symfony.com/doc/current/components/console/helpers/questionhelper.html)。
 
 > [!NOTE]
 > 當搭配 Laravel 框架使用 Laravel Prompts 時，每個提示的備援機制都已為您設定好，並會在不受支援的環境中自動啟用。

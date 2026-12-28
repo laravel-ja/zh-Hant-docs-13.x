@@ -60,7 +60,7 @@ php artisan make:listener
 <a name="event-discovery"></a>
 ### 事件探索
 
-根據預設，Laravel 會掃描您應用程式的 `Listeners` 目錄，自動尋找並註冊您的事件監聽器。當 Laravel 找到任何以 `handle` 或 `__invoke` 開頭的監聽器類別方法時，Laravel 會將這些方法註冊為事件監聽器，並對應到方法簽章中標示型別提示的事件：
+根據預設，Laravel 會掃描您應用程式的 `Listeners` 目錄，自動尋找並註冊您的事件監聽器。當 Laravel 找到任何以 `handle` 或 `__invoke` 開頭的監聽器類別方法時，Laravel 會將這些方法註冊為事件監聽器，並對應到方法簽章中以型別提示指定的事件：
 
 ```php
 use App\Events\PodcastProcessed;
@@ -114,7 +114,7 @@ php artisan event:list
 <a name="event-discovery-in-production"></a>
 #### 正式環境中的事件探索
 
-為了提升應用程式的速度，您應該使用 `optimize` 或 `event:cache` Artisan 指令來快取應用程式所有監聽器的資訊清單。通常，此指令應作為應用程式[部署程序](/docs/{{version}}/deployment#optimization)的一部分來執行。框架會使用此資訊清單來加速事件註冊程序。`event:clear` 指令則可用來銷毀事件快取。
+為了提升應用程式的速度，您應該使用 `optimize` 或 `event:cache` Artisan 指令來快取應用程式所有監聽器的資訊清單。通常，此指令應作為應用程式[部署程序](/docs/{{version}}/deployment#optimization)的一部分來執行。框架會使用此資訊清單來加速事件註冊程序。`event:clear` 指令則可用來清除事件快取。
 
 <a name="dynamic-event-discovery"></a>
 #### 動態事件探索
@@ -307,7 +307,7 @@ class SendShipmentNotification
 ```
 
 > [!NOTE]
-> 您的事件監聽器也可以在它們的建構子上對所需的任何相依性進行型別提示。所有事件監聽器都會透過 Laravel 的[服務容器](/docs/{{version}}/container)解析，因此相依性會自動注入。
+> 您的事件監聽器也可以在它們的建構子中對所需的任何相依性進行型別提示。所有事件監聽器都會透過 Laravel 的[服務容器](/docs/{{version}}/container)解析，因此相依性會自動注入。
 
 <a name="stopping-the-propagation-of-an-event"></a>
 #### 停止事件傳播
@@ -427,7 +427,7 @@ class RewardGiftCard implements ShouldQueue
 <a name="manually-interacting-with-the-queue"></a>
 ### 手動與佇列互動
 
-如果您需要手動存取監聽器基礎佇列任務的 `delete` 與 `release` 方法，您可以使用 `Illuminate\Queue\InteractsWithQueue` trait 來達成。產生的監聽器預設會匯入此 trait，並提供對這些方法的存取：
+如果您需要手動存取監聽器底層佇列任務的 `delete` 與 `release` 方法，您可以使用 `Illuminate\Queue\InteractsWithQueue` trait 來達成。產生的監聽器預設會匯入此 trait，並提供對這些方法的存取：
 
 ```php
 <?php
@@ -481,7 +481,7 @@ class SendShipmentNotification implements ShouldQueueAfterCommit
 <a name="queued-listener-middleware"></a>
 ### 佇列監聽器中介層
 
-佇列監聽器也可以運用[任務中介層](/docs/{{version}}/queues#job-middleware)。任務中介層讓您可以將自訂邏輯包裝在佇列監聽器的執行周圍，減少監聽器本身的樣板程式碼。建立任務中介層之後，您可以從監聽器的 `middleware` 方法傳回它們，將它們附加到監聽器：
+佇列監聽器也可以運用[任務中介層](/docs/{{version}}/queues#job-middleware)。任務中介層讓您以自訂邏輯包覆佇列監聽器的執行，減少監聽器本身的樣板程式碼。建立任務中介層之後，您可以從監聽器的 `middleware` 方法傳回它們，將它們附加到監聽器：
 
 ```php
 <?php
@@ -688,9 +688,9 @@ class UpdateProductSearchIndex implements ShouldQueue
 }
 ```
 
-在上面的範例中，在 `30` 秒內為同一產品反覆派送 `ProductUpdated` 事件，會對監聽器進行去抖，讓只有最新的事件被處理。不同的去抖 ID 會獨立處理。
+在上面的範例中，在 `30` 秒內為同一產品反覆派送 `ProductUpdated` 事件，會對監聽器進行去抖，只處理最新的事件。不同的去抖 ID 會各自獨立處理。
 
-如果您想要限制頻繁派送的事件可以延後監聽器的時間長度，您可以將 `maxWait` 引數提供給 `DebounceFor` 屬性：
+如果您想要限制頻繁派送的事件能延後監聽器多久，您可以將 `maxWait` 引數提供給 `DebounceFor` 屬性：
 
 ```php
 #[DebounceFor(30, maxWait: 120)]
@@ -1005,7 +1005,7 @@ class OrderShipped implements ShouldDispatchAfterCommit
 <a name="deferring-events"></a>
 ### 延後事件
 
-延後事件讓您可以將模型事件的派送與事件監聽器的執行，延遲到特定程式碼區塊完成之後。當您需要確保所有相關記錄都在事件監聽器被觸發之前建立時，這特別有用。
+延後事件讓您可以將模型事件的派送與事件監聽器的執行延遲到特定程式碼區塊完成之後。當您需要確保所有相關記錄都在事件監聽器被觸發之前建立時，這特別有用。
 
 若要延後事件，請將閉包提供給 `Event::defer()` 方法：
 

@@ -14,7 +14,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-許多網頁應用程式會要求使用者先驗證其電子郵件地址，才能使用應用程式。Laravel 不必讓您為自己建立的每個應用程式手動重新實作這項功能，而是提供便利的內建服務來傳送與驗證電子郵件驗證請求。
+許多網頁應用程式會要求使用者先驗證其電子郵件地址，才能使用應用程式。與其讓您為自己建立的每個應用程式重新手動實作這項功能，Laravel 提供了便利的內建服務來傳送與驗證電子郵件驗證請求。
 
 > [!NOTE]
 > 想要快速開始嗎？在全新的 Laravel 應用程式中安裝其中一個 [Laravel 應用程式入門套件](/docs/{{version}}/starter-kits)。入門套件會負責為您的整個身分驗證系統搭建骨架，包括電子郵件驗證支援。
@@ -41,7 +41,7 @@ class User extends Authenticatable implements MustVerifyEmail
 }
 ```
 
-一旦將此介面新增至您的模型，新註冊的使用者將會自動收到一封包含電子郵件驗證連結的電子郵件。這會順暢地發生，因為 Laravel 會自動為 `Illuminate\Auth\Events\Registered` 事件註冊 `Illuminate\Auth\Listeners\SendEmailVerificationNotification` [監聽器](/docs/{{version}}/events)。
+一旦將此介面新增至您的模型，新註冊的使用者將會自動收到一封包含電子郵件驗證連結的電子郵件。這個過程會無縫地進行，因為 Laravel 會自動為 `Illuminate\Auth\Events\Registered` 事件註冊 `Illuminate\Auth\Listeners\SendEmailVerificationNotification` [監聽器](/docs/{{version}}/events)。
 
 如果您是在應用程式中手動實作註冊，而不是使用[入門套件](/docs/{{version}}/starter-kits)，您應確保在使用者成功註冊後派送 `Illuminate\Auth\Events\Registered` 事件：
 
@@ -76,7 +76,7 @@ Route::get('/email/verify', function () {
 })->middleware('auth')->name('verification.notice');
 ```
 
-傳回電子郵件驗證通知的路由應命名為 `verification.notice`。此路由被指派這個確切名稱很重要，因為 [隨附於 Laravel](#protecting-routes) 的 `verified` 中介層會在使用者尚未驗證其電子郵件地址時，自動重新導向至此路由名稱。
+傳回電子郵件驗證通知的路由應命名為 `verification.notice`。將這個確切的名稱指派給此路由很重要，因為 [隨附於 Laravel](#protecting-routes) 的 `verified` 中介層會在使用者尚未驗證其電子郵件地址時，自動重新導向至此路由名稱。
 
 > [!NOTE]
 > 手動實作電子郵件驗證時，您必須自行定義驗證通知視圖的內容。如果您想要包含所有必要身分驗證與驗證視圖的骨架，請查看 [Laravel 應用程式入門套件](/docs/{{version}}/starter-kits)。

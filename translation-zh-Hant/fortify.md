@@ -59,7 +59,7 @@ Laravel Fortify 基本上就是將我們應用程式入門套件的路由與控�
 
 如果您未使用應用程式入門套件，而您的應用程式需要身分驗證功能，您有兩個選擇：手動實作應用程式的身分驗證功能，或使用 Laravel Fortify 提供這些功能的後端實作。
 
-如果您選擇安裝 Fortify，您的使用者介面將向本說明文件詳述的 Fortify 身分驗證路由發出請求，以驗證使用者並註冊使用者。
+如果您選擇安裝 Fortify，您的使用者介面將向本說明文件詳述的 Fortify 身分驗證路由發出請求，以進行使用者的身分驗證與註冊。
 
 如果您選擇手動與 Laravel 的身分驗證服務互動，而不是使用 Fortify，您可以依照[身分驗證](/docs/{{version}}/authentication)、[密碼重設](/docs/{{version}}/passwords)和[電子郵件驗證](/docs/{{version}}/verification)說明文件進行。
 
@@ -68,7 +68,7 @@ Laravel Fortify 基本上就是將我們應用程式入門套件的路由與控�
 
 有些開發人員會對 [Laravel Sanctum](/docs/{{version}}/sanctum) 與 Laravel Fortify 之間的差異感到困惑。由於這兩個套件解決的是兩個不同但相關的問題，Laravel Fortify 與 Laravel Sanctum 並不是互斥或互相競爭的套件。
 
-Laravel Sanctum 只關心管理 API 權杖，以及使用工作階段 Cookie 或權杖來驗證現有的使用者。Sanctum 不提供任何處理使用者註冊、密碼重設等的路由。
+Laravel Sanctum 僅負責管理 API 權杖，以及使用工作階段 Cookie 或權杖對現有使用者進行身分驗證。Sanctum 不提供任何處理使用者註冊、密碼重設等的路由。
 
 如果您正試圖為提供 API 的應用程式或作為單頁應用程式後端的應用程式，手動建構身分驗證層，您很有可能會同時使用 Laravel Fortify（用於使用者註冊、密碼重設等）與 Laravel Sanctum（API 權杖管理、工作階段身分驗證）。
 
@@ -154,7 +154,7 @@ public function boot(): void
 <a name="customizing-user-authentication"></a>
 ### 自訂使用者身分驗證
 
-Fortify 會根據提供的認證資料以及為應用程式設定的身分驗證守衛，自動擷取並驗證使用者。不過，您有時可能會希望完全自訂登入認證資料的驗證方式以及使用者的擷取方式。所幸，Fortify 讓您可以透過 `Fortify::authenticateUsing` 方法輕鬆完成此事。
+Fortify 會根據提供的認證資料以及為應用程式設定的身分驗證守衛，自動擷取使用者並對其進行身分驗證。不過，您有時可能會希望完全自訂登入認證資料的驗證方式以及使用者的擷取方式。所幸，Fortify 讓您可以透過 `Fortify::authenticateUsing` 方法輕鬆完成此事。
 
 此方法接受一個閉包，該閉包會接收傳入的 HTTP 請求。此閉包負責驗證附加到請求的登入認證資料，並傳回相關聯的使用者執行個體。如果認證資料無效或找不到使用者，閉包應傳回 `null` 或 `false`。通常，您應該從 `FortifyServiceProvider` 的 `boot` 方法呼叫此方法：
 
@@ -185,7 +185,7 @@ public function boot(): void
 <a name="authentication-guard"></a>
 #### 身分驗證守衛
 
-您可以在應用程式的 `fortify` 設定檔中自訂 Fortify 使用的身分驗證守衛。不過，您應確保所設定的守衛是 `Illuminate\Contracts\Auth\StatefulGuard` 的實作。如果您試圖使用 Laravel Fortify 來驗證 SPA，您應該搭配 [Laravel Sanctum](https://laravel.com/docs/sanctum) 使用 Laravel 預設的 `web` 守衛。
+您可以在應用程式的 `fortify` 設定檔中自訂 Fortify 使用的身分驗證守衛。不過，您應確保所設定的守衛是 `Illuminate\Contracts\Auth\StatefulGuard` 的實作。如果您試圖使用 Laravel Fortify 來對 SPA 進行身分驗證，您應該搭配 [Laravel Sanctum](https://laravel.com/docs/sanctum) 使用 Laravel 預設的 `web` 守衛。
 
 <a name="customizing-the-authentication-pipeline"></a>
 ### 自訂身分驗證管線
@@ -219,7 +219,7 @@ Fortify::authenticateThrough(function (Request $request) {
 
 #### 身分驗證節流
 
-根據預設，Fortify 會使用 `EnsureLoginIsNotThrottled` 中介層對身分驗證嘗試進行節流。此中介層會針對使用者名稱與 IP 位址的組合個別進行節流。
+根據預設，Fortify 會使用 `EnsureLoginIsNotThrottled` 中介層對身分驗證嘗試進行節流。此中介層會以使用者名稱與 IP 位址的組合為基準，對嘗試進行節流。
 
 有些應用程式可能需要以不同方式對身分驗證嘗試進行節流，例如僅依 IP 位址進行節流。因此，Fortify 允許您透過 `fortify.limiters.login` 設定選項指定自己的[速率限制器](/docs/{{version}}/routing#rate-limiting)。
 
@@ -446,7 +446,7 @@ await Passkeys.register({ name: "MacBook Pro" });
 await Passkeys.verify();
 ```
 
-如果您的應用程式使用自訂的通行密鑰端點 URI，您可以每次呼叫時覆寫路由：
+如果您的應用程式使用自訂的通行密鑰端點 URI，您可以在每次呼叫時分別覆寫路由：
 
 ```js
 await Passkeys.verify({
@@ -474,7 +474,7 @@ await Passkeys.register({
 
 瀏覽器傳回憑證之後，您的應用程式應向 `/passkeys/login` 發出 POST 請求，並附上該憑證的酬載。您也可以加入布林值 `remember` 欄位。
 
-如果請求成功，Fortify 會將使用者登入至所設定的守衛，並傳回下列其中一項：
+如果請求成功，Fortify 會使用所設定的守衛將使用者登入，並傳回下列其中一項：
 
 <div class="content-list" markdown="1">
 
@@ -671,7 +671,7 @@ Fortify 會負責定義顯示此視圖的路由。您的 `reset-password` 範本
 
 註冊之後，您可能希望使用者在繼續存取應用程式之前先驗證其電子郵件地址。若要開始，請確保 `fortify` 設定檔的 `features` 陣列中已啟用 `emailVerification` 功能。接著，您應該確保 `App\Models\User` 類別實作 `Illuminate\Contracts\Auth\MustVerifyEmail` 介面。
 
-完成這兩個設定步驟之後，新註冊的使用者會收到一封電子郵件，提示他們驗證其電子郵件地址的所有權。不過，我們需要告訴 Fortify 如何顯示電子郵件驗證畫面，該畫面會告知使用者需要前往點擊電子郵件中的驗證連結。
+完成這兩個設定步驟之後，新註冊的使用者會收到一封電子郵件，提示他們驗證其電子郵件地址的所有權。不過，我們需要告訴 Fortify 如何顯示電子郵件驗證畫面，此畫面會告知使用者需要點擊電子郵件中的驗證連結。
 
 Fortify 所有視圖的渲染邏輯，都可以使用 `Laravel\Fortify\Fortify` 類別上可用的對應方法來自訂。通常，您應該從應用程式 `App\Providers\FortifyServiceProvider` 類別的 `boot` 方法呼叫此方法：
 
@@ -691,7 +691,7 @@ public function boot(): void
 }
 ```
 
-Fortify 會負責定義路由，當使用者被 Laravel 內建的 `verified` 中介層重新導向至 `/email/verify` 端點時，顯示此視圖。
+Fortify 會負責定義在使用者被 Laravel 內建的 `verified` 中介層重新導向至 `/email/verify` 端點時顯示此視圖的路由。
 
 您的 `verify-email` 範本應包含一則資訊訊息，指示使用者點擊已傳送至其電子郵件地址的電子郵件驗證連結。
 

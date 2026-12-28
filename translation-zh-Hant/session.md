@@ -71,7 +71,7 @@ php artisan migrate
 <a name="retrieving-data"></a>
 ### 擷取資料
 
-在 Laravel 中有兩種主要處理工作階段資料的方式：全域 `session` 輔助函式，以及透過 `Request` 執行個體。首先，讓我們看看如何透過 `Request` 執行個體存取工作階段，您可以在路由閉包或控制器方法上對其進行型別提示。請記住，控制器方法的相依性會透過 Laravel [服務容器](/docs/{{version}}/container)自動注入：
+在 Laravel 中有兩種主要處理工作階段資料的方式：全域 `session` 輔助函式，以及透過 `Request` 執行個體。首先，讓我們看看如何透過 `Request` 執行個體存取工作階段，您可以在路由閉包或控制器方法上為其加上型別提示。請記住，控制器方法的相依性會透過 Laravel [服務容器](/docs/{{version}}/container)自動注入：
 
 ```php
 <?php
@@ -110,7 +110,7 @@ $value = $request->session()->get('key', function () {
 ```
 
 <a name="the-global-session-helper"></a>
-#### 全域 Session 輔助函式
+#### 全域工作階段輔助函式
 
 您也可以使用全域 `session` PHP 函式來擷取及儲存工作階段中的資料。當 `session` 輔助函式以單一字串引數呼叫時，它會傳回該工作階段索引鍵的值。當輔助函式以索引鍵／值對的陣列呼叫時，那些值將會儲存在工作階段中：
 
@@ -321,7 +321,7 @@ Route::post('/order', function () {
 
 `block` 方法接受的第二個引數是請求在嘗試取得工作階段鎖定時應等待的秒數。如果請求無法在指定秒數內取得工作階段鎖定，將會擲出 `Illuminate\Contracts\Cache\LockTimeoutException`。
 
-如果這兩個引數都未傳遞，鎖定將會取得最多 10 秒，而請求在嘗試取得鎖定時將最多等待 10 秒：
+如果這兩個引數都未傳遞，鎖定最多會被持有 10 秒，而請求在嘗試取得鎖定時最多會等待 10 秒：
 
 ```php
 Route::post('/profile', function () {
@@ -353,14 +353,14 @@ class MongoSessionHandler implements \SessionHandlerInterface
 }
 ```
 
-由於 Laravel 並未內建用來放置您擴充功能的預設目錄，您可以自由地將它們放在任何位置。在此範例中，我們建立了 `Extensions` 目錄來放置 `MongoSessionHandler`。
+由於 Laravel 並未內建用來放置您的擴充功能的預設目錄，您可以自由地將它們放在任何位置。在此範例中，我們建立了 `Extensions` 目錄來放置 `MongoSessionHandler`。
 
 由於這些方法的用途並不容易理解，以下是每個方法用途的概覽：
 
 <div class="content-list" markdown="1">
 
 - `open` 方法通常會用於以檔案為基礎的工作階段存放系統。由於 Laravel 內建 `file` 工作階段驅動程式，您很少需要在此方法中放入任何內容。您可以直接讓此方法保持空白。
-- `close` 方法與 `open` 方法一樣，通常也可以忽略。對大多數驅動程式而言，它並不需要。
+- `close` 方法與 `open` 方法一樣，通常也可以忽略。對大多數驅動程式而言，並不需要實作此方法。
 - `read` 方法應傳回與指定 `$sessionId` 相關聯的工作階段資料字串版本。在驅動程式中擷取或儲存工作階段資料時，不需要進行任何序列化或其他編碼，因為 Laravel 會為您執行序列化。
 - `write` 方法應將與 `$sessionId` 相關聯的指定 `$data` 字串寫入某個持久性儲存系統，例如 MongoDB 或您選擇的其他儲存系統。再次強調，您不應執行任何序列化——Laravel 已經為您處理好了。
 - `destroy` 方法應從持久性儲存中移除與 `$sessionId` 相關聯的資料。
@@ -371,7 +371,7 @@ class MongoSessionHandler implements \SessionHandlerInterface
 <a name="registering-the-driver"></a>
 ### 註冊驅動程式
 
-驅動程式實作完成後，您就可以將它註冊到 Laravel。若要將額外的驅動程式新增至 Laravel 的工作階段後端，您可以使用 `Session` [門面](/docs/{{version}}/facades)所提供的 `extend` 方法。您應在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中呼叫 `extend` 方法。您可以從現有的 `App\Providers\AppServiceProvider` 執行此操作，或建立全新的服務提供者：
+驅動程式實作完成後，您就可以將它註冊到 Laravel。若要將額外的驅動程式新增至 Laravel 的工作階段後端，您可以使用 `Session` [門面](/docs/{{version}}/facades)所提供的 `extend` 方法。您應在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中呼叫 `extend` 方法。您可以在現有的 `App\Providers\AppServiceProvider` 中執行此操作，或建立全新的服務提供者：
 
 ```php
 <?php

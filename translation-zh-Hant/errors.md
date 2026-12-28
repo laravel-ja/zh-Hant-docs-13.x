@@ -66,7 +66,7 @@ use App\Exceptions\InvalidOrderException;
 ```
 
 > [!NOTE]
-> 若要自訂特定例外的例外回報，您也可以使用[可回報的例外](/docs/{{version}}/errors#renderable-exceptions)。
+> 若要自訂特定例外的回報方式，您也可以使用[可回報的例外](/docs/{{version}}/errors#renderable-exceptions)。
 
 <a name="global-log-context"></a>
 #### 全域日誌情境
@@ -130,7 +130,7 @@ public function isValid(string $value): bool
 <a name="deduplicating-reported-exceptions"></a>
 #### 去除重複回報的例外
 
-如果您在整個應用程式中使用 `report` 函式，您偶爾可能會多次回報同一個例外，從而在日誌中建立重複的項目。
+如果您在整個應用程式中使用 `report` 函式，您偶爾可能會多次回報同一個例外，導致日誌中出現重複的項目。
 
 如果您想確保單一例外執行個體只會被回報一次，您可以在應用程式 `bootstrap/app.php` 檔案中叫用 `dontReportDuplicates` 例外方法：
 
@@ -164,7 +164,7 @@ report($caught); // ignored
 
 如上述，即使您使用 `report` 方法註冊自訂的例外回報回呼，Laravel 仍會使用應用程式的預設日誌設定來記錄該例外；不過，由於日誌層級有時會影響訊息記錄到哪些通道，您可能會想設定特定例外記錄時所使用的日誌層級。
 
-為此，您可以使用應用程式 `bootstrap/app.php` 檔案中的 `level` 例外方法。此方法的第一個引數接收例外類型，第二個引數接收日誌層級：
+為此，您可以使用應用程式 `bootstrap/app.php` 檔案中的 `level` 例外方法。此方法接收例外類型作為第一個引數，並接收日誌層級作為第二個引數：
 
 ```php
 use PDOException;
@@ -190,7 +190,7 @@ use App\Exceptions\InvalidOrderException;
 })
 ```
 
-或者，您也可以直接用 `Illuminate\Contracts\Debug\ShouldntReport` 介面來「標記」例外類別。當例外被標記此介面時，Laravel 的例外處理常式就永遠不會回報它：
+或者，您也可以直接用 `Illuminate\Contracts\Debug\ShouldntReport` 介面來「標記」例外類別。當例外被標記為此介面時，Laravel 的例外處理常式就永遠不會回報它：
 
 ```php
 <?php
@@ -477,7 +477,7 @@ abort(404);
 <a name="custom-http-error-pages"></a>
 ### 自訂 HTTP 錯誤頁面
 
-Laravel 讓您輕鬆為各種 HTTP 狀態碼顯示自訂的錯誤頁面。例如，若要自訂 404 HTTP 狀態碼的錯誤頁面，請建立 `resources/views/errors/404.blade.php` 視圖範本。此視圖會為您應用程式產生的所有 404 錯誤進行渲染。此目錄中的視圖應以其所對應的 HTTP 狀態碼來命名。由 `abort` 函式引發的 `Symfony\Component\HttpKernel\Exception\HttpException` 執行個體，會以 `$exception` 變數傳遞給視圖：
+Laravel 讓您輕鬆為各種 HTTP 狀態碼顯示自訂的錯誤頁面。例如，若要自訂 404 HTTP 狀態碼的錯誤頁面，請建立 `resources/views/errors/404.blade.php` 視圖範本。應用程式產生的所有 404 錯誤都會渲染此視圖。此目錄中的視圖應以其所對應的 HTTP 狀態碼來命名。由 `abort` 函式引發的 `Symfony\Component\HttpKernel\Exception\HttpException` 執行個體，會以 `$exception` 變數傳遞給視圖：
 
 ```blade
 <h2>{{ $exception->getMessage() }}</h2>

@@ -46,7 +46,7 @@ OPENAI_API_KEY=sk-your-key
 <a name="application-structure"></a>
 ### 應用程式結構
 
-Agent Kit 沿用 Laravel 的[目錄結構](/docs/{{version}}/structure)，並針對代理進行精簡，另加少許新增項目：
+Agent Kit 沿用 Laravel 的[目錄結構](/docs/{{version}}/structure)，並針對代理進行精簡，另新增少數項目：
 
 <div class="content-list" markdown="1">
 
@@ -306,7 +306,7 @@ php artisan converse:chat weather
 <a name="evaluating-the-agent"></a>
 ### 評估代理
 
-由於代理的用語每次執行都不同，精確字串斷言很脆弱。評估會將真實的提示傳送給您的代理，並要求模型針對每個回答是否符合您描述的條件進行評分。Agent Kit 包含 [Pest 的](https://pestphp.com)評估外掛，它提供 `toSatisfy` 預期。請將 `tests/Evals/AssistantTest.php` 中的範例評估取代為您天氣代理的測試：
+由於代理的措辭每次執行都不同，精確字串斷言很脆弱。評估會將真實的提示傳送給您的代理，並要求模型針對每個回答是否符合您描述的條件進行評分。Agent Kit 包含 [Pest 的](https://pestphp.com)評估外掛，它提供 `toSatisfy` 預期。請將 `tests/Evals/AssistantTest.php` 中的範例評估取代為您天氣代理的測試：
 
 ```php
 <?php
@@ -320,7 +320,7 @@ it('reports the weather for a city', function () {
 });
 ```
 
-由於此評估會直接向 `Assistant` 下提示，而不是透過 Converse 討論串，因此在聊天期間，代理不會收到 [Converse 新增的內建工具](/docs/{{version}}/converse#agent-tools)，例如 `ListMessages`。
+由於此評估會直接對 `Assistant` 送出提示，而不是透過 Converse 討論串，因此在聊天期間，代理不會收到 [Converse 新增的內建工具](/docs/{{version}}/converse#agent-tools)，例如 `ListMessages`。
 
 Pest 在一般測試執行期間會略過評估，讓您的單元測試保持快速且免費。將 `--evals` 傳遞給 `test` Composer 指令碼來執行您的評估：
 
@@ -334,9 +334,9 @@ composer test -- --evals
 <a name="deploying-the-agent"></a>
 ### 部署代理
 
-在將機器人連線到 Slack 之前，您的應用程式必須可透過公開的 HTTPS URL 連線，讓 Slack 可以驗證您的 Webhook 端點並傳遞事件。讓代理上線最快的方式是將它部署到 [Laravel Cloud](https://cloud.laravel.com)，它會為每個環境提供一個免費的 `laravel.cloud` 網域（含 HTTPS），並讓您之後附加自訂網域。
+在將機器人連線到 Slack 之前，您的應用程式必須能透過公開的 HTTPS URL 存取，讓 Slack 可以驗證您的 Webhook 端點並傳遞事件。讓代理上線最快的方式是將它部署到 [Laravel Cloud](https://cloud.laravel.com)，它會為每個環境提供一個免費的 `laravel.cloud` 網域（含 HTTPS），並讓您之後附加自訂網域。
 
-請將您的應用程式推送到 GitHub、GitLab 或 Bitbucket 上的 Git 儲存庫，然後從該儲存庫建立 Laravel Cloud 應用程式。在您環境的設定中，附加資料庫、啟用佇列工作者，並在部署前加入 `OPENAI_API_KEY` 環境變數。Converse 會在您的佇列上處理每個傳入的 Slack 事件，因此機器人必須有佇列工作者正在執行才能回覆。
+請將您的應用程式推送到 GitHub、GitLab 或 Bitbucket 上的 Git 儲存庫，然後從該儲存庫建立 Laravel Cloud 應用程式。在您環境的設定中，附加資料庫、啟用佇列工作者，並在部署前加入 `OPENAI_API_KEY` 環境變數。Converse 會在您的佇列上處理每個傳入的 Slack 事件，因此必須有佇列工作者正在執行，機器人才能回覆。
 
 部署後，您的機器人 Slack Webhook URL 是您環境的網域加上機器人的 Webhook 路徑：
 
@@ -350,13 +350,13 @@ https://weather-agent.laravel.cloud/converse/weather/slack
 <a name="connecting-the-agent-to-slack"></a>
 ### 將代理連線到 Slack
 
-Converse 會透過 `converse:setup` Artisan 指令將您的機器人連線到聊天平台。請確認您的機器人已在 `routes/bot.php` 的 `slack` 連線上註冊，因為對於機器人未註冊的任何連線，Converse 會以 `404` 狀態碼回應其 Webhook。請執行 Slack 的設定指令：
+Converse 會透過 `converse:setup` Artisan 指令將您的機器人連線到聊天平台。請確認您的機器人已在 `routes/bot.php` 的 `slack` 連線上註冊，因為只要機器人未註冊某個連線，Converse 就會對該連線的 Webhook 回應 `404` 狀態碼。請執行 Slack 的設定指令：
 
 ```shell
 php artisan converse:setup slack
 ```
 
-此指令會逐步引導您建立 Slack App、將其憑證寫入您本機的 `.env` 檔案，並將 Slack App 指向您機器人的 Webhook URL。請將 `converse:setup` 寫入的變數複製到您的 Laravel Cloud 環境變數中並重新部署。然後再次執行 `php artisan converse:setup slack`，並輸入您已部署的 URL。每當應用程式的 URL 變更時，請重新執行此指令。
+此指令會逐步引導您建立 Slack App、將其認證資料寫入您本機的 `.env` 檔案，並將 Slack App 指向您機器人的 Webhook URL。請將 `converse:setup` 寫入的變數複製到您的 Laravel Cloud 環境變數中並重新部署。然後再次執行 `php artisan converse:setup slack`，並輸入您已部署的 URL。每當應用程式的 URL 變更時，請重新執行此指令。
 
 接著，在機器人應讀取的每個頻道中傳送 `/invite @weather`，將機器人邀請到該頻道。機器人不需要邀請即可接收直接訊息。
 

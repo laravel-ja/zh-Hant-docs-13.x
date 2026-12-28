@@ -726,7 +726,7 @@ Blade 的 `@include` 指令可讓您在另一個視圖中納入一個 Blade 視�
 <a name="fonts"></a>
 ### 字型
 
-使用 [Laravel 的 Vite 字型最佳化](/docs/{{version}}/vite#working-with-fonts)時，您可以使用 `@fonts` 指令在應用程式的版面配置中渲染已設定的字型預先載入連結與行內字型 CSS：
+使用 [Laravel 的 Vite 字型最佳化](/docs/{{version}}/vite#working-with-fonts)時，您可以使用 `@fonts` 指令在應用程式的版面配置中渲染已設定的字型預先載入連結與內嵌字型 CSS：
 
 ```blade
 <!doctype html>
@@ -768,7 +768,7 @@ Blade 也允許您在視圖中定義註解。不過，與 HTML 註解不同，Bl
 <a name="components"></a>
 ## 元件
 
-元件與插槽提供與區段、版面配置和納入類似的優點；不過，有些人可能會覺得元件與插槽的心智模型更容易理解。撰寫元件有兩種方式：以類別為基礎的元件和匿名元件。
+元件與插槽提供與區段、版面配置和包含類似的優點；不過，有些人可能會覺得元件與插槽的心智模型更容易理解。撰寫元件有兩種方式：以類別為基礎的元件和匿名元件。
 
 若要建立以類別為基礎的元件，您可以使用 `make:component` Artisan 指令。為了示範如何使用元件，我們將建立一個簡單的 `Alert` 元件。`make:component` 指令會將元件放在 `app/View/Components` 目錄中：
 
@@ -776,7 +776,7 @@ Blade 也允許您在視圖中定義註解。不過，與 HTML 註解不同，Bl
 php artisan make:component Alert
 ```
 
-`make:component` 指令也會為元件建立一個視圖範本。該視圖會放在 `resources/views/components` 目錄中。為您自己的應用程式撰寫元件時，元件會在 `app/View/Components` 目錄和 `resources/views/components` 目錄中自動被探索出來，因此通常不需要再進行任何元件註冊。
+`make:component` 指令也會為元件建立一個視圖範本。該視圖會放在 `resources/views/components` 目錄中。為您自己的應用程式撰寫元件時，系統會自動探索 `app/View/Components` 目錄和 `resources/views/components` 目錄中的元件，因此通常不需要再進行任何元件註冊。
 
 您也可以在子目錄中建立元件：
 
@@ -789,9 +789,9 @@ php artisan make:component Forms/Input
 <a name="manually-registering-package-components"></a>
 #### 手動註冊套件元件
 
-為您自己的應用程式撰寫元件時，元件會在 `app/View/Components` 目錄和 `resources/views/components` 目錄中自動被探索出來。
+為您自己的應用程式撰寫元件時，系統會自動探索 `app/View/Components` 目錄和 `resources/views/components` 目錄中的元件。
 
-不過，如果您要建置使用 Blade 元件的套件，您將需要手動註冊您的元件類別及其 HTML 標籤別名。您通常應該在套件服務提供者的 `boot` 方法中註冊元件：
+不過，如果您要建置使用 Blade 元件的套件，您需要手動註冊您的元件類別及其 HTML 標籤別名。您通常應該在套件服務提供者的 `boot` 方法中註冊元件：
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -825,14 +825,14 @@ public function boot(): void
 }
 ```
 
-這將允許使用 `package-name::` 語法，透過廠商命名空間來使用套件元件：
+這麼一來，您就能透過廠商命名空間，以 `package-name::` 語法使用套件元件：
 
 ```blade
 <x-nightshade::calendar />
 <x-nightshade::color-picker />
 ```
 
-Blade 會將元件名稱轉為帕斯卡命名法（pascal-casing），以自動偵測與此元件連結的類別。子目錄也支援使用「點」記法。
+Blade 會將元件名稱轉為帕斯卡命名法（pascal-casing），以自動偵測與此元件連結的類別。子目錄也支援使用「點記法」。
 
 <a name="rendering-components"></a>
 ### 渲染元件
@@ -888,7 +888,7 @@ App\View\Components\Card\Body
 <a name="passing-data-to-components"></a>
 ### 傳遞資料給元件
 
-您可以使用 HTML 屬性將資料傳遞給 Blade 元件。硬編碼的原始值可以使用簡單的 HTML 屬性字串傳遞給元件。PHP 運算式和變數則應透過以 `:` 字元為前置詞的屬性傳遞給元件：
+您可以使用 HTML 屬性將資料傳遞給 Blade 元件。硬編碼的基本型別值可以使用簡單的 HTML 屬性字串傳遞給元件。PHP 運算式和變數則應透過以 `:` 字元為前置詞的屬性傳遞給元件：
 
 ```blade
 <x-alert type="error" :message="$message"/>
@@ -935,7 +935,7 @@ class Alert extends Component
 <a name="casing"></a>
 #### 大小寫命名
 
-元件建構函式的引數應使用 `camelCase` 指定，而在 HTML 屬性中參照引數名稱時，則應使用 `kebab-case`。例如，給定以下元件建構函式：
+元件建構函式的引數應使用 `camelCase` 指定，而在 HTML 屬性中參照引數名稱時，則應使用烤肉串命名法（`kebab-case`）。例如，給定以下元件建構函式：
 
 ```php
 /**
@@ -1086,7 +1086,7 @@ class Alert extends Component
 </div>
 ```
 
-如果我們假設此元件被使用如下：
+如果我們假設此元件的使用方式如下：
 
 ```blade
 <x-alert type="error" :message="$message" class="mb-4"/>
@@ -1125,7 +1125,7 @@ class Alert extends Component
 <a name="non-class-attribute-merging"></a>
 #### 非類別屬性合併
 
-合併不是 `class` 的屬性時，提供給 `merge` 方法的值會被視為屬性的「預設」值。不過，與 `class` 屬性不同，這些屬性不會與注入的屬性值合併，而是會被覆寫。例如，`button` 元件的實作可能如下所示：
+當合併非 `class` 屬性時，提供給 `merge` 方法的值會被視為屬性的「預設」值。不過，與 `class` 屬性不同，這些屬性不會與注入的屬性值合併，而是會被覆寫。例如，`button` 元件的實作可能如下所示：
 
 ```blade
 <button {{ $attributes->merge(['type' => 'button']) }}>
@@ -1133,7 +1133,7 @@ class Alert extends Component
 </button>
 ```
 
-若要使用自訂的 `type` 渲染按鈕元件，可以在使用元件時指定。如果未指定類型，則會使用 `button` 類型：
+若要使用自訂的 `type` 渲染按鈕元件，可以在取用元件時指定。如果未指定類型，則會使用 `button` 類型：
 
 ```blade
 <x-button type="submit">
@@ -1220,7 +1220,7 @@ class Alert extends Component
 {{ $attributes->only(['class']) }}
 ```
 
-`except` 方法可用於擷取除了具有指定鍵以外的所有屬性：
+`except` 方法可用於擷取所有不具有指定鍵的屬性：
 
 ```blade
 {{ $attributes->except(['class']) }}
@@ -1312,9 +1312,9 @@ class Alert extends Component
 ```
 
 <a name="scoped-slots"></a>
-#### 作用域插槽
+#### 限定範圍插槽
 
-如果您使用過 Vue 這類 JavaScript 框架，您可能熟悉「作用域插槽」，它可讓您在插槽內存取元件的資料或方法。您可以透過在元件上定義公用方法或屬性，並在插槽內透過 `$component` 變數存取元件，在 Laravel 中達成類似的行為。在此範例中，我們將假設 `x-alert` 元件的元件類別上定義了一個公用 `formatAlert` 方法：
+如果您使用過 Vue 這類 JavaScript 框架，您可能熟悉「限定範圍插槽」，它可讓您在插槽內存取元件的資料或方法。您可以透過在元件上定義公用方法或屬性，並在插槽內透過 `$component` 變數存取元件，在 Laravel 中達成類似的行為。在此範例中，我們將假設 `x-alert` 元件的元件類別上定義了一個公用 `formatAlert` 方法：
 
 ```blade
 <x-alert>
@@ -1369,7 +1369,7 @@ class Alert extends Component
 <a name="inline-component-views"></a>
 ### 內嵌元件視圖
 
-對於非常小的元件，同時管理元件類別和元件的視圖範本可能會覺得麻煩。因此，您可以將元件標記包在 `Illuminate\View\RawTemplate` 執行個體中，直接從 `render` 方法傳回：
+對於非常小的元件，同時管理元件類別和元件的視圖範本可能會讓人覺得麻煩。因此，您可以將元件標記包在 `Illuminate\View\RawTemplate` 執行個體中，直接從 `render` 方法傳回：
 
 ```php
 use Illuminate\View\RawTemplate;
@@ -1388,7 +1388,7 @@ public function render(): RawTemplate
 ```
 
 > [!WARNING]
-> `RawTemplate` 會以 Blade 編譯並執行，因此注入的內容可能導致遠端程式碼執行。切勿從不受信任的資料建構範本。而是將資料傳遞給元件，並使用 Blade 會跳脫內容的 `{{ }}` 語法顯示。
+> `RawTemplate` 會以 Blade 編譯並執行，因此注入的內容可能導致遠端程式碼執行。切勿從不受信任的資料建構範本。請改為將資料傳遞給元件，並使用 Blade 會跳脫內容的 `{{ }}` 語法顯示。
 
 <a name="generating-inline-view-components"></a>
 #### 產生內嵌視圖元件
@@ -1642,7 +1642,7 @@ public function boot(): void
 Blade::anonymousComponentPath(__DIR__.'/../components', 'dashboard');
 ```
 
-當提供前置詞時，該「命名空間」內的元件可以在渲染時，將元件的命名空間前置在元件名稱之前來渲染：
+當提供前置詞時，該「命名空間」內的元件可以在渲染時，於元件名稱前加上對應的前置詞：
 
 ```blade
 <x-dashboard::panel />
@@ -1707,7 +1707,7 @@ Blade::anonymousComponentPath(__DIR__.'/../components', 'dashboard');
 </x-layout>
 ```
 
-現在我們已經定義了版面配置和工作清單視圖，我們只需要從路由傳回 `task` 視圖：
+現在我們已經定義了版面配置和任務清單視圖，我們只需要從路由傳回 `task` 視圖：
 
 ```php
 use App\Models\Task;
@@ -1979,7 +1979,7 @@ return Blade::render(
 return view('dashboard', ['users' => $users])->fragment('user-list');
 ```
 
-`fragmentIf` 方法可讓您根據給定條件，依條件傳回視圖的片段。否則，將傳回整個視圖：
+`fragmentIf` 方法可讓您根據給定條件，有條件地傳回視圖的片段。否則，將傳回整個視圖：
 
 ```php
 return view('dashboard', ['users' => $users])

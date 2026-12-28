@@ -115,7 +115,7 @@ php artisan make:controller ProvisionServer --invokable
 <a name="controller-middleware"></a>
 ## 控制器中介層
 
-[中介層](/docs/{{version}}/middleware)可以在您的路由檔案中指派給控制器的路由：
+您可以在路由檔案中將[中介層](/docs/{{version}}/middleware)指派給控制器的路由：
 
 ```php
 Route::get('/profile', [UserController::class, 'show'])->middleware('auth');
@@ -280,7 +280,7 @@ class CommentController
 }
 ```
 
-第一個引數是您希望授權的能力。第二個引數是應傳遞給原則的模型類別、路由參數或參數。
+第一個引數是您希望授權的能力。第二個引數是應傳遞給原則的模型類別、路由參數，或多個參數。
 
 <a name="resource-controllers"></a>
 ## 資源控制器
@@ -301,7 +301,7 @@ use App\Http\Controllers\PhotoController;
 Route::resource('photos', PhotoController::class);
 ```
 
-這單一路由宣告會建立多個路由，以處理資源上的各種動作。產生的控制器會已經為這些動作分別存根好方法。請記住，您可以隨時執行 `route:list` Artisan 指令，快速概覽應用程式的路由。
+這單一路由宣告會建立多個路由，以處理資源上的各種動作。產生的控制器已為這些動作預先備妥對應的存根方法。請記住，您可以隨時執行 `route:list` Artisan 指令，快速概覽應用程式的路由。
 
 您甚至可以將陣列傳遞給 `resources` 方法，一次註冊多個資源控制器：
 
@@ -312,7 +312,7 @@ Route::resources([
 ]);
 ```
 
-`softDeletableResources` 方法會註冊多個全部使用 `withTrashed` 方法的資源控制器：
+`softDeletableResources` 方法會註冊多個資源控制器，且這些控制器全都使用 `withTrashed` 方法：
 
 ```php
 Route::softDeletableResources([
@@ -438,7 +438,7 @@ php artisan make:controller PhotoController --api
 <a name="restful-nested-resources"></a>
 ### 巢狀資源
 
-有時您可能需要定義指向巢狀資源的路由。例如，相片資源可能有多則附加至該相片的留言。若要巢狀資源控制器，您可以在路由宣告中使用「點」記法：
+有時您可能需要定義指向巢狀資源的路由。例如，相片資源可能有多則附加至該相片的留言。若要巢狀資源控制器，您可以在路由宣告中使用點記法：
 
 ```php
 use App\Http\Controllers\PhotoCommentController;
@@ -581,7 +581,7 @@ Route::resource('photos', PhotoController::class);
 <a name="singleton-resource-controllers"></a>
 ### 單例資源控制器
 
-有時，您的應用程式會有只能有單一執行個體的資源。例如，使用者的「個人檔案」可以編輯或更新，但一位使用者不能擁有多個「個人檔案」。同樣地，一張圖片可能只有一個「縮圖」。這些資源稱為「單例資源」，表示該資源只能存在唯一一個執行個體。在這些情境中，您可以註冊「單例」資源控制器：
+有時，您的應用程式會包含只能有單一執行個體的資源。例如，使用者的「個人檔案」可以編輯或更新，但一位使用者不能擁有多個「個人檔案」。同樣地，一張圖片可能只有一個「縮圖」。這些資源稱為「單例資源」，表示該資源只能存在唯一一個執行個體。在這些情境中，您可以註冊「單例」資源控制器：
 
 ```php
 use App\Http\Controllers\ProfileController;
@@ -629,7 +629,7 @@ Route::singleton('photos.thumbnail', ThumbnailController::class);
 Route::singleton('photos.thumbnail', ThumbnailController::class)->creatable();
 ```
 
-在此範例中，會註冊下列路由。如您所見，可建立的單例資源也會註冊 `DELETE` 路由：
+在此範例中，會註冊下列路由。如您所見，也會為可建立的單例資源註冊 `DELETE` 路由：
 
 <div class="overflow-auto">
 
@@ -667,7 +667,7 @@ Route::apiSingleton('photos.thumbnail', ProfileController::class)->creatable();
 <a name="middleware-and-resource-controllers"></a>
 ### 中介層與資源控制器
 
-Laravel 可讓您使用 `middleware`、`middlewareFor` 與 `withoutMiddlewareFor` 方法，將中介層指派給資源路由的所有方法或僅特定方法。這些方法可精細控制每個資源動作套用哪些中介層。
+Laravel 可讓您使用 `middleware`、`middlewareFor` 與 `withoutMiddlewareFor` 方法，將中介層指派給資源路由的所有方法，或只指派給特定方法。這些方法可精細控制每個資源動作套用哪些中介層。
 
 #### 將中介層套用至所有方法
 

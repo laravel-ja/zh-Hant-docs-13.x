@@ -26,7 +26,7 @@
     - [在語言檔案中指定值](#specifying-values-in-language-files)
 - [可用的驗證規則](#available-validation-rules)
     - [規則建構器](#rule-builders)
-- [有條件地新增規則](#conditionally-adding-rules)
+- [條件式新增規則](#conditionally-adding-rules)
 - [驗證陣列](#validating-arrays)
     - [驗證巢狀陣列輸入](#validating-nested-array-input)
     - [錯誤訊息索引與位置](#error-message-indexes-and-positions)
@@ -48,7 +48,7 @@ Laravel 內建了各種便利的驗證規則，您可以套用在資料上，甚
 <a name="validation-quickstart"></a>
 ## 驗證快速入門
 
-為了了解 Laravel 強大的驗證功能，讓我們看一個完整的範例：驗證表單並將錯誤訊息顯示回給使用者。透過閱讀這個高階概覽，您將能對如何使用 Laravel 驗證傳入的請求資料有良好的整體認識：
+為了了解 Laravel 強大的驗證功能，讓我們看一個完整的範例：驗證表單並將錯誤訊息顯示給使用者。透過閱讀這個高階概覽，您將能對如何使用 Laravel 驗證傳入的請求資料有良好的整體認識：
 
 <a name="quick-defining-the-routes"></a>
 ### 定義路由
@@ -130,7 +130,7 @@ public function store(Request $request): RedirectResponse
 
 如您所見，驗證規則會傳入 `validate` 方法。別擔心——所有可用的驗證規則都有[說明文件](#available-validation-rules)。再次提醒，如果驗證失敗，會自動產生適當的回應。如果驗證通過，我們的控制器會繼續正常執行。
 
-此外，您可以使用 `validateWithBag` 方法來驗證請求，並將任何錯誤訊息存放在[具名的錯誤袋](#named-error-bags)中：
+此外，您可以使用 `validateWithBag` 方法來驗證請求，並將任何錯誤訊息存放在[具名錯誤袋](#named-error-bags)中：
 
 ```php
 $validated = $request->validateWithBag('post', [
@@ -180,7 +180,7 @@ $request->validate([
 
 那麼，如果傳入的請求欄位沒有通過指定的驗證規則會怎樣？如先前所述，Laravel 會自動將使用者重新導向回他們先前的位置。此外，所有驗證錯誤與[請求輸入](/docs/{{version}}/requests#retrieving-old-input)都會自動[閃存到工作階段](/docs/{{version}}/session#flash-data)。
 
-`$errors` 變數會由 `web` 中介層群組提供的 `Illuminate\View\Middleware\ShareErrorsFromSession` 中介層分享給應用程式的所有視圖。套用此中介層後，您的視圖中一律可以使用 `$errors` 變數，讓您可以方便地假設 `$errors` 變數始終存在並能安全使用。`$errors` 變數會是 `Illuminate\Support\MessageBag` 的實例。如需更多關於操作此物件的資訊，[請查看其說明文件](#working-with-error-messages)。
+`$errors` 變數會由 `web` 中介層群組提供的 `Illuminate\View\Middleware\ShareErrorsFromSession` 中介層分享給應用程式的所有視圖。套用此中介層後，您的視圖中一律可以使用 `$errors` 變數，讓您可以方便地假設 `$errors` 變數始終存在並能安全使用。`$errors` 變數會是 `Illuminate\Support\MessageBag` 的執行個體。如需更多關於操作此物件的資訊，[請查看其說明文件](#working-with-error-messages)。
 
 因此，在我們的範例中，驗證失敗時使用者會被重新導向到控制器的 `create` 方法，讓我們能在視圖中顯示錯誤訊息：
 
@@ -209,7 +209,7 @@ Laravel 內建的每條驗證規則都有其錯誤訊息，位於應用程式的
 
 在 `lang/en/validation.php` 檔案中，您會找到每條驗證規則的翻譯項目。您可以根據應用程式的需求自由變更或修改這些訊息。
 
-此外，您可以將此檔案複製到其他語言目錄，以翻譯應用程式語言的訊息。如需深入了解 Laravel 的本地化，請查看完整的[本地化說明文件](/docs/{{version}}/localization)。
+此外，您可以將此檔案複製到其他語言目錄，將訊息翻譯成應用程式的語言。如需深入了解 Laravel 的本地化，請查看完整的[本地化說明文件](/docs/{{version}}/localization)。
 
 > [!NOTE]
 > 根據預設，Laravel 應用程式骨架不包含 `lang` 目錄。如果您想自訂 Laravel 的語言檔案，可以透過 `lang:publish` Artisan 指令發佈它們。
@@ -241,7 +241,7 @@ Laravel 內建的每條驗證規則都有其錯誤訊息，位於應用程式的
 @enderror
 ```
 
-如果您使用[具名的錯誤袋](#named-error-bags)，可以將錯誤袋的名稱作為第二個引數傳入 `@error` 指令：
+如果您使用[具名錯誤袋](#named-error-bags)，可以將錯誤袋的名稱作為第二個引數傳入 `@error` 指令：
 
 ```blade
 <input ... class="@error('title', 'post') is-invalid @enderror">
@@ -252,7 +252,7 @@ Laravel 內建的每條驗證規則都有其錯誤訊息，位於應用程式的
 
 當 Laravel 因驗證錯誤而產生重新導向回應時，框架會自動[將請求的所有輸入閃存到工作階段](/docs/{{version}}/session#flash-data)。這麼做是為了讓您能在下一個請求中方便地存取輸入，並重新填入使用者嘗試提交的表單。
 
-若要擷取先前請求閃存的輸入，請在 `Illuminate\Http\Request` 實例上呼叫 `old` 方法。`old` 方法會從[工作階段](/docs/{{version}}/session)取出先前閃存的輸入資料：
+若要擷取先前請求閃存的輸入，請在 `Illuminate\Http\Request` 執行個體上呼叫 `old` 方法。`old` 方法會從[工作階段](/docs/{{version}}/session)取出先前閃存的輸入資料：
 
 ```php
 $title = $request->old('title');
@@ -321,7 +321,7 @@ php artisan make:request StorePostRequest
 
 產生的表單請求類別會放在 `app/Http/Requests` 目錄中。如果此目錄不存在，執行 `make:request` 指令時會自動建立它。Laravel 產生的每個表單請求都有兩個方法：`authorize` 與 `rules`。
 
-如您可能猜到的，`authorize` 方法負責判斷目前經驗證的使用者是否可以執行該請求所代表的動作，而 `rules` 方法則傳回應該套用至請求資料的驗證規則：
+想必您已經猜到，`authorize` 方法負責判斷目前經驗證的使用者是否可以執行該請求所代表的動作，而 `rules` 方法則傳回應該套用至請求資料的驗證規則：
 
 ```php
 /**
@@ -367,14 +367,14 @@ public function store(StorePostRequest $request): RedirectResponse
 如果驗證失敗，會產生重新導向回應，將使用者送回先前的位置。錯誤也會閃存到工作階段，以便顯示。如果請求是 XHR 請求，則會傳回 HTTP 狀態碼 422 的回應給使用者，其中包含[驗證錯誤的 JSON 表示](#validation-error-response-format)。
 
 > [!NOTE]
-> 需要在您的 Inertia 驅動 Laravel 前端中加入即時表單請求驗證嗎？請查看 [Laravel Precognition](/docs/{{version}}/precognition)。
+> 需要在您的 Inertia 驅動的 Laravel 前端中加入即時表單請求驗證嗎？請查看 [Laravel Precognition](/docs/{{version}}/precognition)。
 
 <a name="performing-additional-validation-on-form-requests"></a>
 #### 執行額外驗證
 
 有時您需要在初始驗證完成後執行額外驗證。您可以使用表單請求的 `after` 方法來達成。
 
-`after` 方法應該傳回一組可呼叫物件或閉包，並會在驗證完成後被叫用。提供的可呼叫物件會接收 `Illuminate\Validation\Validator` 實例，讓您能在必要時提出額外的錯誤訊息：
+`after` 方法應該傳回一組可呼叫物件或閉包，並會在驗證完成後被叫用。提供的可呼叫物件會接收 `Illuminate\Validation\Validator` 執行個體，讓您能在必要時新增額外的錯誤訊息：
 
 ```php
 use Illuminate\Validation\Validator;
@@ -397,7 +397,7 @@ public function after(): array
 }
 ```
 
-如前所述，`after` 方法傳回的陣列也可以包含可叫用的類別。這些類別的 `__invoke` 方法會接收 `Illuminate\Validation\Validator` 實例：
+如前所述，`after` 方法傳回的陣列也可以包含可叫用的類別。這些類別的 `__invoke` 方法會接收 `Illuminate\Validation\Validator` 執行個體：
 
 ```php
 use App\Validation\ValidateShippingTime;
@@ -489,7 +489,7 @@ class PublicWebhookRequest extends FormRequest
 }
 ```
 
-拒絕未知欄位可以提供額外的保護，防範大量指派風格的問題，避免非預期的輸入鍵流向應用程式更深處。不過，您仍應設定模型的 `$fillable` / `$guarded` 屬性，並只保存受信任且經過驗證的輸入。
+拒絕未知欄位可以提供額外的保護，防範類似大量指派的問題，避免非預期的輸入鍵流向應用程式更深處。不過，您仍應設定模型的 `$fillable` / `$guarded` 屬性，並只保存受信任且經過驗證的輸入。
 
 <a name="customizing-the-redirect-location"></a>
 #### 自訂重新導向位置
@@ -599,7 +599,7 @@ public function authorize(): bool
 <a name="customizing-the-error-messages"></a>
 ### 自訂錯誤訊息
 
-您可以透過覆寫 `messages` 方法來自訂表單請求所使用的錯誤訊息。此方法應該傳回一組屬性 / 規則配對及其對應錯誤訊息的陣列：
+您可以透過覆寫 `messages` 方法來自訂表單請求所使用的錯誤訊息。此方法應該傳回一個陣列，包含屬性 / 規則配對及其對應的錯誤訊息：
 
 ```php
 /**
@@ -669,7 +669,7 @@ protected function passedValidation(): void
 <a name="manually-creating-validators"></a>
 ## 手動建立驗證器
 
-如果您不想使用請求上的 `validate` 方法，可以使用 `Validator` [門面](/docs/{{version}}/facades)手動建立驗證器實例。門面上的 `make` 方法會產生新的驗證器實例：
+如果您不想使用請求上的 `validate` 方法，可以使用 `Validator` [門面](/docs/{{version}}/facades)手動建立驗證器執行個體。門面上的 `make` 方法會產生新的驗證器執行個體：
 
 ```php
 <?php
@@ -714,7 +714,7 @@ class PostController extends Controller
 
 傳遞給 `make` 方法的第一個引數是要驗證的資料。第二個引數是應該套用至資料的驗證規則陣列。
 
-在判斷請求驗證是否失敗後，您可以使用 `withErrors` 方法將錯誤訊息閃存到工作階段。使用此方法時，重新導向後 `$errors` 變數會自動與您的視圖分享，讓您可以輕鬆地將錯誤顯示回給使用者。`withErrors` 方法接受驗證器、`MessageBag` 或 PHP `array`。
+在判斷請求驗證是否失敗後，您可以使用 `withErrors` 方法將錯誤訊息閃存到工作階段。使用此方法時，重新導向後 `$errors` 變數會自動與您的視圖分享，讓您可以輕鬆地將錯誤顯示給使用者。`withErrors` 方法接受驗證器、`MessageBag` 或 PHP `array`。
 
 #### 在首次驗證失敗時停止
 
@@ -729,7 +729,7 @@ if ($validator->stopOnFirstFailure()->fails()) {
 <a name="automatic-redirection"></a>
 ### 自動重新導向
 
-如果您想手動建立驗證器實例，但仍想利用 HTTP 請求的 `validate` 方法所提供的自動重新導向，可以在現有的驗證器實例上呼叫 `validate` 方法。如果驗證失敗，使用者會自動被重新導向，或者在 XHR 請求的情況下，會[傳回 JSON 回應](#validation-error-response-format)：
+如果您想手動建立驗證器執行個體，但仍想利用 HTTP 請求的 `validate` 方法所提供的自動重新導向，可以在現有的驗證器執行個體上呼叫 `validate` 方法。如果驗證失敗，使用者會自動被重新導向，或者在 XHR 請求的情況下，會[傳回 JSON 回應](#validation-error-response-format)：
 
 ```php
 Validator::make($request->all(), [
@@ -756,7 +756,7 @@ Validator::make($request->all(), [
 return redirect('/register')->withErrors($validator, 'login');
 ```
 
-然後您就可以從 `$errors` 變數存取具名的 `MessageBag` 實例：
+然後您就可以從 `$errors` 變數存取具名的 `MessageBag` 執行個體：
 
 ```blade
 {{ $errors->login->first('email') }}
@@ -765,7 +765,7 @@ return redirect('/register')->withErrors($validator, 'login');
 <a name="manual-customizing-the-error-messages"></a>
 ### 自訂錯誤訊息
 
-如有需要，您可以提供驗證器實例應該使用的自訂錯誤訊息，取代 Laravel 提供的預設錯誤訊息。指定自訂訊息有幾種方式。首先，您可以將自訂訊息作為第三個引數傳入 `Validator::make` 方法：
+如有需要，您可以提供驗證器執行個體應該使用的自訂錯誤訊息，取代 Laravel 提供的預設錯誤訊息。指定自訂訊息有幾種方式。首先，您可以將自訂訊息作為第三個引數傳入 `Validator::make` 方法：
 
 ```php
 $validator = Validator::make($input, $rules, $messages = [
@@ -798,7 +798,7 @@ $messages = [
 <a name="specifying-custom-attribute-values"></a>
 #### 指定自訂屬性值
 
-許多 Laravel 內建的錯誤訊息都包含 `:attribute` 預留位置，會替換為要驗證的欄位或屬性名稱。若要自訂用於替換特定欄位這些預留位置的值，您可以將自訂屬性的陣列作為第四個引數傳入 `Validator::make` 方法：
+許多 Laravel 內建的錯誤訊息都包含 `:attribute` 預留位置，會替換為要驗證的欄位或屬性名稱。若要為特定欄位自訂用來取代這些預留位置的值，您可以將自訂屬性的陣列作為第四個引數傳入 `Validator::make` 方法：
 
 ```php
 $validator = Validator::make($input, $rules, $messages, [
@@ -809,7 +809,7 @@ $validator = Validator::make($input, $rules, $messages, [
 <a name="performing-additional-validation"></a>
 ### 執行額外驗證
 
-有時您需要在初始驗證完成後執行額外驗證。您可以使用驗證器的 `after` 方法來達成。`after` 方法接受閉包或一組可呼叫物件，並會在驗證完成後被叫用。提供的可呼叫物件會接收 `Illuminate\Validation\Validator` 實例，讓您能在必要時提出額外的錯誤訊息：
+有時您需要在初始驗證完成後執行額外驗證。您可以使用驗證器的 `after` 方法來達成。`after` 方法接受閉包或一組可呼叫物件，並會在驗證完成後被叫用。提供的可呼叫物件會接收 `Illuminate\Validation\Validator` 執行個體，讓您能在必要時新增額外的錯誤訊息：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -829,7 +829,7 @@ if ($validator->fails()) {
 }
 ```
 
-如前所述，`after` 方法也接受一組可呼叫物件，如果您的「驗證後」邏輯被封裝在可叫用的類別中，這會特別方便；這些類別會透過其 `__invoke` 方法接收 `Illuminate\Validation\Validator` 實例：
+如前所述，`after` 方法也接受一組可呼叫物件，如果您的「驗證後」邏輯被封裝在可叫用的類別中，這會特別方便；這些類別會透過其 `__invoke` 方法接收 `Illuminate\Validation\Validator` 執行個體：
 
 ```php
 use App\Validation\ValidateShippingTime;
@@ -910,7 +910,7 @@ echo $errors->first('email');
 <a name="retrieving-all-error-messages-for-a-field"></a>
 #### 擷取欄位的所有錯誤訊息
 
-如果您需要擷取指定欄位的所有訊息陣列，請使用 `get` 方法：
+如果您需要擷取指定欄位所有訊息所組成的陣列，請使用 `get` 方法：
 
 ```php
 foreach ($errors->get('email') as $message) {
@@ -929,7 +929,7 @@ foreach ($errors->get('attachments.*') as $message) {
 <a name="retrieving-all-error-messages-for-all-fields"></a>
 #### 擷取所有欄位的所有錯誤訊息
 
-若要擷取所有欄位的所有訊息陣列，請使用 `all` 方法：
+若要擷取所有欄位所有訊息所組成的陣列，請使用 `all` 方法：
 
 ```php
 foreach ($errors->all() as $message) {
@@ -1005,7 +1005,7 @@ Validator::make($request->all(), [
 The credit card number field is required when payment type is cc.
 ```
 
-您的 `lang/xx/validation.php` 語言檔案可以定義 `values` 陣列，在表示付款類型值時，不要直接顯示 `cc`，而是指定更友善的值表示法：
+您可以在 `lang/xx/validation.php` 語言檔案中定義 `values` 陣列，指定更友善的值表示法，而不是直接將 `cc` 顯示為付款類型的值：
 
 ```php
 'values' => [
@@ -1180,7 +1180,7 @@ The credit card number field is required when payment type is credit card.
 
 </div>
 
-#### 工具
+#### 公用程式
 
 <div class="collection-method-list" markdown="1">
 
@@ -1226,7 +1226,7 @@ The credit card number field is required when payment type is credit card.
 <a name="rule-builders"></a>
 ### 規則建構器
 
-除了字串之外，許多驗證規則可以使用 `Illuminate\Validation\Rule` 類別上的方法來定義。這些方法提供 IDE 自動完成功能，並且可以與字串規則合併使用：
+除了字串之外，許多驗證規則可以使用 `Illuminate\Validation\Rule` 類別上的方法來定義。這些方法提供 IDE 自動補全，並且可以與字串規則合併使用：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1237,7 +1237,7 @@ use Illuminate\Validation\Rule;
 'website' => [Rule::nullable(), Rule::activeUrl()],
 ```
 
-方法名稱使用駝峰式命名，例如 `Rule::hexColor()`、`Rule::macAddress()` 與 `Rule::requiredArrayKeys(['name', 'email'])`。依賴其他欄位的規則會接受欄位名稱或比較值作為引數：
+方法名稱使用 camel case，例如 `Rule::hexColor()`、`Rule::macAddress()` 與 `Rule::requiredArrayKeys(['name', 'email'])`。依賴其他欄位的規則會接受欄位名稱或比較值作為引數：
 
 ```php
 'terms' => [Rule::acceptedIf('account_type', ['personal', 'business'])],
@@ -1258,19 +1258,19 @@ use Illuminate\Validation\Rule;
 <a name="rule-accepted"></a>
 #### accepted
 
-要驗證的欄位必須是 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`。這對於驗證「服務條款」的接受或類似欄位很有用。
+要驗證的欄位必須是 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`。這對於驗證「服務條款」同意欄位或類似欄位很有用。
 
 <a name="rule-accepted-if"></a>
 #### accepted_if:anotherfield,value,...
 
-如果另一個要驗證的欄位等於指定的值，則要驗證的欄位必須是 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`。這對於驗證「服務條款」的接受或類似欄位很有用。
+如果另一個要驗證的欄位等於指定的值，則要驗證的欄位必須是 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`。這對於驗證「服務條款」同意欄位或類似欄位很有用。
 
 <a name="rule-active-url"></a>
 #### active_url
 
 根據 PHP 的 `dns_get_record` 函式，要驗證的欄位必須具有有效的 A 或 AAAA 記錄。提供的 URL 的主機名稱會先使用 `parse_url` PHP 函式擷取，再傳遞給 `dns_get_record`。
 
-在測試會執行 DNS 查詢的驗證規則（例如 `active_url` 與 `email:dns`）時，您可以使用 `Validator::fakeDnsLookups` 方法。這會偽造 DNS 查詢，同時保留規則的其他驗證行為：
+在測試會執行 DNS 查詢的驗證規則（例如 `active_url` 與 `email:dns`）時，您可以使用 `Validator::fakeDnsLookups` 方法。這會模擬 DNS 查詢，同時保留規則的其他驗證行為：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1304,7 +1304,7 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-`afterToday` 與 `todayOrAfter` 方法可用來以流暢方式表達日期必須在今日之後，或今日或之後：
+`afterToday` 與 `todayOrAfter` 方法可用來以流暢方式分別表達日期必須在今日之後，或必須為今日或今日之後：
 
 ```php
 'start_date' => [
@@ -1316,7 +1316,7 @@ use Illuminate\Validation\Rule;
 <a name="rule-after-or-equal"></a>
 #### after\_or\_equal:_date_
 
-要驗證的欄位必須是給定日期之後或相等的值。如需更多資訊，請參閱 [after](#rule-after) 規則。
+要驗證的欄位必須是等於或晚於給定日期的值。如需更多資訊，請參閱 [after](#rule-after) 規則。
 
 為了方便，以日期為基礎的規則可以使用流暢的 `date` 規則建構器來建構：
 
@@ -1360,7 +1360,7 @@ use Illuminate\Validation\Rule;
 <a name="rule-alpha-dash"></a>
 #### alpha_dash
 
-要驗證的欄位必須完全由 [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=)、[\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=)、[\p{N}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AN%3A%5D&g=&i=) 中包含的 Unicode 英數字字元組成，以及 ASCII 連字號（`-`）與 ASCII 底線（`_`）。
+要驗證的欄位必須完全由 [\p{L}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AL%3A%5D&g=&i=)、[\p{M}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AM%3A%5D&g=&i=)、[\p{N}](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5B%3AN%3A%5D&g=&i=) 中包含的 Unicode 英數字字元組成，並包含 ASCII 連字號（`-`）與 ASCII 底線（`_`）。
 
 若要將此驗證規則限制為 ASCII 範圍（`a-z`、`A-Z` 與 `0-9`）內的字元，您可以為驗證規則提供 `ascii` 選項：
 
@@ -1453,7 +1453,7 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-`beforeToday` 與 `todayOrBefore` 方法可用來以流暢方式表達日期必須在今日之前，或今日或之前：
+`beforeToday` 與 `todayOrBefore` 方法可用來以流暢方式分別表達日期必須在今日之前，或必須為今日或今日之前：
 
 ```php
 'start_date' => [
@@ -1552,7 +1552,7 @@ Validator::make($data, [
 <a name="rule-current-password"></a>
 #### current_password
 
-要驗證的欄位必須與經驗證使用者的密碼相符。您可以使用規則的第一個參數來指定[身分驗證守衛](/docs/{{version}}/authentication)：
+要驗證的欄位必須與通過身分驗證的使用者密碼相符。您可以使用規則的第一個參數來指定[身分驗證守衛](/docs/{{version}}/authentication)：
 
 ```php
 'password' => ['current_password:api']
@@ -1603,7 +1603,7 @@ use Illuminate\Validation\Rule;
 <a name="rule-decimal"></a>
 #### decimal:_min_,_max_
 
-要驗證的欄位必須是數值，且必須包含指定的小數位數：
+要驗證的欄位必須是數值，且必須具有指定的小數位數：
 
 ```php
 // Must have exactly two decimal places (9.99)...
@@ -1761,7 +1761,7 @@ $request->validate([
 
 `dns` 驗證器會執行實際的 DNS 查詢，以確認地址的網域具有有效的 MX 記錄。它不會判斷個別信箱是否存在。
 
-由於您的測試不應依賴實際的 DNS 查詢，您可以使用 `Validator::fakeDnsLookups` 方法來[偽造 DNS 查詢](#rule-active-url)，同時讓其他要求的驗證（例如 `rfc`）繼續執行：
+由於您的測試不應依賴實際的 DNS 查詢，您可以使用 `Validator::fakeDnsLookups` 方法來[模擬 DNS 查詢](#rule-active-url)，同時讓其他要求的驗證（例如 `rfc`）繼續執行：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -1804,7 +1804,7 @@ Validator::validate($input, [
 <a name="rule-enum"></a>
 #### enum
 
-`Enum` 規則是以類別為基礎的規則，用來驗證要驗證的欄位是否包含有效的 enum 值。`Enum` 規則接受 enum 的名稱作為其唯一的建構函式引數。驗證原始值時，應為 `Enum` 規則提供 backed Enum：
+`Enum` 規則是以類別為基礎的規則，用來驗證要驗證的欄位是否包含有效的列舉值。`Enum` 規則接受列舉的名稱作為其唯一的建構函式引數。驗證基本型別值時，應為 `Enum` 規則提供 backed Enum：
 
 ```php
 use App\Enums\ServerStatus;
@@ -1815,7 +1815,7 @@ $request->validate([
 ]);
 ```
 
-`Enum` 規則的 `only` 與 `except` 方法可用來限制哪些 enum 案例應被視為有效：
+`Enum` 規則的 `only` 與 `except` 方法可用來限制哪些列舉成員應被視為有效：
 
 ```php
 Rule::enum(ServerStatus::class)
@@ -1867,7 +1867,7 @@ Validator::make($request->all(), [
 <a name="rule-exclude-unless"></a>
 #### exclude_unless:_anotherfield_,_value_
 
-除非 _anotherfield_ 欄位等於 _value_，否則要驗證的欄位會從 `validate` 與 `validated` 方法傳回的請求資料中排除。如果 _value_ 為 `null`（`exclude_unless:name,null`），則除非比較欄位為 `null` 或比較欄位在請求資料中缺少，否則要驗證的欄位會被排除。
+除非 _anotherfield_ 欄位等於 _value_，否則要驗證的欄位會從 `validate` 與 `validated` 方法傳回的請求資料中排除。如果 _value_ 為 `null`（`exclude_unless:name,null`），則除非比較欄位為 `null` 或請求資料中缺少比較欄位，否則要驗證的欄位會被排除。
 
 如果需要複雜的條件排除邏輯，您可以使用 `Rule::excludeUnless` 方法。此方法接受布林值或閉包。當傳入閉包時，閉包應傳回 `true` 或 `false`，以指出是否不應排除要驗證的欄位：
 
@@ -2164,7 +2164,7 @@ Validator::make($input, [
 此驗證規則不會驗證 MIME 類型與使用者指派給檔案的副檔名是否一致。例如，`mimes:png` 驗證規則會將包含有效 PNG 內容的檔案視為有效的 PNG 圖片，即使檔案名稱為 `photo.txt`。如果您想驗證檔案的使用者指派副檔名，可以使用 [extensions](#rule-extensions) 規則。
 
 > [!WARNING]
-> 通過圖片驗證並不能防止檔案在儲存為 `.php` 副檔名時被當作 PHP 執行。以 GIF 或 JPEG 魔術位元組開頭的檔案可以通過 `mimes:gif` 或 `mimes:jpg` 驗證，同時包含 PHP 承載內容。儲存上傳檔案時，請一律使用系統產生的檔案名稱（例如 `hashName()`），並設定您的網頁伺服器拒絕在儲存目錄內執行 PHP。
+> 通過圖片驗證並不能防止檔案在儲存為 `.php` 副檔名時被當作 PHP 執行。以 GIF 或 JPEG 魔術位元組開頭的檔案可以通過 `mimes:gif` 或 `mimes:jpg` 驗證，同時包含 PHP 酬載。儲存上傳檔案時，請一律使用系統產生的檔案名稱（例如 `hashName()`），並設定您的網頁伺服器拒絕在儲存目錄內執行 PHP。
 
 <a name="rule-min"></a>
 #### min:_value_
@@ -2273,7 +2273,7 @@ Validator::make($data, [
 <a name="rule-prohibited"></a>
 #### prohibited
 
-要驗證的欄位必須缺少或為空。如果欄位符合以下條件之一，即為「空」：
+要驗證的欄位必須未提供或為空。如果欄位符合以下條件之一，即為「空」：
 
 <div class="content-list" markdown="1">
 
@@ -2287,7 +2287,7 @@ Validator::make($data, [
 <a name="rule-prohibited-if"></a>
 #### prohibited_if:_anotherfield_,_value_,...
 
-如果 _anotherfield_ 欄位等於任何一個 _value_，則要驗證的欄位必須缺少或為空。如果欄位符合以下條件之一，即為「空」：
+如果 _anotherfield_ 欄位等於任何一個 _value_，則要驗證的欄位必須未提供或為空。如果欄位符合以下條件之一，即為「空」：
 
 <div class="content-list" markdown="1">
 
@@ -2315,17 +2315,17 @@ Validator::make($request->all(), [
 <a name="rule-prohibited-if-accepted"></a>
 #### prohibited_if_accepted:_anotherfield_,...
 
-如果 _anotherfield_ 欄位等於 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`，則要驗證的欄位必須缺少或為空。
+如果 _anotherfield_ 欄位等於 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`，則要驗證的欄位必須未提供或為空。
 
 <a name="rule-prohibited-if-declined"></a>
 #### prohibited_if_declined:_anotherfield_,...
 
-如果 _anotherfield_ 欄位等於 `"no"`、`"off"`、`0`、`"0"`、`false` 或 `"false"`，則要驗證的欄位必須缺少或為空。
+如果 _anotherfield_ 欄位等於 `"no"`、`"off"`、`0`、`"0"`、`false` 或 `"false"`，則要驗證的欄位必須未提供或為空。
 
 <a name="rule-prohibited-unless"></a>
 #### prohibited_unless:_anotherfield_,_value_,...
 
-除非 _anotherfield_ 欄位等於任何一個 _value_，否則要驗證的欄位必須缺少或為空。如果欄位符合以下條件之一，即為「空」：
+除非 _anotherfield_ 欄位等於任何一個 _value_，否則要驗證的欄位必須未提供或為空。如果欄位符合以下條件之一，即為「空」：
 
 <div class="content-list" markdown="1">
 
@@ -2354,7 +2354,7 @@ Validator::make($request->all(), [
 <a name="rule-prohibits"></a>
 #### prohibits:_anotherfield_,...
 
-如果要驗證的欄位不是缺少或為空，則 _anotherfield_ 中的所有欄位都必須缺少或為空。如果欄位符合以下條件之一，即為「空」：
+如果要驗證的欄位並非未提供或為空，則 _anotherfield_ 中的所有欄位都必須未提供或為空。如果欄位符合以下條件之一，即為「空」：
 
 <div class="content-list" markdown="1">
 
@@ -2578,7 +2578,7 @@ Validator::make($data, [
 ```
 
 > [!WARNING]
-> 您絕不應將任何由使用者控制的請求輸入傳入 `ignore` 方法。相反地，您應該只傳入系統產生的唯一 ID，例如 Eloquent 模型實例中的自動遞增 ID 或 UUID。否則，您的應用程式將容易受到 SQL 注入攻擊。
+> 您絕不應將任何由使用者控制的請求輸入傳入 `ignore` 方法。相反地，您應該只傳入系統產生的唯一 ID，例如 Eloquent 模型實例中的自動遞增 ID 或 UUID。否則，您的應用程式將容易受到 SQL 插入攻擊。
 
 除了將模型鍵的值傳入 `ignore` 方法之外，您也可以傳入整個模型實例。Laravel 會自動從模型擷取鍵：
 
@@ -2950,7 +2950,7 @@ Validator::validate($input, [
 > 更多關於驗證圖片尺寸的資訊，請參閱 [dimensions 規則說明文件](#rule-dimensions)。
 
 > [!WARNING]
-> 根據預設，`image` 規則不允許 SVG 檔案，因為可能存在 XSS 弱點。如果您需要允許 SVG 檔案，可以將 `allowSvg: true` 傳入 `image` 規則：`File::image(allowSvg: true)`。
+> 根據預設，`image` 規則不允許 SVG 檔案，因為可能存在 XSS 漏洞。如果您需要允許 SVG 檔案，可以將 `allowSvg: true` 傳入 `image` 規則：`File::image(allowSvg: true)`。
 
 <a name="validating-files-image-dimensions"></a>
 #### 驗證圖片尺寸
@@ -3015,14 +3015,14 @@ Password::min(8)->uncompromised();
 
 在內部，`Password` 規則物件使用 [k 匿名性](https://en.wikipedia.org/wiki/K-anonymity) 模型，透過 [haveibeenpwned.com](https://haveibeenpwned.com) 服務來判斷密碼是否已外洩，而不會犧牲使用者的隱私或安全。
 
-根據預設，如果密碼在資料外洩中至少出現一次，就會被視為已遭洩露。您可以使用 `uncompromised` 方法的第一個引數來自訂此閾值：
+根據預設，如果密碼在資料外洩中至少出現一次，就會被視為已遭洩露。您可以使用 `uncompromised` 方法的第一個引數來自訂此臨界值：
 
 ```php
 // Ensure the password appears no more than 3 times in the same data leak...
 Password::min(8)->uncompromised(3);
 ```
 
-當然，您可以串連上述範例中的所有方法：
+當然，您可以串接上述範例中的所有方法：
 
 ```php
 Password::min(8)

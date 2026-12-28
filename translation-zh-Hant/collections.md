@@ -14,7 +14,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-`Illuminate\Support\Collection` 類別提供了流暢、便利的包裝，用來處理資料陣列。例如，請看以下程式碼。我們會使用 `collect` 輔助函式從陣列建立新的集合實例，對每個元素執行 `strtoupper` 函式，然後移除所有空元素：
+`Illuminate\Support\Collection` 類別提供了流暢、便利的包裝器，用來處理資料陣列。例如，請看以下程式碼。我們會使用 `collect` 輔助函式從陣列建立新的集合執行個體，對每個元素執行 `strtoupper` 函式，然後移除所有空元素：
 
 ```php
 $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name) {
@@ -24,7 +24,7 @@ $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name)
 });
 ```
 
-如您所見，`Collection` 類別讓您能夠串連其方法，以流暢地對底層陣列進行映射與歸約。一般而言，集合是不可變的，也就是說每個 `Collection` 方法都會回傳一個全新的 `Collection` 實例。
+如您所見，`Collection` 類別讓您能夠串接其方法，以流暢地對底層陣列進行映射與歸約。一般而言，集合是不可變的，也就是說每個 `Collection` 方法都會回傳一個全新的 `Collection` 實例。
 
 <a name="creating-collections"></a>
 ### 建立集合
@@ -89,7 +89,7 @@ $translated = $collection->toLocale('es');
 <a name="available-methods"></a>
 ## 可用方法
 
-在本集合說明文件的剩餘大部分內容中，我們會討論 `Collection` 類別上可用的每個方法。請記住，所有這些方法都可以串連起來，流暢地操作底層陣列。此外，幾乎每個方法都會回傳新的 `Collection` 實例，讓您可以在必要時保留集合的原始副本：
+在本集合說明文件其餘的大部分內容中，我們會討論 `Collection` 類別上可用的每個方法。請記住，所有這些方法都可以串接起來，流暢地操作底層陣列。此外，幾乎每個方法都會回傳新的 `Collection` 實例，讓您可以在必要時保留集合的原始副本：
 
 <style>
     .collection-method-list > p {
@@ -353,7 +353,7 @@ $average = collect([1, 1, 2, 4])->avg();
 <a name="method-before"></a>
 #### `before()` {.collection-method}
 
-`before` 方法是 [after](#method-after) 方法的相反。它會回傳指定項目之前的項目。如果找不到指定的項目，或者該項目是第一個項目，則會回傳 `null`：
+`before` 方法與 [after](#method-after) 方法相反。它會回傳指定項目之前的項目。如果找不到指定的項目，或者該項目是第一個項目，則會回傳 `null`：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -380,7 +380,7 @@ collect([2, 4, 6, 8])->before(function (int $item, int $key) {
 <a name="method-chunk"></a>
 #### `chunk()` {.collection-method}
 
-`chunk` 方法會將集合分割成多個較小、指定大小的集合：
+`chunk` 方法會依指定大小將集合分割成多個較小的集合：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7]);
@@ -407,7 +407,7 @@ $chunks->all();
 <a name="method-chunkby"></a>
 #### `chunkBy()` {.collection-method}
 
-`chunkBy` 方法會將集合分割成多個較小的集合，方式是將指定鍵值或回呼中具有相同值的相鄰項目分組在一起。例如，您可以將共用相同父項的相鄰產品分組：
+`chunkBy` 方法會將集合分割成多個較小的集合，方式是將對指定鍵值或回呼具有相同值的相鄰項目分組在一起。例如，您可以將共用相同父項的相鄰產品分組：
 
 ```php
 $chunks = $products->chunkBy('parent');
@@ -603,7 +603,7 @@ $collection->contains('product', 'Bookcase');
 <a name="method-containsstrict"></a>
 #### `containsStrict()` {.collection-method}
 
-此方法與 [contains](#method-contains) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
+此方法與 [contains](#method-contains) 方法具有相同的簽章；然而，所有值都會採用「嚴格」比較。
 
 > [!NOTE]
 > 使用 [Eloquent 集合](/docs/{{version}}/eloquent-collections#method-contains) 時，此方法的行為會有所調整。
@@ -653,7 +653,7 @@ $counted->all();
 <a name="method-crossjoin"></a>
 #### `crossJoin()` {.collection-method}
 
-`crossJoin` 方法會將集合的值與指定的陣列或集合進行交叉串接，回傳包含所有可能組合的笛卡兒積：
+`crossJoin` 方法會將集合的值與指定的陣列或集合進行交叉聯結，回傳包含所有可能組合的笛卡兒積：
 
 ```php
 $collection = collect([1, 2]);
@@ -776,7 +776,7 @@ $diff->all();
 // ['color' => 'orange', 'remain' => 6]
 ```
 
-此回呼必須是比較函式，回傳小於、等於或大於零的整數。如需更多資訊，請參閱 PHP 文件中有關 [array_diff_uassoc](https://www.php.net/array_diff_uassoc#refsect1-function.array-diff-uassoc-parameters) 的說明，`diffAssocUsing` 方法內部就是使用這個 PHP 函式。
+此回呼必須是比較函式，回傳小於、等於或大於零的整數。如需更多資訊，請參閱 PHP 說明文件中有關 [array_diff_uassoc](https://www.php.net/array_diff_uassoc#refsect1-function.array-diff-uassoc-parameters) 的說明，`diffAssocUsing` 方法內部就是使用這個 PHP 函式。
 
 <a name="method-diffkeys"></a>
 #### `diffKeys()` {.collection-method}
@@ -851,12 +851,12 @@ $collection->doesntContain('product', 'Bookcase');
 <a name="method-doesntcontainstrict"></a>
 #### `doesntContainStrict()` {.collection-method}
 
-此方法與 [doesntContain](#method-doesntcontain) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
+此方法與 [doesntContain](#method-doesntcontain) 方法具有相同的簽章；然而，所有值都會採用「嚴格」比較。
 
 <a name="method-dot"></a>
 #### `dot()` {.collection-method}
 
-`dot` 方法會將多維集合扁平化為單層集合，並使用「點」標記法來表示深度：
+`dot` 方法會將多維集合扁平化為單層集合，並使用「點記法」來表示深度：
 
 ```php
 $collection = collect(['products' => ['desk' => ['price' => 100]]]);
@@ -918,7 +918,7 @@ $employees->duplicates('position');
 <a name="method-duplicatesstrict"></a>
 #### `duplicatesStrict()` {.collection-method}
 
-此方法與 [duplicates](#method-duplicates) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
+此方法與 [duplicates](#method-duplicates) 方法具有相同的簽章；然而，所有值都會以「嚴格」比較方式來比對。
 
 <a name="method-each"></a>
 #### `each()` {.collection-method}
@@ -975,7 +975,7 @@ return $collection->ensure(User::class);
 return $collection->ensure([User::class, Customer::class]);
 ```
 
-也可以指定 `string`、`int`、`float`、`bool` 與 `array` 等基本類型：
+也可以指定 `string`、`int`、`float`、`bool` 與 `array` 等基本型別：
 
 ```php
 return $collection->ensure('int');
@@ -1126,7 +1126,7 @@ $collection->firstWhere('age', '>=', 18);
 // ['name' => 'Diego', 'age' => 23]
 ```
 
-與 [where](#method-where) 方法類似，您可以只傳一個引數給 `firstWhere` 方法。在這種情況下，`firstWhere` 方法會回傳第一個其指定項目鍵的值為「真值」的項目：
+與 [where](#method-where) 方法類似，您可以只傳一個引數給 `firstWhere` 方法。在這種情況下，`firstWhere` 方法會回傳第一個其指定項目鍵的值為 truthy 的項目：
 
 ```php
 $collection->firstWhere('age');
@@ -1262,7 +1262,7 @@ $chunk->all();
 <a name="method-fromjson"></a>
 #### `fromJson()` {.collection-method}
 
-靜態 `fromJson` 方法會使用 PHP 的 `json_decode` 函式解碼指定的 JSON 字串，藉此建立新的集合實例：
+靜態 `fromJson` 方法會使用 PHP 的 `json_decode` 函式解碼指定的 JSON 字串，藉此建立新的集合執行個體：
 
 ```php
 use Illuminate\Support\Collection;
@@ -1578,7 +1578,7 @@ $intersect->all();
 <a name="method-intersectassocusing"></a>
 #### `intersectAssocUsing()` {.collection-method}
 
-`intersectAssocUsing` 方法會使用自訂的比較回呼來比較鍵，比較原始集合與另一個集合或陣列，回傳兩者中都存在的鍵 / 值對：
+`intersectAssocUsing` 方法會比較原始集合與另一個集合或陣列，並使用自訂的比較回呼來比較鍵，回傳兩者中都存在的鍵 / 值對：
 
 ```php
 $collection = collect([
@@ -1736,7 +1736,7 @@ collect([1, 2, 3, 4])->last();
 <a name="method-lazy"></a>
 #### `lazy()` {.collection-method}
 
-`lazy` 方法會從底層的項目陣列回傳新的 [LazyCollection](#lazy-collections) 實例：
+`lazy` 方法會從底層的項目陣列回傳新的 [LazyCollection](#lazy-collections) 執行個體：
 
 ```php
 $lazyCollection = collect([1, 2, 3, 4])->lazy();
@@ -1770,7 +1770,7 @@ $count = $hugeCollection
 <a name="method-make"></a>
 #### `make()` {.collection-method}
 
-靜態 `make` 方法會建立新的集合實例。請參閱[建立集合](#creating-collections)一節。
+靜態 `make` 方法會建立新的集合執行個體。請參閱[建立集合](#creating-collections)一節。
 
 ```php
 use Illuminate\Support\Collection;
@@ -1796,12 +1796,12 @@ $multiplied->all();
 ```
 
 > [!NOTE]
-> 與大多數其他集合方法一樣，`map` 會回傳新的集合實例；它不會修改被呼叫的集合本身。如果您想要轉換原始集合，請使用 [transform](#method-transform) 方法。
+> 與大多數其他集合方法一樣，`map` 會回傳新的集合執行個體；它不會修改被呼叫的集合本身。如果您想要轉換原始集合，請使用 [transform](#method-transform) 方法。
 
 <a name="method-mapinto"></a>
 #### `mapInto()` {.collection-method}
 
-`mapInto()` 方法會逐一迭代集合，將值傳入建構函式，藉此建立指定類別的新實例：
+`mapInto()` 方法會逐一迭代集合，將值傳入建構函式，藉此建立指定類別的新執行個體：
 
 ```php
 class Currency
@@ -2076,7 +2076,7 @@ $collection->nth(4);
 // ['a', 'e']
 ```
 
-您可以選擇性地將起始位移作為第二個引數傳入：
+您可以選擇性地將起始偏移作為第二個引數傳入：
 
 ```php
 $collection->nth(4, 1);
@@ -2114,7 +2114,7 @@ $filtered->all();
 
 `pad` 方法會以指定的值填滿陣列，直到陣列達到指定的大小為止。此方法的行為類似 PHP 的 [array_pad](https://secure.php.net/manual/en/function.array-pad.php) 函式。
 
-若要向左填補，您應該指定負數的大小。如果指定大小的絕對值小於或等於陣列的長度，則不會進行任何填補：
+若要向左填補，您應該將大小指定為負數。如果指定大小的絕對值小於或等於陣列的長度，則不會進行任何填補：
 
 ```php
 $collection = collect(['A', 'B', 'C']);
@@ -2180,7 +2180,7 @@ $percentage = $collection->percentage(fn (int $value) => $value === 1, precision
 <a name="method-pipe"></a>
 #### `pipe()` {.collection-method}
 
-`pipe` 方法會將集合傳遞給指定的閉包，並回傳執行後閉包的結果：
+`pipe` 方法會將集合傳遞給指定的閉包，並回傳該閉包執行後的結果：
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -2195,7 +2195,7 @@ $piped = $collection->pipe(function (Collection $collection) {
 <a name="method-pipeinto"></a>
 #### `pipeInto()` {.collection-method}
 
-`pipeInto` 方法會建立指定類別的新實例，並將集合傳入建構函式：
+`pipeInto` 方法會建立指定類別的新執行個體，並將集合傳入建構函式：
 
 ```php
 class ResourceCollection
@@ -2220,7 +2220,7 @@ $resource->collection->all();
 <a name="method-pipethrough"></a>
 #### `pipeThrough()` {.collection-method}
 
-`pipeThrough` 方法會將集合傳遞給指定的閉包陣列，並回傳執行後閉包的結果：
+`pipeThrough` 方法會將集合傳遞給指定的閉包陣列，並回傳該閉包執行後的結果：
 
 ```php
 use Illuminate\Support\Collection;
@@ -2267,7 +2267,7 @@ $plucked->all();
 // ['prod-100' => 'Desk', 'prod-200' => 'Chair']
 ```
 
-`pluck` 方法也支援使用「點」標記法擷取巢狀值：
+`pluck` 方法也支援使用點記法擷取巢狀值：
 
 ```php
 $collection = collect([
@@ -2399,7 +2399,7 @@ $collection->all();
 // [1, 2, 3, 4, 5]
 ```
 
-您也可以提供多個項目附加到集合的尾端：
+您也可以提供多個項目，將它們附加到集合的尾端：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2449,9 +2449,9 @@ $random->all();
 // [2, 4, 5] - (retrieved randomly)
 ```
 
-如果集合實例的項目數量少於所要求的數量，`random` 方法將會擲出 `InvalidArgumentException`。
+如果集合執行個體的項目數量少於所要求的數量，`random` 方法將會擲出 `InvalidArgumentException`。
 
-`random` 方法也接受閉包，該閉包會收到目前的集合實例：
+`random` 方法也接受閉包，該閉包會接收目前的集合執行個體：
 
 ```php
 use Illuminate\Support\Collection;
@@ -2466,7 +2466,7 @@ $random->all();
 <a name="method-range"></a>
 #### `range()` {.collection-method}
 
-`range` 方法會回傳包含指定範圍之間整數的集合：
+`range` 方法會回傳包含指定範圍內整數的集合：
 
 ```php
 $collection = collect()->range(3, 6);
@@ -2622,7 +2622,7 @@ $replaced->all();
 <a name="method-replacerecursive"></a>
 #### `replaceRecursive()` {.collection-method}
 
-`replaceRecursive` 方法的行為與 `replace` 類似，但它會遞迴進入陣列，並對內部的值套用相同的取代流程：
+`replaceRecursive` 方法的行為與 `replace` 類似，但它會遞迴處理陣列，並對內部的值套用相同的取代流程：
 
 ```php
 $collection = collect([
@@ -2702,7 +2702,7 @@ collect([2, 4, 6, 8])->search(function (int $item, int $key) {
 <a name="method-select"></a>
 #### `select()` {.collection-method}
 
-`select` 方法會從集合中選取指定的鍵，類似於 SQL 的 `SELECT` 敘述：
+`select` 方法會從集合中選取指定的鍵，類似於 SQL 的 `SELECT` 陳述式：
 
 ```php
 $users = collect([
@@ -2836,7 +2836,7 @@ $subset->all();
 <a name="method-slice"></a>
 #### `slice()` {.collection-method}
 
-`slice` 方法會從指定索引開始，回傳集合的一部分：
+`slice` 方法會從指定索引開始，回傳集合的片段：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -2955,7 +2955,7 @@ $sorted->values()->all();
 // [1, 2, 3, 4, 5]
 ```
 
-如果您的排序需求較為進階，您可以將自己的演算法透過回呼傳給 `sort`。請參閱 PHP 文件中有關 [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters) 的說明，集合的 `sort` 方法內部呼叫的就是這個函式。
+如果您的排序需求較為進階，您可以將自己的演算法透過回呼傳給 `sort`。請參閱 PHP 說明文件中有關 [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters) 的說明，集合的 `sort` 方法內部呼叫的就是這個函式。
 
 > [!NOTE]
 > 如果您需要排序由巢狀陣列或物件組成的集合，請參閱 [sortBy](#method-sortby) 與 [sortByDesc](#method-sortbydesc) 方法。
@@ -3093,7 +3093,7 @@ $sorted->values()->all();
 <a name="method-sortdesc"></a>
 #### `sortDesc()` {.collection-method}
 
-此方法會以相反於 [sort](#method-sort) 方法的順序來排序集合：
+此方法會以與 [sort](#method-sort) 方法相反的順序來排序集合：
 
 ```php
 $collection = collect([5, 3, 1, 2, 4]);
@@ -3162,12 +3162,12 @@ $sorted->all();
 */
 ```
 
-此回呼必須是比較函式，回傳小於、等於或大於零的整數。如需更多資訊，請參閱 PHP 文件中有關 [uksort](https://www.php.net/manual/en/function.uksort.php#refsect1-function.uksort-parameters) 的說明，`sortKeysUsing` 方法內部就是使用這個 PHP 函式。
+此回呼必須是比較函式，回傳小於、等於或大於零的整數。如需更多資訊，請參閱 PHP 說明文件中有關 [uksort](https://www.php.net/manual/en/function.uksort.php#refsect1-function.uksort-parameters) 的說明，`sortKeysUsing` 方法內部就是使用這個 PHP 函式。
 
 <a name="method-splice"></a>
 #### `splice()` {.collection-method}
 
-`splice` 方法會從指定索引開始，移除並回傳一部分的項目：
+`splice` 方法會從指定索引開始，移除並回傳一段項目片段：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3199,7 +3199,7 @@ $collection->all();
 // [1, 2, 4, 5]
 ```
 
-此外，您可以傳入第三個引數，其中包含要替換從集合中移除之項目的新項目：
+此外，您可以傳入第三個引數，包含用來替換集合中已移除項目的新項目：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3233,7 +3233,7 @@ $groups->all();
 <a name="method-splitin"></a>
 #### `splitIn()` {.collection-method}
 
-`splitIn` 方法會將集合分割成指定數量的群組，先將非終端群組完全填滿，再將剩餘的項目分配給最後一個群組：
+`splitIn` 方法會將集合分割成指定數量的群組，先將非最後的群組完全填滿，再將剩餘的項目分配給最後一個群組：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -3409,7 +3409,7 @@ $collection->toArray();
 ```
 
 > [!WARNING]
-> `toArray` 也會將集合中所有屬於 `Arrayable` 實例的巢狀物件轉換為陣列。如果您想要取得集合底層的原始陣列，請改用 [all](#method-all) 方法。
+> `toArray` 也會將集合中所有屬於 `Arrayable` 執行個體的巢狀物件轉換為陣列。如果您想要取得集合底層的原始陣列，請改用 [all](#method-all) 方法。
 
 <a name="method-tojson"></a>
 #### `toJson()` {.collection-method}
@@ -3458,7 +3458,7 @@ $collection->all();
 <a name="method-undot"></a>
 #### `undot()` {.collection-method}
 
-`undot` 方法會將使用「點」標記法的單維集合展開為多維集合：
+`undot` 方法會將使用「點」記法的單維集合展開為多維集合：
 
 ```php
 $person = collect([
@@ -3572,12 +3572,12 @@ $unique->values()->all();
 <a name="method-uniquestrict"></a>
 #### `uniqueStrict()` {.collection-method}
 
-此方法與 [unique](#method-unique) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
+此方法與 [unique](#method-unique) 方法具有相同的簽章；然而，所有值都會以「嚴格」比較來比較。
 
 <a name="method-unless"></a>
 #### `unless()` {.collection-method}
 
-`unless` 方法會執行指定的回呼，除非傳給此方法的第一個引數評估為 `true`。集合實例與傳給 `unless` 方法的第一個引數會提供給閉包：
+`unless` 方法會執行指定的回呼，除非傳給此方法的第一個引數評估為 `true`。集合執行個體與傳給 `unless` 方法的第一個引數會提供給閉包：
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3684,7 +3684,7 @@ $values->all();
 <a name="method-when"></a>
 #### `when()` {.collection-method}
 
-當傳給該方法的第一個引數評估為 `true` 時，`when` 方法會執行指定的回呼。集合實例與傳給 `when` 方法的第一個引數會提供給閉包：
+當傳給該方法的第一個引數評估為 `true` 時，`when` 方法會執行指定的回呼。集合執行個體與傳給 `when` 方法的第一個引數會提供給閉包：
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3835,7 +3835,7 @@ $filtered->all();
 */
 ```
 
-`where` 方法在檢查項目值時使用「寬鬆」比較，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [whereStrict](#method-wherestrict) 方法，或者使用 [whereNull](#method-wherenull) 與 [whereNotNull](#method-wherenotnull) 方法來篩選 `null` 值。
+`where` 方法在檢查項目值時使用「寬鬆」比較，也就是說，值為整數的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [whereStrict](#method-wherestrict) 方法，或者使用 [whereNull](#method-wherenull) 與 [whereNotNull](#method-wherenotnull) 方法來篩選 `null` 值。
 
 您也可以選擇性地將比較運算子作為第二個參數傳入。支援的運算子有：'==='、'!=='、'!='、'=='、'='、'<>'、'>'、'<'、'>=' 與 '<='：
 
@@ -3861,7 +3861,7 @@ $filtered->all();
 <a name="method-wherestrict"></a>
 #### `whereStrict()` {.collection-method}
 
-此方法與 [where](#method-where) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
+此方法與 [where](#method-where) 方法具有相同的簽章；然而，所有值都會以「嚴格」的方式進行比較。
 
 <a name="method-wherebetween"></a>
 #### `whereBetween()` {.collection-method}
@@ -3915,12 +3915,12 @@ $filtered->all();
 */
 ```
 
-`whereIn` 方法在檢查項目值時使用「寬鬆」比較，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [whereInStrict](#method-whereinstrict) 方法。
+`whereIn` 方法在檢查項目值時使用「寬鬆」比較，也就是說，值為整數的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [whereInStrict](#method-whereinstrict) 方法。
 
 <a name="method-whereinstrict"></a>
 #### `whereInStrict()` {.collection-method}
 
-此方法與 [whereIn](#method-wherein) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
+此方法與 [whereIn](#method-wherein) 方法具有相同的簽章；然而，所有值都會以「嚴格」的方式進行比較。
 
 <a name="method-whereinstanceof"></a>
 #### `whereInstanceOf()` {.collection-method}
@@ -3995,12 +3995,12 @@ $filtered->all();
 */
 ```
 
-`whereNotIn` 方法在檢查項目值時使用「寬鬆」比較，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [whereNotInStrict](#method-wherenotinstrict) 方法。
+`whereNotIn` 方法在檢查項目值時使用「寬鬆」比較，也就是說，值為整數的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [whereNotInStrict](#method-wherenotinstrict) 方法。
 
 <a name="method-wherenotinstrict"></a>
 #### `whereNotInStrict()` {.collection-method}
 
-此方法與 [whereNotIn](#method-wherenotin) 方法具有相同的簽章；然而，所有值都會使用「嚴格」比較來進行比較。
+此方法與 [whereNotIn](#method-wherenotin) 方法具有相同的簽章；然而，所有值都會以「嚴格」的方式進行比較。
 
 <a name="method-wherenotnull"></a>
 #### `whereNotNull()` {.collection-method}
@@ -4102,7 +4102,7 @@ $zipped->all();
 
 集合也支援「高階訊息」，這是對集合執行常見操作的捷徑。提供高階訊息的集合方法有：[average](#method-average)、[avg](#method-avg)、[contains](#method-contains)、[each](#method-each)、[every](#method-every)、[filter](#method-filter)、[first](#method-first)、[flatMap](#method-flatmap)、[groupBy](#method-groupby)、[keyBy](#method-keyby)、[map](#method-map)、[max](#method-max)、[min](#method-min)、[partition](#method-partition)、[reject](#method-reject)、[skipUntil](#method-skipuntil)、[skipWhile](#method-skipwhile)、[some](#method-some)、[sortBy](#method-sortby)、[sortByDesc](#method-sortbydesc)、[sum](#method-sum)、[takeUntil](#method-takeuntil)、[takeWhile](#method-takewhile) 以及 [unique](#method-unique)。
 
-每個高階訊息都可以作為集合實例上的動態屬性來存取。例如，讓我們使用 `each` 高階訊息來呼叫集合中每個物件上的方法：
+每個高階訊息都可以作為集合執行個體上的動態屬性來存取。例如，讓我們使用 `each` 高階訊息來呼叫集合中每個物件上的方法：
 
 ```php
 use App\Models\User;
@@ -4131,7 +4131,7 @@ return $users->sum->votes;
 
 為了補強原本就已十分強大的 `Collection` 類別，`LazyCollection` 類別利用了 PHP 的[產生器](https://www.php.net/manual/en/language.generators.overview.php)，讓您能夠處理非常龐大的資料集，同時保持低記憶體用量。
 
-例如，假設您的應用程式需要在處理數 GB 的日誌檔時，利用 Laravel 的集合方法來解析日誌。延遲集合可以用來只在記憶體中保留檔案的一小部分，而不是一次將整個檔案讀入記憶體：
+例如，假設您的應用程式需要在處理數 GB 的日誌檔案時，利用 Laravel 的集合方法來解析日誌。延遲集合可以用來只在記憶體中保留檔案的一小部分，而不是一次將整個檔案讀入記憶體：
 
 ```php
 use App\Models\LogEntry;
@@ -4162,7 +4162,7 @@ $users = User::all()->filter(function (User $user) {
 });
 ```
 
-然而，查詢產生器的 `cursor` 方法會回傳 `LazyCollection` 實例。這讓您仍然只需要對資料庫執行單一查詢，同時一次只在記憶體中保留一個 Eloquent 模型。在此範例中，`filter` 回呼要等到我們實際逐一迭代每個使用者時才會執行，因此能大幅減少記憶體用量：
+然而，查詢產生器的 `cursor` 方法會回傳 `LazyCollection` 執行個體。這讓您仍然只需要對資料庫執行單一查詢，同時一次只在記憶體中保留一個 Eloquent 模型。在此範例中，`filter` 回呼要等到我們實際逐一迭代每個使用者時才會執行，因此能大幅減少記憶體用量：
 
 ```php
 use App\Models\User;
@@ -4179,7 +4179,7 @@ foreach ($users as $user) {
 <a name="creating-lazy-collections"></a>
 ### 建立延遲集合
 
-若要建立延遲集合實例，您應該將 PHP 產生器函式傳給集合的 `make` 方法：
+若要建立延遲集合執行個體，您應該將 PHP 產生器函式傳給集合的 `make` 方法：
 
 ```php
 use Illuminate\Support\LazyCollection;
@@ -4455,7 +4455,7 @@ $users->take(20)->all();
 <a name="method-with-heartbeat"></a>
 #### `withHeartbeat()` {.collection-method}
 
-`withHeartbeat` 方法讓您能夠在列舉延遲集合的同時，以固定的時間間隔執行回呼。這對於需要定期維護任務的長時間執行操作特別有用，例如延長鎖定或傳送進度更新：
+`withHeartbeat` 方法讓您能夠在列舉延遲集合的同時，以固定的時間間隔執行回呼。這對於需要定期維護任務的長時間執行的操作特別有用，例如延長鎖定或傳送進度更新：
 
 ```php
 use Carbon\CarbonInterval;

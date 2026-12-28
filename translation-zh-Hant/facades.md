@@ -221,7 +221,7 @@ class Podcast extends Model
 }
 ```
 
-將 publisher 實作注入方法中，讓我們能透過模擬所注入的 publisher，輕鬆地單獨測試此方法。然而，每次呼叫 `publish` 方法時，都必須傳入 publisher 執行個體。使用即時門面，我們可以維持相同的可測試性，而不需要明確傳入 `Publisher` 執行個體。若要產生即時門面，請在匯入類別的命名空間前加上 `Facades` 字首：
+將 publisher 實作注入方法中，讓我們能透過模擬所注入的 publisher，輕鬆地單獨測試此方法。然而，每次呼叫 `publish` 方法時，都必須傳入 publisher 執行個體。使用即時門面，我們可以維持相同的可測試性，而不需要明確傳入 `Publisher` 執行個體。若要產生即時門面，請在匯入類別的命名空間前加上 `Facades` 前置詞：
 
 ```php
 <?php
@@ -248,7 +248,7 @@ class Podcast extends Model
 }
 ```
 
-使用即時門面時，publisher 實作會依據介面或類別名稱中位於 `Facades` 字首之後的部分，從服務容器解析出來。測試時，我們可以使用 Laravel 內建的門面測試輔助函式來模擬這個方法呼叫：
+使用即時門面時，publisher 實作會依據介面或類別名稱中位於 `Facades` 前置詞之後的部分，從服務容器解析出來。測試時，我們可以使用 Laravel 內建的門面測試輔助函式來模擬這個方法呼叫：
 
 ```php tab=Pest
 <?php

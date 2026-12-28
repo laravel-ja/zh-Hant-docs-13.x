@@ -47,7 +47,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-在許多現代 Web 應用程式中，WebSocket 用於實作即時、持續更新的使用者介面。當伺服器上的某些資料更新時，通常會透過 WebSocket 連線傳送訊息交由用戶端處理。WebSocket 提供比不斷輪詢應用程式伺服器以取得應反映在 UI 中的資料變更更有效率的替代方案。
+在許多現代 Web 應用程式中，WebSocket 用於實作即時、持續更新的使用者介面。當伺服器上的某些資料更新時，通常會透過 WebSocket 連線傳送訊息交由用戶端處理。相較於不斷輪詢應用程式伺服器以取得應反映在 UI 中的資料變更，WebSocket 提供了更有效率的替代方案。
 
 例如，假設您的應用程式能將使用者的資料匯出為 CSV 檔案並透過電子郵件寄送給他們。然而，建立此 CSV 檔案需要數分鐘，因此您選擇在[佇列任務](/docs/{{version}}/queues)中建立並寄送 CSV。當 CSV 已建立並寄送給使用者後，我們可以使用事件廣播來派送 `App\Events\UserDataExported` 事件，並由我們應用程式的 JavaScript 接收。一旦收到事件，我們就可以向使用者顯示訊息，告知他們的 CSV 已透過電子郵件寄送給他們，而他們完全不需要重新整理頁面。
 
@@ -91,12 +91,12 @@ Laravel 內建支援數個廣播驅動程式：[Laravel Reverb](/docs/{{version}
 
 若要開始使用 Laravel 的事件廣播，我們需要在 Laravel 應用程式內進行一些設定，並安裝幾個套件。
 
-事件廣播是由伺服器端廣播驅動程式完成，該驅動程式會廣播您的 Laravel 事件，以便 Laravel Echo（一個 JavaScript 函式庫）能在瀏覽器用戶端中接收它們。請不用擔心，我們會逐步說明安裝程序的每個部分。
+事件廣播是由伺服器端廣播驅動程式完成，該驅動程式會廣播您的 Laravel 事件，以便 Laravel Echo（一個 JavaScript 程式庫）能在瀏覽器用戶端中接收它們。請不用擔心，我們會逐步說明安裝程序的每個部分。
 
 <a name="reverb"></a>
 ### Reverb
 
-若要快速啟用 Laravel 廣播功能的支援，同時使用 Reverb 作為事件廣播器，請使用 `--reverb` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會安裝 Reverb 所需的 Composer 與 NPM 套件，並以適當的變數更新應用程式的 `.env` 檔案：
+若要以 Reverb 作為事件廣播器並快速啟用 Laravel 廣播功能的支援，請使用 `--reverb` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會安裝 Reverb 所需的 Composer 與 NPM 套件，並以適當的變數更新應用程式的 `.env` 檔案：
 
 ```shell
 php artisan install:broadcasting --reverb
@@ -105,13 +105,13 @@ php artisan install:broadcasting --reverb
 <a name="reverb-manual-installation"></a>
 #### 手動安裝
 
-執行 `install:broadcasting` 指令時，系統會提示您安裝 [Laravel Reverb](/docs/{{version}}/reverb)。當然，您也可以使用 Composer 套件管理員手動安裝 Reverb：
+執行 `install:broadcasting` 指令時，系統會提示您安裝 [Laravel Reverb](/docs/{{version}}/reverb)。當然，您也可以使用 Composer 套件管理器手動安裝 Reverb：
 
 ```shell
 composer require laravel/reverb
 ```
 
-套件安裝完成後，您可以執行 Reverb 的安裝指令來發布設定、加入 Reverb 所需的環境變數，並在應用程式中啟用事件廣播：
+套件安裝完成後，您可以執行 Reverb 的安裝指令來發佈設定、加入 Reverb 所需的環境變數，並在應用程式中啟用事件廣播：
 
 ```shell
 php artisan reverb:install
@@ -122,7 +122,7 @@ php artisan reverb:install
 <a name="pusher-channels"></a>
 ### Pusher Channels
 
-若要快速啟用 Laravel 廣播功能的支援，同時使用 Pusher 作為事件廣播器，請使用 `--pusher` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Pusher 憑證、安裝 Pusher PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
+若要快速啟用 Laravel 廣播功能的支援，同時使用 Pusher 作為事件廣播器，請使用 `--pusher` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Pusher 認證資料、安裝 Pusher PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
 
 ```shell
 php artisan install:broadcasting --pusher
@@ -131,13 +131,13 @@ php artisan install:broadcasting --pusher
 <a name="pusher-manual-installation"></a>
 #### 手動安裝
 
-若要手動安裝 Pusher 支援，您應該使用 Composer 套件管理員安裝 Pusher Channels PHP SDK：
+若要手動安裝 Pusher 支援，您應該使用 Composer 套件管理器安裝 Pusher Channels PHP SDK：
 
 ```shell
 composer require pusher/pusher-php-server
 ```
 
-接下來，您應該在 `config/broadcasting.php` 設定檔中設定 Pusher Channels 憑證。此檔案中已包含 Pusher Channels 設定範例，可讓您快速指定金鑰、密鑰與應用程式 ID。通常，您應該在應用程式的 `.env` 檔案中設定 Pusher Channels 憑證：
+接下來，您應該在 `config/broadcasting.php` 設定檔中設定 Pusher Channels 認證資料。此檔案中已包含 Pusher Channels 設定範例，可讓您快速指定金鑰、密鑰與應用程式 ID。通常，您應該在應用程式的 `.env` 檔案中設定 Pusher Channels 認證資料：
 
 ```ini
 PUSHER_APP_ID="your-pusher-app-id"
@@ -183,7 +183,7 @@ openssl rand -base64 32
 > [!NOTE]
 > 下方的說明文件討論如何在「Pusher 相容」模式下使用 Ably。不過，Ably 團隊建議並維護一個能夠善用 Ably 所提供獨特功能的廣播器與 Echo 用戶端。如需使用 Ably 維護之驅動程式的更多資訊，請[參閱 Ably 的 Laravel 廣播器說明文件](https://github.com/ably/laravel-broadcaster)。
 
-若要快速啟用 Laravel 廣播功能的支援，同時使用 [Ably](https://ably.com) 作為事件廣播器，請使用 `--ably` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Ably 憑證、安裝 Ably PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
+若要快速啟用 Laravel 廣播功能的支援，同時使用 [Ably](https://ably.com) 作為事件廣播器，請使用 `--ably` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Ably 認證資料、安裝 Ably PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
 
 ```shell
 php artisan install:broadcasting --ably
@@ -194,7 +194,7 @@ php artisan install:broadcasting --ably
 <a name="ably-manual-installation"></a>
 #### 手動安裝
 
-若要手動安裝 Ably 支援，您應該使用 Composer 套件管理員安裝 Ably PHP SDK：
+若要手動安裝 Ably 支援，您應該使用 Composer 套件管理器安裝 Ably PHP SDK：
 
 ```shell
 composer require ably/pubsub-server
@@ -203,7 +203,7 @@ composer require ably/pubsub-server
 > [!NOTE]
 > `ably/pubsub-server` 套件取代了 `ably/ably-php` 套件。如果您的應用程式目前使用 `ably/ably-php`，您應該將其替換為 `ably/pubsub-server`。如果您的 Ably 設定包含 `environment` 或 `restHost` 選項，您應該將其替換為 `endpoint` 選項，因為 `ably/pubsub-server` 會忽略這些選項。如需更多資訊，請參閱 Ably 的[升級指南](https://github.com/ably/ably-pubsub-php/blob/main/UPDATING.md)。
 
-接下來，您應該在 `config/broadcasting.php` 設定檔中設定 Ably 憑證。此檔案中已包含 Ably 設定範例，可讓您快速指定金鑰。通常，此值應該透過 `ABLY_KEY` [環境變數](/docs/{{version}}/configuration#environment-configuration)設定：
+接下來，您應該在 `config/broadcasting.php` 設定檔中設定 Ably 認證資料。此檔案中已包含 Ably 設定範例，可讓您快速指定金鑰。通常，此值應該透過 `ABLY_KEY` [環境變數](/docs/{{version}}/configuration#environment-configuration)設定：
 
 ```ini
 ABLY_KEY=your-ably-key
@@ -220,7 +220,7 @@ BROADCAST_CONNECTION=ably
 <a name="mercure"></a>
 ### Mercure
 
-若要快速啟用 Laravel 廣播功能的支援，同時使用 Mercure 作為事件廣播器，請使用 `--mercure` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Mercure 憑證、安裝 Mercure PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
+若要快速啟用 Laravel 廣播功能的支援，同時使用 Mercure 作為事件廣播器，請使用 `--mercure` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Mercure 認證資料、安裝 Mercure PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
 
 ```shell
 php artisan install:broadcasting --mercure
@@ -229,7 +229,7 @@ php artisan install:broadcasting --mercure
 <a name="mercure-manual-installation"></a>
 #### 手動安裝
 
-若要手動安裝 Mercure 支援，您應該安裝 Symfony Mercure 元件與 JWT 函式庫：
+若要手動安裝 Mercure 支援，您應該安裝 Symfony Mercure 元件與 JWT 程式庫：
 
 ```shell
 composer require symfony/mercure:^0.8 web-token/jwt-library:^4.1
@@ -245,7 +245,7 @@ MERCURE_PUBLIC_URL=https://mercure.example.com/.well-known/mercure
 MERCURE_JWT_SECRET=<your-mercure-jwt-secret>
 ```
 
-`MERCURE_URL` 值是 Laravel 用來發布更新的 URL，而 `MERCURE_PUBLIC_URL` 則是瀏覽器用戶端用來訂閱的 URL。您的 Mercure Hub 必須以相同的 JWT 密鑰進行設定。
+`MERCURE_URL` 值是 Laravel 用來發佈更新的 URL，而 `MERCURE_PUBLIC_URL` 則是瀏覽器用戶端用來訂閱的 URL。您的 Mercure Hub 必須以相同的 JWT 密鑰進行設定。
 
 若要使用[端對端加密私人頻道](#encrypted-private-channels)，請設定 32 位元組的 `MERCURE_ENCRYPTION_KEY` 環境變數：
 
@@ -258,9 +258,9 @@ MERCURE_ENCRYPTION_KEY=<your-32-byte-encryption-key>
 <a name="mercure-frankenphp"></a>
 #### FrankenPHP 內建的 Hub
 
-[FrankenPHP](https://frankenphp.dev) 內建了一個 Mercure Hub。當您的應用程式由 FrankenPHP 提供服務時，您可以將 `MERCURE_URL` 與 `MERCURE_PUBLIC_URL` 環境變數留空。Laravel 便會直接將更新發布至 Hub，而不需要任何 HTTP 請求，瀏覽器則會訂閱您應用程式網域上的 `/.well-known/mercure`。使用 [Laravel Octane](/docs/{{version}}/octane) 時，內建的 Hub 會自動設定。
+[FrankenPHP](https://frankenphp.dev) 內建了一個 Mercure Hub。當您的應用程式由 FrankenPHP 提供服務時，您可以將 `MERCURE_URL` 與 `MERCURE_PUBLIC_URL` 環境變數留空。Laravel 便會直接將更新發佈至 Hub，而不需要任何 HTTP 請求，瀏覽器則會訂閱您應用程式網域上的 `/.well-known/mercure`。使用 [Laravel Octane](/docs/{{version}}/octane) 時，內建的 Hub 會自動設定。
 
-只有在 FrankenPHP 提供服務的請求中，才能直接發布至內建的 Hub。若要從其他處理程序（例如 Artisan 指令或佇列工作者）廣播事件，請設定 Hub 的 URL：
+只有在 FrankenPHP 提供服務的請求中，才能直接發佈至內建的 Hub。若要從其他處理程序（例如 Artisan 指令或佇列工作者）廣播事件，請設定 Hub 的 URL：
 
 ```ini
 MERCURE_URL="${APP_URL}/.well-known/mercure"
@@ -269,13 +269,13 @@ MERCURE_URL="${APP_URL}/.well-known/mercure"
 <a name="mercure-synchronous-broadcasting"></a>
 #### 同步廣播
 
-與其他驅動程式不同，Mercure 驅動程式會立即廣播事件，而不是將它們排入佇列，因此不需要佇列工作者。發布更新很快，因為 Hub 會以非同步方式將更新派送給訂閱者。若要改用[佇列](#broadcast-queue)廣播事件，請將 `MERCURE_ASYNC` 環境變數設為 `true`：
+與其他驅動程式不同，Mercure 驅動程式會立即廣播事件，而不是將它們排入佇列，因此不需要佇列工作者。發佈更新很快，因為 Hub 會以非同步方式將更新派送給訂閱者。若要改用[佇列](#broadcast-queue)廣播事件，請將 `MERCURE_ASYNC` 環境變數設為 `true`：
 
 ```ini
 MERCURE_ASYNC=true
 ```
 
-由於佇列工作者會透過 HTTP 發布更新，`MERCURE_ASYNC` 需要 `MERCURE_URL` 環境變數。使用 FrankenPHP 內建的 Hub 時，請將其設為 Hub 的 URL，[如上所述](#mercure-frankenphp)。
+由於佇列工作者會透過 HTTP 發佈更新，`MERCURE_ASYNC` 需要 `MERCURE_URL` 環境變數。使用 FrankenPHP 內建的 Hub 時，請將其設為 Hub 的 URL，[如上所述](#mercure-frankenphp)。
 
 <a name="client-side-installation"></a>
 ## 用戶端安裝
@@ -283,7 +283,7 @@ MERCURE_ASYNC=true
 <a name="client-reverb"></a>
 ### Reverb
 
-[Laravel Echo](https://github.com/laravel/echo) 是一個 JavaScript 函式庫，讓訂閱頻道以及監聽伺服器端廣播驅動程式所廣播的事件變得輕鬆容易。
+[Laravel Echo](https://github.com/laravel/echo) 是一個 JavaScript 程式庫，讓訂閱頻道以及監聽伺服器端廣播驅動程式所廣播的事件變得輕鬆容易。
 
 透過 `install:broadcasting` Artisan 指令安裝 Laravel Reverb 時，Reverb 與 Echo 的骨架與設定會自動注入您的應用程式。不過，如果您想手動設定 Laravel Echo，可以遵循下方指示來進行。
 
@@ -369,7 +369,7 @@ npm run build
 <a name="client-pusher-channels"></a>
 ### Pusher Channels
 
-[Laravel Echo](https://github.com/laravel/echo) 是一個 JavaScript 函式庫，讓訂閱頻道以及監聽伺服器端廣播驅動程式所廣播的事件變得輕鬆容易。
+[Laravel Echo](https://github.com/laravel/echo) 是一個 JavaScript 程式庫，讓訂閱頻道以及監聽伺服器端廣播驅動程式所廣播的事件變得輕鬆容易。
 
 透過 `install:broadcasting --pusher` Artisan 指令安裝廣播支援時，Pusher 與 Echo 的骨架與設定會自動注入您的應用程式。不過，如果您想手動設定 Laravel Echo，可以遵循下方指示來進行。
 
@@ -497,7 +497,7 @@ window.Echo = new Echo({
 > [!NOTE]
 > 下方的說明文件討論如何在「Pusher 相容」模式下使用 Ably。不過，Ably 團隊建議並維護一個能夠善用 Ably 所提供獨特功能的廣播器與 Echo 用戶端。如需使用 Ably 維護之驅動程式的更多資訊，請[參閱 Ably 的 Laravel 廣播器說明文件](https://github.com/ably/laravel-broadcaster)。
 
-[Laravel Echo](https://github.com/laravel/echo) 是一個 JavaScript 函式庫，讓訂閱頻道以及監聽伺服器端廣播驅動程式所廣播的事件變得輕鬆容易。
+[Laravel Echo](https://github.com/laravel/echo) 是一個 JavaScript 程式庫，讓訂閱頻道以及監聽伺服器端廣播驅動程式所廣播的事件變得輕鬆容易。
 
 透過 `install:broadcasting --ably` Artisan 指令安裝廣播支援時，Ably 與 Echo 的骨架與設定會自動注入您的應用程式。不過，如果您想手動設定 Laravel Echo，可以遵循下方指示來進行。
 
@@ -569,7 +569,7 @@ configureEcho({
 });
 ```
 
-您可能已經注意到，我們的 Ably Echo 設定參考了 `VITE_ABLY_PUBLIC_KEY` 環境變數。此變數的值應該是您的 Ably 公開金鑰。您的公開金鑰是 Ably 金鑰中位於 `:` 字元之前的部分。
+您可能已經注意到，我們的 Ably Echo 設定使用了 `VITE_ABLY_PUBLIC_KEY` 環境變數。此變數的值應該是您的 Ably 公開金鑰。您的公開金鑰是 Ably 金鑰中位於 `:` 字元之前的部分。
 
 依照需求調整 Echo 設定後，您就可以編譯應用程式的資源：
 
@@ -653,7 +653,7 @@ OrderShipmentStatusUpdated::dispatch($order);
 <a name="the-shouldbroadcast-interface"></a>
 #### `ShouldBroadcast` 介面
 
-當使用者正在檢視其中一筆訂單時，我們不希望他們必須重新整理頁面才能看到狀態更新。相反地，我們希望在更新建立時就廣播給應用程式。因此，我們需要在 `OrderShipmentStatusUpdated` 事件上標記 `ShouldBroadcast` 介面。這會指示 Laravel 在事件觸發時進行廣播：
+當使用者正在檢視其中一筆訂單時，我們不希望他們必須重新整理頁面才能看到狀態更新。相反地，我們希望在更新建立時就廣播給應用程式。因此，我們需要在 `OrderShipmentStatusUpdated` 事件上加上 `ShouldBroadcast` 介面。這會指示 Laravel 在事件觸發時進行廣播：
 
 ```php
 <?php
@@ -837,7 +837,7 @@ public function broadcastAs(): string
 }
 ```
 
-如果您使用 `broadcastAs` 方法自訂廣播名稱，您應該確保使用開頭的 `.` 字元來註冊您的監聽器。這會指示 Echo 不要在事件名稱前加上應用程式的命名空間：
+如果您使用 `broadcastAs` 方法自訂廣播名稱，您應該確保在註冊監聽器時，於名稱開頭加上 `.` 字元。這會指示 Echo 不要在事件名稱前加上應用程式的命名空間：
 
 ```js
 .listen('.server.created', function (e) {
@@ -1029,7 +1029,7 @@ Broadcast::channel('channel', function () {
 <a name="defining-channel-classes"></a>
 ### 定義頻道類別
 
-如果您的應用程式使用許多不同的頻道，`routes/channels.php` 檔案可能會變得臃腫。因此，您可以改用頻道類別來取代使用閉包授權頻道。若要產生頻道類別，請使用 `make:channel` Artisan 指令。此指令會將新的頻道類別放在 `App/Broadcasting` 目錄中。
+如果您的應用程式取用許多不同的頻道，`routes/channels.php` 檔案可能會變得臃腫。因此，您可以改用頻道類別來取代使用閉包授權頻道。若要產生頻道類別，請使用 `make:channel` Artisan 指令。此指令會將新的頻道類別放在 `App/Broadcasting` 目錄中。
 
 ```shell
 php artisan make:channel OrderChannel
@@ -1222,7 +1222,7 @@ Broadcast::on('orders.'.$order->id)
 <a name="rescuing-broadcasts"></a>
 ### 廣播救援
 
-當應用程式的佇列伺服器無法使用，或 Laravel 在廣播事件時遇到錯誤，會擲回例外，通常會導致終端使用者看到應用程式錯誤。由於事件廣播通常是應用程式核心功能的輔助，您可以透過在事件上實作 `ShouldRescue` 介面來防止這些例外中斷使用者體驗。
+當應用程式的佇列伺服器無法使用，或 Laravel 在廣播事件時遇到錯誤，會擲出例外，通常會導致終端使用者看到應用程式錯誤。由於事件廣播通常是應用程式核心功能的輔助，您可以透過在事件上實作 `ShouldRescue` 介面來防止這些例外中斷使用者體驗。
 
 實作 `ShouldRescue` 介面的事件會在廣播嘗試期間自動使用 Laravel 的 [rescue 輔助函式](/docs/{{version}}/helpers#method-rescue)。此輔助函式會捕捉任何例外、將它們回報給應用程式的例外處理常式以寫入日誌，並讓應用程式繼續正常執行，而不中斷使用者的工作流程：
 
@@ -1367,7 +1367,7 @@ useEcho(
 );
 ```
 
-您也可以指定廣播事件酬載資料的形狀，提供更高的型別安全與編輯便利性：
+您也可以指定廣播事件酬載資料的結構，提供更高的型別安全與編輯便利性：
 
 ```ts
 type OrderData = {
@@ -1620,14 +1620,14 @@ const socketId = useSocketId();
 <a name="presence-channels"></a>
 ## 在場頻道
 
-在場頻道建構在私人頻道的安全性之上，同時額外提供對誰訂閱了該頻道的感知能力。這讓建置強大且具協作性的應用程式功能變得容易，例如在其他使用者檢視同一頁面時通知使用者，或列出聊天室的成員。
+在場頻道建構在私人頻道的安全性之上，同時額外提供知道誰訂閱了該頻道的功能。這讓建置強大且具協作性的應用程式功能變得容易，例如在其他使用者檢視同一頁面時通知使用者，或列出聊天室的成員。
 
 <a name="authorizing-presence-channels"></a>
 ### 在場頻道授權
 
 所有在場頻道也是私人頻道；因此，使用者必須[獲授權才能存取它們](#authorizing-channels)。不過，在為在場頻道定義授權回呼時，如果使用者獲授權加入頻道，您不會傳回 `true`。相反地，您應該傳回包含使用者相關資料的陣列。
 
-授權回呼傳回的資料會提供給您 JavaScript 應用程式中的在場頻道事件監聽器使用。如果使用者未獲授權加入在場頻道，您應該傳回 `false` 或 `null`：
+授權回呼傳回的資料會提供給您的 JavaScript 應用程式中的在場頻道事件監聽器使用。如果使用者未獲授權加入在場頻道，您應該傳回 `false` 或 `null`：
 
 ```php
 use App\Models\User;
@@ -1660,7 +1660,7 @@ Echo.join(`chat.${roomId}`)
     });
 ```
 
-`here` 回呼會在頻道成功加入後立即執行，並會收到包含目前訂閱該頻道之所有其他使用者資訊的陣列。當有新使用者加入頻道時會執行 `joining` 方法，而當使用者離開頻道時則會執行 `leaving` 方法。當驗證端點傳回 200 以外的 HTTP 狀態碼，或解析傳回的 JSON 發生問題時，會執行 `error` 方法。
+`here` 回呼會在頻道成功加入後立即執行，並會收到包含目前訂閱該頻道之所有其他使用者資訊的陣列。當有新使用者加入頻道時會執行 `joining` 方法，而當使用者離開頻道時則會執行 `leaving` 方法。當身分驗證端點傳回 200 以外的 HTTP 狀態碼，或解析傳回的 JSON 發生問題時，會執行 `error` 方法。
 
 <a name="broadcasting-to-presence-channels"></a>
 ### 向在場頻道廣播
@@ -1681,7 +1681,7 @@ public function broadcastOn(): array
 }
 ```
 
-與其他事件一樣，您可以使用 `broadcast` 輔助函式與 `toOthers` 方法來排除目前使用者接收廣播：
+與其他事件一樣，您可以使用 `broadcast` 輔助函式與 `toOthers` 方法讓目前使用者不會收到廣播：
 
 ```php
 broadcast(new NewMessage($message));
@@ -2082,7 +2082,7 @@ channel().listenForWhisper('typing', (e) => {
 <a name="notifications"></a>
 ## 通知
 
-將事件廣播與[通知](/docs/{{version}}/notifications)搭配使用，您的 JavaScript 應用程式就能在發生新通知時收到它們，而不需要重新整理頁面。在開始之前，請務必閱讀關於使用[廣播通知頻道](/docs/{{version}}/notifications#broadcast-notifications)的說明文件。
+將事件廣播與[通知](/docs/{{version}}/notifications)搭配使用，您的 JavaScript 應用程式就能在發生新通知時收到它們，而不需要重新整理頁面。在開始之前，請務必閱讀關於使用[廣播通知管道](/docs/{{version}}/notifications#broadcast-notifications)的說明文件。
 
 設定通知使用廣播頻道後，您可以使用 Echo 的 `notification` 方法來監聽廣播事件。請記住，頻道名稱應該與接收通知之實體的類別名稱相符：
 

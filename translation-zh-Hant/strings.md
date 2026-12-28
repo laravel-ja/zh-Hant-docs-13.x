@@ -131,7 +131,7 @@ Laravel 包含了各種用於操作字串值的函式。其中許多函式由框
 </div>
 
 <a name="fluent-strings-method-list"></a>
-### Fluent 字串
+### 流暢字串
 
 <div class="collection-method-list" markdown="1">
 
@@ -675,7 +675,7 @@ $result = Str::endsWith('This is my name', ['this', 'foo']);
 <a name="method-excerpt"></a>
 #### `Str::excerpt()` {.collection-method}
 
-`Str::excerpt` 方法會從指定字串擷取與該字串中第一個片語相符的摘錄：
+`Str::excerpt` 方法會從指定字串擷取摘錄，該摘錄會對應到字串中片語首次出現的位置：
 
 ```php
 use Illuminate\Support\Str;
@@ -689,7 +689,7 @@ $excerpt = Str::excerpt('This is my name', 'my', [
 
 `radius` 選項預設為 `100`，可讓您定義截斷字串兩側應顯示的字元數。
 
-此外，您可以使用 `omission` 選項來定義將前置與附加到截斷字串的字串：
+此外，您可以使用 `omission` 選項來定義會加在截斷字串前後的字串：
 
 ```php
 use Illuminate\Support\Str;
@@ -781,7 +781,7 @@ $html = Str::inlineMarkdown('**Laravel**');
 
 #### Markdown 安全性
 
-預設情況下，Markdown 支援原始 HTML，當與原始使用者輸入搭配使用時，將暴露出跨網站指令碼（XSS）漏洞。依據 [CommonMark 安全性文件](https://commonmark.thephpleague.com/security/)，您可以使用 `html_input` 選項來跳脫或移除原始 HTML，並使用 `allow_unsafe_links` 選項來指定是否允許不安全的連結。如果您需要允許部分原始 HTML，應先將編譯後的 Markdown 交由 HTML Purifier 處理：
+預設情況下，Markdown 支援原始 HTML，當與原始使用者輸入搭配使用時，將暴露出跨網站指令碼（XSS）漏洞。依據 [CommonMark 安全性說明文件](https://commonmark.thephpleague.com/security/)，您可以使用 `html_input` 選項來跳脫或移除原始 HTML，並使用 `allow_unsafe_links` 選項來指定是否允許不安全的連結。如果您需要允許部分原始 HTML，應先將編譯後的 Markdown 交由 HTML Purifier 處理：
 
 ```php
 use Illuminate\Support\Str;
@@ -876,7 +876,7 @@ $isUrl = Str::isUrl('laravel');
 // false
 ```
 
-`isUrl` 方法會將廣泛的協定視為有效。不過，您可以將要視為有效的協定提供給 `isUrl` 方法來指定：
+`isUrl` 方法會將廣泛的協定視為有效。不過，您可以將要視為有效的協定傳入 `isUrl` 方法來指定：
 
 ```php
 $isUrl = Str::isUrl('http://example.com', ['http', 'https']);
@@ -1032,7 +1032,7 @@ $html = Str::markdown('# Taylor <b>Otwell</b>', [
 
 #### Markdown 安全性
 
-預設情況下，Markdown 支援原始 HTML，當與原始使用者輸入搭配使用時，將暴露出跨網站指令碼（XSS）漏洞。依據 [CommonMark 安全性文件](https://commonmark.thephpleague.com/security/)，您可以使用 `html_input` 選項來跳脫或移除原始 HTML，並使用 `allow_unsafe_links` 選項來指定是否允許不安全的連結。如果您需要允許部分原始 HTML，應先將編譯後的 Markdown 交由 HTML Purifier 處理：
+預設情況下，Markdown 支援原始 HTML，當與原始使用者輸入搭配使用時，將暴露出跨網站指令碼（XSS）漏洞。依據 [CommonMark 安全性說明文件](https://commonmark.thephpleague.com/security/)，您可以使用 `html_input` 選項來跳脫或移除原始 HTML，並使用 `allow_unsafe_links` 選項來指定是否允許不安全的連結。如果您需要允許部分原始 HTML，應先將編譯後的 Markdown 交由 HTML Purifier 處理：
 
 ```php
 use Illuminate\Support\Str;
@@ -1096,7 +1096,7 @@ $result = Str::matchAll('/bar/', 'bar foo bar');
 // collect(['bar', 'bar'])
 ```
 
-若您在表示式中指定相符群組，Laravel 會傳回第一個相符群組之相符項目的集合：
+若您在表示式中指定相符群組，Laravel 會傳回第一個相符群組中所有相符項目的集合：
 
 ```php
 use Illuminate\Support\Str;
@@ -1190,7 +1190,7 @@ $padded = Str::padRight('James', 10);
 <a name="method-str-password"></a>
 #### `Str::password()` {.collection-method}
 
-`Str::password` 方法可用於產生指定長度的安全隨機密碼。密碼將由字母、數字與符號的組合組成。預設情況下，密碼長度為 32 個字元：
+`Str::password` 方法可用於產生指定長度的安全隨機密碼。密碼會由字母、數字與符號組成。預設情況下，密碼長度為 32 個字元：
 
 ```php
 use Illuminate\Support\Str;
@@ -1207,7 +1207,7 @@ $password = Str::password(12);
 <a name="method-str-counted"></a>
 #### `Str::counted()` {.collection-method}
 
-`Str::counted` 方法會根據指定的計數，將單字字串轉換為其單數或複數形式，並在結果前面加上格式化後的計數：
+`Str::counted` 方法會根據指定的計數，將單數的單字字串轉換為其單數或複數形式，並在結果前面加上格式化後的計數：
 
 ```php
 use Illuminate\Support\Str;
@@ -1224,7 +1224,7 @@ $label = Str::counted('order', 1000);
 <a name="method-str-plural"></a>
 #### `Str::plural()` {.collection-method}
 
-`Str::plural` 方法會將單字字串轉換為其複數形式。此函式支援 [Laravel 複數化工具所支援的任何語言](/docs/{{version}}/localization#pluralization-language)：
+`Str::plural` 方法會將單數的單字字串轉換為其複數形式。此函式支援 [Laravel 複數化工具所支援的任何語言](/docs/{{version}}/localization#pluralization-language)：
 
 ```php
 use Illuminate\Support\Str;
@@ -1265,7 +1265,7 @@ $label = Str::plural('car', 1000, prependCount: true);
 <a name="method-str-plural-studly"></a>
 #### `Str::pluralStudly()` {.collection-method}
 
-`Str::pluralStudly` 方法會將以 StudlyCase 格式表示的單字字串轉換為其複數形式。此函式支援 [Laravel 複數化工具所支援的任何語言](/docs/{{version}}/localization#pluralization-language)：
+`Str::pluralStudly` 方法會將以 StudlyCase 格式表示的單數單字字串轉換為其複數形式。此函式支援 [Laravel 複數化工具所支援的任何語言](/docs/{{version}}/localization#pluralization-language)：
 
 ```php
 use Illuminate\Support\Str;
@@ -1453,7 +1453,7 @@ $replaced = Str::replaceMatches(
 // '15015551000'
 ```
 
-`replaceMatches` 方法也接受閉包，該閉包會以與指定模式相符的字串各部分來叫用，讓您可以在閉包內執行取代邏輯並傳回取代後的值：
+`replaceMatches` 方法也接受閉包，該閉包會以字串中與指定模式相符的各部分作為引數被叫用，讓您可以在閉包內執行取代邏輯並傳回取代後的值：
 
 ```php
 use Illuminate\Support\Str;
@@ -1532,7 +1532,7 @@ $singular = Str::singular('children');
 <a name="method-str-slug"></a>
 #### `Str::slug()` {.collection-method}
 
-`Str::slug` 方法會從指定字串產生適合用於 URL 的「slug」：
+`Str::slug` 方法會從指定字串產生適合用於 URL 的「代稱（slug）」：
 
 ```php
 use Illuminate\Support\Str;
@@ -1575,7 +1575,7 @@ $string = Str::squish('    laravel    framework    ');
 <a name="method-str-start"></a>
 #### `Str::start()` {.collection-method}
 
-`Str::start` 方法會在字串尚未以指定值開頭時，將該值的單一實例加到字串開頭：
+`Str::start` 方法會在字串尚未以指定值開頭時，在字串開頭加上一次該值：
 
 ```php
 use Illuminate\Support\Str;
@@ -1836,7 +1836,7 @@ return (string) Str::ulid();
 // 01gd6r360bp37zj17nxb55yv40
 ```
 
-如果您想取得代表指定 ULID 建立日期與時間的 `Illuminate\Support\Carbon` 日期實例，您可以使用 Laravel 的 Carbon 整合所提供的 `createFromId` 方法：
+如果您想取得代表指定 ULID 建立日期與時間的 `Illuminate\Support\Carbon` 日期執行個體，您可以使用 Laravel 的 Carbon 整合所提供的 `createFromId` 方法：
 
 ```php
 use Illuminate\Support\Carbon;
@@ -1936,7 +1936,7 @@ Str::wordCount('Hello, world!'); // 2
 <a name="method-str-word-wrap"></a>
 #### `Str::wordWrap()` {.collection-method}
 
-`Str::wordWrap` 方法會將字串換行至指定數量的字元：
+`Str::wordWrap` 方法會在指定的字元數處為字串換行：
 
 ```php
 use Illuminate\Support\Str;
@@ -1968,7 +1968,7 @@ return Str::words('Perfectly balanced, as all things should be.', 3, ' >>>');
 <a name="method-str-wrap"></a>
 #### `Str::wrap()` {.collection-method}
 
-`Str::wrap` 方法會以其他字串或一對字串包裝指定字串：
+`Str::wrap` 方法會以額外的字串或一對字串包裝指定字串：
 
 ```php
 use Illuminate\Support\Str;
@@ -1985,7 +1985,7 @@ Str::wrap('is', before: 'This ', after: ' Laravel!');
 <a name="method-str"></a>
 #### `str()` {.collection-method}
 
-`str` 函式會傳回指定字串的新 `Illuminate\Support\Stringable` 實例。此函式等同於 `Str::of` 方法：
+`str` 函式會傳回指定字串的新 `Illuminate\Support\Stringable` 執行個體。此函式等同於 `Str::of` 方法：
 
 ```php
 $string = str('Taylor')->append(' Otwell');
@@ -1993,7 +1993,7 @@ $string = str('Taylor')->append(' Otwell');
 // 'Taylor Otwell'
 ```
 
-若未提供引數給 `str` 函式，該函式會傳回一個將方法呼叫代理至 `Illuminate\Support\Str` 的物件：
+若未提供引數給 `str` 函式，該函式會傳回一個會將方法呼叫代理給 `Illuminate\Support\Str` 的物件：
 
 ```php
 $snake = str()->snake('FooBar');
@@ -2024,9 +2024,9 @@ echo trans_choice('messages.notifications', $unreadCount);
 若指定的翻譯鍵不存在，`trans_choice` 函式會傳回指定的鍵。因此，以上述範例來說，若翻譯鍵不存在，`trans_choice` 函式會傳回 `messages.notifications`。
 
 <a name="fluent-strings"></a>
-## Fluent 字串
+## 流暢字串
 
-Fluent 字串提供更流暢、物件導向的介面來處理字串值，讓您可以使用比傳統字串操作更具可讀性的語法，將多個字串操作串連在一起。
+Fluent 字串提供更流暢、物件導向的介面來處理字串值，讓您可以使用比傳統字串操作更具可讀性的語法，將多個字串操作串接在一起。
 
 <a name="method-fluent-str-after"></a>
 #### `after` {.collection-method}
@@ -2327,7 +2327,7 @@ $decrypted = $encrypted->decrypt();
 <a name="method-fluent-str-deduplicate"></a>
 #### `deduplicate` {.collection-method}
 
-`deduplicate` 方法會將指定字串中連續出現的字元取代為該字元的單一實例。預設情況下，此方法會去除重複的空白：
+`deduplicate` 方法會將指定字串中連續出現的字元取代為該字元的單一執行個體。預設情況下，此方法會去除重複的空白：
 
 ```php
 use Illuminate\Support\Str;
@@ -2523,7 +2523,7 @@ $excerpt = Str::of('This is my name')->excerpt('my', [
 
 `radius` 選項預設為 `100`，可讓您定義截斷字串兩側應顯示的字元數。
 
-此外，您可以使用 `omission` 選項來變更將前置與附加到截斷字串的字串：
+此外，您可以使用 `omission` 選項來變更加在截斷字串前後的字串：
 
 ```php
 use Illuminate\Support\Str;
@@ -2552,7 +2552,7 @@ $collection = Str::of('foo bar baz')->explode(' ');
 <a name="method-fluent-str-finish"></a>
 #### `finish` {.collection-method}
 
-`finish` 方法會在字串尚未以指定值結尾時，將該值的單一實例加到字串結尾：
+`finish` 方法會在字串尚未以指定值結尾時，將該值加到字串結尾一次：
 
 ```php
 use Illuminate\Support\Str;
@@ -2811,7 +2811,7 @@ $result = Str::of('Taylor')->isUrl();
 // false
 ```
 
-`isUrl` 方法會將廣泛的協定視為有效。不過，您可以將要視為有效的協定提供給 `isUrl` 方法來指定：
+`isUrl` 方法會將多種協定視為有效。不過，您可以將協定傳入 `isUrl` 方法，以指定哪些協定應視為有效：
 
 ```php
 $result = Str::of('http://example.com')->isUrl(['http', 'https']);
@@ -3233,7 +3233,7 @@ $string = Str::of('Arkansas is quite beautiful!')->remove('quite ');
 // Arkansas is beautiful!
 ```
 
-您也可以將 `false` 作為第二個參數傳入，以便在移除字串時忽略大小寫。
+您也可以將 `false` 作為第二個引數傳入，以便在移除字串時忽略大小寫。
 
 <a name="method-fluent-str-repeat"></a>
 #### `repeat` {.collection-method}
@@ -3323,7 +3323,7 @@ $replaced = Str::of('(+1) 501-555-1000')->replaceMatches('/[^A-Za-z0-9]++/', '')
 // '15015551000'
 ```
 
-`replaceMatches` 方法也接受閉包，該閉包會以與指定模式相符的字串各部分來叫用，讓您可以在閉包內執行取代邏輯並傳回取代後的值：
+`replaceMatches` 方法也接受閉包，字串中每個與指定模式相符的部分都會傳入該閉包，讓您可以在閉包內執行取代邏輯並傳回取代後的值：
 
 ```php
 use Illuminate\Support\Str;
@@ -3402,7 +3402,7 @@ $singular = Str::of('children')->singular();
 <a name="method-fluent-str-slug"></a>
 #### `slug` {.collection-method}
 
-`slug` 方法會從指定字串產生適合用於 URL 的「slug」：
+`slug` 方法會從指定字串產生適合用於 URL 的「代稱（slug）」：
 
 ```php
 use Illuminate\Support\Str;
@@ -3454,7 +3454,7 @@ $string = Str::of('    laravel    framework    ')->squish();
 <a name="method-fluent-str-start"></a>
 #### `start` {.collection-method}
 
-`start` 方法會在字串尚未以指定值開頭時，將該值的單一實例加到字串開頭：
+`start` 方法會在字串尚未以指定值開頭時，將該值加入字串開頭一次：
 
 ```php
 use Illuminate\Support\Str;
@@ -3646,7 +3646,7 @@ $base64 = Str::of('Laravel')->toBase64();
 <a name="method-fluent-str-to-html-string"></a>
 #### `toHtmlString` {.collection-method}
 
-`toHtmlString` 方法會將指定字串轉換為 `Illuminate\Support\HtmlString` 的實例，在 Blade 範本中呈現時不會被跳脫：
+`toHtmlString` 方法會將指定字串轉換為 `Illuminate\Support\HtmlString` 的實例，在 Blade 範本中渲染時不會被跳脫：
 
 ```php
 use Illuminate\Support\Str;
@@ -3801,7 +3801,7 @@ $adjusted = Str::of('laravel')->upper();
 <a name="method-fluent-str-when"></a>
 #### `when` {.collection-method}
 
-`when` 方法會在指定條件為 `true` 時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`when` 方法會在指定條件為 `true` 時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -3820,7 +3820,7 @@ $string = Str::of('Taylor')
 <a name="method-fluent-str-when-contains"></a>
 #### `whenContains` {.collection-method}
 
-`whenContains` 方法會在字串包含指定值時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenContains` 方法會在字串包含指定值時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -3853,7 +3853,7 @@ $string = Str::of('tony stark')
 <a name="method-fluent-str-when-contains-all"></a>
 #### `whenContainsAll` {.collection-method}
 
-`whenContainsAll` 方法會在字串包含所有指定子字串時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenContainsAll` 方法會在字串包含所有指定子字串時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -3872,7 +3872,7 @@ $string = Str::of('tony stark')
 <a name="method-fluent-str-when-doesnt-end-with"></a>
 #### `whenDoesntEndWith` {.collection-method}
 
-`whenDoesntEndWith` 方法會在字串不以指定子字串結尾時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenDoesntEndWith` 方法會在字串不以指定子字串結尾時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -3888,7 +3888,7 @@ $string = Str::of('disney world')->whenDoesntEndWith('land', function (Stringabl
 <a name="method-fluent-str-when-doesnt-start-with"></a>
 #### `whenDoesntStartWith` {.collection-method}
 
-`whenDoesntStartWith` 方法會在字串不以指定子字串開頭時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenDoesntStartWith` 方法會在字串不以指定子字串開頭時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -3904,7 +3904,7 @@ $string = Str::of('disney world')->whenDoesntStartWith('sea', function (Stringab
 <a name="method-fluent-str-when-empty"></a>
 #### `whenEmpty` {.collection-method}
 
-`whenEmpty` 方法會在字串為空時叫用指定的閉包。若閉包傳回值，`whenEmpty` 方法也會傳回該值。若閉包未傳回值，則會傳回 Fluent 字串實例：
+`whenEmpty` 方法會在字串為空時叫用指定的閉包。若閉包傳回值，`whenEmpty` 方法也會傳回該值。若閉包未傳回值，則會傳回流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -3920,7 +3920,7 @@ $string = Str::of('  ')->trim()->whenEmpty(function (Stringable $string) {
 <a name="method-fluent-str-when-not-empty"></a>
 #### `whenNotEmpty` {.collection-method}
 
-`whenNotEmpty` 方法會在字串不為空時叫用指定的閉包。若閉包傳回值，`whenNotEmpty` 方法也會傳回該值。若閉包未傳回值，則會傳回 Fluent 字串實例：
+`whenNotEmpty` 方法會在字串不為空時叫用指定的閉包。若閉包傳回值，`whenNotEmpty` 方法也會傳回該值。若閉包未傳回值，則會傳回流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -3936,7 +3936,7 @@ $string = Str::of('Framework')->whenNotEmpty(function (Stringable $string) {
 <a name="method-fluent-str-when-starts-with"></a>
 #### `whenStartsWith` {.collection-method}
 
-`whenStartsWith` 方法會在字串以指定子字串開頭時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenStartsWith` 方法會在字串以指定子字串開頭時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -3952,7 +3952,7 @@ $string = Str::of('disney world')->whenStartsWith('disney', function (Stringable
 <a name="method-fluent-str-when-ends-with"></a>
 #### `whenEndsWith` {.collection-method}
 
-`whenEndsWith` 方法會在字串以指定子字串結尾時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenEndsWith` 方法會在字串以指定子字串結尾時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -3968,7 +3968,7 @@ $string = Str::of('disney world')->whenEndsWith('world', function (Stringable $s
 <a name="method-fluent-str-when-exactly"></a>
 #### `whenExactly` {.collection-method}
 
-`whenExactly` 方法會在字串與指定字串完全相符時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenExactly` 方法會在字串與指定字串完全相符時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -3984,7 +3984,7 @@ $string = Str::of('laravel')->whenExactly('laravel', function (Stringable $strin
 <a name="method-fluent-str-when-not-exactly"></a>
 #### `whenNotExactly` {.collection-method}
 
-`whenNotExactly` 方法會在字串與指定字串不完全相符時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenNotExactly` 方法會在字串與指定字串不完全相符時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -4000,7 +4000,7 @@ $string = Str::of('framework')->whenNotExactly('laravel', function (Stringable $
 <a name="method-fluent-str-when-is"></a>
 #### `whenIs` {.collection-method}
 
-`whenIs` 方法會在字串符合指定模式時叫用指定的閉包。星號可作為萬用字元值。閉包會接收 Fluent 字串實例：
+`whenIs` 方法會在字串符合指定模式時叫用指定的閉包。星號可作為萬用字元值。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -4016,7 +4016,7 @@ $string = Str::of('foo/bar')->whenIs('foo/*', function (Stringable $string) {
 <a name="method-fluent-str-when-is-ascii"></a>
 #### `whenIsAscii` {.collection-method}
 
-`whenIsAscii` 方法會在字串為 7 位元 ASCII 時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenIsAscii` 方法會在字串為 7 位元 ASCII 時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -4032,7 +4032,7 @@ $string = Str::of('laravel')->whenIsAscii(function (Stringable $string) {
 <a name="method-fluent-str-when-is-ulid"></a>
 #### `whenIsUlid` {.collection-method}
 
-`whenIsUlid` 方法會在字串為有效的 ULID 時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenIsUlid` 方法會在字串為有效的 ULID 時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -4047,7 +4047,7 @@ $string = Str::of('01gd6r360bp37zj17nxb55yv40')->whenIsUlid(function (Stringable
 <a name="method-fluent-str-when-is-uuid"></a>
 #### `whenIsUuid` {.collection-method}
 
-`whenIsUuid` 方法會在字串為有效的 UUID 時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenIsUuid` 方法會在字串為有效的 UUID 時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -4063,7 +4063,7 @@ $string = Str::of('a0a2a2d2-0b87-4a18-83f2-2529882be2de')->whenIsUuid(function (
 <a name="method-fluent-str-when-test"></a>
 #### `whenTest` {.collection-method}
 
-`whenTest` 方法會在字串符合指定正規表示式時叫用指定的閉包。閉包會接收 Fluent 字串實例：
+`whenTest` 方法會在字串符合指定正規表示式時叫用指定的閉包。閉包會接收流暢字串實例：
 
 ```php
 use Illuminate\Support\Str;
@@ -4090,7 +4090,7 @@ Str::of('Hello, world!')->wordCount(); // 2
 <a name="method-fluent-str-words"></a>
 #### `words` {.collection-method}
 
-`words` 方法會限制字串中的單字數量。如有需要，您可以指定將附加到截斷字串結尾的其他字串：
+`words` 方法會限制字串中的單字數量。如有需要，您可以指定要附加到截斷字串結尾的另一個字串：
 
 ```php
 use Illuminate\Support\Str;
@@ -4103,7 +4103,7 @@ $string = Str::of('Perfectly balanced, as all things should be.')->words(3, ' >>
 <a name="method-fluent-str-wrap"></a>
 #### `wrap` {.collection-method}
 
-`wrap` 方法會以其他字串或一對字串包裝指定字串：
+`wrap` 方法會以另一個字串或一對字串包裝指定字串：
 
 ```php
 use Illuminate\Support\Str;

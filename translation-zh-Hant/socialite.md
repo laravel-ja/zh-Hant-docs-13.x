@@ -24,7 +24,7 @@
 <a name="installation"></a>
 ## 安裝
 
-若要開始使用 Socialite，請使用 Composer 套件管理員將此套件新增至專案的相依套件中：
+若要開始使用 Socialite，請使用 Composer 套件管理器將此套件新增至專案的相依套件中：
 
 ```shell
 composer require laravel/socialite
@@ -51,7 +51,7 @@ composer require laravel/socialite
 ```
 
 > [!NOTE]
-> 如果 `redirect` 選項包含相對路徑，它會自動解析為完整限定 URL。
+> 如果 `redirect` 選項包含相對路徑，系統會自動將其解析為完整的 URL。
 
 <a name="authentication"></a>
 ## 身分驗證
@@ -59,7 +59,7 @@ composer require laravel/socialite
 <a name="routing"></a>
 ### 路由
 
-若要使用 OAuth 服務提供者驗證使用者，您需要兩個路由：一個用於將使用者重新導向至 OAuth 服務提供者，另一個用於在身分驗證之後接收來自服務提供者的回呼。下列範例路由示範了這兩個路由的實作：
+若要使用 OAuth 服務提供者對使用者進行身分驗證，您需要兩個路由：一個用於將使用者重新導向至 OAuth 服務提供者，另一個用於在身分驗證之後接收來自服務提供者的回呼。下列範例路由示範了這兩個路由的實作：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -80,7 +80,7 @@ Route::get('/auth/callback', function () {
 <a name="authentication-and-storage"></a>
 ### 身分驗證與儲存
 
-從 OAuth 服務提供者取得使用者之後，您可以判斷該使用者是否存在於應用程式的資料庫中，並[驗證該使用者](/docs/{{version}}/authentication#authenticate-a-user-instance)。如果使用者不存在於應用程式的資料庫中，您通常會在資料庫中建立一筆新記錄來代表該使用者：
+從 OAuth 服務提供者取得使用者之後，您可以判斷該使用者是否存在於應用程式的資料庫中，並[對該使用者進行身分驗證](/docs/{{version}}/authentication#authenticate-a-user-instance)。如果使用者不存在於應用程式的資料庫中，您通常會在資料庫中建立一筆新記錄來代表該使用者：
 
 ```php
 use App\Models\User;
@@ -143,7 +143,7 @@ Slack 的 API 提供[不同類型的存取權杖](https://api.slack.com/authenti
 
 根據預設，`slack` 驅動程式會產生 `user` 權杖，而叫用該驅動程式的 `user` 方法會傳回使用者的詳細資料。
 
-如果您應用程式將傳送通知至由應用程式使用者所擁有的外部 Slack 工作區，機器人權杖主要就派得上用場。若要產生機器人權杖，請在將使用者重新導向至 Slack 進行身分驗證之前叫用 `asBotUser` 方法：
+如果您的應用程式將傳送通知至由應用程式使用者所擁有的外部 Slack 工作區，機器人權杖主要就派得上用場。若要產生機器人權杖，請在將使用者重新導向至 Slack 進行身分驗證之前叫用 `asBotUser` 方法：
 
 ```php
 return Socialite::driver('slack')
@@ -152,7 +152,7 @@ return Socialite::driver('slack')
     ->redirect();
 ```
 
-此外，在 Slack 於身分驗證後將使用者重新導向回您的應用程式之後，您必須在叫用 `user` 方法之前先叫用 `asBotUser` 方法：
+此外，Slack 在身分驗證後將使用者重新導向回您的應用程式之後，您必須在叫用 `user` 方法之前先叫用 `asBotUser` 方法：
 
 ```php
 $user = Socialite::driver('slack')->asBotUser()->user();

@@ -40,7 +40,7 @@ $user = User::first();
 return $user->attributesToArray();
 ```
 
-您也可以對集合執行個體呼叫 `toArray` 方法，將整個模型的[集合](/docs/{{version}}/eloquent-collections)轉換為陣列：
+您也可以對模型[集合](/docs/{{version}}/eloquent-collections)的執行個體呼叫 `toArray` 方法，將整個集合轉換為陣列：
 
 ```php
 $users = User::all();
@@ -80,7 +80,7 @@ Route::get('/users', function () {
 <a name="relationships"></a>
 #### 關聯
 
-當 Eloquent 模型轉換為 JSON 時，其已載入的關聯會自動作為屬性包含在 JSON 物件中。此外，雖然 Eloquent 關聯方法是以「camel case」方法名稱定義，但關聯的 JSON 屬性會是「snake case」。
+當 Eloquent 模型轉換為 JSON 時，其已載入的關聯會自動作為屬性包含在 JSON 物件中。此外，雖然 Eloquent 關聯方法是以「camel case」方法名稱定義，但關聯的 JSON 屬性會是「蛇形命名法（snake case）」。
 
 <a name="hiding-attributes-from-json"></a>
 ## 從 JSON 中隱藏屬性
@@ -177,7 +177,7 @@ class User extends Model
 }
 ```
 
-如果您希望存取器一律附加到模型的陣列與 JSON 表示中，您可以在模型上使用 `Appends` 屬性。請注意，屬性名稱通常會以其「snake case」序列化表示來引用，即使存取器的 PHP 方法是以「camel case」定義：
+如果您希望存取器一律附加到模型的陣列與 JSON 表示中，您可以在模型上使用 `Appends` 屬性。請注意，屬性名稱通常會以其「蛇形命名法（snake case）」序列化表示來引用，即使存取器的 PHP 方法是以「camel case」定義：
 
 ```php
 <?php

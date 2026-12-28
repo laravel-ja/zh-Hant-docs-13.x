@@ -31,7 +31,7 @@
 <a name="installation"></a>
 ## 安裝
 
-若要開始使用，請使用 Composer 套件管理員將 Folio 安裝到您的專案中：
+若要開始使用，請使用 Composer 套件管理器將 Folio 安裝到您的專案中：
 
 ```shell
 composer require laravel/folio
@@ -130,7 +130,7 @@ php artisan folio:page users/index
 <a name="route-parameters"></a>
 ## 路由參數
 
-您經常會需要將傳入請求 URL 的區段注入到頁面中，以便與它們互動。例如，您可能需要存取正在顯示其個人檔案的使用者的「ID」。為達成此目的，您可以將頁面檔案名的某個區段括在方括號中：
+您經常會需要將傳入請求 URL 的區段注入到頁面中，以便與之互動。例如，您可能需要存取正在顯示其個人檔案的使用者的「ID」。為達成此目的，您可以將頁面檔案名的某個區段括在方括號中：
 
 ```shell
 php artisan folio:page "users/[id]"
@@ -299,7 +299,7 @@ middleware(['auth', 'verified']);
 
 或者，若要將中介層指派給一組頁面，您可以在叫用 `Folio::path` 方法之後串接 `middleware` 方法。
 
-若要指定中介層應套用到哪些頁面，中介層陣列可以使用其應套用頁面的對應 URL 模式作為鍵。`*` 字元可作為萬用字元使用：
+若要指定中介層應套用到哪些頁面，可以使用這些頁面所對應的 URL 模式作為中介層陣列的鍵。`*` 字元可作為萬用字元使用：
 
 ```php
 use Laravel\Folio\Folio;
@@ -338,4 +338,4 @@ Folio::path(resource_path('views/pages'))->middleware([
 <a name="route-caching"></a>
 ## 路由快取
 
-使用 Folio 時，您應該始終善用 [Laravel 的路由快取功能](/docs/{{version}}/routing#route-caching)。Folio 會監聽 `route:cache` Artisan 指令，以確保 Folio 頁面定義與路由名稱正確快取，達到最佳效能。
+使用 Folio 時，請務必善用 [Laravel 的路由快取功能](/docs/{{version}}/routing#route-caching)。Folio 會監聽 `route:cache` Artisan 指令，以確保 Folio 頁面定義與路由名稱正確快取，達到最佳效能。

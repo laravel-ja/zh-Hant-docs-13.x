@@ -74,7 +74,7 @@ php artisan octane:install
 ./vendor/bin/sail artisan octane:install --server=frankenphp
 ```
 
-最後，在您應用程式的 `docker-compose.yml` 檔案中，為 `laravel.test` 服務定義新增 `SUPERVISOR_PHP_COMMAND` 環境變數。這個環境變數會包含 Sail 將用來以 Octane 取代 PHP 開發伺服器來為您的應用程式提供服務的指令：
+最後，在您應用程式的 `docker-compose.yml` 檔案中，為 `laravel.test` 服務定義新增 `SUPERVISOR_PHP_COMMAND` 環境變數。這個環境變數會包含 Sail 用來以 Octane（而非 PHP 開發伺服器）為您的應用程式提供服務的指令：
 
 ```yaml
 services:
@@ -108,7 +108,7 @@ services:
 
 使用 FrankenPHP 官方的 Docker 映像檔可以獲得更好的效能，並使用 FrankenPHP 靜態安裝未包含的其他擴充功能。此外，官方 Docker 映像檔也支援在 FrankenPHP 原生不支援的平台上執行 FrankenPHP，例如 Windows。FrankenPHP 的官方 Docker 映像檔適用於本機開發與正式環境使用。
 
-您可以使用以下 Dockerfile 作為將以 FrankenPHP 為基礎的 Laravel 應用程式容器化的起點：
+您可以使用以下 Dockerfile 作為起點，將以 FrankenPHP 為基礎的 Laravel 應用程式容器化：
 
 ```dockerfile
 FROM dunglas/frankenphp
@@ -168,7 +168,7 @@ php artisan octane:start --server=frankenphp --caddyfile=/path/to/your/Caddyfile
 ./vendor/bin/sail composer require laravel/octane spiral/roadrunner-cli spiral/roadrunner-http
 ```
 
-接著，您應該啟動 Sail shell，並使用 `rr` 可執行檔來取得最新以 Linux 為基礎的 RoadRunner 二進位檔建置：
+接著，您應該啟動 Sail shell，並使用 `rr` 可執行檔來取得最新的 Linux 版 RoadRunner 二進位檔：
 
 ```shell
 ./vendor/bin/sail shell
@@ -177,7 +177,7 @@ php artisan octane:start --server=frankenphp --caddyfile=/path/to/your/Caddyfile
 ./vendor/bin/rr get-binary
 ```
 
-然後，在您應用程式的 `docker-compose.yml` 檔案中，為 `laravel.test` 服務定義新增 `SUPERVISOR_PHP_COMMAND` 環境變數。這個環境變數會包含 Sail 將用來以 Octane 取代 PHP 開發伺服器來為您的應用程式提供服務的指令：
+然後，在您應用程式的 `docker-compose.yml` 檔案中，為 `laravel.test` 服務定義新增 `SUPERVISOR_PHP_COMMAND` 環境變數。這個環境變數會包含 Sail 用來以 Octane（而非 PHP 開發伺服器）為您的應用程式提供服務的指令：
 
 ```yaml
 services:
@@ -186,7 +186,7 @@ services:
       SUPERVISOR_PHP_COMMAND: "/usr/bin/php -d variables_order=EGPCS /var/www/html/artisan octane:start --server=roadrunner --host=0.0.0.0 --rpc-port=6001 --port='${APP_PORT:-80}'" # [tl! add]
 ```
 
-最後，確保 `rr` 二進位檔為可執行檔，並建置您的 Sail 映像檔：
+最後，確保 `rr` 二進位檔具有可執行權限，並建置您的 Sail 映像檔：
 
 ```shell
 chmod +x ./rr
@@ -222,7 +222,7 @@ pecl install openswoole
 
 或者，您可以使用 [Laravel Sail](/docs/{{version}}/sail)（Laravel 官方以 Docker 為基礎的開發環境）來開發以 Swoole 為基礎的 Octane 應用程式。Laravel Sail 預設包含 Swoole 擴充功能。不過，您仍然需要調整 Sail 所使用的 `docker-compose.yml` 檔案。
 
-若要開始，請在您應用程式的 `docker-compose.yml` 檔案中，為 `laravel.test` 服務定義新增 `SUPERVISOR_PHP_COMMAND` 環境變數。這個環境變數會包含 Sail 將用來以 Octane 取代 PHP 開發伺服器來為您的應用程式提供服務的指令：
+若要開始，請在您應用程式的 `docker-compose.yml` 檔案中，為 `laravel.test` 服務定義新增 `SUPERVISOR_PHP_COMMAND` 環境變數。這個環境變數會包含 Sail 用來以 Octane（而非 PHP 開發伺服器）為您的應用程式提供服務的指令：
 
 ```yaml
 services:
@@ -265,7 +265,7 @@ php artisan octane:start
 <a name="keeping-octane-running-in-production"></a>
 #### 讓 Octane 在正式環境中持續執行
 
-如果您要將 Octane 應用程式部署到正式環境，您應該使用像是 Supervisor 的處理程序監控程式，以確保 Octane 伺服器持續執行。Octane 的 Supervisor 設定檔範例如下所示：
+如果您要將 Octane 應用程式部署到正式環境，您應該使用像是 Supervisor 的處理程序監視器，以確保 Octane 伺服器持續執行。Octane 的 Supervisor 設定檔範例如下所示：
 
 ```ini
 [program:octane]
@@ -292,7 +292,7 @@ stopwaitsecs=3600
 ### 透過 Nginx 為您的應用程式提供服務
 
 > [!NOTE]
-> 如果您還未準備好自行管理伺服器設定，或是不熟悉設定執行穩定可靠的 Laravel Octane 應用程式所需的所有服務，請查看 [Laravel Cloud](https://cloud.laravel.com)，它提供完全託管的 Laravel Octane 支援。
+> 如果您還未準備好自行管理伺服器設定，或是不熟悉設定執行穩定可靠的 Laravel Octane 應用程式所需的所有服務，請查看 [Laravel Cloud](https://cloud.laravel.com)，它提供全代管的 Laravel Octane 支援。
 
 在正式環境中，您應該將 Octane 應用程式放在傳統 Web 伺服器（例如 Nginx 或 Apache）之後來提供服務。這樣做可以讓 Web 伺服器提供您的靜態資源（例如圖片與樣式表），並管理 SSL 憑證的終止。
 
@@ -356,7 +356,7 @@ server {
 <a name="watching-for-file-changes"></a>
 ### 監看檔案變更
 
-由於您的應用程式在 Octane 伺服器啟動時只會載入記憶體一次，因此當您重新整理瀏覽器時，對應用程式檔案所做的任何變更都不會反映出來。例如，新增至 `routes/web.php` 檔案的路由定義在伺服器重新啟動之前不會生效。為了方便起見，您可以使用 `--watch` 旗標，指示 Octane 在應用程式內的任何檔案變更時自動重新啟動伺服器：
+由於您的應用程式在 Octane 伺服器啟動時只會被載入記憶體一次，因此當您重新整理瀏覽器時，對應用程式檔案所做的任何變更都不會反映出來。例如，新增至 `routes/web.php` 檔案的路由定義在伺服器重新啟動之前不會生效。為了方便起見，您可以使用 `--watch` 旗標，指示 Octane 在應用程式內的任何檔案變更時自動重新啟動伺服器：
 
 ```shell
 php artisan octane:start --watch
@@ -388,7 +388,7 @@ php artisan octane:start --workers=4 --task-workers=6
 <a name="specifying-the-max-request-count"></a>
 ### 指定最大請求次數
 
-為了協助避免意外的記憶體流失，Octane 會在任一個工作者處理完 500 個請求後，優雅地重新啟動該工作者。若要調整這個數字，您可以使用 `--max-requests` 選項：
+為了協助避免未預期的記憶體流失，Octane 會在任一個工作者處理完 500 個請求後，優雅地重新啟動該工作者。若要調整這個數字，您可以使用 `--max-requests` 選項：
 
 ```shell
 php artisan octane:start --max-requests=250
@@ -573,7 +573,7 @@ $this->app->singleton(Service::class, function () {
 <a name="managing-memory-leaks"></a>
 ### 管理記憶體流失
 
-請記住，Octane 會在請求之間將您的應用程式保留在記憶體中；因此，將資料加入靜態維護的陣列會導致記憶體流失。例如，下列控制器就有記憶體流失，因為對應用程式的每個請求都會持續將資料加入靜態的 `$data` 陣列：
+請記住，Octane 會在請求之間將您的應用程式保留在記憶體中；因此，將資料加入以靜態方式維護的陣列會導致記憶體流失。例如，下列控制器就有記憶體流失，因為對應用程式的每個請求都會持續將資料加入靜態的 `$data` 陣列：
 
 ```php
 use App\Service;
@@ -681,9 +681,9 @@ Cache::store('octane')->interval('random', function () {
 > [!WARNING]
 > 此功能需要 [Swoole](#swoole)。
 
-使用 Swoole 時，您可以定義並與自訂的任意 [Swoole 資料表](https://www.swoole.co.uk/docs/modules/swoole-table)互動。Swoole 資料表提供極致的效能輸送量，而且這些資料表中的資料可供伺服器上的所有工作者存取。然而，當伺服器重新啟動時，其中的資料將會遺失。
+使用 Swoole 時，您可以定義自己的任意 [Swoole 資料表](https://www.swoole.co.uk/docs/modules/swoole-table)並與其互動。Swoole 資料表提供極致的效能輸送量，而且這些資料表中的資料可供伺服器上的所有工作者存取。然而，當伺服器重新啟動時，其中的資料將會遺失。
 
-資料表應該定義在您應用程式 `octane` 設定檔的 `tables` 設定陣列中。一個允許最多 1000 個資料列的範例資料表已經為您設定好了。字串欄位的最大大小可以像下面這樣，在欄位型別之後指定欄位大小來設定：
+資料表應該定義在您應用程式 `octane` 設定檔的 `tables` 設定陣列中。一個允許最多 1000 個資料列的範例資料表已經為您設定好了。字串欄位的最大大小可在欄位型別之後指定欄位大小來設定，如下所示：
 
 ```php
 'tables' => [

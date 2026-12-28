@@ -108,7 +108,7 @@ php artisan dusk:chrome-driver --detect
 
 預設情況下，Dusk 使用 Google Chrome 與獨立的 [ChromeDriver](https://sites.google.com/chromium.org/driver) 安裝來執行您的瀏覽器測試。不過，您可以啟動自己的 Selenium 伺服器，並針對您想要的任何瀏覽器執行測試。
 
-若要開始使用，請開啟您的 `tests/DuskTestCase.php` 檔案，這是應用程式的 Dusk 基礎測試案例。在此檔案中，您可以移除對 `startChromeDriver` 方法的呼叫。這會阻止 Dusk 自動啟動 ChromeDriver：
+若要開始使用，請開啟您的 `tests/DuskTestCase.php` 檔案，這是應用程式的 Dusk 基底測試案例。在此檔案中，您可以移除對 `startChromeDriver` 方法的呼叫。這會阻止 Dusk 自動啟動 ChromeDriver：
 
 ```php
 /**
@@ -153,7 +153,7 @@ php artisan dusk:make LoginTest
 <a name="resetting-the-database-after-each-test"></a>
 ### 在每個測試後重設資料庫
 
-您撰寫的大多數測試會與從應用程式資料庫擷取資料的頁面互動；然而，您的 Dusk 測試絕對不應使用 `RefreshDatabase` trait。`RefreshDatabase` trait 利用資料庫交易，而這些交易無法跨越 HTTP 請求使用或套用。取而代之的是，您有兩個選項：`DatabaseMigrations` trait 與 `DatabaseTruncation` trait。
+您撰寫的大多數測試會與從應用程式資料庫擷取資料的頁面互動；然而，您的 Dusk 測試絕對不應使用 `RefreshDatabase` trait。`RefreshDatabase` trait 利用資料庫交易，而這些交易無法跨 HTTP 請求套用或使用。取而代之的是，您有兩個選項：`DatabaseMigrations` trait 與 `DatabaseTruncation` trait。
 
 <a name="reset-migrations"></a>
 #### 使用資料庫遷移
@@ -188,7 +188,7 @@ class ExampleTest extends DuskTestCase
 ```
 
 > [!WARNING]
-> 執行 Dusk 測試時，可能無法使用 SQLite 記憶體資料庫。由於瀏覽器在其自己的處理程序中執行，它將無法存取其他處理程序的記憶體資料庫。
+> 執行 Dusk 測試時，不可使用 SQLite 記憶體資料庫。由於瀏覽器在其自己的處理程序中執行，它將無法存取其他處理程序的記憶體資料庫。
 
 <a name="reset-truncation"></a>
 #### 使用資料庫清空
@@ -226,7 +226,7 @@ class ExampleTest extends DuskTestCase
 預設情況下，此 trait 會清空除了 `migrations` 資料表以外的所有資料表。如果您想自訂應清空的資料表，您可以在測試類別上定義 `$tablesToTruncate` 屬性：
 
 > [!NOTE]
-> 如果您使用 Pest，您應該在基礎 `DuskTestCase` 類別或測試檔案所繼承的任何類別上定義屬性與方法。
+> 如果您使用 Pest，您應該在基底 `DuskTestCase` 類別或測試檔案所繼承的任何類別上定義屬性與方法。
 
 ```php
 /**
@@ -320,7 +320,7 @@ public static function prepare(): void
 }
 ```
 
-此外，如果您在 9515 以外的連接埠啟動 ChromeDriver，您應該修改同一類別的 `driver` 方法，以反映正確的連接埠：
+此外，如果您在 9515 以外的連接埠啟動 ChromeDriver，您應該修改同一類別的 `driver` 方法，以對應正確的連接埠：
 
 ```php
 use Facebook\WebDriver\Remote\RemoteWebDriver;
@@ -341,7 +341,7 @@ protected function driver(): RemoteWebDriver
 
 若要強制 Dusk 在執行測試時使用其自己的環境檔案，請在專案根目錄建立 `.env.dusk.{environment}` 檔案。例如，如果您會從 `local` 環境啟動 `dusk` 指令，您應該建立 `.env.dusk.local` 檔案。
 
-執行測試時，Dusk 會備份您的 `.env` 檔案，並將您的 Dusk 環境重新命名為 `.env`。測試完成後，您的 `.env` 檔案將會還原。
+執行測試時，Dusk 會備份您的 `.env` 檔案，並將您的 Dusk 環境檔案重新命名為 `.env`。測試完成後，您的 `.env` 檔案將會還原。
 
 <a name="browser-basics"></a>
 ## 瀏覽器基礎
@@ -482,7 +482,7 @@ $browser->maximize();
 $browser->fitContent();
 ```
 
-當測試失敗時，Dusk 會在擷取螢幕擷取畫面之前自動調整瀏覽器大小以符合內容。您可以在測試中呼叫 `disableFitOnFailure` 方法來停用此功能：
+當測試失敗時，Dusk 會在拍攝螢幕擷取畫面之前自動調整瀏覽器大小以符合內容。您可以在測試中呼叫 `disableFitOnFailure` 方法來停用此功能：
 
 ```php
 $browser->disableFitOnFailure();
@@ -595,19 +595,19 @@ $output = $browser->script('return window.location.pathname');
 <a name="taking-a-screenshot"></a>
 ### 拍攝螢幕擷取畫面
 
-您可以使用 `screenshot` 方法擷取螢幕擷取畫面，並以指定的檔名儲存。所有螢幕擷取畫面都會儲存在 `tests/Browser/screenshots` 目錄中：
+您可以使用 `screenshot` 方法拍攝螢幕擷取畫面，並以指定的檔名儲存。所有螢幕擷取畫面都會儲存在 `tests/Browser/screenshots` 目錄中：
 
 ```php
 $browser->screenshot('filename');
 ```
 
-`responsiveScreenshots` 方法可用於在各種中斷點擷取一系列螢幕擷取畫面：
+`responsiveScreenshots` 方法可用於在各種中斷點拍攝一系列螢幕擷取畫面：
 
 ```php
 $browser->responsiveScreenshots('filename');
 ```
 
-`screenshotElement` 方法可用於擷取頁面上特定元素的螢幕擷取畫面：
+`screenshotElement` 方法可用於拍攝頁面上特定元素的螢幕擷取畫面：
 
 ```php
 $browser->screenshotElement('#selector', 'filename');
@@ -758,7 +758,7 @@ $browser->type('tags', 'foo')
 <a name="dropdowns"></a>
 #### 下拉式選單
 
-若要選取 `select` 元素上可用的值，您可以使用 `select` 方法。與 `type` 方法一樣，`select` 方法不需要完整的 CSS 選擇器。將值傳遞給 `select` 方法時，您應該傳遞選項的基礎值，而不是顯示文字：
+若要選取 `select` 元素上可用的值，您可以使用 `select` 方法。與 `type` 方法一樣，`select` 方法不需要完整的 CSS 選擇器。將值傳遞給 `select` 方法時，您應該傳遞選項的實際值，而不是顯示文字：
 
 ```php
 $browser->select('size', 'Large');
@@ -854,13 +854,13 @@ if ($browser->seeLink($linkText)) {
 <a name="using-the-keyboard"></a>
 ### 使用鍵盤
 
-`keys` 方法可讓您向指定元素提供比 `type` 方法一般允許的更複雜輸入序列。例如，您可以指示 Dusk 在輸入值時按住修飾鍵。在此範例中，當 `taylor` 輸入至符合指定選擇器的元素時，將會按住 `shift` 鍵。輸入 `taylor` 之後，會在未按任何修飾鍵的情況下輸入 `swift`：
+`keys` 方法可讓您向指定元素提供比 `type` 方法一般所允許的更複雜的輸入序列。例如，您可以指示 Dusk 在輸入值時按住修飾鍵。在此範例中，當 `taylor` 輸入至符合指定選擇器的元素時，將會按住 `shift` 鍵。輸入 `taylor` 之後，會在未按任何修飾鍵的情況下輸入 `swift`：
 
 ```php
 $browser->keys('selector', ['{shift}', 'taylor'], 'swift');
 ```
 
-`keys` 方法的另一個寶貴用途是將「鍵盤快速鍵」組合傳送給應用程式的主要 CSS 選擇器：
+`keys` 方法的另一個實用用途是將「鍵盤快速鍵」組合傳送給應用程式的主要 CSS 選擇器：
 
 ```php
 $browser->keys('.app', ['{command}', 'j']);
@@ -953,7 +953,7 @@ $browser->click('.selector');
 $browser->clickAtXPath('//div[@class = "selector"]');
 ```
 
-`clickAtPoint` 方法可用於點擊相對於瀏覽器可見區域的指定座標組合處最上層的元素：
+`clickAtPoint` 方法可用於點擊瀏覽器可見區域中指定座標組上最上層的元素：
 
 ```php
 $browser->clickAtPoint($x = 0, $y = 0);
@@ -967,7 +967,7 @@ $browser->doubleClick();
 $browser->doubleClick('.selector');
 ```
 
-`rightClick` 方法可用於模擬滑鼠右擊：
+`rightClick` 方法可用於模擬點擊滑鼠右鍵：
 
 ```php
 $browser->rightClick();
@@ -1018,7 +1018,7 @@ $browser->mouseover('.selector');
 $browser->drag('.from-selector', '.to-selector');
 ```
 
-或者，您可以將元素拖曳至單一方向：
+或者，您可以往單一方向拖曳元素：
 
 ```php
 $browser->dragLeft('.selector', $pixels = 10);
@@ -1048,7 +1048,7 @@ $browser->waitForDialog($seconds = null);
 $browser->assertDialogOpened('Dialog message');
 ```
 
-如果 JavaScript 對話方塊包含提示輸入，您可以使用 `typeInDialog` 方法在提示中輸入值：
+如果 JavaScript 對話方塊包含輸入提示，您可以使用 `typeInDialog` 方法在提示中輸入值：
 
 ```php
 $browser->typeInDialog('Hello World');
@@ -1255,7 +1255,7 @@ $browser->waitForInput($field, 1);
 $browser->waitForLocation('/secret');
 ```
 
-`waitForLocation` 方法也可以用於等待目前視窗位置成為完整限定的 URL：
+`waitForLocation` 方法也可以用於等待目前視窗位置成為完整的 URL：
 
 ```php
 $browser->waitForLocation('https://example.com/path');
@@ -1351,7 +1351,7 @@ $browser->waitForEvent('resize', 'window', 5);
 <a name="waiting-with-a-callback"></a>
 #### 使用回呼等待
 
-Dusk 中許多「等待」方法都依賴底層的 `waitUsing` 方法。您可以直接使用此方法來等待指定閉包傳回 `true`。`waitUsing` 方法接受等待的最大秒數、應評估閉包的間隔、閉包，以及選擇性的失敗訊息：
+Dusk 中許多「等待」方法都依賴底層的 `waitUsing` 方法。您可以直接使用此方法來等待指定閉包傳回 `true`。`waitUsing` 方法接受等待的最大秒數、評估閉包的間隔時間、閉包，以及選擇性的失敗訊息：
 
 ```php
 $browser->waitUsing(10, 1, function () use ($something) {
@@ -2000,7 +2000,7 @@ $browser->assertAttributeDoesntContain($selector, $attribute, $value);
 $browser->assertAriaAttribute($selector, $attribute, $value);
 ```
 
-例如，給定標記 `<button aria-label="Add"></button>`，您可以像這樣對 `aria-label` 屬性進行斷言：
+例如，假設標記為 `<button aria-label="Add"></button>`，您就可以像這樣對 `aria-label` 屬性進行斷言：
 
 ```php
 $browser->assertAriaAttribute('button', 'label', 'Add');
@@ -2015,7 +2015,7 @@ $browser->assertAriaAttribute('button', 'label', 'Add');
 $browser->assertDataAttribute($selector, $attribute, $value);
 ```
 
-例如，給定標記 `<tr id="row-1" data-content="attendees"></tr>`，您可以像這樣對 `data-content` 屬性進行斷言：
+例如，假設標記為 `<tr id="row-1" data-content="attendees"></tr>`，您就可以像這樣對 `data-content` 屬性進行斷言：
 
 ```php
 $browser->assertDataAttribute('#row-1', 'content', 'attendees');
@@ -2060,7 +2060,7 @@ $browser->assertMissing($selector);
 <a name="assert-input-present"></a>
 #### assertInputPresent
 
-斷言具有指定名稱的輸入存在：
+斷言存在具有指定名稱的輸入欄位：
 
 ```php
 $browser->assertInputPresent($name);
@@ -2069,7 +2069,7 @@ $browser->assertInputPresent($name);
 <a name="assert-input-missing"></a>
 #### assertInputMissing
 
-斷言具有指定名稱的輸入不存在於原始碼中：
+斷言具有指定名稱的輸入欄位不存在於原始碼中：
 
 ```php
 $browser->assertInputMissing($name);
@@ -2299,7 +2299,7 @@ use Tests\Browser\Pages\Login;
 $browser->visit(new Login);
 ```
 
-有時您可能已經位於指定頁面上，並需要將該頁面的選擇器與方法「載入」目前的測試情境中。當按下按鈕並重新導向至某個頁面而未明確導覽至該頁面時，這種情況很常見。在這種情況下，您可以使用 `on` 方法來載入該頁面：
+有時您可能已經位於指定頁面上，並需要將該頁面的選擇器與方法「載入」到目前的測試情境中。當按下按鈕並重新導向至某個頁面而未明確導覽至該頁面時，這種情況很常見。在這種情況下，您可以使用 `on` 方法來載入該頁面：
 
 ```php
 use Tests\Browser\Pages\CreatePlaylist;
@@ -2338,7 +2338,7 @@ $browser->type('@email', 'taylor@laravel.com');
 <a name="global-shorthand-selectors"></a>
 #### 全域簡寫選擇器
 
-安裝 Dusk 之後，基礎 `Page` 類別會放在您的 `tests/Browser/Pages` 目錄中。此類別包含 `siteElements` 方法，可用於定義應在整個應用程式的每個頁面上都可使用的全域簡寫選擇器：
+安裝 Dusk 之後，基底 `Page` 類別會放在您的 `tests/Browser/Pages` 目錄中。此類別包含 `siteElements` 方法，可用於定義應在整個應用程式的每個頁面上都可使用的全域簡寫選擇器：
 
 ```php
 /**
@@ -2535,7 +2535,7 @@ $datePicker->assertSee('January');
 ## 持續整合
 
 > [!WARNING]
-> 大多數 Dusk 持續整合配置預期您的 Laravel 應用程式是使用連接埠 8000 上的內建 PHP 開發伺服器來提供服務。因此，在繼續之前，您應該確保您的持續整合環境具有值為 `http://127.0.0.1:8000` 的 `APP_URL` 環境變數。
+> 大多數 Dusk 持續整合設定預期您的 Laravel 應用程式是使用連接埠 8000 上的內建 PHP 開發伺服器來提供服務。因此，在繼續之前，您應該確保您的持續整合環境具有值為 `http://127.0.0.1:8000` 的 `APP_URL` 環境變數。
 
 <a name="running-tests-on-heroku-ci"></a>
 ### Heroku CI
@@ -2562,7 +2562,7 @@ $datePicker->assertSee('January');
 <a name="running-tests-on-travis-ci"></a>
 ### Travis CI
 
-若要在 [Travis CI](https://travis-ci.org) 上執行您的 Dusk 測試，請使用下列 `.travis.yml` 配置。由於 Travis CI 不是圖形化環境，我們需要採取一些額外步驟才能啟動 Chrome 瀏覽器。此外，我們將使用 `php artisan serve` 來啟動 PHP 的內建網頁伺服器：
+若要在 [Travis CI](https://travis-ci.org) 上執行您的 Dusk 測試，請使用下列 `.travis.yml` 設定。由於 Travis CI 不是圖形化環境，我們需要採取一些額外步驟才能啟動 Chrome 瀏覽器。此外，我們將使用 `php artisan serve` 來啟動 PHP 的內建網頁伺服器：
 
 ```yaml
 language: php
@@ -2590,7 +2590,7 @@ script:
 <a name="running-tests-on-github-actions"></a>
 ### GitHub Actions
 
-如果您使用 [GitHub Actions](https://github.com/features/actions) 來執行您的 Dusk 測試，您可以使用下列配置檔案作為起點。與 TravisCI 一樣，我們將使用 `php artisan serve` 指令來啟動 PHP 的內建網頁伺服器：
+如果您使用 [GitHub Actions](https://github.com/features/actions) 來執行您的 Dusk 測試，您可以使用下列設定檔作為起點。與 TravisCI 一樣，我們將使用 `php artisan serve` 指令來啟動 PHP 的內建網頁伺服器：
 
 ```yaml
 name: CI
@@ -2641,7 +2641,7 @@ jobs:
 <a name="running-tests-on-chipper-ci"></a>
 ### Chipper CI
 
-如果您使用 [Chipper CI](https://chipperci.com) 來執行您的 Dusk 測試，您可以使用下列配置檔案作為起點。我們將使用 PHP 的內建伺服器來執行 Laravel，以便我們可以監聽請求：
+如果您使用 [Chipper CI](https://chipperci.com) 來執行您的 Dusk 測試，您可以使用下列設定檔作為起點。我們將使用 PHP 的內建伺服器來執行 Laravel，以便我們可以監聽請求：
 
 ```yaml
 # file .chipperci.yml

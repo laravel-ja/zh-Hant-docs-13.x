@@ -56,7 +56,7 @@
 > [!WARNING]
 > 本說明文件適用於 Cashier Paddle 2.x 與 Paddle Billing 的整合。如果您仍在使用 Paddle Classic，則應使用 [Cashier Paddle 1.x](https://github.com/laravel/cashier-paddle/tree/1.x)。
 
-[Laravel Cashier Paddle](https://github.com/laravel/cashier-paddle) 為 [Paddle 的](https://paddle.com)訂閱計費服務提供了表達力強且流暢的介面。它處理了您最不想撰寫的幾乎所有樣板訂閱計費程式碼。除了基本的訂閱管理之外，Cashier 還能處理：更換訂閱、訂閱「數量」、暫停訂閱、取消寬限期等。
+[Laravel Cashier Paddle](https://github.com/laravel/cashier-paddle) 為 [Paddle 的](https://paddle.com)訂閱計費服務提供了表達力強且流暢的介面。它幾乎處理了所有您最不想撰寫的樣板訂閱計費程式碼。除了基本的訂閱管理之外，Cashier 還能處理：更換訂閱、訂閱「數量」、暫停訂閱、取消寬限期等。
 
 在深入探究 Cashier Paddle 之前，我們建議您也檢閱 Paddle 的[概念指南](https://developer.paddle.com/concepts/overview)和 [API 說明文件](https://developer.paddle.com/api-reference/overview)。
 
@@ -68,7 +68,7 @@
 <a name="installation"></a>
 ## 安裝
 
-首先，使用 Composer 套件管理員安裝 Paddle 的 Cashier 套件：
+首先，使用 Composer 套件管理器安裝 Paddle 的 Cashier 套件：
 
 ```shell
 composer require laravel/cashier-paddle
@@ -176,7 +176,7 @@ CASHIER_CURRENCY_LOCALE=nl_BE
 <a name="overriding-default-models"></a>
 ### 覆寫預設模型
 
-您可以自由地定義自己的模型並擴充對應的 Cashier 模型，以擴充 Cashier 內部使用的模型：
+您可以自由地定義自己的模型並繼承對應的 Cashier 模型，以延伸 Cashier 內部使用的模型：
 
 ```php
 use Laravel\Paddle\Subscription as CashierSubscription;
@@ -832,7 +832,7 @@ if ($user->subscription()->onTrial()) {
 }
 ```
 
-`subscribedToPrice` 方法可用於判斷使用者是否根據給定的 Paddle 價格 ID 訂閱了特定方案。在此範例中，我們將判斷使用者的 `default` 訂閱是否已主動訂閱月繳價格：
+`subscribedToPrice` 方法可用於判斷使用者是否根據給定的 Paddle 價格 ID 訂閱了特定方案。在此範例中，我們將判斷使用者的 `default` 訂閱是否為作用中並訂閱了月繳價格：
 
 ```php
 if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
@@ -870,7 +870,7 @@ if ($user->subscription()->onGracePeriod()) {
 <a name="past-due-status"></a>
 #### 逾期狀態
 
-如果訂閱的付款失敗，該訂閱會被標記為 `past_due`。當您的訂閱處於此狀態時，在客戶更新其付款資訊之前，它不會是作用中的。您可以使用訂閱執行個體上的 `pastDue` 方法判斷訂閱是否逾期：
+如果訂閱的付款失敗，該訂閱會被標記為 `past_due`。當您的訂閱處於此狀態時，在客戶更新其付款資訊之前，它不會處於作用中狀態。您可以使用訂閱執行個體上的 `pastDue` 方法判斷訂閱是否逾期：
 
 ```php
 if ($user->subscription()->pastDue()) {
@@ -895,7 +895,7 @@ public function register(): void
 ```
 
 > [!WARNING]
-> 當訂閱處於 `past_due` 狀態時，在付款資訊更新之前無法變更。因此，當訂閱處於 `past_due` 狀態時，`swap` 和 `updateQuantity` 方法會擲回例外。
+> 當訂閱處於 `past_due` 狀態時，在付款資訊更新之前無法變更。因此，當訂閱處於 `past_due` 狀態時，`swap` 和 `updateQuantity` 方法會擲出例外。
 
 <a name="subscription-scopes"></a>
 #### 訂閱範圍
@@ -933,7 +933,7 @@ Subscription::query()->notOnGracePeriod();
 <a name="subscription-single-charges"></a>
 ### 訂閱單次收費
 
-訂閱單次收費允許您在訂閱者的訂閱之上，以單次收費向其收費。叫用 `charge` 方法時，您必須提供一個或多個價格 ID：
+訂閱單次收費允許您在訂閱之外，對訂閱者進行一次性收費。叫用 `charge` 方法時，您必須提供一個或多個價格 ID：
 
 ```php
 // Charge a single price...
@@ -1070,7 +1070,7 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-在上方範例中，客戶的 `default` 訂閱會附加兩個價格。兩個價格都會在各自的計費區間收費。如有需要，您可以傳遞鍵／值組的關聯陣列，為每個價格指定特定數量：
+在上方範例中，客戶的 `default` 訂閱會附加兩個價格。兩個價格都會在各自的計費區間收費。如有需要，您可以傳遞鍵／值組的關聯式陣列，為每個價格指定特定數量：
 
 ```php
 $user = User::find(1);
@@ -1086,7 +1086,7 @@ $user = User::find(1);
 $user->subscription()->swap(['price_chat', 'price_original' => 2]);
 ```
 
-上方範例會新增價格，但客戶在下一個計費週期之前不會為此被收費。如果您想立即向客戶請款，您可以使用 `swapAndInvoice` 方法：
+上方範例會新增價格，但客戶要到下一個計費週期才會被收取這筆費用。如果您想立即向客戶請款，您可以使用 `swapAndInvoice` 方法：
 
 ```php
 $user->subscription()->swapAndInvoice(['price_chat', 'price_original' => 2]);
@@ -1139,7 +1139,7 @@ $user->subscription('swimming')->cancel();
 $user->subscription()->pause();
 ```
 
-當訂閱被暫停時，Cashier 會自動設定您資料庫中的 `paused_at` 欄。此欄用於判斷 `paused` 方法何時應開始傳回 `true`。例如，如果客戶在 3 月 1 日暫停訂閱，但該訂閱原定直到 3 月 5 日才週期性續訂，則 `paused` 方法會繼續傳回 `false` 直到 3 月 5 日。這是因為使用者通常被允許繼續使用應用程式直到其計費週期結束。
+當訂閱被暫停時，Cashier 會自動設定您資料庫中的 `paused_at` 欄位。此欄位用於判斷 `paused` 方法何時應開始傳回 `true`。例如，如果客戶在 3 月 1 日暫停訂閱，但該訂閱原定直到 3 月 5 日才週期性續訂，則 `paused` 方法會繼續傳回 `false` 直到 3 月 5 日。這是因為使用者通常被允許繼續使用應用程式直到其計費週期結束。
 
 根據預設，暫停會在下一個計費區間發生，以便客戶可以使用他們已付費期間的剩餘部分。如果您想立即暫停訂閱，可以使用 `pauseNow` 方法：
 
@@ -1185,7 +1185,7 @@ $user->subscription()->resume();
 $user->subscription()->cancel();
 ```
 
-當訂閱被取消時，Cashier 會自動設定您資料庫中的 `ends_at` 欄。此欄用於判斷 `subscribed` 方法何時應開始傳回 `false`。例如，如果客戶在 3 月 1 日取消訂閱，但該訂閱原定直到 3 月 5 日才結束，則 `subscribed` 方法會繼續傳回 `true` 直到 3 月 5 日。這麼做是因為使用者通常被允許繼續使用應用程式直到其計費週期結束。
+當訂閱被取消時，Cashier 會自動設定您資料庫中的 `ends_at` 欄位。此欄位用於判斷 `subscribed` 方法何時應開始傳回 `false`。例如，如果客戶在 3 月 1 日取消訂閱，但該訂閱原定直到 3 月 5 日才結束，則 `subscribed` 方法會繼續傳回 `true` 直到 3 月 5 日。這麼做是因為使用者通常被允許繼續使用應用程式直到其計費週期結束。
 
 您可以使用 `onGracePeriod` 方法判斷使用者是否已取消其訂閱但仍處於「寬限期」：
 
@@ -1201,7 +1201,7 @@ if ($user->subscription()->onGracePeriod()) {
 $user->subscription()->cancelNow();
 ```
 
-若要停止寬限期中的訂閱被取消，您可以叫用 `stopCancelation` 方法：
+若要阻止處於寬限期的訂閱被取消，您可以叫用 `stopCancelation` 方法：
 
 ```php
 $user->subscription()->stopCancelation();
@@ -1266,7 +1266,7 @@ if ($user->hasExpiredTrial('default')) {
 <a name="without-payment-method-up-front"></a>
 ### 不預先提供付款方式
 
-如果您想在未預先收集使用者付款方式資訊的情況下提供試用期，您可以將附加至使用者的客戶記錄上的 `trial_ends_at` 欄設定為您想要的試用結束日期。這通常在使用者註冊期間完成：
+如果您想在未預先收集使用者付款方式資訊的情況下提供試用期，您可以將附加至使用者的客戶記錄上的 `trial_ends_at` 欄位設定為您想要的試用結束日期。這通常在使用者註冊期間完成：
 
 ```php
 use App\Models\User;
@@ -1369,7 +1369,7 @@ Paddle 可以透過 webhook 通知您的應用程式各種事件。根據預設�
 <a name="webhooks-local-development"></a>
 #### Webhook 與本地開發
 
-為了讓 Paddle 能在本地開發期間傳送 webhook 給您的應用程式，您需要透過站台分享服務（例如 [Ngrok](https://ngrok.com/) 或 [Expose](https://expose.dev/docs/introduction)）公開您的應用程式。如果您使用 [Laravel Sail](/docs/{{version}}/sail) 在本地開發應用程式，您可以使用 Sail 的[站台分享指令](/docs/{{version}}/sail#sharing-your-site)。
+為了讓 Paddle 能在本地開發期間傳送 webhook 給您的應用程式，您需要透過網站分享服務（例如 [Ngrok](https://ngrok.com/) 或 [Expose](https://expose.dev/docs/introduction)）公開您的應用程式。如果您使用 [Laravel Sail](/docs/{{version}}/sail) 在本地開發應用程式，您可以使用 Sail 的[網站分享指令](/docs/{{version}}/sail#sharing-your-site)。
 
 <a name="defining-webhook-event-handlers"></a>
 ### 定義 Webhook 事件處理常式
@@ -1435,7 +1435,7 @@ CASHIER_WEBHOOK=https://example.com/my-paddle-webhook-url
 <a name="charging-for-products"></a>
 ### 為產品收費
 
-如果您想為客戶起始產品購買，您可以使用可計費模型執行個體上的 `checkout` 方法，為該購買產生結帳工作階段。`checkout` 方法接受一個或多個價格 ID。如有需要，可以使用關聯陣列來提供所要購買產品的數量：
+如果您想為客戶起始產品購買，您可以使用可計費模型執行個體上的 `checkout` 方法，為該購買產生結帳工作階段。`checkout` 方法接受一個或多個價格 ID。如有需要，可以使用關聯式陣列來提供所要購買產品的數量：
 
 ```php
 use Illuminate\Http\Request;
@@ -1467,7 +1467,7 @@ $checkout = $user->checkout('pri_tshirt')
 <a name="refunding-transactions"></a>
 ### 退還交易
 
-退還交易會將退款金額退還至您客戶在購買時所使用的付款方式。如果您需要退還 Paddle 購買，您可以使用 `Cashier\Paddle\Transaction` 模型上的 `refund` 方法。此方法接受原因作為第一個引數，以及要退款的一個或多個價格 ID，並可選擇性地以關聯陣列提供金額。您可以使用 `transactions` 方法取得特定可計費模型的交易。
+退還交易會將退款金額退還至您客戶在購買時所使用的付款方式。如果您需要退還 Paddle 購買，您可以使用 `Cashier\Paddle\Transaction` 模型上的 `refund` 方法。此方法接受原因作為第一個引數，以及要退款的一個或多個價格 ID，並可選擇性地以關聯式陣列提供金額。您可以使用 `transactions` 方法取得特定可計費模型的交易。
 
 例如，想像我們想退還一筆包含價格 `pri_123` 和 `pri_456` 的特定交易。我們想全額退還 `pri_123`，但只退還 `pri_456` 兩美元：
 
@@ -1493,7 +1493,7 @@ $response = $transaction->refund('Accidental charge');
 如需更多關於退款的資訊，請參閱 [Paddle 的退款說明文件](https://developer.paddle.com/build/transactions/create-transaction-adjustments)。
 
 > [!WARNING]
-> 退款在完全處理之前必須一律由 Paddle 核准。
+> 退款必須一律先經 Paddle 核准才能完全處理。
 
 <a name="crediting-transactions"></a>
 ### 折抵交易

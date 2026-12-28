@@ -37,7 +37,7 @@ php artisan install:broadcasting
 <a name="configuration"></a>
 ## 設定
 
-在幕後，`install:broadcasting` Artisan 指令會執行 `reverb:install` 指令，以一套合理的預設設定選項安裝 Reverb。如果您想進行任何設定變更，可以更新 Reverb 的環境變數，或更新 `config/reverb.php` 設定檔。
+在幕後，`install:broadcasting` Artisan 指令會執行 `reverb:install` 指令，該指令會以一套合理的預設設定選項安裝 Reverb。如果您想進行任何設定變更，可以更新 Reverb 的環境變數，或更新 `config/reverb.php` 設定檔。
 
 <a name="application-credentials"></a>
 ### 應用程式認證資料
@@ -53,7 +53,7 @@ REVERB_APP_SECRET=my-app-secret
 <a name="allowed-origins"></a>
 ### 允許的來源
 
-您也可以透過更新 `config/reverb.php` 設定檔中 `apps` 區段內的 `allowed_origins` 設定值，來定義用戶端請求可能來自的來源。任何來自未列入您允許來源清單的來源之請求都會被拒絕。您可以使用 `*` 來允許所有來源：
+您也可以透過更新 `config/reverb.php` 設定檔中 `apps` 區段內的 `allowed_origins` 設定值，來定義用戶端請求可能來自的來源。任何未列入您允許來源清單的來源所發出的請求都會被拒絕。您可以使用 `*` 來允許所有來源：
 
 ```php
 'apps' => [
@@ -127,7 +127,7 @@ php artisan reverb:start --host=127.0.0.1 --port=9000
 
 或者，您可以在應用程式的 `.env` 設定檔中定義 `REVERB_SERVER_HOST` 與 `REVERB_SERVER_PORT` 環境變數。
 
-`REVERB_SERVER_HOST` 與 `REVERB_SERVER_PORT` 環境變數不應與 `REVERB_HOST` 及 `REVERB_PORT` 混淆。前者指定執行 Reverb 伺服器本身的主機與連接埠，而後者則指示 Laravel 應該將廣播訊息傳送到何處。例如，在正式環境中，您可以將公開 Reverb 主機名稱連接埠 `443` 上的請求路由到執行於 `0.0.0.0:8080` 的 Reverb 伺服器。在此情況下，您的環境變數會定義如下：
+`REVERB_SERVER_HOST` 與 `REVERB_SERVER_PORT` 環境變數不應與 `REVERB_HOST` 及 `REVERB_PORT` 混淆。前者指定執行 Reverb 伺服器本身的主機與連接埠，而後者則指示 Laravel 應該將廣播訊息傳送到何處。例如，在正式環境中，您可以將連接埠 `443` 上公開 Reverb 主機名稱的請求路由到執行於 `0.0.0.0:8080` 的 Reverb 伺服器。在此情況下，您的環境變數會定義如下：
 
 ```ini
 REVERB_SERVER_HOST=0.0.0.0
@@ -151,7 +151,7 @@ php artisan reverb:start --debug
 
 由於 Reverb 是長時間執行的處理程序，除非透過 `reverb:restart` Artisan 指令重新啟動伺服器，否則您的程式碼變更不會生效。
 
-`reverb:restart` 指令會確保所有連線在停止伺服器前被優雅地終止。如果您使用 Supervisor 之類的處理程序管理程式來執行 Reverb，則在所有連線終止後，處理程序管理程式會自動重新啟動伺服器：
+`reverb:restart` 指令會確保在停止伺服器前優雅地終止所有連線。如果您使用 Supervisor 之類的處理程序管理程式來執行 Reverb，則在所有連線終止後，處理程序管理程式會自動重新啟動伺服器：
 
 ```shell
 php artisan reverb:restart
@@ -191,12 +191,12 @@ use Laravel\Reverb\Pulse\Recorders\ReverbMessages;
 </x-pulse>
 ```
 
-連線活動是透過定期輪詢新的更新來記錄。為了確保此資訊正確顯示在 Pulse 儀表板上，您必須在 Reverb 伺服器上執行 `pulse:check` 常駐程式。如果您以[水平擴充](#scaling)的組態執行 Reverb，則應只在其中一部伺服器上執行此常駐程式。
+連線活動是透過定期輪詢新的更新來記錄。為了確保此資訊正確顯示在 Pulse 儀表板上，您必須在 Reverb 伺服器上執行 `pulse:check` 常駐程式。如果您以[水平擴充](#scaling)的設定執行 Reverb，則應只在其中一部伺服器上執行此常駐程式。
 
 <a name="production"></a>
 ## 在正式環境中執行 Reverb
 
-由於 WebSocket 伺服器長時間執行的特性，您可能需要對伺服器與託管環境進行一些最佳化，以確保您的 Reverb 伺服器能依伺服器可用資源有效處理最佳數量的連線。
+由於 WebSocket 伺服器長時間執行的特性，您可能需要對伺服器與託管環境進行一些最佳化，以確保您的 Reverb 伺服器能依據伺服器的可用資源，有效處理最佳數量的連線。
 
 > [!NOTE]
 > [Laravel Cloud](https://cloud.laravel.com) 提供由 Laravel Reverb 叢集驅動的全代管 WebSocket 基礎架構，讓您無須管理基礎架構即可擴充並推出啟用 Reverb 的應用程式。
@@ -226,7 +226,7 @@ forge        hard  nofile  10000
 <a name="event-loop"></a>
 ### 事件迴圈
 
-在底層，Reverb 使用 ReactPHP 事件迴圈來管理伺服器上的 WebSocket 連線。依預設，此事件迴圈由 `stream_select` 提供，不需要任何額外擴充功能。不過，`stream_select` 通常限制為 1,024 個開啟的檔案。因此，如果您打算處理超過 1,000 個並行連線，就需要使用不受相同限制約束的替代事件迴圈。
+在底層，Reverb 使用 ReactPHP 事件迴圈來管理伺服器上的 WebSocket 連線。依預設，此事件迴圈由 `stream_select` 驅動，不需要任何額外擴充功能。不過，`stream_select` 通常限制為 1,024 個開啟的檔案。因此，如果您打算處理超過 1,000 個並行連線，就需要使用不受相同限制約束的替代事件迴圈。
 
 Reverb 會在可用時自動切換到由 `ext-uv` 驅動的迴圈。此 PHP 擴充功能可透過 PECL 安裝：
 
@@ -237,7 +237,7 @@ pecl install uv
 <a name="web-server"></a>
 ### Web 伺服器
 
-在大多數情況下，Reverb 會執行在伺服器上非對外的 Web 連接埠。因此，為了將流量路由到 Reverb，您應設定反向代理。假設 Reverb 執行於主機 `0.0.0.0` 與連接埠 `8080`，且您的伺服器使用 Nginx Web 伺服器，則可以使用下列 Nginx 網站設定來為您的 Reverb 伺服器定義反向代理：
+在大多數情況下，Reverb 會執行在伺服器上一個未對外開放的連接埠。因此，為了將流量路由到 Reverb，您應設定反向代理。假設 Reverb 執行於主機 `0.0.0.0` 與連接埠 `8080`，且您的伺服器使用 Nginx Web 伺服器，則可以使用下列 Nginx 網站設定來為您的 Reverb 伺服器定義反向代理：
 
 ```nginx
 server {
@@ -261,7 +261,7 @@ server {
 ```
 
 > [!WARNING]
-> Reverb 在 `/app` 監聽 WebSocket 連線，並在 `/apps` 處理 API 請求。您應確保處理 Reverb 請求的 Web 伺服器能夠服務這兩個 URI。如果您使用 [Laravel Forge](https://forge.laravel.com) 管理伺服器，您的 Reverb 伺服器依預設就會正確設定。
+> Reverb 在 `/app` 監聽 WebSocket 連線，並在 `/apps` 處理 API 請求。您應確保處理 Reverb 請求的 Web 伺服器能夠提供這兩個 URI 的服務。如果您使用 [Laravel Forge](https://forge.laravel.com) 管理伺服器，您的 Reverb 伺服器依預設就會正確設定。
 
 一般而言，Web 伺服器會設定允許連線數量的限制，以防止伺服器超載。若要將 Nginx Web 伺服器上允許的連線數量提高到 10,000，應更新 `nginx.conf` 檔案中的 `worker_rlimit_nofile` 與 `worker_connections` 值：
 

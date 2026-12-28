@@ -121,7 +121,7 @@ sail up
 <a name="starting-and-stopping-sail"></a>
 ## 啟動與停止 Sail
 
-Laravel Sail 的 `compose.yaml` 檔案定義了多種協同運作的 Docker 容器，協助您建置 Laravel 應用程式。這些容器各自是您 `compose.yaml` 檔案中 `services` 設定內的一個項目。`laravel.test` 容器是主要的應用程式容器，將會用來提供您的應用程式服務。
+Laravel Sail 的 `compose.yaml` 檔案定義了多種協同運作的 Docker 容器，協助您建置 Laravel 應用程式。這些容器各自是您 `compose.yaml` 檔案中 `services` 設定內的一個項目。`laravel.test` 容器是主要的應用程式容器，將為您的應用程式提供服務。
 
 啟動 Sail 之前，您應確保本機上沒有其他網頁伺服器或資料庫正在執行。若要啟動應用程式 `compose.yaml` 檔案中定義的所有 Docker 容器，您應該執行 `up` 指令：
 
@@ -129,7 +129,7 @@ Laravel Sail 的 `compose.yaml` 檔案定義了多種協同運作的 Docker 容�
 sail up
 ```
 
-若要在背景啟動所有 Docker 容器，您可以「detached」模式啟動 Sail：
+若要在背景啟動所有 Docker 容器，您可以用「detached」模式啟動 Sail：
 
 ```shell
 sail up -d
@@ -216,7 +216,7 @@ sail yarn
 
 啟動容器後，您可以將應用程式 `.env` 檔案中的 `DB_HOST` 環境變數設定為 `mysql`，即可連線至應用程式內的 MySQL 執行個體。
 
-若要從您的本機連線至應用程式的 MySQL 資料庫，您可以使用圖形化資料庫管理應用程式，例如 [TablePlus](https://tableplus.com)。預設情況下，MySQL 資料庫可透過 `localhost` 的 3306 連接埠存取，而存取認證資料對應於您的 `DB_USERNAME` 與 `DB_PASSWORD` 環境變數的值。或者，您也可以 `root` 使用者身分連線，其密碼同樣使用您的 `DB_PASSWORD` 環境變數的值。
+若要從您的本機連線至應用程式的 MySQL 資料庫，您可以使用圖形化資料庫管理應用程式，例如 [TablePlus](https://tableplus.com)。預設情況下，MySQL 資料庫可透過 `localhost` 的 3306 連接埠存取，而存取認證資料對應於您的 `DB_USERNAME` 與 `DB_PASSWORD` 環境變數的值。或者，您也可以用 `root` 使用者身分連線，其密碼同樣使用您的 `DB_PASSWORD` 環境變數的值。
 
 <a name="mongodb"></a>
 ### MongoDB
@@ -275,7 +275,7 @@ TYPESENSE_API_KEY=xyz
 
 如果您打算在正式環境中執行應用程式時使用 Amazon S3 儲存檔案，您可能想在安裝 Sail 時安裝 [RustFS](https://rustfs.com) 服務。RustFS 提供與 S3 相容的 API，您可以用它搭配 Laravel 的 `s3` 檔案儲存驅動程式進行本機開發，而不必在您的正式 S3 環境中建立「測試」用的儲存桶。如果您在安裝 Sail 時選擇安裝 RustFS，應用程式的 `compose.yaml` 檔案中會新增 RustFS 設定區段。
 
-預設情況下，應用程式的 `filesystems` 設定檔已包含 `s3` 磁碟的磁碟設定。除了使用此磁碟與 Amazon S3 互動，您也可以只修改控制其設定的相關環境變數，將它用於與任何 S3 相容的檔案儲存服務（例如 RustFS）互動。例如，使用 RustFS 時，您的檔案系統環境變數設定應定義如下：
+預設情況下，應用程式的 `filesystems` 設定檔已包含 `s3` 磁碟的設定。除了使用此磁碟與 Amazon S3 互動，您也可以只修改控制其設定的相關環境變數，將它用於與任何 S3 相容的檔案儲存服務（例如 RustFS）互動。例如，使用 RustFS 時，您的檔案系統環境變數設定應定義如下：
 
 ```ini
 FILESYSTEM_DISK=s3
@@ -370,7 +370,7 @@ MAIL_ENCRYPTION=null
 
 Sail 執行時，您可以透過 http://localhost:8025 存取 Mailpit 網頁介面。
 
-如果您在安裝 Sail 時選擇安裝 [Mailtrap Local](https://github.com/mailtrap/mailtrap-local) 服務，或之後使用 `sail:add` Artisan 指令將其新增，應用程式的 `compose.yaml` 檔案將改為包含此郵件捕捉器的項目。Mailtrap Local 的預設主機為 `mailtrap-local`，並可透過 3535 連接埠使用：
+如果您在安裝 Sail 時選擇安裝 [Mailtrap Local](https://github.com/mailtrap/mailtrap-local) 服務，或之後使用 `sail:add` Artisan 指令將其新增，應用程式的 `compose.yaml` 檔案將改為包含此郵件擷取器的項目。Mailtrap Local 的預設主機為 `mailtrap-local`，並可透過 3535 連接埠使用：
 
 ```ini
 MAIL_HOST=mailtrap-local
@@ -399,7 +399,7 @@ sail tinker
 <a name="sail-php-versions"></a>
 ## PHP 版本
 
-Sail 目前支援以 PHP 8.5、8.4、8.3、8.2、8.1 或 PHP 8.0 提供您的應用程式服務。Sail 目前使用的預設 PHP 版本為 PHP 8.5。若要變更用來提供應用程式服務的 PHP 版本，您應該更新應用程式 `compose.yaml` 檔案中 `laravel.test` 容器的 `build` 定義：
+Sail 目前支援以 PHP 8.5、8.4、8.3、8.2、8.1 或 PHP 8.0 為您的應用程式提供服務。Sail 目前使用的預設 PHP 版本為 PHP 8.5。若要變更為應用程式提供服務的 PHP 版本，您應該更新應用程式 `compose.yaml` 檔案中 `laravel.test` 容器的 `build` 定義：
 
 ```yaml
 # PHP 8.5
@@ -472,7 +472,7 @@ sail up
 <a name="sharing-your-site"></a>
 ## 分享您的網站
 
-有時您可能需要公開分享您的網站，以便為同事預覽您的網站，或測試與您的應用程式的 webhook 整合。若要分享您的網站，您可以使用 `share` 指令。執行此指令後，您會取得一個隨機的 `laravel-sail.site` URL，可用來存取您的應用程式：
+有時您可能需要公開分享您的網站，以便讓同事預覽您的網站，或測試應用程式的 webhook 整合。若要分享您的網站，您可以使用 `share` 指令。執行此指令後，您會取得一個隨機的 `laravel-sail.site` URL，可用來存取您的應用程式：
 
 ```shell
 sail share
@@ -559,12 +559,12 @@ sail debug migrate
 <a name="xdebug-browser-usage"></a>
 ### Xdebug 瀏覽器用法
 
-若要在透過網頁瀏覽器與應用程式互動時除錯您的應用程式，請依照 [Xdebug 提供的指示](https://xdebug.org/docs/step_debug#web-application) 來從網頁瀏覽器起始 Xdebug 工作階段。
+若要在透過網頁瀏覽器與應用程式互動時除錯您的應用程式，請依照 [Xdebug 提供的指示](https://xdebug.org/docs/step_debug#web-application) 從網頁瀏覽器起始 Xdebug 工作階段。
 
 如果您使用 PhpStorm，請參閱 JetBrains 關於[零組態除錯](https://www.jetbrains.com/help/phpstorm/zero-configuration-debugging.html)的說明文件。
 
 > [!WARNING]
-> Laravel Sail 依賴 `artisan serve` 來提供您的應用程式服務。自 Laravel 8.53.0 版起，`artisan serve` 指令僅接受 `XDEBUG_CONFIG` 與 `XDEBUG_MODE` 變數。較舊的 Laravel 版本（8.52.0 及更早）不支援這些變數，並且不會接受除錯連線。
+> Laravel Sail 依賴 `artisan serve` 來為您的應用程式提供服務。自 Laravel 8.53.0 版起，`artisan serve` 指令僅接受 `XDEBUG_CONFIG` 與 `XDEBUG_MODE` 變數。較舊的 Laravel 版本（8.52.0 及更早）不支援這些變數，並且不會接受除錯連線。
 
 <a name="sail-customization"></a>
 ## 自訂

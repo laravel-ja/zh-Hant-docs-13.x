@@ -595,7 +595,7 @@ Route::get('/users/{user}', function (User $user) {
 
 由於 `$user` 變數被型別提示為 `App\Models\User` Eloquent 模型，且變數名稱與 `{user}` URI 區段相符，Laravel 會自動注入其 ID 與請求 URI 中對應值相符的模型執行個體。如果在資料庫中找不到相符的模型執行個體，將會自動產生 404 HTTP 回應。
 
-當然，使用控制器方法時也可以進行隱式繫結。請再次注意，`{user}` URI 區段與控制器中的 `$user` 變數相符，該變數包含 `App\Models\User` 型別提示：
+當然，使用控制器方法時也可以進行隱式繫結。同樣地，請注意 `{user}` URI 區段與控制器中帶有 `App\Models\User` 型別提示的 `$user` 變數相符：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -664,7 +664,7 @@ Route::get('/users/{user}/posts/{post:slug}', function (User $user, Post $post) 
 });
 ```
 
-當使用自訂鍵的隱式繫結作為巢狀路由參數時，Laravel 會自動限定查詢範圍，使用慣例猜測父模型上的關聯名稱，以依父模型擷取巢狀模型。在此情況下，會假設 `User` 模型具有名為 `posts` 的關聯（路由參數名稱的複數形式），可用於擷取 `Post` 模型。
+當使用自訂鍵的隱式繫結作為巢狀路由參數時，Laravel 會自動限定查詢範圍，並依慣例猜測父模型上的關聯名稱，據此從父模型擷取巢狀模型。在此情況下，會假設 `User` 模型具有名為 `posts` 的關聯（路由參數名稱的複數形式），可用於擷取 `Post` 模型。
 
 如果您願意，即使未提供自訂鍵，您也可以指示 Laravel 對「子項」繫結進行範圍限制。若要這麼做，您可以在定義路由時叫用 `scopeBindings` 方法：
 
@@ -903,7 +903,7 @@ RateLimiter::for('uploads', function (Request $request) {
 <a name="segmenting-rate-limits"></a>
 #### 區分速率限制
 
-有時您可能會想依某個任意值來區分速率限制。例如，您可能希望每位使用者每個 IP 位址每分鐘可以存取指定路由 100 次。若要達成此目的，您可以在建構速率限制時使用 `by` 方法：
+有時您可能會想依某個任意值來區分速率限制。例如，您可能希望每個 IP 位址每分鐘可以存取指定路由 100 次。若要達成此目的，您可以在建構速率限制時使用 `by` 方法：
 
 ```php
 RateLimiter::for('uploads', function (Request $request) {
@@ -926,7 +926,7 @@ RateLimiter::for('uploads', function (Request $request) {
 <a name="multiple-rate-limits"></a>
 #### 多個速率限制
 
-如有需要，您可以為指定的速率限制器設定傳回速率限制的陣列。每個速率限制都會依其在陣列中的放置順序，針對路由進行評估：
+如有需要，您可以讓指定的速率限制器設定傳回速率限制的陣列。每個速率限制都會依其在陣列中的放置順序，針對路由進行評估：
 
 ```php
 RateLimiter::for('login', function (Request $request) {
@@ -1061,7 +1061,7 @@ php artisan config:publish cors
 php artisan route:cache
 ```
 
-執行此指令後，您的快取路由檔案會在每次請求時載入。請記得，如果您新增任何路由，您將需要產生全新的路由快取。因此，您應該只在專案部署期間執行 `route:cache` 指令。
+執行此指令後，您的路由快取檔案會在每次請求時載入。請記得，如果您新增任何路由，您將需要產生全新的路由快取。因此，您應該只在專案部署期間執行 `route:cache` 指令。
 
 您可以使用 `route:clear` 指令來清除路由快取：
 
