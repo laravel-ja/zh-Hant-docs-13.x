@@ -214,6 +214,9 @@ echo __('messages.welcome', ['name' => 'dayle']);
 'goodbye' => 'Goodbye, :Name', // Goodbye, Dayle
 ```
 
+> [!WARNING]
+> `__` 輔助函式不會跳脫翻譯字串或其取代值。在 Blade 範本中顯示翻譯字串時，您應該使用 `{{ }}` 語法，讓輸出被跳脫。`@lang` 與 `@choice` Blade 指令會像 `{!! !!}` 語法一樣，不跳脫地顯示翻譯字串，因此您應自行跳脫任何由使用者提供的取代值：`@lang('messages.welcome', ['name' => e($user->name)])`。
+
 <a name="object-replacement-formatting"></a>
 #### 物件取代格式化
 

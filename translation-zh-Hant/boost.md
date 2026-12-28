@@ -135,7 +135,7 @@ Laravel Boost 提供 MCP（Model Context Protocol）伺服器，提供工具讓 
 | Database Schema      | 讀取資料庫結構描述                                                                                           |
 | Get Absolute URL     | 將相對路徑 URI 轉換為絕對路徑，讓代理產生有效的 URL                                                         |
 | Last Error           | 從應用程式的日誌檔案讀取最後一筆錯誤                                                                          |
-| Read Log Entries     | 讀取最後 N 筆日誌項目                                                                                        |
+| Read Log Entries     | 讀取最後 N 筆日誌項目，可選擇指定特定的日誌通道                                                                 |
 | Record Rule          | 將持久的[專案規則](#project-rules)記錄到 `.ai/rules`，讓未來的代理繼承                                         |
 | Search Docs          | 查詢 Laravel 託管的說明文件 API 服務，依照已安裝的套件擷取說明文件                                           |
 

@@ -17,6 +17,7 @@
     - [啟用與停用功能](#enabling-and-disabling-features)
     - [自訂使用者建立與密碼重設](#customizing-actions)
     - [雙因素驗證](#two-factor-authentication)
+    - [通行密鑰](#passkeys)
     - [速率限制](#rate-limiting)
 - [團隊](#teams)
 - [WorkOS AuthKit 身分驗證](#workos)
@@ -410,6 +411,9 @@ use Laravel\Fortify\Features;
         'confirm' => true,
         'confirmPassword' => true,
     ]),
+    Features::passkeys([
+        'confirmPassword' => true,
+    ]),
 ],
 ```
 
@@ -459,6 +463,13 @@ public function create(array $input): User
 入門套件內建雙因素驗證 (2FA)，讓使用者可以使用任何相容於 TOTP 的驗證器應用程式來保護其帳戶。2FA 預設會透過應用程式 `config/fortify.php` 設定檔中的 `Features::twoFactorAuthentication()` 啟用。
 
 `confirm` 選項要求使用者在 2FA 完全啟用之前先驗證一組驗證碼，而 `confirmPassword` 則要求在啟用或停用 2FA 之前先確認密碼。如需更多詳細資訊，請參閱 [Fortify 的雙因素驗證說明文件](/docs/{{version}}/fortify#two-factor-authentication)。
+
+<a name="passkeys"></a>
+### 通行密鑰
+
+入門套件內建通行密鑰支援，讓使用者可以使用 Face ID、Touch ID、Windows Hello 或硬體安全金鑰取代密碼來登入。通行密鑰預設會透過應用程式 `config/fortify.php` 設定檔中的 `Features::passkeys()` 啟用。
+
+`confirmPassword` 選項要求使用者必須先確認密碼，才能註冊或刪除通行密鑰。如需更多詳細資訊，請參閱 [Fortify 的通行密鑰說明文件](/docs/{{version}}/fortify#passkeys)。
 
 <a name="rate-limiting"></a>
 ### 速率限制
