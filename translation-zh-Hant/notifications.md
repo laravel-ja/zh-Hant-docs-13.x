@@ -1715,7 +1715,7 @@ class User extends Authenticatable
 ```
 
 <a name="localizing-notifications"></a>
-## 將通知在地化
+## 將通知本地化
 
 Laravel 可讓您以 HTTP 請求目前地區設定以外的地區設定來傳送通知，而且如果通知已排入佇列，甚至會記住這個地區設定。
 
@@ -1725,7 +1725,7 @@ Laravel 可讓您以 HTTP 請求目前地區設定以外的地區設定來傳送
 $user->notify((new InvoicePaid($invoice))->locale('es'));
 ```
 
-多個可通知項目的在地化也可以透過 `Notification` 門面來實現：
+多個可通知項目的本地化也可以透過 `Notification` 門面來實現：
 
 ```php
 Notification::locale('es')->send(

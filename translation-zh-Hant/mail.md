@@ -197,7 +197,7 @@ composer require aws/aws-sdk-php
 ],
 ```
 
-若要透過工作階段權杖使用 AWS 的[暫時性認證資料](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html)，您可以在應用程式的 SES 設定中加上 `token` 鍵：
+若要透過工作階段權杖使用 AWS 的[暫時性憑證](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html)，您可以在應用程式的 SES 設定中加上 `token` 鍵：
 
 ```php
 'ses' => [
@@ -1174,7 +1174,7 @@ Route::get('/mailable', function () {
 ```
 
 <a name="localizing-mailables"></a>
-## 在地化 Mailable
+## 本地化 Mailable
 
 Laravel 允許您以不同於請求目前地區設定的地區設定來傳送 mailable，而且如果郵件被排入佇列，甚至會記住此地區設定。
 
@@ -1614,7 +1614,7 @@ Laravel 內含對某些現有 Symfony 維護的郵件傳輸（例如 Mailgun 與
 composer require symfony/brevo-mailer symfony/http-client
 ```
 
-安裝 Brevo 郵件傳送器套件之後，您可以將 Brevo API 認證資料的項目加入應用程式的 `services` 設定檔：
+安裝 Brevo 郵件傳送器套件之後，您可以將 Brevo API 憑證的項目加入應用程式的 `services` 設定檔：
 
 ```php
 'brevo' => [

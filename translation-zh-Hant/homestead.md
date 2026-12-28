@@ -778,7 +778,7 @@ features:
         client_token: "client_value"
 ```
 
-Blackfire 伺服器認證資料與用戶端認證資料[需要 Blackfire 帳戶](https://blackfire.io/signup)。Blackfire 提供多種剖析應用程式的選項，包括 CLI 工具與瀏覽器擴充功能。請[檢閱 Blackfire 說明文件以了解更多詳細資訊](https://blackfire.io/docs/php/integrations/laravel/index)。
+Blackfire 伺服器憑證與用戶端憑證[需要 Blackfire 帳戶](https://blackfire.io/signup)。Blackfire 提供多種剖析應用程式的選項，包括 CLI 工具與瀏覽器擴充功能。請[檢閱 Blackfire 說明文件以了解更多詳細資訊](https://blackfire.io/docs/php/integrations/laravel/index)。
 
 <a name="network-interfaces"></a>
 ## 網路介面

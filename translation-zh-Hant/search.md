@@ -173,7 +173,7 @@ protected function casts(): array
 <a name="querying-by-similarity"></a>
 ### 依相似度查詢
 
-為內容儲存嵌入之後，您可以使用 `whereVectorSimilarTo` 方法搜尋相似的記錄。此方法會使用餘弦相似度，將指定的嵌入與已儲存的向量進行比較，篩選掉低於 `minSimilarity` 臨界值的結果，並自動依相關性排序結果——最相似的記錄排在前面。臨界值應為 `0.0` 與 `1.0` 之間的值，其中 `1.0` 代表向量完全相同：
+為內容儲存嵌入之後，您可以使用 `whereVectorSimilarTo` 方法搜尋相似的記錄。此方法會使用餘弦相似度，將指定的嵌入與已儲存的向量進行比較，篩選掉低於 `minSimilarity` 閾值的結果，並自動依相關性排序結果——最相似的記錄排在前面。閾值應為 `0.0` 與 `1.0` 之間的值，其中 `1.0` 代表向量完全相同：
 
 ```php
 $documents = Document::query()

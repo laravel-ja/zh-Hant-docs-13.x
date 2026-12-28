@@ -223,7 +223,7 @@ $response = Http::withHeaders([
 <a name="authentication"></a>
 ### 身分驗證
 
-您可以分別使用 `withBasicAuth` 與 `withDigestAuth` 方法來指定基本驗證與摘要驗證的認證資料：
+您可以分別使用 `withBasicAuth` 與 `withDigestAuth` 方法來指定基本驗證與摘要驗證的憑證：
 
 ```php
 // Basic authentication...

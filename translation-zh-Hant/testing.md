@@ -231,9 +231,9 @@ php artisan test --coverage
 ```
 
 <a name="enforcing-a-minimum-coverage-threshold"></a>
-#### 強制執行最低涵蓋範圍臨界值
+#### 強制執行最低涵蓋範圍閾值
 
-您可以使用 `--min` 選項來為您的應用程式定義最低測試涵蓋範圍臨界值。如果未達到此臨界值，測試套件將會失敗：
+您可以使用 `--min` 選項來為您的應用程式定義最低測試涵蓋範圍閾值。如果未達到此閾值，測試套件將會失敗：
 
 ```shell
 php artisan test --coverage --min=80.3

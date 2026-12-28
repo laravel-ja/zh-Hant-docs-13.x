@@ -1183,7 +1183,7 @@ $users = DB::table('users')
 > [!NOTE]
 > 向量相似度子句目前支援使用 `pgvector` 擴充功能的 PostgreSQL 連線，以及 MariaDB 11.7 或更新版本。如需定義向量欄位與索引的資訊，請參閱[遷移說明文件](/docs/{{version}}/migrations#available-column-types)。
 
-`whereVectorSimilarTo` 方法會依與給定向量的餘弦相似度篩選結果，並依相關性排序結果。`minSimilarity` 臨界值應為 `0.0` 到 `1.0` 之間的值，其中 `1.0` 表示完全相同：
+`whereVectorSimilarTo` 方法會依與給定向量的餘弦相似度篩選結果，並依相關性排序結果。`minSimilarity` 閾值應為 `0.0` 到 `1.0` 之間的值，其中 `1.0` 表示完全相同：
 
 ```php
 $documents = DB::table('documents')

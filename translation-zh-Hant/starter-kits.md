@@ -535,7 +535,7 @@ WORKOS_REDIRECT_URL="${APP_URL}/authenticate"
 <a name="configuring-authkit-session-timeouts"></a>
 #### 設定 AuthKit 工作階段逾時
 
-此外，我們建議您設定 WorkOS AuthKit 的工作階段閒置逾時，使其符合 Laravel 應用程式所設定的工作階段逾時臨界值，通常為兩小時。
+此外，我們建議您設定 WorkOS AuthKit 的工作階段閒置逾時，使其符合 Laravel 應用程式所設定的工作階段逾時閾值，通常為兩小時。
 
 <a name="inertia-ssr"></a>
 ### Inertia SSR

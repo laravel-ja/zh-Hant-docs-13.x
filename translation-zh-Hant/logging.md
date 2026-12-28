@@ -174,7 +174,7 @@ PHP、Laravel 與其他程式庫經常通知使用者其部分功能已棄用，
 Log::debug('An informational message.');
 ```
 
-根據我們的設定，`syslog` 通道會將該訊息寫入系統日誌；不過，由於該訊息不是 `critical` 或以上層級，因此不會傳送到 Slack。然而，如果我們記錄一則 `emergency` 訊息，它將同時傳送到系統日誌與 Slack，因為 `emergency` 層級高於這兩個通道的最低層級臨界值：
+根據我們的設定，`syslog` 通道會將該訊息寫入系統日誌；不過，由於該訊息不是 `critical` 或以上層級，因此不會傳送到 Slack。然而，如果我們記錄一則 `emergency` 訊息，它將同時傳送到系統日誌與 Slack，因為 `emergency` 層級高於這兩個通道的最低層級閾值：
 
 ```php
 Log::emergency('The system is down!');

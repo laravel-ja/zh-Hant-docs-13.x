@@ -100,14 +100,14 @@
 #
 # 翻訳中に確定した用語（第9波・2026-12-22）
 # proxy = 代理 / disk = 磁碟 / backing value = 支援值 / truthy は英語のまま
-# read-through = 讀穿式 / visibility = 可見性 / bucket = 儲存桶（homestead の「儲存貯體」は表記揺れ・見直し対象）
+# read-through = 讀穿式 / visibility = 可見性 / bucket = 儲存桶（S3・物件儲存。彙總／節流的 bucket は「桶」）
 # adapter = 介面卡 / on-demand = 隨選 / temporary URL = 暫時性 URL
 # gate = 閘道 / ability = 能力 / post = 文章 / helper = 輔助函式 / inline authorization = 內嵌授權 / policy = 原則
 # Vagrant box は英語のまま / Vagrant provider = 提供者 / profiling = 效能剖析
 #
 # 翻訳中に確定した用語（第10波・2026-12-22）
-# credentials = 認證資料 / named route = 具名路由 / work factor = 工作因子 / scaffolding = 骨架
-# recorder = 記錄器 / ingest = 匯入 / entry = 項目 / threshold = 臨界值 / bucket = 儲存桶
+# credentials = 憑證 / named route = 具名路由 / work factor = 工作因子 / scaffolding = 骨架
+# recorder = 記錄器 / ingest = 匯入 / entry = 項目 / threshold = 閾值 / bucket = 儲存桶
 # highlighting = 醒目提示 / resolving users = 解析使用者 / throughput = 輸送量 / silenced = 靜音
 # Supervisor は英語のまま / balancing = 平衡 / nonce は英語のまま
 # memoization = 快取記憶化 / stale-while-revalidate = 先提供過期資料再重新驗證
@@ -165,7 +165,7 @@
 # cipher = 加密演算法 / secret token = 密鑰權杖 / Pull Request は英語のまま / fully-managed platform = 全代管平台
 # offset pagination = 偏移分頁 / hash fragment = 雜湊片段 / pagination link window = 分頁連結視窗
 # paginator = 分頁器 / eval = 評估 / Pest expectation = 預期
-# credentials = 認證資料（authentication）／憑證（converse・agent-kit の既訳。表記揺れ・見直し対象）
+# credentials = 憑證（2026-12-29 統一）
 #
 # 翻訳中に確定した用語（第18波・2026-12-22）
 # appended attributes = 附加的屬性 / visible attributes = 可見的屬性 / hidden attributes = 隱藏的屬性
@@ -177,7 +177,7 @@
 # Render Hooks = 渲染 Hook / camel case は英語のまま / profile = 個人檔案
 # agentic development = 代理式開發 / An Agent Ready Framework = 代理就緒的框架
 # story = 故事 / setup = 初始設定 / channel（Slack 等）= 頻道 / script = 指令碼
-# threshold = 臨界值（queries.md の「閾值」は表記揺れ・見直し対象）
+# threshold = 閾值（2026-12-29 統一）
 #
 # 翻訳中に確定した用語（第20波・2026-12-22）
 # prefix = 前置詞 / social authentication = 社群身分驗證 / view composer = 視圖合成器
@@ -188,7 +188,7 @@
 # preset = 預設集 / opinionated = 有主見的 / linting = 檢查程式碼風格 / docblock は英語のまま
 # opt in = 選擇加入 / short key = 短索引鍵 / library = 程式庫 / magic methods = 魔術方法
 # helper methods = 輔助方法 / password broker = 密碼代理程式 / slug = 代稱（slug）
-# localization = 本地化（validation）／在地化（mail・passwords の既訳。表記揺れ・見直し対象）
+# localization = 本地化（2026-12-29 統一）
 #
 # 翻訳中に確定した用語（第22波・2026-12-22）
 # health route = 健康狀態路由 / health check route = 健康檢查路由 / uptime monitor = 運作時間監視器
@@ -221,3 +221,7 @@
 # Getting Started = 入門 / support tickets = 客服工單 / chat widget = 聊天小工具
 # conversation memory = 對話記憶 / wiring = 串接
 #
+# 表記揺れの統一（2026-12-29・本人指示「zh-TW の Laravel 資料で多数派を採用、文脈で語が変わる点は考慮」）
+# 実測（laravel-taiwan/docs の全ファイル出現数）: credentials 憑證 65 / 認證資料 0、localization 本地化 16 / 在地化 0、
+# threshold 閾值 32 / 臨界值 0、bucket 存儲桶 6 / 儲存貯體 0（zh-Hans 訳も 凭据・本地化・阈值・存储桶 で一致）
+# credentials = 憑證 / localization = 本地化 / threshold = 閾值 / bucket = 儲存桶（彙總・節流的 bucket は「桶」）

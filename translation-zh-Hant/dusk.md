@@ -349,7 +349,7 @@ protected function driver(): RemoteWebDriver
 <a name="creating-browsers"></a>
 ### 建立瀏覽器
 
-若要開始使用，讓我們撰寫一個測試，驗證我們可以登入應用程式。產生測試後，我們可以修改它，導覽至登入頁面、輸入一些認證資料，並點擊「Login」按鈕。若要建立瀏覽器執行個體，您可以在 Dusk 測試中呼叫 `browse` 方法：
+若要開始使用，讓我們撰寫一個測試，驗證我們可以登入應用程式。產生測試後，我們可以修改它，導覽至登入頁面、輸入一些憑證，並點擊「Login」按鈕。若要建立瀏覽器執行個體，您可以在 Dusk 測試中呼叫 `browse` 方法：
 
 ```php tab=Pest
 <?php
@@ -1139,7 +1139,7 @@ $browser->pauseUnless(App::environment('testing'), 1000);
 <a name="waiting-for-selectors"></a>
 #### 等待選擇器
 
-`waitFor` 方法可用於暫停測試的執行，直到符合指定 CSS 或 Dusk 選擇器的元素顯示在頁面上。預設情況下，這會最多將測試暫停五秒，然後擲出例外。如有需要，您可以將自訂的逾時臨界值作為第二個引數傳遞給該方法：
+`waitFor` 方法可用於暫停測試的執行，直到符合指定 CSS 或 Dusk 選擇器的元素顯示在頁面上。預設情況下，這會最多將測試暫停五秒，然後擲出例外。如有需要，您可以將自訂的逾時閾值作為第二個引數傳遞給該方法：
 
 ```php
 // Wait a maximum of five seconds for the selector...

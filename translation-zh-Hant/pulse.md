@@ -217,17 +217,17 @@ public function boot(): void
 <a name="slow-requests-card"></a>
 #### 緩慢請求
 
-`<livewire:pulse.slow-requests />` 卡片會顯示傳入應用程式且超過設定臨界值的請求，預設臨界值為 1,000ms。如需詳細資訊，請參閱[緩慢請求記錄器](#slow-requests-recorder)的說明文件。
+`<livewire:pulse.slow-requests />` 卡片會顯示傳入應用程式且超過設定閾值的請求，預設閾值為 1,000ms。如需詳細資訊，請參閱[緩慢請求記錄器](#slow-requests-recorder)的說明文件。
 
 <a name="slow-jobs-card"></a>
 #### 緩慢任務
 
-`<livewire:pulse.slow-jobs />` 卡片會顯示應用程式中已排入佇列且超過設定臨界值的任務，預設臨界值為 1,000ms。如需詳細資訊，請參閱[緩慢任務記錄器](#slow-jobs-recorder)的說明文件。
+`<livewire:pulse.slow-jobs />` 卡片會顯示應用程式中已排入佇列且超過設定閾值的任務，預設閾值為 1,000ms。如需詳細資訊，請參閱[緩慢任務記錄器](#slow-jobs-recorder)的說明文件。
 
 <a name="slow-queries-card"></a>
 #### 緩慢查詢
 
-`<livewire:pulse.slow-queries />` 卡片會顯示應用程式中超過設定臨界值的資料庫查詢，預設臨界值為 1,000ms。
+`<livewire:pulse.slow-queries />` 卡片會顯示應用程式中超過設定閾值的資料庫查詢，預設閾值為 1,000ms。
 
 預設情況下，緩慢查詢會依 SQL 查詢（不含繫結參數）與發生位置分組，但如果您希望僅依 SQL 查詢分組，您可以選擇不擷取位置。
 
@@ -242,7 +242,7 @@ public function boot(): void
 <a name="slow-outgoing-requests-card"></a>
 #### 緩慢傳出請求
 
-`<livewire:pulse.slow-outgoing-requests />` 卡片會顯示使用 Laravel [HTTP 用戶端](/docs/{{version}}/http-client)發出且超過設定臨界值的傳出請求，預設臨界值為 1,000ms。
+`<livewire:pulse.slow-outgoing-requests />` 卡片會顯示使用 Laravel [HTTP 用戶端](/docs/{{version}}/http-client)發出且超過設定閾值的傳出請求，預設閾值為 1,000ms。
 
 預設情況下，項目會依完整 URL 分組。不過，您可能希望使用正規表示式來正規化或分組類似的傳出請求。如需詳細資訊，請參閱[緩慢傳出請求記錄器](#slow-outgoing-requests-recorder)的說明文件。
 
@@ -318,9 +318,9 @@ Recorders\CacheInteractions::class => [
 
 `SlowJobs` 記錄器會擷取應用程式中緩慢任務的資訊，以便顯示在[緩慢任務](#slow-jobs-recorder)卡片上。
 
-您可以選擇性地調整緩慢任務臨界值、[取樣率](#sampling)與忽略的任務模式。
+您可以選擇性地調整緩慢任務閾值、[取樣率](#sampling)與忽略的任務模式。
 
-您可能有某些任務預期會比其他任務花費更久。在這些情況下，您可以設定每個任務的臨界值：
+您可能有某些任務預期會比其他任務花費更久。在這些情況下，您可以設定每個任務的閾值：
 
 ```php
 Recorders\SlowJobs::class => [
@@ -337,11 +337,11 @@ Recorders\SlowJobs::class => [
 <a name="slow-outgoing-requests-recorder"></a>
 #### 緩慢傳出請求
 
-`SlowOutgoingRequests` 記錄器會擷取使用 Laravel [HTTP 用戶端](/docs/{{version}}/http-client)發出且超過設定臨界值的傳出 HTTP 請求資訊，以便顯示在[緩慢傳出請求](#slow-outgoing-requests-card)卡片上。
+`SlowOutgoingRequests` 記錄器會擷取使用 Laravel [HTTP 用戶端](/docs/{{version}}/http-client)發出且超過設定閾值的傳出 HTTP 請求資訊，以便顯示在[緩慢傳出請求](#slow-outgoing-requests-card)卡片上。
 
-您可以選擇性地調整緩慢傳出請求臨界值、[取樣率](#sampling)與忽略的 URL 模式。
+您可以選擇性地調整緩慢傳出請求閾值、[取樣率](#sampling)與忽略的 URL 模式。
 
-您可能有某些傳出請求預期會比其他請求花費更久。在這些情況下，您可以設定每個請求的臨界值：
+您可能有某些傳出請求預期會比其他請求花費更久。在這些情況下，您可以設定每個請求的閾值：
 
 ```php
 Recorders\SlowOutgoingRequests::class => [
@@ -373,11 +373,11 @@ Recorders\SlowOutgoingRequests::class => [
 <a name="slow-queries-recorder"></a>
 #### 緩慢查詢
 
-`SlowQueries` 記錄器會擷取應用程式中超過設定臨界值的任何資料庫查詢，以便顯示在[緩慢查詢](#slow-queries-card)卡片上。
+`SlowQueries` 記錄器會擷取應用程式中超過設定閾值的任何資料庫查詢，以便顯示在[緩慢查詢](#slow-queries-card)卡片上。
 
-您可以選擇性地調整緩慢查詢臨界值、[取樣率](#sampling)與忽略的查詢模式。您也可以設定是否擷取查詢的位置。擷取的位置會顯示在 Pulse 儀表板上，有助於追查查詢的來源；然而，如果相同的查詢在多個位置執行，它將會依每個唯一位置出現多次。
+您可以選擇性地調整緩慢查詢閾值、[取樣率](#sampling)與忽略的查詢模式。您也可以設定是否擷取查詢的位置。擷取的位置會顯示在 Pulse 儀表板上，有助於追查查詢的來源；然而，如果相同的查詢在多個位置執行，它將會依每個唯一位置出現多次。
 
-您可能有某些查詢預期會比其他查詢花費更久。在這些情況下，您可以設定每個查詢的臨界值：
+您可能有某些查詢預期會比其他查詢花費更久。在這些情況下，您可以設定每個查詢的閾值：
 
 ```php
 Recorders\SlowQueries::class => [
@@ -396,9 +396,9 @@ Recorders\SlowQueries::class => [
 
 `Requests` 記錄器會擷取對您的應用程式發出請求的資訊，以便顯示在[緩慢請求](#slow-requests-card)與[應用程式使用情況](#application-usage-card)卡片上。
 
-您可以選擇性地調整緩慢路由臨界值、[取樣率](#sampling)與忽略的路徑。
+您可以選擇性地調整緩慢路由閾值、[取樣率](#sampling)與忽略的路徑。
 
-您可能有某些請求預期會比其他請求花費更久。在這些情況下，您可以設定每個請求的臨界值：
+您可能有某些請求預期會比其他請求花費更久。在這些情況下，您可以設定每個請求的閾值：
 
 ```php
 Recorders\SlowRequests::class => [
@@ -704,7 +704,7 @@ Pulse::record('user_sale', $user->id, $sale->amount)
     ->count();
 ```
 
-提供給 `record` 方法的第一個引數是您所記錄項目的 `type`，而第二個引數是 `key`，用來決定彙總資料應該如何分組。對於大多數彙總方法，您還需要指定要彙總的 `value`。在上面的範例中，被彙總的值是 `$sale->amount`。接著您可以呼叫一個或多個彙總方法（例如 `sum`），讓 Pulse 將預先彙總的值擷取到「儲存桶」中，以便日後有效率地擷取。
+提供給 `record` 方法的第一個引數是您所記錄項目的 `type`，而第二個引數是 `key`，用來決定彙總資料應該如何分組。對於大多數彙總方法，您還需要指定要彙總的 `value`。在上面的範例中，被彙總的值是 `$sale->amount`。接著您可以呼叫一個或多個彙總方法（例如 `sum`），讓 Pulse 將預先彙總的值擷取到「桶」中，以便日後有效率地擷取。
 
 可用的彙總方法有：
 
@@ -744,7 +744,7 @@ class TopSellers extends Card
 @endforeach
 ```
 
-Pulse 主要會從預先彙總的儲存桶擷取資料；因此，指定的彙總必須事先使用 `Pulse::record` 方法擷取過。最舊的儲存桶通常會有一部分落在期間之外，因此 Pulse 會彙總最舊的項目來填補缺口，為整個期間提供準確的值，而不需要在每次輪詢請求時彙總整個期間。
+Pulse 主要會從預先彙總的桶擷取資料；因此，指定的彙總必須事先使用 `Pulse::record` 方法擷取過。最舊的桶通常會有一部分落在期間之外，因此 Pulse 會彙總最舊的項目來填補缺口，為整個期間提供準確的值，而不需要在每次輪詢請求時彙總整個期間。
 
 您也可以使用 `aggregateTotal` 方法擷取特定類型的總計值。例如，下列方法會擷取所有使用者銷售額的總計，而不是依使用者分組。
 

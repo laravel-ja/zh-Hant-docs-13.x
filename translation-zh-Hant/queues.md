@@ -846,7 +846,7 @@ public function retryUntil(): DateTime
 
 中介層接受的第一個建構函式引數是任務在被節流之前可以擲出的例外數量，而第二個建構函式引數是在任務被節流之後、再次被嘗試之前應該經過的秒數。在上述程式碼範例中，如果任務連續擲出 10 個例外，我們會等待 5 分鐘才再次嘗試該任務，並受 30 分鐘的時間上限約束。
 
-當任務擲出例外但尚未達到例外臨界值時，該任務通常會立即被重試。不過，您可以在將中介層附加到任務時呼叫 `backoff` 方法，指定這類任務應該延遲的分鐘數：
+當任務擲出例外但尚未達到例外閾值時，該任務通常會立即被重試。不過，您可以在將中介層附加到任務時呼叫 `backoff` 方法，指定這類任務應該延遲的分鐘數：
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
@@ -884,7 +884,7 @@ public function middleware(): array
 }
 ```
 
-在內部，這個中介層使用 Laravel 的快取系統來實作速率限制，並以任務的類別名稱作為快取的「鍵」。您可以在將中介層附加到任務時呼叫 `by` 方法來覆寫這個鍵。如果您有多個任務與同一個第三方服務互動，並希望它們共用一個共同的節流「儲存桶」以確保遵守單一共用限制，這可能會很有用：
+在內部，這個中介層使用 Laravel 的快取系統來實作速率限制，並以任務的類別名稱作為快取的「鍵」。您可以在將中介層附加到任務時呼叫 `by` 方法來覆寫這個鍵。如果您有多個任務與同一個第三方服務互動，並希望它們共用一個共同的節流「桶」以確保遵守單一共用限制，這可能會很有用：
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
@@ -3251,15 +3251,15 @@ php artisan queue:clear redis --queue=emails
 <a name="monitoring-your-queues"></a>
 ## 監控您的佇列
 
-如果您的佇列突然湧入大量任務，它可能會不堪負荷，導致任務需要等待很長時間才能完成。如果您願意，Laravel 可以在佇列任務數量超過指定臨界值時警示您。
+如果您的佇列突然湧入大量任務，它可能會不堪負荷，導致任務需要等待很長時間才能完成。如果您願意，Laravel 可以在佇列任務數量超過指定閾值時警示您。
 
-若要開始使用，您應該將 `queue:monitor` 指令[安排為每分鐘執行](/docs/{{version}}/scheduling)。這個指令接受您希望監控的佇列名稱，以及您想要的任務數量臨界值：
+若要開始使用，您應該將 `queue:monitor` 指令[安排為每分鐘執行](/docs/{{version}}/scheduling)。這個指令接受您希望監控的佇列名稱，以及您想要的任務數量閾值：
 
 ```shell
 php artisan queue:monitor redis:default,redis:deployments --max=100
 ```
 
-僅排程這個指令還不足以觸發通知來警示您佇列處於不堪負荷的狀態。當該指令遇到任務數量超過您臨界值的佇列時，會派送一個 `Illuminate\Queue\Events\QueueBusy` 事件。您可以在應用程式的 `AppServiceProvider` 中監聽這個事件，以便向您或您的開發團隊傳送通知：
+僅排程這個指令還不足以觸發通知來警示您佇列處於不堪負荷的狀態。當該指令遇到任務數量超過您閾值的佇列時，會派送一個 `Illuminate\Queue\Events\QueueBusy` 事件。您可以在應用程式的 `AppServiceProvider` 中監聽這個事件，以便向您或您的開發團隊傳送通知：
 
 ```php
 use App\Notifications\QueueHasLongWaitTime;

@@ -3,7 +3,7 @@
 - [簡介](#introduction)
 - [安裝](#installation)
 - [設定](#configuration)
-    - [應用程式認證資料](#application-credentials)
+    - [應用程式憑證](#application-credentials)
     - [允許的來源](#allowed-origins)
     - [其他應用程式](#additional-applications)
     - [SSL](#ssl)
@@ -40,9 +40,9 @@ php artisan install:broadcasting
 在幕後，`install:broadcasting` Artisan 指令會執行 `reverb:install` 指令，該指令會以一套合理的預設設定選項安裝 Reverb。如果您想進行任何設定變更，可以更新 Reverb 的環境變數，或更新 `config/reverb.php` 設定檔。
 
 <a name="application-credentials"></a>
-### 應用程式認證資料
+### 應用程式憑證
 
-為了與 Reverb 建立連線，用戶端與伺服器之間必須交換一組 Reverb「應用程式」認證資料。這些認證資料在伺服器上設定，並用於驗證來自用戶端的請求。您可以使用下列環境變數來定義這些認證資料：
+為了與 Reverb 建立連線，用戶端與伺服器之間必須交換一組 Reverb「應用程式」憑證。這些憑證在伺服器上設定，並用於驗證來自用戶端的請求。您可以使用下列環境變數來定義這些憑證：
 
 ```ini
 REVERB_APP_ID=my-app-id

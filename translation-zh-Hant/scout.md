@@ -139,7 +139,7 @@ Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
 <a name="algolia"></a>
 ### Algolia
 
-使用 Algolia 驅動程式時，您應在 `config/scout.php` 設定檔中設定 Algolia 的 `id` 與 `secret` 認證資料。設定好認證資料後，您還需要透過 Composer 套件管理器安裝 Algolia PHP SDK：
+使用 Algolia 驅動程式時，您應在 `config/scout.php` 設定檔中設定 Algolia 的 `id` 與 `secret` 憑證。設定好憑證後，您還需要透過 Composer 套件管理器安裝 Algolia PHP SDK：
 
 ```shell
 composer require algolia/algoliasearch-client-php
@@ -156,7 +156,7 @@ composer require algolia/algoliasearch-client-php
 composer require meilisearch/meilisearch-php http-interop/http-factory-guzzle
 ```
 
-接著，請在應用程式的 `.env` 檔案中設定 `SCOUT_DRIVER` 環境變數，以及 Meilisearch 的 `host` 與 `key` 認證資料：
+接著，請在應用程式的 `.env` 檔案中設定 `SCOUT_DRIVER` 環境變數，以及 Meilisearch 的 `host` 與 `key` 憑證：
 
 ```ini
 SCOUT_DRIVER=meilisearch
@@ -179,7 +179,7 @@ MEILISEARCH_KEY=masterKey
 composer require typesense/typesense-php
 ```
 
-接著，請在應用程式的 .env 檔案中設定 `SCOUT_DRIVER` 環境變數，以及 Typesense 的主機與 API 金鑰等認證資料：
+接著，請在應用程式的 .env 檔案中設定 `SCOUT_DRIVER` 環境變數，以及 Typesense 的主機與 API 金鑰等憑證：
 
 ```ini
 SCOUT_DRIVER=typesense
@@ -1219,7 +1219,7 @@ $articles = Article::search('staying cool in the summer')
     ->get();
 ```
 
-當所選引擎支援時，您可以提供最低相似度臨界值：
+當所選引擎支援時，您可以提供最低相似度閾值：
 
 ```php
 $articles = Article::search('renewable energy storage')

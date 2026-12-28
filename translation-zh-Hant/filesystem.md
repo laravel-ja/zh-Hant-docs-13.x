@@ -34,7 +34,7 @@
 <a name="configuration"></a>
 ## 設定
 
-Laravel 的檔案系統設定檔位於 `config/filesystems.php`。在此檔案中，您可以設定所有的檔案系統「磁碟」。每個磁碟代表特定的儲存驅動程式與儲存位置。設定檔中包含了每個支援的驅動程式的設定範例，以便您修改設定來反映您的儲存偏好與認證資料。
+Laravel 的檔案系統設定檔位於 `config/filesystems.php`。在此檔案中，您可以設定所有的檔案系統「磁碟」。每個磁碟代表特定的儲存驅動程式與儲存位置。設定檔中包含了每個支援的驅動程式的設定範例，以便您修改設定來反映您的儲存偏好與憑證。
 
 `local` 驅動程式會與儲存在執行 Laravel 應用程式之伺服器上的本機檔案互動，而 `sftp` 儲存驅動程式則用於以 SSH 金鑰為基礎的 FTP。`s3` 驅動程式用於寫入 Amazon 的 S3 雲端儲存服務。
 
@@ -98,7 +98,7 @@ php artisan storage:unlink
 composer require league/flysystem-aws-s3-v3 "^3.0" --with-all-dependencies
 ```
 
-`config/filesystems.php` 設定檔中包含了 S3 磁碟的設定陣列。一般而言，您應該使用下列由 `config/filesystems.php` 設定檔所參照的環境變數來設定您的 S3 資訊與認證資料：
+`config/filesystems.php` 設定檔中包含了 S3 磁碟的設定陣列。一般而言，您應該使用下列由 `config/filesystems.php` 設定檔所參照的環境變數來設定您的 S3 資訊與憑證：
 
 ```ini
 AWS_ACCESS_KEY_ID=<your-key-id>
@@ -228,7 +228,7 @@ composer require league/flysystem-read-only "^3.0"
 
 根據預設，應用程式的 `filesystems` 設定檔會包含 `s3` 磁碟的磁碟設定。除了使用此磁碟與 [Amazon S3](https://aws.amazon.com/s3/) 互動之外，您還可以用它與任何相容於 S3 的檔案儲存服務互動，例如 [RustFS](https://github.com/rustfs/rustfs)、[DigitalOcean Spaces](https://www.digitalocean.com/products/spaces/)、[Vultr Object Storage](https://www.vultr.com/products/object-storage/)、[Cloudflare R2](https://www.cloudflare.com/developer-platform/products/r2/) 或 [Hetzner Cloud Storage](https://www.hetzner.com/storage/object-storage/)。
 
-一般而言，在將磁碟的認證資料更新為與您打算使用的服務認證資料相符之後，您只需要更新 `endpoint` 設定選項的值即可。此選項的值通常是透過 `AWS_ENDPOINT` 環境變數定義：
+一般而言，在將磁碟的憑證更新為與您打算使用的服務憑證相符之後，您只需要更新 `endpoint` 設定選項的值即可。此選項的值通常是透過 `AWS_ENDPOINT` 環境變數定義：
 
 ```php
 'endpoint' => env('AWS_ENDPOINT', 'https://rustfs:9000'),

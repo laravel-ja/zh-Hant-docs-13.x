@@ -2136,7 +2136,7 @@ $client = Client::web('https://api.githubcopilot.com/mcp/')->withToken(
 
 想像一個聊天應用程式，使用者連結了專案管理服務，然後向代理詢問「我的哪些任務已經逾期？」之類的問題。外部專案管理服務公開了受 OAuth 保護的 MCP 伺服器。您的應用程式必須將每位使用者重新導向到服務的同意畫面，以使用者的核准換取權杖，並儲存該權杖以供日後的工具呼叫使用。
 
-Laravel MCP 使用 `withOAuth` 與 `Mcp::oAuthRoutesFor` 處理此帳號連結流程。首先，在服務提供者中註冊具名用戶端。OAuth 用戶端認證資料會向服務識別您的應用程式，而 `withToken` 會在呼叫工具時提供已連線使用者儲存的存取權杖：
+Laravel MCP 使用 `withOAuth` 與 `Mcp::oAuthRoutesFor` 處理此帳號連結流程。首先，在服務提供者中註冊具名用戶端。OAuth 用戶端憑證會向服務識別您的應用程式，而 `withToken` 會在呼叫工具時提供已連線使用者儲存的存取權杖：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -2193,7 +2193,7 @@ public function tools(): iterable
 }
 ```
 
-請使用[加密轉型](/docs/{{version}}/eloquent-mutators#encrypted-casting)儲存權杖，並將其隱藏於模型序列化之外。如果服務發行的權杖會過期，請同時保存 `TokenSet` 中的更新權杖與到期資訊，並在呼叫工具之前處理更新。對於佇列中的代理，請從明確提供的使用者解析認證資料，而不是使用 `Auth::user()`。
+請使用[加密轉型](/docs/{{version}}/eloquent-mutators#encrypted-casting)儲存權杖，並將其隱藏於模型序列化之外。如果服務發行的權杖會過期，請同時保存 `TokenSet` 中的更新權杖與到期資訊，並在呼叫工具之前處理更新。對於佇列中的代理，請從明確提供的使用者解析憑證，而不是使用 `Auth::user()`。
 
 > [!NOTE]
 > `Mcp::oAuthRoutesFor` 會將您的使用者連線到外部服務。相對地，`Mcp::oauthRoutes` 允許外部 AI 用戶端使用 Passport 向您自己的 MCP 伺服器進行驗證。上述的帳號連結流程不需要 Passport 或 `Mcp::oauthRoutes`。

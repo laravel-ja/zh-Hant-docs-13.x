@@ -216,14 +216,14 @@ sail yarn
 
 啟動容器後，您可以將應用程式 `.env` 檔案中的 `DB_HOST` 環境變數設定為 `mysql`，即可連線至應用程式內的 MySQL 執行個體。
 
-若要從您的本機連線至應用程式的 MySQL 資料庫，您可以使用圖形化資料庫管理應用程式，例如 [TablePlus](https://tableplus.com)。預設情況下，MySQL 資料庫可透過 `localhost` 的 3306 連接埠存取，而存取認證資料對應於您的 `DB_USERNAME` 與 `DB_PASSWORD` 環境變數的值。或者，您也可以用 `root` 使用者身分連線，其密碼同樣使用您的 `DB_PASSWORD` 環境變數的值。
+若要從您的本機連線至應用程式的 MySQL 資料庫，您可以使用圖形化資料庫管理應用程式，例如 [TablePlus](https://tableplus.com)。預設情況下，MySQL 資料庫可透過 `localhost` 的 3306 連接埠存取，而存取憑證對應於您的 `DB_USERNAME` 與 `DB_PASSWORD` 環境變數的值。或者，您也可以用 `root` 使用者身分連線，其密碼同樣使用您的 `DB_PASSWORD` 環境變數的值。
 
 <a name="mongodb"></a>
 ### MongoDB
 
 如果您在安裝 Sail 時選擇安裝 [MongoDB](https://www.mongodb.com/) 服務，應用程式的 `compose.yaml` 檔案會包含 [MongoDB Atlas Local](https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-local-cloud/) 容器的項目，該容器提供具備 [Search Indexes](https://www.mongodb.com/docs/atlas/atlas-search/) 等 Atlas 功能的 MongoDB 文件資料庫。此容器使用 [Docker 磁碟區](https://docs.docker.com/storage/volumes/)，因此即使停止並重新啟動容器，儲存在資料庫中的資料仍會保留。
 
-啟動容器後，您可以將應用程式 `.env` 檔案中的 `MONGODB_URI` 環境變數設定為 `mongodb://mongodb:27017`，即可連線至應用程式內的 MongoDB 執行個體。身分驗證預設為停用，但您可以在啟動 `mongodb` 容器前設定 `MONGODB_USERNAME` 與 `MONGODB_PASSWORD` 環境變數來啟用身分驗證。然後，將認證資料加入連線字串：
+啟動容器後，您可以將應用程式 `.env` 檔案中的 `MONGODB_URI` 環境變數設定為 `mongodb://mongodb:27017`，即可連線至應用程式內的 MongoDB 執行個體。身分驗證預設為停用，但您可以在啟動 `mongodb` 容器前設定 `MONGODB_USERNAME` 與 `MONGODB_PASSWORD` 環境變數來啟用身分驗證。然後，將憑證加入連線字串：
 
 ```ini
 MONGODB_USERNAME=user

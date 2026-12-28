@@ -44,7 +44,7 @@ Laravel Sanctum 的這項功能，是將使用者的 API 權杖儲存在單一�
 
 其次，Sanctum 的存在是為了提供簡單的方式，對需要與 Laravel 驅動的 API 通訊的單頁應用程式（SPA）進行身分驗證。這些 SPA 可能與您的 Laravel 應用程式位於同一個儲存庫，也可能是完全獨立的儲存庫，例如使用 Next.js 或 Nuxt 建立的 SPA。
 
-針對此功能，Sanctum 不使用任何形式的權杖。取而代之的是，Sanctum 使用 Laravel 內建的以 Cookie 為基礎的工作階段身分驗證服務。通常，Sanctum 會利用 Laravel 的 `web` 身分驗證守衛來完成這件事。這提供了 CSRF 保護、工作階段身分驗證的好處，也能防止身分驗證認證資料透過 XSS 外洩。
+針對此功能，Sanctum 不使用任何形式的權杖。取而代之的是，Sanctum 使用 Laravel 內建的以 Cookie 為基礎的工作階段身分驗證服務。通常，Sanctum 會利用 Laravel 的 `web` 身分驗證守衛來完成這件事。這提供了 CSRF 保護、工作階段身分驗證的好處，也能防止身分驗證憑證透過 XSS 外洩。
 
 只有當傳入的請求來自您自己的 SPA 前端時，Sanctum 才會嘗試使用 Cookie 進行身分驗證。當 Sanctum 檢查傳入的 HTTP 請求時，會先檢查是否有身分驗證 Cookie；若沒有，Sanctum 接著會檢查 `Authorization` 標頭中是否有有效的 API 權杖。
 
@@ -267,7 +267,7 @@ Schedule::command('sanctum:prune-expired --hours=24')->daily();
 
 Sanctum 的存在也是為了提供簡單的方法，對需要與 Laravel 驅動的 API 通訊的單頁應用程式（SPA）進行身分驗證。這些 SPA 可能與您的 Laravel 應用程式位於同一個儲存庫，也可能是完全獨立的儲存庫。
 
-針對此功能，Sanctum 不使用任何形式的權杖。取而代之的是，Sanctum 使用 Laravel 內建的以 Cookie 為基礎的工作階段身分驗證服務。這種身分驗證方式提供了 CSRF 保護、工作階段身分驗證的好處，也能防止身分驗證認證資料透過 XSS 外洩。
+針對此功能，Sanctum 不使用任何形式的權杖。取而代之的是，Sanctum 使用 Laravel 內建的以 Cookie 為基礎的工作階段身分驗證服務。這種身分驗證方式提供了 CSRF 保護、工作階段身分驗證的好處，也能防止身分驗證憑證透過 XSS 外洩。
 
 > [!WARNING]
 > 為了進行身分驗證，您的 SPA 與 API 必須共用相同的頂層網域。不過，它們可以位於不同的子網域。此外，您應確保在請求中傳送 `Accept: application/json` 標頭，以及 `Referer` 或 `Origin` 標頭。
@@ -418,7 +418,7 @@ window.Echo = new Echo({
 <a name="issuing-mobile-api-tokens"></a>
 ### 簽發 API 權杖
 
-若要開始，請建立一個接受使用者電子郵件 / 使用者名稱、密碼與裝置名稱的路由，然後以這些認證資料換取新的 Sanctum 權杖。提供給此端點的「裝置名稱」僅供參考，可以是您想要的任何值。一般而言，裝置名稱值應該是使用者能夠辨識的名稱，例如「Nuno 的 iPhone 17」。
+若要開始，請建立一個接受使用者電子郵件 / 使用者名稱、密碼與裝置名稱的路由，然後以這些憑證換取新的 Sanctum 權杖。提供給此端點的「裝置名稱」僅供參考，可以是您想要的任何值。一般而言，裝置名稱值應該是使用者能夠辨識的名稱，例如「Nuno 的 iPhone 17」。
 
 通常，您會從行動應用程式的「登入」畫面向權杖端點發出請求。該端點會傳回純文字 API 權杖，接著可以將其儲存在行動裝置上，並用來發出其他 API 請求：
 

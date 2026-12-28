@@ -93,7 +93,7 @@ php artisan migrate
 <a name="configuration"></a>
 ### 設定
 
-您可以在應用程式的 `config/ai.php` 設定檔中定義 AI 服務提供者的認證資料，或是在應用程式的 `.env` 檔案中定義為環境變數：
+您可以在應用程式的 `config/ai.php` 設定檔中定義 AI 服務提供者的憑證，或是在應用程式的 `.env` 檔案中定義為環境變數：
 
 ```ini
 ANTHROPIC_API_KEY=
@@ -257,7 +257,7 @@ agent()->prompt('What is Laravel?', provider: 'local', model: 'local-model');
 <a name="on-demand-providers"></a>
 ### 隨選服務提供者
 
-有時您可能需要使用未定義在應用程式設定檔中的服務提供者認證資料，例如在多租用戶應用程式中為每個租用戶儲存在資料庫裡的 API 金鑰。您可以使用 `Ai::build` 方法從設定陣列建立服務提供者。該陣列的結構應該與應用程式 `config/ai.php` 設定檔中的服務提供者項目相同：
+有時您可能需要使用未定義在應用程式設定檔中的服務提供者憑證，例如在多租用戶應用程式中為每個租用戶儲存在資料庫裡的 API 金鑰。您可以使用 `Ai::build` 方法從設定陣列建立服務提供者。該陣列的結構應該與應用程式 `config/ai.php` 設定檔中的服務提供者項目相同：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -1284,7 +1284,7 @@ public function tools(): iterable
 
 第一個引數是 Eloquent 模型類別，第二個引數是包含向量嵌入的欄位。
 
-您也可以提供介於 `0.0` 與 `1.0` 之間的最低相似度臨界值，以及用來自訂查詢的閉包：
+您也可以提供介於 `0.0` 與 `1.0` 之間的最低相似度閾值，以及用來自訂查詢的閉包：
 
 ```php
 SimilaritySearch::usingModel(
@@ -2837,7 +2837,7 @@ $reranked = $posts->rerank(
 > [!WARNING]
 > 分類功能目前為實驗性，其 API 可能在 AI SDK 未來的次要版本中變更。
 
-分類讓您可以針對指定的字串或資料陣列提出一組固定的問題，並為每個問題收到帶有機率佐證的具型別答案，而不是自由形式的文字。這對於路由、內容審核與評分很有用，因為您需要將答案與臨界值比較，或在測試中對它做出斷言。
+分類讓您可以針對指定的字串或資料陣列提出一組固定的問題，並為每個問題收到帶有機率佐證的具型別答案，而不是自由形式的文字。這對於路由、內容審核與評分很有用，因為您需要將答案與閾值比較，或在測試中對它做出斷言。
 
 `Laravel\Ai\Classification` 類別可用來分類內容。每個問題都會被指定一個鍵，而對應的答案可以使用該鍵從回應中取得：
 
@@ -2867,7 +2867,7 @@ $result = Classification::of($supportRequest)
     ->classify();
 ```
 
-`Boolean` 問題會傳回答案為「真」的機率。`isTrue` 方法可用來判斷該機率是否達到指定的臨界值，臨界值預設為 `0.5`：
+`Boolean` 問題會傳回答案為「真」的機率。`isTrue` 方法可用來判斷該機率是否達到指定的閾值，閾值預設為 `0.5`：
 
 ```php
 $result['urgent']->probability;             // 0.94
@@ -2983,7 +2983,7 @@ $priority = collect(Priority::cases())->decide(
 );
 ```
 
-當字串集合以字串作為鍵時，其鍵會作為選項，其值會作為描述，並傳回所選的鍵。如果有提供 `threshold` 且所選選項的機率低於該臨界值，則傳回 `null`：
+當字串集合以字串作為鍵時，其鍵會作為選項，其值會作為描述，並傳回所選的鍵。如果有提供 `threshold` 且所選選項的機率低於該閾值，則傳回 `null`：
 
 ```php
 $department = collect([

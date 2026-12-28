@@ -356,7 +356,7 @@ Converse 會透過 `converse:setup` Artisan 指令將您的機器人連線到聊
 php artisan converse:setup slack
 ```
 
-此指令會逐步引導您建立 Slack App、將其認證資料寫入您本機的 `.env` 檔案，並將 Slack App 指向您機器人的 Webhook URL。請將 `converse:setup` 寫入的變數複製到您的 Laravel Cloud 環境變數中並重新部署。然後再次執行 `php artisan converse:setup slack`，並輸入您已部署的 URL。每當應用程式的 URL 變更時，請重新執行此指令。
+此指令會逐步引導您建立 Slack App、將其憑證寫入您本機的 `.env` 檔案，並將 Slack App 指向您機器人的 Webhook URL。請將 `converse:setup` 寫入的變數複製到您的 Laravel Cloud 環境變數中並重新部署。然後再次執行 `php artisan converse:setup slack`，並輸入您已部署的 URL。每當應用程式的 URL 變更時，請重新執行此指令。
 
 接著，在機器人應讀取的每個頻道中傳送 `/invite @weather`，將機器人邀請到該頻道。機器人不需要邀請即可接收直接訊息。
 

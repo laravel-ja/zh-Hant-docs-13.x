@@ -3015,7 +3015,7 @@ Password::min(8)->uncompromised();
 
 在內部，`Password` 規則物件使用 [k 匿名性](https://en.wikipedia.org/wiki/K-anonymity) 模型，透過 [haveibeenpwned.com](https://haveibeenpwned.com) 服務來判斷密碼是否已外洩，而不會犧牲使用者的隱私或安全。
 
-根據預設，如果密碼在資料外洩中至少出現一次，就會被視為已遭洩露。您可以使用 `uncompromised` 方法的第一個引數來自訂此臨界值：
+根據預設，如果密碼在資料外洩中至少出現一次，就會被視為已遭洩露。您可以使用 `uncompromised` 方法的第一個引數來自訂此閾值：
 
 ```php
 // Ensure the password appears no more than 3 times in the same data leak...

@@ -154,9 +154,9 @@ public function boot(): void
 <a name="customizing-user-authentication"></a>
 ### 自訂使用者身分驗證
 
-Fortify 會根據提供的認證資料以及為應用程式設定的身分驗證守衛，自動擷取使用者並對其進行身分驗證。不過，您有時可能會希望完全自訂登入認證資料的驗證方式以及使用者的擷取方式。所幸，Fortify 讓您可以透過 `Fortify::authenticateUsing` 方法輕鬆完成此事。
+Fortify 會根據提供的憑證以及為應用程式設定的身分驗證守衛，自動擷取使用者並對其進行身分驗證。不過，您有時可能會希望完全自訂登入憑證的驗證方式以及使用者的擷取方式。所幸，Fortify 讓您可以透過 `Fortify::authenticateUsing` 方法輕鬆完成此事。
 
-此方法接受一個閉包，該閉包會接收傳入的 HTTP 請求。此閉包負責驗證附加到請求的登入認證資料，並傳回相關聯的使用者執行個體。如果認證資料無效或找不到使用者，閉包應傳回 `null` 或 `false`。通常，您應該從 `FortifyServiceProvider` 的 `boot` 方法呼叫此方法：
+此方法接受一個閉包，該閉包會接收傳入的 HTTP 請求。此閉包負責驗證附加到請求的登入憑證，並傳回相關聯的使用者執行個體。如果憑證無效或找不到使用者，閉包應傳回 `null` 或 `false`。通常，您應該從 `FortifyServiceProvider` 的 `boot` 方法呼叫此方法：
 
 ```php
 use App\Models\User;

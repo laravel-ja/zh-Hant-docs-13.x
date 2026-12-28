@@ -122,7 +122,7 @@ php artisan reverb:install
 <a name="pusher-channels"></a>
 ### Pusher Channels
 
-若要快速啟用 Laravel 廣播功能的支援，同時使用 Pusher 作為事件廣播器，請使用 `--pusher` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Pusher 認證資料、安裝 Pusher PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
+若要快速啟用 Laravel 廣播功能的支援，同時使用 Pusher 作為事件廣播器，請使用 `--pusher` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Pusher 憑證、安裝 Pusher PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
 
 ```shell
 php artisan install:broadcasting --pusher
@@ -137,7 +137,7 @@ php artisan install:broadcasting --pusher
 composer require pusher/pusher-php-server
 ```
 
-接下來，您應該在 `config/broadcasting.php` 設定檔中設定 Pusher Channels 認證資料。此檔案中已包含 Pusher Channels 設定範例，可讓您快速指定金鑰、密鑰與應用程式 ID。通常，您應該在應用程式的 `.env` 檔案中設定 Pusher Channels 認證資料：
+接下來，您應該在 `config/broadcasting.php` 設定檔中設定 Pusher Channels 憑證。此檔案中已包含 Pusher Channels 設定範例，可讓您快速指定金鑰、密鑰與應用程式 ID。通常，您應該在應用程式的 `.env` 檔案中設定 Pusher Channels 憑證：
 
 ```ini
 PUSHER_APP_ID="your-pusher-app-id"
@@ -183,7 +183,7 @@ openssl rand -base64 32
 > [!NOTE]
 > 下方的說明文件討論如何在「Pusher 相容」模式下使用 Ably。不過，Ably 團隊建議並維護一個能夠善用 Ably 所提供獨特功能的廣播器與 Echo 用戶端。如需使用 Ably 維護之驅動程式的更多資訊，請[參閱 Ably 的 Laravel 廣播器說明文件](https://github.com/ably/laravel-broadcaster)。
 
-若要快速啟用 Laravel 廣播功能的支援，同時使用 [Ably](https://ably.com) 作為事件廣播器，請使用 `--ably` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Ably 認證資料、安裝 Ably PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
+若要快速啟用 Laravel 廣播功能的支援，同時使用 [Ably](https://ably.com) 作為事件廣播器，請使用 `--ably` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Ably 憑證、安裝 Ably PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
 
 ```shell
 php artisan install:broadcasting --ably
@@ -203,7 +203,7 @@ composer require ably/pubsub-server
 > [!NOTE]
 > `ably/pubsub-server` 套件取代了 `ably/ably-php` 套件。如果您的應用程式目前使用 `ably/ably-php`，您應該將其替換為 `ably/pubsub-server`。如果您的 Ably 設定包含 `environment` 或 `restHost` 選項，您應該將其替換為 `endpoint` 選項，因為 `ably/pubsub-server` 會忽略這些選項。如需更多資訊，請參閱 Ably 的[升級指南](https://github.com/ably/ably-pubsub-php/blob/main/UPDATING.md)。
 
-接下來，您應該在 `config/broadcasting.php` 設定檔中設定 Ably 認證資料。此檔案中已包含 Ably 設定範例，可讓您快速指定金鑰。通常，此值應該透過 `ABLY_KEY` [環境變數](/docs/{{version}}/configuration#environment-configuration)設定：
+接下來，您應該在 `config/broadcasting.php` 設定檔中設定 Ably 憑證。此檔案中已包含 Ably 設定範例，可讓您快速指定金鑰。通常，此值應該透過 `ABLY_KEY` [環境變數](/docs/{{version}}/configuration#environment-configuration)設定：
 
 ```ini
 ABLY_KEY=your-ably-key
@@ -220,7 +220,7 @@ BROADCAST_CONNECTION=ably
 <a name="mercure"></a>
 ### Mercure
 
-若要快速啟用 Laravel 廣播功能的支援，同時使用 Mercure 作為事件廣播器，請使用 `--mercure` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Mercure 認證資料、安裝 Mercure PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
+若要快速啟用 Laravel 廣播功能的支援，同時使用 Mercure 作為事件廣播器，請使用 `--mercure` 選項叫用 `install:broadcasting` Artisan 指令。此 Artisan 指令會提示您輸入 Mercure 憑證、安裝 Mercure PHP 與 JavaScript SDK，並以適當的變數更新應用程式的 `.env` 檔案：
 
 ```shell
 php artisan install:broadcasting --mercure

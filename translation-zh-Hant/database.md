@@ -79,7 +79,7 @@ mysql://root:password@127.0.0.1/forge?charset=UTF-8
 driver://username:password@host:port/database?options
 ```
 
-為了方便起見，Laravel 支援這些 URL，作為以多個設定選項設定資料庫的替代方式。如果存在 `url`（或對應的 `DB_URL` 環境變數）設定選項，就會用它來擷取資料庫連線與認證資料。
+為了方便起見，Laravel 支援這些 URL，作為以多個設定選項設定資料庫的替代方式。如果存在 `url`（或對應的 `DB_URL` 環境變數）設定選項，就會用它來擷取資料庫連線與憑證。
 
 <a name="read-and-write-connections"></a>
 ### 讀取與寫入連線
@@ -124,7 +124,7 @@ driver://username:password@host:port/database?options
 
 請注意，設定陣列中已加入三個索引鍵：`read`、`write` 和 `sticky`。`read` 和 `write` 索引鍵的陣列值各自包含單一索引鍵：`host`。`read` 和 `write` 連線的其餘資料庫選項，會從主要的 `mysql` 設定陣列合併。
 
-只有在您想覆寫主要 `mysql` 陣列中的值時，才需要將項目放入 `read` 和 `write` 陣列。因此，在此情況下，`192.168.1.1` 將作為「讀取」連線的主機，而 `192.168.1.3` 將作為「寫入」連線的主機。主要的 `mysql` 陣列中的資料庫認證資料、前置詞、字元集和所有其他選項，都會由這兩個連線共用。當 `host` 設定陣列中有多個值時，每次請求都會隨機選擇一個資料庫主機。
+只有在您想覆寫主要 `mysql` 陣列中的值時，才需要將項目放入 `read` 和 `write` 陣列。因此，在此情況下，`192.168.1.1` 將作為「讀取」連線的主機，而 `192.168.1.3` 將作為「寫入」連線的主機。主要的 `mysql` 陣列中的資料庫憑證、前置詞、字元集和所有其他選項，都會由這兩個連線共用。當 `host` 設定陣列中有多個值時，每次請求都會隨機選擇一個資料庫主機。
 
 <a name="the-sticky-option"></a>
 #### `sticky` 選項
@@ -447,7 +447,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="monitoring-cumulative-query-time"></a>
 ### 監控累計查詢時間
 
-現代網頁應用程式常見的效能瓶頸之一，是花費在查詢資料庫的時間。所幸，當應用程式在單一請求期間花費過多時間查詢資料庫時，Laravel 可以叫用您選擇的閉包或回呼。若要開始使用，請將查詢時間臨界值（以毫秒為單位）與閉包提供給 `whenQueryingForLongerThan` 方法。您可以在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中叫用此方法：
+現代網頁應用程式常見的效能瓶頸之一，是花費在查詢資料庫的時間。所幸，當應用程式在單一請求期間花費過多時間查詢資料庫時，Laravel 可以叫用您選擇的閉包或回呼。若要開始使用，請將查詢時間閾值（以毫秒為單位）與閉包提供給 `whenQueryingForLongerThan` 方法。您可以在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中叫用此方法：
 
 ```php
 <?php
@@ -611,7 +611,7 @@ php artisan db:table users
 php artisan db:monitor --databases=mysql,pgsql --max=100
 ```
 
-僅排程此指令，還不足以觸發通知來提醒您開啟連線的數量。當指令遇到開啟連線數超過臨界值的資料庫時，會派送 `DatabaseBusy` 事件。您應在應用程式的 `AppServiceProvider` 中監聽此事件，以便向您或您的開發團隊傳送通知：
+僅排程此指令，還不足以觸發通知來提醒您開啟連線的數量。當指令遇到開啟連線數超過閾值的資料庫時，會派送 `DatabaseBusy` 事件。您應在應用程式的 `AppServiceProvider` 中監聽此事件，以便向您或您的開發團隊傳送通知：
 
 ```php
 use App\Notifications\DatabaseApproachingMaxConnections;

@@ -186,7 +186,7 @@ Route::post('/reset-password', function (Request $request) {
 })->middleware('guest')->name('password.update');
 ```
 
-在繼續之前，讓我們更詳細地檢視此路由。首先，會驗證請求的 `token`、`email` 與 `password` 屬性。接下來，我們將使用 Laravel 內建的「密碼代理程式」（透過 `Password` 門面）來驗證密碼重設請求的認證資料。
+在繼續之前，讓我們更詳細地檢視此路由。首先，會驗證請求的 `token`、`email` 與 `password` 屬性。接下來，我們將使用 Laravel 內建的「密碼代理程式」（透過 `Password` 門面）來驗證密碼重設請求的憑證。
 
 如果提供給密碼代理程式的權杖、電子郵件地址與密碼有效，則傳遞給 `reset` 方法的閉包將會被叫用。此閉包會接收使用者執行個體以及提供給密碼重設表單的純文字密碼，我們可以在其中更新資料庫中使用者的密碼。
 

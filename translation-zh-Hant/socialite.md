@@ -38,9 +38,9 @@ composer require laravel/socialite
 <a name="configuration"></a>
 ## 設定
 
-在使用 Socialite 之前，您需要為應用程式所使用的 OAuth 服務提供者新增認證資料。一般而言，這些認證資料可以透過在您要進行身分驗證的服務之儀表板中建立「開發者應用程式」來取得。
+在使用 Socialite 之前，您需要為應用程式所使用的 OAuth 服務提供者新增憑證。一般而言，這些憑證可以透過在您要進行身分驗證的服務之儀表板中建立「開發者應用程式」來取得。
 
-這些認證資料應放在應用程式的 `config/services.php` 設定檔中，並依據應用程式所需的服務提供者，使用 `facebook`、`x`、`linkedin-openid`、`google`、`github`、`gitlab`、`bitbucket`、`slack` 或 `slack-openid` 鍵：
+這些憑證應放在應用程式的 `config/services.php` 設定檔中，並依據應用程式所需的服務提供者，使用 `facebook`、`x`、`linkedin-openid`、`google`、`github`、`gitlab`、`bitbucket`、`slack` 或 `slack-openid` 鍵：
 
 ```php
 'github' => [

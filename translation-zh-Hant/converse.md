@@ -89,7 +89,7 @@ php artisan converse:install
 
 安裝期間，指令會詢問您是否打算建構網頁聊天。回答是，會將 `assistant` 機器人註冊到 `web` 連線，並在使用 Vue 或 React 的 Inertia 應用程式中，建立[網頁聊天指南](#web-chat)所述聊天頁面的基本架構。回答否，則 `assistant` 不會有平台連線，直到您在 `routes/bot.php` 中加入連線為止。您也可以傳入 `--without-web` 來略過此提示。
 
-`Assistant` 代理使用 AI SDK 的預設服務提供者，因此請將您服務提供者的認證資料（例如 `OPENAI_API_KEY`）加入 `.env`。若要設定其他服務提供者，請查看 [AI SDK 設定指南](/docs/{{version}}/ai-sdk#configuration)。
+`Assistant` 代理使用 AI SDK 的預設服務提供者，因此請將您服務提供者的憑證（例如 `OPENAI_API_KEY`）加入 `.env`。若要設定其他服務提供者，請查看 [AI SDK 設定指南](/docs/{{version}}/ai-sdk#configuration)。
 
 安裝 Converse 後，您可以直接在終端機中以 `php artisan converse:chat assistant` 測試 `assistant` 機器人。若要深入瞭解終端機聊天的選項，請查看[從終端機聊天](#chatting-from-the-terminal)。
 
@@ -99,7 +99,7 @@ php artisan converse:install
 <a name="configuration"></a>
 ## 設定
 
-Converse 將其設定儲存在 `config/converse.php`。其中的 `connections` 陣列會將每個驅動程式與單一平台帳號的認證資料配對，並在開始時為每個支援的平台提供一個連線：
+Converse 將其設定儲存在 `config/converse.php`。其中的 `connections` 陣列會將每個驅動程式與單一平台帳號的憑證配對，並在開始時為每個支援的平台提供一個連線：
 
 ```php
 'connections' => [
@@ -173,7 +173,7 @@ CONVERSE_TURN_TIMEOUT=180
 <a name="rate-limits"></a>
 ### 速率限制
 
-當 Slack、Telegram、GitHub 或 Microsoft Teams 對 API 請求施加速率限制時，Converse 會依平台要求的時間長度等待後再重試。對於短暫的等待（預設最多 5 秒），Converse 會暫停該任務並就地重試請求。您可以將 `rate_limit_wait` 加入 `config/converse.php` 的 `turns` 陣列來調整此臨界值：
+當 Slack、Telegram、GitHub 或 Microsoft Teams 對 API 請求施加速率限制時，Converse 會依平台要求的時間長度等待後再重試。對於短暫的等待（預設最多 5 秒），Converse 會暫停該任務並就地重試請求。您可以將 `rate_limit_wait` 加入 `config/converse.php` 的 `turns` 陣列來調整此閾值：
 
 ```php
 'turns' => [
@@ -213,9 +213,9 @@ Converse 會將[使用者傳送的檔案](#attachments)儲存到您應用程式�
 <a name="platforms"></a>
 ## 平台
 
-Converse 隨附 Slack、Telegram、GitHub 與 Microsoft Teams 的驅動程式。每個平台都需要自己的認證資料，並會將 Webhook 傳送到公開的 HTTPS URL，例如您的 [Laravel Cloud](https://cloud.laravel.com) 網域，或來自 [Laravel Herd](https://herd.laravel.com)、[Expose](https://expose.dev) 或 [Ngrok](https://ngrok.com/) 的通道。
+Converse 隨附 Slack、Telegram、GitHub 與 Microsoft Teams 的驅動程式。每個平台都需要自己的憑證，並會將 Webhook 傳送到公開的 HTTPS URL，例如您的 [Laravel Cloud](https://cloud.laravel.com) 網域，或來自 [Laravel Herd](https://herd.laravel.com)、[Expose](https://expose.dev) 或 [Ngrok](https://ngrok.com/) 的通道。
 
-執行 `converse:setup` Artisan 指令來連接平台，並將其認證資料寫入您本機的 `.env` 檔案。如果 Webhook URL 指向已部署的環境，請將這些變數一併複製到您的正式環境。您可以在 URL 變更時隨時重新執行 `converse:setup`；當多個機器人共用一個連線時，請傳入 `--bot`。
+執行 `converse:setup` Artisan 指令來連接平台，並將其憑證寫入您本機的 `.env` 檔案。如果 Webhook URL 指向已部署的環境，請將這些變數一併複製到您的正式環境。您可以在 URL 變更時隨時重新執行 `converse:setup`；當多個機器人共用一個連線時，請傳入 `--bot`。
 
 <a name="slack"></a>
 ### Slack
@@ -2757,7 +2757,7 @@ public function events(array $payload): iterable
 
 </div>
 
-您也可以實作 `ProvidesSetup`，讓 `php artisan converse:setup` 能以互動方式設定您的平台。其 `setup` 方法會收到 `Laravel\Converse\Setup` 輔助函式，並可使用 [Laravel Prompts](/docs/{{version}}/prompts) 來收集認證資料：
+您也可以實作 `ProvidesSetup`，讓 `php artisan converse:setup` 能以互動方式設定您的平台。其 `setup` 方法會收到 `Laravel\Converse\Setup` 輔助函式，並可使用 [Laravel Prompts](/docs/{{version}}/prompts) 來收集憑證：
 
 ```php
 use Laravel\Converse\Setup;
