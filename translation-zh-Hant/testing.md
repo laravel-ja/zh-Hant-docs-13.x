@@ -8,6 +8,7 @@
     - [回報測試涵蓋範圍](#reporting-test-coverage)
     - [效能剖析測試](#profiling-tests)
 - [設定快取](#configuration-caching)
+- [事件探索快取](#event-discovery-caching)
 
 <a name="introduction"></a>
 ## 簡介
@@ -278,3 +279,36 @@ class ConfigTest extends TestCase
     // ...
 }
 ```
+
+<a name="event-discovery-caching"></a>
+## 事件探索快取
+
+為了避免 Laravel 每次為測試啟動應用程式時都掃描您應用程式的[事件探索](/docs/{{version}}/events#event-discovery)路徑，您可以使用 `Illuminate\Foundation\Testing\WithCachedEvents` trait。使用此 trait 的測試會在同一個測試處理程序內，於記憶體中重複使用已探索到的監聽器：
+
+```php tab=Pest
+<?php
+
+use Illuminate\Foundation\Testing\WithCachedEvents;
+
+pest()->use(WithCachedEvents::class);
+
+// ...
+```
+
+```php tab=PHPUnit
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\WithCachedEvents;
+use Tests\TestCase;
+
+class EventTest extends TestCase
+{
+    use WithCachedEvents;
+
+    // ...
+}
+```
+
+如果您的測試依賴不同的[動態探索到的監聽器](/docs/{{version}}/events#dynamic-event-discovery)，請勿在這些測試中使用此 trait，讓 Laravel 每次都重新探索它們的監聽器。
