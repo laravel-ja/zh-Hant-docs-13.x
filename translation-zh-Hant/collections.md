@@ -43,7 +43,7 @@ $collection = collect([1, 2, 3]);
 <a name="extending-collections"></a>
 ### 擴充集合
 
-集合是「可巨集化的」，這讓您可以在執行階段為 `Collection` 類別加入額外的方法。`Illuminate\Support\Collection` 類別的 `macro` 方法接受一個閉包，當您的巨集被呼叫時就會執行。巨集閉包可以透過 `$this` 存取集合的其他方法，就像它是集合類別的真實方法一樣。例如，以下程式碼會為 `Collection` 類別加入 `toUpper` 方法：
+集合是「可巨集化的」，這讓您可以在執行階段為 `Collection` 類別加入額外的方法。`Illuminate\Support\Collection` 類別的 `macro` 方法接受一個閉包，當呼叫您的巨集時就會執行。巨集閉包可以透過 `$this` 存取集合的其他方法，就像它是集合類別的真實方法一樣。例如，以下程式碼會為 `Collection` 類別加入 `toUpper` 方法：
 
 ```php
 use Illuminate\Support\Collection;
@@ -596,7 +596,7 @@ $collection->contains('product', 'Bookcase');
 // false
 ```
 
-`contains` 方法在檢查項目值時使用「寬鬆」比較，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要使用「嚴格」比較進行篩選，請使用 [containsStrict](#method-containsstrict) 方法。
+`contains` 方法在檢查項目值時使用「寬鬆」比較，也就是說，包含整數值的字串會被視為等於相同數值的整數。若要改用「嚴格」比較篩選，請使用 [containsStrict](#method-containsstrict) 方法。
 
 若要取得 `contains` 的反向結果，請參閱 [doesntContain](#method-doesntcontain) 方法。
 
@@ -1242,7 +1242,7 @@ $collection->forget(['name', 'framework']);
 ```
 
 > [!WARNING]
-> 與大多數其他集合方法不同，`forget` 不會回傳新的修改後集合；它會修改並回傳被呼叫的集合本身。
+> 與大多數其他集合方法不同，`forget` 不會回傳新的修改後集合；它會修改並回傳原本的集合本身。
 
 <a name="method-forpage"></a>
 #### `forPage()` {.collection-method}
@@ -3861,7 +3861,7 @@ $filtered->all();
 <a name="method-wherestrict"></a>
 #### `whereStrict()` {.collection-method}
 
-此方法與 [where](#method-where) 方法具有相同的簽章；然而，所有值都會以「嚴格」的方式進行比較。
+此方法與 [where](#method-where) 方法具有相同的簽章；然而，所有值都會以「嚴格」的方式比較。
 
 <a name="method-wherebetween"></a>
 #### `whereBetween()` {.collection-method}
@@ -4421,7 +4421,7 @@ $array = $lazyCollection->take(3)->all();
 <a name="method-throttle"></a>
 #### `throttle()` {.collection-method}
 
-`throttle` 方法會對延遲集合進行節流，使每個值在指定的秒數之後才被回傳。當您需要與會對傳入請求進行速率限制的外部 API 互動時，此方法特別有用：
+`throttle` 方法會節流延遲集合，使每個值在指定的秒數之後才回傳。當您需要與會限制傳入請求速率的外部 API 互動時，此方法特別有用：
 
 ```php
 use App\Models\User;

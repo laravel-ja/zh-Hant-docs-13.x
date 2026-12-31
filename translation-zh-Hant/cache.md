@@ -243,7 +243,7 @@ $value = Cache::remember('users', $seconds, function () {
 });
 ```
 
-如果項目不存在於快取中，傳遞給 `remember` 方法的閉包將會被執行，且其結果將會放入快取中。
+如果項目不存在於快取中，Laravel 會執行傳遞給 `remember` 方法的閉包，並將結果放入快取中。
 
 如果您需要知道項目是從快取擷取而來，還是透過執行指定的閉包取得，您可以使用 `rememberWithWarmth` 方法。此方法會傳回一個包含快取值與布林值的陣列，該布林值表示項目是否為「warm」，亦即它是從快取擷取而來，而非由閉包解析：
 
@@ -342,7 +342,7 @@ Cache::forever('key', 'value');
 ```
 
 > [!NOTE]
-> 如果您使用 Memcached 驅動程式，當快取達到其大小限制時，以「永久」方式儲存的項目可能會被移除。
+> 如果您使用 Memcached 驅動程式，當快取達到其大小限制時，可能會移除以「永久」方式儲存的項目。
 
 <a name="removing-items-from-the-cache"></a>
 ### 從快取移除項目
@@ -737,7 +737,7 @@ Cache::extend('mongo', function (Application $app) {
 <a name="registering-the-driver"></a>
 ### 註冊驅動程式
 
-若要向 Laravel 註冊自訂快取驅動程式，我們將使用 `Cache` 門面上的 `extend` 方法。由於其他服務提供者可能會在其 `boot` 方法中嘗試讀取快取值，因此我們會在 `booting` 回呼中註冊自訂驅動程式。透過使用 `booting` 回呼，我們可以確保自訂驅動程式會在應用程式服務提供者的 `boot` 方法被呼叫之前、且在所有的服務提供者的 `register` 方法被呼叫之後完成註冊。我們會在應用程式的 `App\Providers\AppServiceProvider` 類別的 `register` 方法中註冊我們的 `booting` 回呼：
+若要向 Laravel 註冊自訂快取驅動程式，我們將使用 `Cache` 門面上的 `extend` 方法。由於其他服務提供者可能會在其 `boot` 方法中嘗試讀取快取值，因此我們會在 `booting` 回呼中註冊自訂驅動程式。透過使用 `booting` 回呼，我們可以確保自訂驅動程式會在呼叫應用程式服務提供者的 `boot` 方法之前、且在呼叫所有服務提供者的 `register` 方法之後完成註冊。我們會在應用程式的 `App\Providers\AppServiceProvider` 類別的 `register` 方法中註冊我們的 `booting` 回呼：
 
 ```php
 <?php

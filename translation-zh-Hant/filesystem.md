@@ -575,7 +575,7 @@ $path = Storage::putFile('photos', new File('/path/to/photo'));
 $path = Storage::putFileAs('photos', new File('/path/to/photo'), 'photo.jpg');
 ```
 
-關於 `putFile` 方法，有幾件重要的事需要注意。請注意，我們只指定了目錄名稱，而沒有指定檔名。根據預設，`putFile` 方法會產生唯一的 ID 作為檔名。檔案的副檔名會透過檢查檔案的 MIME 類型來決定。`putFile` 方法會傳回檔案的路徑，以便您將包含所產生檔名的路徑儲存在資料庫中。
+使用 `putFile` 方法時有幾點要注意：我們只指定了目錄名稱，而沒有指定檔名。根據預設，`putFile` 方法會產生唯一的 ID 作為檔名。檔案的副檔名會透過檢查檔案的 MIME 類型來決定。`putFile` 方法會傳回檔案的路徑，以便您將包含所產生檔名的路徑儲存在資料庫中。
 
 `putFile` 與 `putFileAs` 方法也接受一個引數來指定所儲存檔案的「可見性」。如果您將檔案儲存在像是 Amazon S3 的雲端磁碟上，並希望該檔案可透過產生的 URL 公開存取，這會特別有用：
 

@@ -420,7 +420,7 @@ Exceptions::assertNothingReported();
 $response = $this->withoutExceptionHandling()->get('/');
 ```
 
-此外，如果您想確保應用程式未使用由 PHP 語言或您的應用程式所使用的程式庫所淘汰的功能，可以在發出請求之前呼叫 `withoutDeprecationHandling` 方法。停用淘汰處理時，淘汰警告會轉換為例外，因而導致測試失敗：
+此外，如果您想確保應用程式未使用 PHP 語言或應用程式目前使用的程式庫所淘汰的功能，可以在發出請求之前呼叫 `withoutDeprecationHandling` 方法。停用淘汰處理時，淘汰警告會轉換為例外，因而導致測試失敗：
 
 ```php
 $response = $this->withoutDeprecationHandling()->get('/');

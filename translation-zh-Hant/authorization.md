@@ -80,7 +80,7 @@ public function boot(): void
 <a name="authorizing-actions-via-gates"></a>
 ### 授權動作
 
-若要使用閘道授權動作，您應該使用 `Gate` 門面提供的 `allows` 或 `denies` 方法。請注意，您不需要將目前通過身分驗證的使用者傳遞給這些方法。Laravel 會自動負責將使用者傳入閘道閉包。典型的做法是在應用程式的控制器中，於執行需要授權的動作之前呼叫閘道授權方法：
+若要使用閘道授權動作，您應該使用 `Gate` 門面提供的 `allows` 或 `denies` 方法。您不需要將目前通過身分驗證的使用者傳遞給這些方法。Laravel 會自動負責將使用者傳入閘道閉包。典型的做法是在應用程式的控制器中，於執行需要授權的動作之前呼叫閘道授權方法：
 
 ```php
 <?php
@@ -254,7 +254,7 @@ Gate::before(function (User $user, string $ability) {
 });
 ```
 
-若 `before` 閉包傳回非 null 的結果，該結果就會被視為授權檢查的結果。
+若 `before` 閉包傳回非 null 的結果，該結果就視為授權檢查的結果。
 
 您可以使用 `after` 方法來定義一個會在所有其他授權檢查之後執行的閉包：
 
@@ -312,7 +312,7 @@ php artisan make:policy PostPolicy --model=Post
 <a name="policy-discovery"></a>
 #### 原則探索
 
-依照預設，只要模型與原則遵循 Laravel 的標準命名慣例，Laravel 就會自動探索原則。具體而言，原則必須位於包含您模型的目錄或其上層目錄中的 `Policies` 目錄。因此，舉例來說，模型可以放在 `app/Models` 目錄中，而原則可以放在 `app/Policies` 目錄中。在這種情況下，Laravel 會先檢查 `app/Models/Policies`，再檢查 `app/Policies` 中的原則。此外，原則名稱必須與模型名稱相符，並帶有 `Policy` 後綴。因此，`User` 模型會對應到 `UserPolicy` 原則類別。
+依照預設，只要模型與原則遵循 Laravel 的標準命名慣例，Laravel 就會自動探索原則。具體而言，原則必須位於包含您模型的目錄或其上層目錄中的 `Policies` 目錄。舉例來說，模型可以放在 `app/Models` 目錄中，而原則可以放在 `app/Policies` 目錄中。在這種情況下，Laravel 會先檢查 `app/Models/Policies`，再檢查 `app/Policies` 中的原則。原則名稱必須與模型名稱相符，並帶有 `Policy` 後綴；`User` 模型就會對應到 `UserPolicy` 原則類別。
 
 如果您想要定義自己的原則探索邏輯，您可以使用 `Gate::guessPolicyNamesUsing` 方法來註冊自訂的原則探索回呼。通常，此方法應該從應用程式的 `AppServiceProvider` 的 `boot` 方法中呼叫：
 
@@ -829,7 +829,7 @@ public function update(Request $request, Post $post): RedirectResponse
 <a name="authorization-and-inertia"></a>
 ## 授權與 Inertia
 
-雖然授權一律必須在伺服器端處理，但為前端應用程式提供授權資料通常會很方便，以便正確渲染應用程式的 UI。Laravel 並未定義將授權資訊提供給由 Inertia 驅動的前端的必要慣例。
+雖然授權一律必須在伺服器端處理，但為前端應用程式提供授權資料通常會很方便，以便正確渲染應用程式的 UI。Laravel 並未定義必要慣例，說明如何將授權資訊提供給 Inertia 驅動的前端。
 
 不過，如果您使用 Laravel 其中一個以 Inertia 為基礎的[入門套件](/docs/{{version}}/starter-kits)，您的應用程式已經包含 `HandleInertiaRequests` 中介層。在此中介層的 `share` 方法中，您可以傳回將提供給應用程式中所有 Inertia 頁面的共用資料。這些共用資料可以作為定義使用者授權資訊的便利位置：
 

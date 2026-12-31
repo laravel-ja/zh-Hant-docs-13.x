@@ -548,7 +548,7 @@ php artisan converse:list
 php artisan converse:chat support
 ```
 
-若要以您應用程式的使用者身分聊天，請將使用者的 ID 傳給 `--user`。Converse 會透過機器人 `web` 連線上設定的守衛，或您應用程式的預設守衛來載入該使用者；若您已定義[使用者解析器](#identifying-web-users)，也會先讓它處理。每個機器人事件的 `user` 方法會傳回該使用者，而代理機器人會以它的 [`$participant`](#agent-bots) 接收到該使用者，就像在 `web` 連線上時一樣：
+若要以您應用程式的使用者身分聊天，請將使用者的 ID 傳給 `--user`。Converse 會透過機器人 `web` 連線上設定的守衛，或您應用程式的預設守衛來載入該使用者；若您已定義[使用者解析器](#identifying-web-users)，也會先交由使用者解析器處理。每個機器人事件的 `user` 方法會傳回該使用者，而代理機器人會以它的 [`$participant`](#agent-bots) 接收到該使用者，就像在 `web` 連線上時一樣：
 
 ```shell
 php artisan converse:chat support --user=1
@@ -1065,7 +1065,7 @@ public function handleCommand(Command $command): void
 }
 ```
 
-由於每個平台對表情符號的命名方式不同，請使用 `is` 將回應與 `Emoji` 列舉成員進行比較：
+由於每個平台對表情符號的命名方式不同，請使用 `is` 比較回應與 `Emoji` 列舉成員：
 
 ```php
 use Laravel\Converse\BotEvents\Reaction;
@@ -1132,7 +1132,7 @@ Converse::agent('support', SupportAgent::class)
     ->middleware(RequireLinkedAccount::class);
 ```
 
-此中介層會捨棄來自未連結帳號者的事件，並改為傳送連結給他們。任何開啟該連結的人都會成為該平台帳號的擁有者，因此中介層只會在寄件者自己才能看到的地方傳送它：在使用者所傳訊息的直接訊息中、在 Slack 上以暫時性訊息傳送，或在 Telegram 上以直接訊息傳送。當機器人無法先主動向 Telegram 使用者傳訊時，它會請該使用者先傳送直接訊息給它。在使用者完成連結之前，機器人會持續提供相同的連結。來自其他機器人與 Telegram 頻道的事件無法連結，因此中介層會捨棄它們而不傳送連結。此中介層不適用於網頁聊天或終端機，在那裡由[連線的守衛與訪客設定](#web-chat)決定誰可以聊天，而 `account` 方法會傳回 `null`。
+此中介層會捨棄來自未連結帳號者的事件，並改為傳送連結給他們。任何開啟該連結的人都會成為該平台帳號的擁有者，因此中介層只會在寄件者自己才能看到的地方傳送它：在使用者所傳訊息的直接訊息中、在 Slack 上以暫時性訊息傳送，或在 Telegram 上以直接訊息傳送。當機器人無法先主動向 Telegram 使用者傳訊時，它會請該使用者先傳送直接訊息給它。在使用者完成連結之前，機器人會持續提供相同的連結。來自其他機器人與 Telegram 頻道的事件無法連結，因此中介層會捨棄這些事件而不傳送連結。此中介層不適用於網頁聊天或終端機，在那裡由[連線的守衛與訪客設定](#web-chat)決定誰可以聊天，而 `account` 方法會傳回 `null`。
 
 該連結會在您的應用程式中開啟一個確認頁面，並受 `web` 與 `auth` 中介層保護。與 [Laravel Fortify](/docs/{{version}}/fortify) 相同，Converse 並未隨附此頁面，因此您應使用 `linkAccountView` 方法告知 Converse 如何渲染它，通常是在應用程式 `AppServiceProvider` 的 `boot` 方法中。該閉包會收到描述平台帳號的 `PendingLink`：
 
@@ -1175,7 +1175,7 @@ GitHub 的登入名稱可能會變更，而新使用者之後可能採用別人�
 <a name="linking-accounts-from-your-application"></a>
 #### 從您的應用程式連結帳號
 
-使用者也可以從您的應用程式開始連結，例如從設定頁面。`linkCode` 方法會為指定的使用者與連線建立短期的代碼：
+使用者也可以從您的應用程式開始連結，例如從設定頁面。`linkCode` 方法會為指定的使用者與連線建立短期的驗證碼：
 
 ```php
 use Laravel\Converse\Facades\Converse;
@@ -1297,7 +1297,7 @@ Converse::bot('support')
 <a name="sending-messages"></a>
 ### 傳送訊息
 
-以字串、`Markdown` 執行個體或[卡片](#cards)呼叫 `send`。它會傳回 `SentMessage` 執行個體：
+以字串、`Markdown` 執行個體或[卡片](#cards)呼叫 `send`。此方法會傳回 `SentMessage` 執行個體：
 
 ```php
 use Laravel\Converse\Markdown;

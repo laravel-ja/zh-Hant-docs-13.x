@@ -555,7 +555,7 @@ public function boot(): void
 }
 ```
 
-Laravel 的複數化工具支援[多種不同的語言，您可以根據需求進行設定](/docs/{{version}}/localization#pluralization-language)。自訂動詞與複數化語言後，像是 `Route::resource('publicacion', PublicacionController::class)` 這樣的資源路由註冊會產生下列 URI：
+Laravel 的複數化工具支援[多種不同的語言，您可以依需求設定](/docs/{{version}}/localization#pluralization-language)。自訂動詞與複數化語言後，像是 `Route::resource('publicacion', PublicacionController::class)` 這樣的資源路由註冊會產生下列 URI：
 
 ```text
 /publicacion/crear

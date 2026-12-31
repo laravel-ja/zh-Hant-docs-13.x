@@ -219,7 +219,7 @@ Fortify::authenticateThrough(function (Request $request) {
 
 #### 身分驗證節流
 
-根據預設，Fortify 會使用 `EnsureLoginIsNotThrottled` 中介層對身分驗證嘗試進行節流。此中介層會以使用者名稱與 IP 位址的組合為基準，對嘗試進行節流。
+根據預設，Fortify 會使用 `EnsureLoginIsNotThrottled` 中介層節流身分驗證嘗試。此中介層會以使用者名稱與 IP 位址的組合為基準節流嘗試。
 
 有些應用程式可能需要以不同方式對身分驗證嘗試進行節流，例如僅依 IP 位址進行節流。因此，Fortify 允許您透過 `fortify.limiters.login` 設定選項指定自己的[速率限制器](/docs/{{version}}/routing#rate-limiting)。
 

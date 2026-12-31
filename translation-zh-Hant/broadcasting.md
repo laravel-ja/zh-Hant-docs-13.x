@@ -245,7 +245,7 @@ MERCURE_PUBLIC_URL=https://mercure.example.com/.well-known/mercure
 MERCURE_JWT_SECRET=<your-mercure-jwt-secret>
 ```
 
-`MERCURE_URL` 值是 Laravel 用來發佈更新的 URL，而 `MERCURE_PUBLIC_URL` 則是瀏覽器用戶端用來訂閱的 URL。您的 Mercure Hub 必須以相同的 JWT 密鑰進行設定。
+`MERCURE_URL` 值是 Laravel 用來發佈更新的 URL，而 `MERCURE_PUBLIC_URL` 則是瀏覽器用戶端用來訂閱的 URL。您的 Mercure Hub 必須使用相同的 JWT 密鑰設定。
 
 若要使用[端對端加密私人頻道](#encrypted-private-channels)，請設定 32 位元組的 `MERCURE_ENCRYPTION_KEY` 環境變數：
 
@@ -640,7 +640,7 @@ Laravel 的事件廣播可讓您使用以驅動程式為基礎的方式，將伺
 <a name="using-example-application"></a>
 ### 使用範例應用程式
 
-在深入事件廣播的各個元件之前，讓我們以電子商務商店為例進行高層次概覽。
+在深入事件廣播的各個元件之前，我們以電子商務商店為例，做一次高層次概覽。
 
 在我們的應用程式中，假設有一個頁面可讓使用者檢視其訂單的出貨狀態。我們也假設當應用程式處理出貨狀態更新時，會觸發 `OrderShipmentStatusUpdated` 事件：
 
@@ -653,7 +653,7 @@ OrderShipmentStatusUpdated::dispatch($order);
 <a name="the-shouldbroadcast-interface"></a>
 #### `ShouldBroadcast` 介面
 
-當使用者正在檢視其中一筆訂單時，我們不希望他們必須重新整理頁面才能看到狀態更新。相反地，我們希望在更新建立時就廣播給應用程式。因此，我們需要在 `OrderShipmentStatusUpdated` 事件上加上 `ShouldBroadcast` 介面。這會指示 Laravel 在事件觸發時進行廣播：
+當使用者正在檢視其中一筆訂單時，我們不希望他們必須重新整理頁面才能看到狀態更新。相反地，我們希望在更新建立時就廣播給應用程式。因此，我們需要在 `OrderShipmentStatusUpdated` 事件上加上 `ShouldBroadcast` 介面。這會指示 Laravel 在事件觸發時廣播：
 
 ```php
 <?php
@@ -1018,7 +1018,7 @@ Broadcast::channel('orders.{order}', function (User $user, Order $order) {
 <a name="authorization-callback-authentication"></a>
 #### 授權回呼身分驗證
 
-私人與在場廣播頻道會透過應用程式的預設身分驗證守衛來驗證目前的使用者。如果使用者未通過身分驗證，頻道授權會自動被拒絕，且授權回呼永遠不會執行。不過，您可以在必要時指派多個自訂守衛來驗證傳入的請求：
+私人與在場廣播頻道會透過應用程式的預設身分驗證守衛來驗證目前的使用者。如果使用者未通過身分驗證，會自動拒絕頻道授權，且授權回呼永遠不會執行。不過，您可以在必要時指派多個自訂守衛來驗證傳入的請求：
 
 ```php
 Broadcast::channel('channel', function () {
@@ -1790,7 +1790,7 @@ class Post extends Model
 }
 ```
 
-一旦您的模型包含此 trait 並定義其廣播頻道後，當模型執行個體被建立、更新、刪除、丟進垃圾桶或還原時，就會開始自動廣播事件。
+一旦您的模型包含此 trait 並定義其廣播頻道後，當模型執行個體建立、更新、刪除、丟進垃圾桶或還原時，就會開始自動廣播事件。
 
 此外，您可能已經注意到 `broadcastOn` 方法接收一個字串 `$event` 引數。此引數包含模型上發生的事件類型，其值會是 `created`、`updated`、`deleted`、`trashed` 或 `restored`。透過檢查此變數的值，您可以判斷模型應該為特定事件廣播到哪些頻道（如果有）：
 

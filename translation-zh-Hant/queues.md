@@ -262,7 +262,7 @@ class ProcessPodcast implements ShouldQueue
 <a name="handle-method-dependency-injection"></a>
 #### `handle` 方法相依性注入
 
-`handle` 方法會在佇列處理該任務時被叫用。請注意，我們可以在任務的 `handle` 方法上以型別提示宣告相依性。Laravel [服務容器](/docs/{{version}}/container) 會自動注入這些相依性。
+佇列處理該任務時會叫用 `handle` 方法。請注意，我們可以在任務的 `handle` 方法上以型別提示宣告相依性。Laravel [服務容器](/docs/{{version}}/container) 會自動注入這些相依性。
 
 如果您想完全控制容器如何將相依性注入 `handle` 方法，您可以使用容器的 `bindMethod` 方法。`bindMethod` 方法接受一個回呼，該回呼會收到任務與容器。在回呼中，您可以自由地以任何方式叫用 `handle` 方法。通常，您應該在 `App\Providers\AppServiceProvider` [服務提供者](/docs/{{version}}/providers) 的 `boot` 方法中呼叫此方法：
 

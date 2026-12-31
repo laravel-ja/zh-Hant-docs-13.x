@@ -11,7 +11,7 @@
 <a name="introduction"></a>
 ## 簡介
 
-[MongoDB](https://www.mongodb.com/resources/products/fundamentals/why-use-mongodb) 是最受歡迎的 NoSQL 文件導向資料庫之一，因具備高寫入負載（適用於分析或 IoT）與高可用性（易於設定具自動容錯移轉的複本集）而廣受採用。它也能輕鬆地為資料庫分片以實現水平擴充，並擁有強大的查詢語言，可用於執行彙總、文字搜尋或地理空間查詢。
+[MongoDB](https://www.mongodb.com/resources/products/fundamentals/why-use-mongodb) 是廣受歡迎的 NoSQL 文件導向資料庫，因具備高寫入負載（適用於分析或 IoT）與高可用性（易於設定具自動容錯移轉的複本集）而廣受採用。它也能輕鬆地為資料庫分片以實現水平擴充，並擁有強大的查詢語言，可用於執行彙總、文字搜尋或地理空間查詢。
 
 MongoDB 資料庫不會像 SQL 資料庫那樣將資料儲存在由資料列或欄位組成的資料表中，而是將每筆記錄儲存為以 BSON（資料的二進位表示法）描述的文件。應用程式接著便能以 JSON 格式擷取這些資訊。它支援種類繁多的資料類型，包括文件、陣列、內嵌文件與二進位資料。
 

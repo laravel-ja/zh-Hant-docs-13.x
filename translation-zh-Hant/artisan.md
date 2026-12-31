@@ -127,7 +127,7 @@ php artisan make:command SendEmails
 
 產生指令後，您應該使用 `Signature` 與 `Description` 屬性來定義指令的簽章與說明。`Signature` 屬性也可讓您定義[指令的預期輸入](#defining-input-expectations)。當您的指令被執行時，會呼叫 `handle` 方法。您可以將指令的邏輯放在這個方法中。
 
-讓我們看一個指令的範例。請注意，我們可以透過指令的 `handle` 方法要求任何我們需要的相依性。Laravel [服務容器](/docs/{{version}}/container) 會自動注入在此方法簽章中以型別提示的所有相依性：
+以下是一個指令的範例。我們可以透過指令的 `handle` 方法要求任何需要的相依性。Laravel [服務容器](/docs/{{version}}/container) 會自動注入在此方法簽章中以型別提示的所有相依性：
 
 ```php
 <?php
@@ -192,7 +192,7 @@ Artisan::command('mail:send {user}', function (string $user) {
 <a name="type-hinting-dependencies"></a>
 #### 以型別提示相依性
 
-除了接收指令的引數與選項之外，指令閉包也可以對您想從[服務容器](/docs/{{version}}/container)解析的額外相依性進行型別提示：
+除了接收指令的引數與選項之外，指令閉包也可以透過型別提示宣告想從[服務容器](/docs/{{version}}/container)解析的額外相依性：
 
 ```php
 use App\Models\User;
@@ -784,7 +784,7 @@ use App\Domain\Orders\Commands\SendEmails;
 <a name="programmatically-executing-commands"></a>
 ## 以程式設計方式執行指令
 
-有時您可能希望在 CLI 之外執行 Artisan 指令。例如，您可能希望從路由或控制器執行 Artisan 指令。您可以透過 `Artisan` 門面上的 `call` 方法來達成。`call` 方法接受指令的簽章名稱或類別名稱作為第一個引數，以及指令參數的陣列作為第二個引數。它會傳回結束代碼：
+有時您可能希望在 CLI 之外執行 Artisan 指令。例如，您可能希望從路由或控制器執行 Artisan 指令。您可以透過 `Artisan` 門面上的 `call` 方法來達成。`call` 方法接受指令的簽章名稱或類別名稱作為第一個引數，以及指令參數的陣列作為第二個引數。此方法會傳回結束代碼：
 
 ```php
 use Illuminate\Support\Facades\Artisan;
@@ -923,7 +923,7 @@ $this->trap([SIGTERM, SIGQUIT], function (int $signal) {
 php artisan dev
 ```
 
-在底層，`dev` 指令使用 `@laravel/multiplex` npm 套件來管理這些處理程序，為每個處理程序提供自己的分頁，並具備可搜尋、可捲動的輸出。每個處理程序都有標籤與色彩編碼，讓您可以輕鬆區分它們。如果處理程序當機，它會自動重新啟動，而當您結束時，所有輸出都會寫回您的終端機，因此不會遺失任何內容。
+在底層，`dev` 指令使用 `@laravel/multiplex` npm 套件來管理這些處理程序，為每個處理程序提供自己的分頁，並具備可搜尋、可捲動的輸出。每個處理程序都有標籤與色彩編碼，讓您可以輕鬆區分各處理程序。如果處理程序當機，它會自動重新啟動，而當您結束時，所有輸出都會寫回您的終端機，因此不會遺失任何內容。
 
 > [!NOTE]
 > `dev` 指令需要 Node 22.13 或更新版本。在 Windows 上，它會改為使用 `concurrently` npm 套件，且無法使用分頁介面。
@@ -994,7 +994,7 @@ php artisan dev:list
 <a name="restarting-failed-processes"></a>
 #### 重新啟動失敗的處理程序
 
-如果處理程序當機，Laravel 會在短暫延遲後重新啟動它，最多五次，之後才將其標記為失敗。在啟動後一秒內就停止的處理程序不會重新啟動，因為它很可能從一開始就沒有成功啟動。使用 `r` 手動重新啟動處理程序會重設計數器。
+如果處理程序當機，Laravel 會在短暫延遲後重新啟動該處理程序，最多五次，之後才將其標記為失敗。在啟動後一秒內就停止的處理程序不會重新啟動，因為它很可能從一開始就沒有成功啟動。使用 `r` 手動重新啟動處理程序會重設計數器。
 
 您可以使用 `--no-restart` 選項，在單次執行中停用此行為：
 

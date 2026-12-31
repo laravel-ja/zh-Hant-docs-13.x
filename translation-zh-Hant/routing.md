@@ -75,7 +75,7 @@ Route::get('/user', function (Request $request) {
 
 當然，您可以自由地在應該公開存取的路由上省略 `auth:sanctum` 中介層。
 
-`routes/api.php` 中的路由是無狀態的，並被指派到 `api` [中介層群組](/docs/{{version}}/middleware#laravels-default-middleware-groups)。此外，這些路由會自動套用 `/api` URI 前綴，因此您不需要手動為檔案中的每個路由套用此前綴。您可以透過修改應用程式的 `bootstrap/app.php` 檔案來變更前綴：
+`routes/api.php` 中的路由是無狀態的，並指派到 `api` [中介層群組](/docs/{{version}}/middleware#laravels-default-middleware-groups)。此外，這些路由會自動套用 `/api` URI 前綴，因此您不需要手動為檔案中的每個路由套用此前綴。您可以透過修改應用程式的 `bootstrap/app.php` 檔案來變更前綴：
 
 ```php
 ->withRouting(

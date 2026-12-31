@@ -2059,7 +2059,7 @@ use Laravel\Mcp\Client;
 $client = Client::web('https://api.githubcopilot.com/mcp/');
 ```
 
-若要連線到以命令形式執行的本機 MCP 伺服器，請使用 `Client::local` 方法，並提供啟動伺服器所需的命令與任何引數：
+若要連線到以指令形式執行的本機 MCP 伺服器，請使用 `Client::local` 方法，並提供啟動伺服器所需的指令與任何引數：
 
 ```php
 use Laravel\Mcp\Client;

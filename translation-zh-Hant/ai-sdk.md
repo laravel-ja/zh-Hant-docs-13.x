@@ -284,7 +284,7 @@ $response = (new SalesCoach)->prompt('Analyze this sales transcript...', provide
 ]);
 ```
 
-當代理應該一律使用隨選服務提供者時，您可以從代理的 `provider` 方法回傳該服務提供者。由於服務提供者會在代理被使用時重新建構，這種做法也很適合[佇列處理](#queueing)的代理：
+若代理一律使用隨選服務提供者，可從代理的 `provider` 方法回傳該服務提供者。由於服務提供者會在代理被使用時重新建構，這種做法也很適合[佇列處理](#queueing)的代理：
 
 ```php
 use Laravel\Ai\Ai;
@@ -614,7 +614,7 @@ $response->assistantMessageId;
 ],
 ```
 
-當停用 AI 產生的對話標題時，會改用初始提示的截斷版本作為對話的標題。
+停用 AI 產生的對話標題後，會改用初始提示的截斷版本作為對話的標題。
 
 <a name="conversation-participants"></a>
 #### 對話參與者
@@ -1046,7 +1046,7 @@ foreach ($stream as $event) {
 }
 ```
 
-或者，您可以呼叫代理的 `broadcastOnQueue` 方法，將代理作業排入佇列，並在串流事件可用時進行廣播：
+或者，您可以呼叫代理的 `broadcastOnQueue` 方法，將代理作業排入佇列，並在串流事件可用時廣播：
 
 ```php
 (new SalesCoach)->broadcastOnQueue(
@@ -1096,7 +1096,7 @@ class SearchAgent implements Agent, HasTools
 }
 ```
 
-被排除的事件永遠不會被廣播，但仍會保存到 `agent_conversation_messages` 資料表，因此您的前端可以在串流完成後載入完整的工具資料。這對佇列式（`broadcastOnQueue`）與同步式（`broadcast` / `broadcastNow`）廣播都有效。
+排除的事件永遠不會廣播，但仍會保存到 `agent_conversation_messages` 資料表，因此您的前端可以在串流完成後載入完整的工具資料。這對佇列式（`broadcastOnQueue`）與同步式（`broadcast` / `broadcastNow`）廣播都有效。
 
 <a name="queueing"></a>
 ### 佇列處理
@@ -1362,7 +1362,7 @@ new ToolSearch(tools: [new SearchInvoices], strategy: 'bm25'),
 ```
 
 > [!WARNING]
-> 不支援工具搜尋的服務提供者會擲出例外，而不是默默丟棄延遲載入的工具。此外，Anthropic 要求至少有一個工具需在 `ToolSearch` 包裝之外提供。
+> 不支援工具搜尋的服務提供者會擲出例外，而不是默默丟棄延遲載入的工具。Anthropic 也要求至少有一個工具需在 `ToolSearch` 包裝之外提供。
 
 <a name="file-storage-tools"></a>
 ### 檔案儲存工具
@@ -1745,7 +1745,7 @@ foreach ($stream as $event) {
 <a name="middleware"></a>
 ### 中介層
 
-代理支援中介層，讓您能在每個產生步驟傳送給服務提供者之前攔截並修改它。中介層每個步驟會被叫用一次，因此需要三個步驟的執行會叫用它三次。中介層可以使用 `make:agent-middleware` Artisan 指令建立：
+代理支援中介層，讓您能在每個產生步驟傳送給服務提供者之前攔截並修改該步驟。每個步驟會叫用中介層一次，因此需要三個步驟的執行會叫用三次。中介層可以使用 `make:agent-middleware` Artisan 指令建立：
 
 ```shell
 php artisan make:agent-middleware LogPrompts
@@ -2125,7 +2125,7 @@ class SalesCoach implements Agent
 
 或者，可以透過最上層的 `cache_control` [服務提供者選項](#provider-options)啟用 Anthropic 的自動快取。這會在請求的最後一個區塊之後放置單一中斷點，因此中斷點會隨著對話成長而前進，且每一輪都會從快取讀取先前的輪次。兩種機制可以併用。
 
-`CacheMessages` 屬性是自動快取的屬性版做法。它會在最後一則訊息之後放置中斷點，讓中斷點隨著對話成長而前進，並接受選填的 `'1h'` TTL。`anthropic`、`bedrock` 與 `openrouter` 服務提供者支援它：
+`CacheMessages` 屬性是自動快取的屬性版做法。此屬性會在最後一則訊息之後放置中斷點，讓中斷點隨著對話成長而前進，並接受選填的 `'1h'` TTL。`anthropic`、`bedrock` 與 `openrouter` 服務提供者都支援此屬性：
 
 ```php
 use Laravel\Ai\Attributes\CacheMessages;
@@ -2217,7 +2217,7 @@ protected function needsApproval(Request $request): Approval|bool
 }
 ```
 
-當從代理的 `tools` 方法傳回工具時，您可以覆寫該工具的核准要求：
+從代理的 `tools` 方法傳回工具時，可以覆寫該工具的核准要求：
 
 ```php
 public function tools(): iterable
@@ -2895,7 +2895,7 @@ $result['frustration']->probabilities;  // [0.12, 0.52, 0.36]
 
 提供給 `Boolean` 問題的判斷準則、提供給 `Choice` 問題的選項描述，以及提供給 `Score` 問題的等級，在單一句子不足以說明時都可以是陣列。`Choice` 問題至少需要兩個選項，而 `Score` 問題至少需要兩個等級。
 
-回應可以迭代、計數，並以陣列方式存取。此外，`answer` 方法可用來取得單一答案，而 `collect` 方法會將所有答案以[集合](/docs/{{version}}/collections)形式傳回：
+回應可以迭代、計數，並以陣列方式存取。`answer` 方法可用來取得單一答案，而 `collect` 方法會將所有答案以[集合](/docs/{{version}}/collections)形式傳回：
 
 ```php
 $result->answer('urgent');

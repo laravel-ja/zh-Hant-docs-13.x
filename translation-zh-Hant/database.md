@@ -447,7 +447,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="monitoring-cumulative-query-time"></a>
 ### 監控累計查詢時間
 
-現代網頁應用程式常見的效能瓶頸之一，是花費在查詢資料庫的時間。所幸，當應用程式在單一請求期間花費過多時間查詢資料庫時，Laravel 可以叫用您選擇的閉包或回呼。若要開始使用，請將查詢時間閾值（以毫秒為單位）與閉包提供給 `whenQueryingForLongerThan` 方法。您可以在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中叫用此方法：
+現代網頁應用程式經常把時間花在查詢資料庫，這是常見的效能瓶頸。所幸，當應用程式在單一請求期間花費過多時間查詢資料庫時，Laravel 可以叫用您選擇的閉包或回呼。若要開始使用，請將查詢時間閾值（以毫秒為單位）與閉包提供給 `whenQueryingForLongerThan` 方法。您可以在[服務提供者](/docs/{{version}}/providers)的 `boot` 方法中叫用此方法：
 
 ```php
 <?php

@@ -1168,7 +1168,7 @@ if ($user->subscription('default')->recurring()) {
 ```
 
 > [!WARNING]
-> 如果使用者有兩個相同類型的訂閱，`subscription` 方法一律會回傳最近的訂閱。例如，使用者可能會有兩筆類型為 `default` 的訂閱記錄；不過其中一筆可能是舊的已過期訂閱，而另一筆是目前作用中的訂閱。最近的訂閱一律會被回傳，而較舊的訂閱會保留在資料庫中以供歷史檢視。
+> 如果使用者有兩個相同類型的訂閱，`subscription` 方法一律會回傳最近的訂閱。例如，使用者可能會有兩筆類型為 `default` 的訂閱記錄；不過其中一筆可能是舊的已過期訂閱，而另一筆是目前作用中的訂閱。一律回傳最近的訂閱，而較舊的訂閱會保留在資料庫中以供歷史檢視。
 
 <a name="cancelled-subscription-status"></a>
 #### 已取消訂閱狀態
@@ -2602,7 +2602,7 @@ CASHIER_PAYMENT_NOTIFICATION=Laravel\Cashier\Notifications\ConfirmPayment
 為確保離線付款確認通知能夠傳送，請確認您的應用程式已[設定 Stripe webhook](#handling-stripe-webhooks)，且在 Stripe 控制面板中已啟用 `invoice.payment_action_required` webhook。此外，您的 `Billable` 模型也應使用 Laravel 的 `Illuminate\Notifications\Notifiable` trait。
 
 > [!WARNING]
-> 即使客戶是手動進行需要額外確認的付款，通知仍會發送。遺憾的是，Stripe 無法得知付款是手動完成還是「離線」完成。不過，如果客戶在已確認付款後造訪付款頁面，他們只會看到「付款成功」訊息。客戶不會被允許意外地確認同一筆付款兩次而產生意外重複收費。
+> 即使客戶是手動進行需要額外確認的付款，通知仍會發送。遺憾的是，Stripe 無法得知付款是手動完成還是「離線」完成。不過，如果客戶在已確認付款後造訪付款頁面，他們只會看到「付款成功」訊息。客戶無法意外地確認同一筆付款兩次而產生意外重複收費。
 
 <a name="stripe-sdk"></a>
 ## Stripe SDK

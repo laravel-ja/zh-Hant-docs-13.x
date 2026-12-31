@@ -206,7 +206,7 @@ resources/js/
 npx shadcn-svelte@latest add switch
 ```
 
-在此範例中，該命令會將 Switch 元件發佈至 `resources/js/components/ui/switch/switch.svelte`。元件發佈之後，您就可以在任何頁面中使用它：
+在此範例中，該指令會將 Switch 元件發佈至 `resources/js/components/ui/switch/switch.svelte`。元件發佈之後，您就可以在任何頁面中使用它：
 
 ```svelte
 <script lang="ts">
@@ -273,7 +273,7 @@ resources/js/
 npx shadcn-vue@latest add switch
 ```
 
-在此範例中，該命令會將 Switch 元件發佈至 `resources/js/components/ui/Switch.vue`。元件發佈之後，您就可以在任何頁面中使用它：
+在此範例中，該指令會將 Switch 元件發佈至 `resources/js/components/ui/Switch.vue`。元件發佈之後，您就可以在任何頁面中使用它：
 
 ```vue
 <script setup lang="ts">

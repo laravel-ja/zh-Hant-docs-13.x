@@ -82,11 +82,11 @@ Laravel 包含內建的身分驗證與工作階段服務，通常透過 `Auth` �
 <a name="laravels-api-authentication-services"></a>
 #### Laravel 的 API 身分驗證服務
 
-Laravel 提供兩個選用套件，協助您管理 API 權杖並驗證使用 API 權杖發出的請求：[Passport](/docs/{{version}}/passport) 與 [Sanctum](/docs/{{version}}/sanctum)。請注意，這些程式庫與 Laravel 內建的以 Cookie 為基礎的身分驗證程式庫並不互斥。這些程式庫主要著重於 API 權杖身分驗證，而內建的身分驗證服務則著重於以 Cookie 為基礎的瀏覽器身分驗證。許多應用程式會同時使用 Laravel 內建的以 Cookie 為基礎的身分驗證服務，以及 Laravel 的其中一個 API 身分驗證套件。
+Laravel 提供兩個選用套件，協助您管理 API 權杖並驗證使用 API 權杖發出的請求：[Passport](/docs/{{version}}/passport) 與 [Sanctum](/docs/{{version}}/sanctum)。這些程式庫與 Laravel 內建的以 Cookie 為基礎的身分驗證程式庫並不互斥。這些程式庫主要著重於 API 權杖身分驗證，而內建的身分驗證服務則著重於以 Cookie 為基礎的瀏覽器身分驗證。許多應用程式會同時使用 Laravel 內建的以 Cookie 為基礎的身分驗證服務，以及 Laravel 的其中一個 API 身分驗證套件。
 
 **Passport**
 
-Passport 是 OAuth2 身分驗證服務提供者，提供各種 OAuth2「授予類型」，讓您能簽發各種類型的權杖。一般而言，這是一個穩健且複雜的 API 身分驗證套件。然而，大多數應用程式不需要 OAuth2 規格所提供的複雜功能，這些功能可能會讓使用者與開發人員感到困惑。此外，開發人員長久以來一直對如何使用像 Passport 這類 OAuth2 身分驗證服務提供者來驗證 SPA 應用程式或行動應用程式感到困惑。
+Passport 是 OAuth2 身分驗證服務提供者，提供各種 OAuth2「授予類型」，讓您能簽發各種類型的權杖。一般而言，這是一個穩健且複雜的 API 身分驗證套件；但大多數應用程式不需要 OAuth2 規格提供的複雜功能，這些功能可能會讓使用者與開發人員感到困惑。開發人員長久以來也一直對如何使用像 Passport 這類 OAuth2 身分驗證服務提供者來驗證 SPA 應用程式或行動應用程式感到困惑。
 
 **Sanctum**
 
@@ -278,7 +278,7 @@ class LoginController extends Controller
 }
 ```
 
-`attempt` 方法接受鍵 / 值對的陣列作為其第一個引數。陣列中的值將用於在您的資料庫資料表中尋找使用者。因此，在上述範例中，系統會依 `email` 欄位的值來取得使用者。如果找到使用者，儲存在資料庫中的雜湊密碼將與透過陣列傳遞給方法的 `password` 值進行比較。您不應對傳入請求的 `password` 值進行雜湊，因為框架會在將該值與資料庫中的雜湊密碼比較之前自動進行雜湊。如果兩個雜湊密碼相符，將會為使用者啟動已驗證的工作階段。
+`attempt` 方法接受鍵 / 值對的陣列作為其第一個引數。陣列中的值將用於在您的資料庫資料表中尋找使用者。因此，在上述範例中，系統會依 `email` 欄位的值來取得使用者。如果找到使用者，儲存在資料庫中的雜湊密碼會與透過陣列傳遞給方法的 `password` 值比較。您不應雜湊傳入請求的 `password` 值，因為框架會在比較該值與資料庫中的雜湊密碼之前自動雜湊。如果兩個雜湊密碼相符，將會為使用者啟動已驗證的工作階段。
 
 請記住，Laravel 的身分驗證服務會依據身分驗證守衛的「服務提供者」設定，從您的資料庫中取得使用者。在預設的 `config/auth.php` 設定檔中，已指定 Eloquent 使用者服務提供者，並指示在取得使用者時使用 `App\Models\User` 模型。您可以依據應用程式的需求，在設定檔中變更這些值。
 
@@ -675,7 +675,7 @@ public function boot(): void
 ],
 ```
 
-最後，當您將身分驗證中介層指派給路由時，可以參照該守衛：
+最後，將身分驗證中介層指派給路由時，可以參照該守衛：
 
 ```php
 Route::middleware('auth:api')->group(function () {
@@ -768,7 +768,7 @@ interface UserProvider
 
 `retrieveByCredentials` 方法會接收在嘗試向應用程式進行身分驗證時，傳遞給 `Auth::attempt` 方法的憑證陣列。此方法接著應「查詢」底層的持續性儲存空間，找出符合這些憑證的使用者。通常，此方法會執行帶有「where」條件的查詢，搜尋「使用者名稱」符合 `$credentials['username']` 值的使用者記錄。此方法應傳回 `Authenticatable` 的實作。**此方法不應嘗試進行任何密碼驗證或身分驗證。**
 
-`validateCredentials` 方法應將指定的 `$user` 與 `$credentials` 進行比較，以驗證使用者。例如，此方法通常會使用 `Hash::check` 方法，將 `$user->getAuthPassword()` 的值與 `$credentials['password']` 的值進行比較。此方法應傳回 `true` 或 `false`，以指出密碼是否有效。
+`validateCredentials` 方法應比較指定的 `$user` 與 `$credentials`，以驗證使用者。例如，此方法通常會使用 `Hash::check` 方法，比較 `$user->getAuthPassword()` 的值與 `$credentials['password']` 的值。此方法應傳回 `true` 或 `false`，以指出密碼是否有效。
 
 如有需要且受支援，`rehashPasswordIfRequired` 方法應重新雜湊指定 `$user` 的密碼。例如，此方法通常會使用 `Hash::needsRehash` 方法，判斷 `$credentials['password']` 值是否需要重新雜湊。如果密碼需要重新雜湊，此方法應使用 `Hash::make` 方法重新雜湊密碼，並更新底層持續性儲存空間中的使用者記錄。
 

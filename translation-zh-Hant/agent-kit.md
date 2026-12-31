@@ -60,7 +60,7 @@ Agent Kit 沿用 Laravel 的[目錄結構](/docs/{{version}}/structure)，並針
 <a name="building-your-first-agent"></a>
 ## 建立您的第一個代理
 
-為了瞭解這些元件如何搭配運作，我們將建立一個會在 Slack 中回答問題的天氣代理。您會撰寫它的指示、給它一個查詢即時天氣資料的工具、在終端機中與它聊天、以評估驗證它的回答，然後將它連線到 Slack。
+為了瞭解這些元件如何搭配運作，我們將建立一個會在 Slack 中回答問題的天氣代理。您會撰寫代理的指示、提供一個查詢即時天氣資料的工具、在終端機中與代理聊天、以評估驗證代理的回答，然後將代理連線到 Slack。
 
 <a name="writing-the-instructions"></a>
 ### 撰寫指示
@@ -144,7 +144,7 @@ public function instructions(): Stringable|string
 php artisan make:tool CurrentWeatherTool
 ```
 
-每個工具都定義三個方法：`description` 說明工具的功能、`schema` 宣告它接受的引數，而 `handle` 會在模型呼叫它時執行。此工具會從 [Open-Meteo](https://open-meteo.com) 擷取即時天氣資料，該服務免費且不需要 API 金鑰。請將 `app/Ai/Tools/CurrentWeatherTool.php` 的內容取代為下列程式碼：
+每個工具都定義三個方法：`description` 說明工具的功能、`schema` 宣告工具接受的引數，而 `handle` 會在模型呼叫工具時執行。此工具會從 [Open-Meteo](https://open-meteo.com) 擷取即時天氣資料，該服務免費且不需要 API 金鑰。請將 `app/Ai/Tools/CurrentWeatherTool.php` 的內容取代為下列程式碼：
 
 ```php
 <?php
@@ -283,7 +283,7 @@ php artisan converse:list
 php artisan converse:chat weather
 ```
 
-提出一個與天氣有關的問題。當代理回應時，終端機會印出每個工具呼叫及其輸出，然後是代理的回覆、詞元數量與經過時間：
+提出一個與天氣有關的問題。代理回應時，終端機會印出每個工具呼叫及其輸出，然後是代理的回覆、詞元數量與經過時間：
 
 ```text
  ┌ You ─────────────────────────────────────────────────────────┐

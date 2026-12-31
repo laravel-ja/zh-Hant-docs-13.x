@@ -150,7 +150,7 @@ php artisan env:encrypt --key=3UVsEgGVK36XN82KKeyLFMhvosbZN1aF
 ```
 
 > [!NOTE]
-> 所提供金鑰的長度應與所使用的加密演算法所需的金鑰長度相符。根據預設，Laravel 會使用 `AES-256-CBC` 加密演算法，它需要 32 個字元的金鑰。您可以自由使用 Laravel [加密器](/docs/{{version}}/encryption)支援的任何加密演算法，只需在叫用指令時傳遞 `--cipher` 選項即可。
+> 所提供金鑰的長度應符合加密演算法的金鑰長度要求。根據預設，Laravel 會使用 `AES-256-CBC` 加密演算法，它需要 32 個字元的金鑰。您可以自由使用 Laravel [加密器](/docs/{{version}}/encryption)支援的任何加密演算法，只需在叫用指令時傳遞 `--cipher` 選項即可。
 
 如果您的應用程式有多個環境檔案，例如 `.env` 與 `.env.staging`，您可以透過 `--env` 選項提供環境名稱，指定應加密的環境檔案：
 

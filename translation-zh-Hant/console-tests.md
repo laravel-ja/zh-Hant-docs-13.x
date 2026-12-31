@@ -13,7 +13,7 @@
 <a name="success-failure-expectations"></a>
 ## 成功 / 失敗預期
 
-首先，讓我們探討如何針對 Artisan 指令的結束代碼進行斷言。為了達成這一點，我們將使用 `artisan` 方法從測試中叫用 Artisan 指令。接著，我們將使用 `assertExitCode` 方法來斷言該指令以指定的結束代碼完成：
+首先，我們來探討如何斷言 Artisan 指令的結束代碼。為此，我們會使用 `artisan` 方法從測試中叫用 Artisan 指令。接著，我們將使用 `assertExitCode` 方法來斷言該指令以指定的結束代碼完成：
 
 ```php tab=Pest
 test('console command', function () {

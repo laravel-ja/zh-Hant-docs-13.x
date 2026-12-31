@@ -311,4 +311,4 @@ class EventTest extends TestCase
 }
 ```
 
-如果您的測試依賴不同的[動態探索到的監聽器](/docs/{{version}}/events#dynamic-event-discovery)，請勿在這些測試中使用此 trait，讓 Laravel 每次都重新探索它們的監聽器。
+如果您的測試依賴不同的[動態探索監聽器](/docs/{{version}}/events#dynamic-event-discovery)，請勿在這些測試中使用此 trait，讓 Laravel 每次都重新探索監聽器。

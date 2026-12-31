@@ -397,7 +397,7 @@ Remember that all money values are stored as integer cents, never as floats.
 
 代理會使用 `glob`、簡短的 `title` 與 `note` 呼叫 Boost 的 `record-rule` MCP 工具。接著 Boost 會將規則歸檔到相符的區域、視需要建立規則檔案，並更新索引。
 
-您應該一律使用 `record-rule` 工具來記錄規則，而不是手動建立規則檔案。Boost 會在記錄規則時一併重新產生 `.ai/rules/index.md`，而代理仰賴該索引來探索哪些規則適用於它們正在處理的檔案。手動新增的規則檔案在下次重新產生索引之前不會被發現。
+您應該一律使用 `record-rule` 工具來記錄規則，而不是手動建立規則檔案。Boost 會在記錄規則時一併重新產生 `.ai/rules/index.md`，而代理仰賴該索引來探索哪些規則適用於它們正在處理的檔案。代理要到下次重新產生索引時才會發現手動新增的規則檔案。
 
 <a name="inferring-your-applications-conventions"></a>
 ### 推斷應用程式的慣例
