@@ -54,8 +54,6 @@ PayPal 介面會以您的瀏覽器語言顯示。舊的「Donate」按鈕已不�
 
   在頁面 <https://github.com/laravel-ja/zh-Hant-docs-13.x/issues> 點選「New issue」並提交回報。
 
-> 內建於官方文件的第三方套件文件（如 Cashier-mollie 等）既不在英文原文中，也不在本翻譯倉庫中。由於這些文件的用戶較少，原則上不翻譯 mollie 等第三方套件的文件。
-
 #### 透過 Pull Request 回報
 
 * 只修改 translation-zh-Hant 資料夾中的繁體中文 Markdown 翻譯檔案，不要修改其他檔案。
