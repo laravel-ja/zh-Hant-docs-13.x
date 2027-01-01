@@ -37,7 +37,7 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     use Notifiable;
 
-    // ...
+    // ……
 }
 ```
 
@@ -143,11 +143,11 @@ use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Notifications\Messages\MailMessage;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
-    // ...
+    // ……
 
     VerifyEmail::toMailUsing(function (object $notifiable, string $url) {
         return (new MailMessage)

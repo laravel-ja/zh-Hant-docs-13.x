@@ -81,7 +81,7 @@ Route::get('/user', function (Request $request) {
 ->withRouting(
     api: __DIR__.'/../routes/api.php',
     apiPrefix: 'api/admin',
-    // ...
+    // ……
 )
 ```
 
@@ -106,11 +106,11 @@ Route::query($uri, $callback);
 
 ```php
 Route::match(['get', 'post'], '/', function () {
-    // ...
+    // ……
 });
 
 Route::any('/', function () {
-    // ...
+    // ……
 });
 ```
 
@@ -126,7 +126,7 @@ Route::any('/', function () {
 use Illuminate\Http\Request;
 
 Route::get('/users', function (Request $request) {
-    // ...
+    // ……
 });
 ```
 
@@ -288,7 +288,7 @@ Route::get('/user/{id}', function (string $id) {
 
 ```php
 Route::get('/posts/{post}/comments/{comment}', function (string $postId, string $commentId) {
-    // ...
+    // ……
 });
 ```
 
@@ -329,15 +329,15 @@ Route::get('/user/{name?}', function (?string $name = 'John') {
 
 ```php
 Route::get('/user/{name}', function (string $name) {
-    // ...
+    // ……
 })->where('name', '[A-Za-z]+');
 
 Route::get('/user/{id}', function (string $id) {
-    // ...
+    // ……
 })->where('id', '[0-9]+');
 
 Route::get('/user/{id}/{name}', function (string $id, string $name) {
-    // ...
+    // ……
 })->where(['id' => '[0-9]+', 'name' => '[a-z]+']);
 ```
 
@@ -345,27 +345,27 @@ Route::get('/user/{id}/{name}', function (string $id, string $name) {
 
 ```php
 Route::get('/user/{id}/{name}', function (string $id, string $name) {
-    // ...
+    // ……
 })->whereNumber('id')->whereAlpha('name');
 
 Route::get('/user/{name}', function (string $name) {
-    // ...
+    // ……
 })->whereAlphaNumeric('name');
 
 Route::get('/user/{id}', function (string $id) {
-    // ...
+    // ……
 })->whereUuid('id');
 
 Route::get('/user/{id}', function (string $id) {
-    // ...
+    // ……
 })->whereUlid('id');
 
 Route::get('/category/{category}', function (string $category) {
-    // ...
+    // ……
 })->whereIn('category', ['movie', 'song', 'painting']);
 
 Route::get('/category/{category}', function (string $category) {
-    // ...
+    // ……
 })->whereIn('category', CategoryEnum::cases());
 ```
 
@@ -380,7 +380,7 @@ Route::get('/category/{category}', function (string $category) {
 use Illuminate\Support\Facades\Route;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -392,7 +392,7 @@ public function boot(): void
 
 ```php
 Route::get('/user/{id}', function (string $id) {
-    // Only executed if {id} is numeric...
+    // 僅在 {id} 為數字時執行
 });
 ```
 
@@ -417,7 +417,7 @@ Route::get('/search/{search}', function (string $search) {
 
 ```php
 Route::get('/user/profile', function () {
-    // ...
+    // ……
 })->name('profile');
 ```
 
@@ -452,7 +452,7 @@ return to_route('profile');
 
 ```php
 Route::get('/user/{id}/profile', function (string $id) {
-    // ...
+    // ……
 })->name('profile');
 
 $url = route('profile', ['id' => 1]);
@@ -462,7 +462,7 @@ $url = route('profile', ['id' => 1]);
 
 ```php
 Route::get('/user/{id}/profile', function (string $id) {
-    // ...
+    // ……
 })->name('profile');
 
 $url = route('profile', ['id' => 1, 'photos' => 'yes']);
@@ -484,14 +484,14 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Handle an incoming request.
+ * 處理傳入的請求
  *
  * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
  */
 public function handle(Request $request, Closure $next): Response
 {
     if ($request->route()->named('profile')) {
-        // ...
+        // ……
     }
 
     return $next($request);
@@ -544,7 +544,7 @@ Route::controller(OrderController::class)->group(function () {
 ```php
 Route::domain('{account}.example.com')->group(function () {
     Route::get('/user/{id}', function (string $account, string $id) {
-        // ...
+        // ……
     });
 });
 ```
@@ -601,7 +601,7 @@ Route::get('/users/{user}', function (User $user) {
 use App\Http\Controllers\UserController;
 use App\Models\User;
 
-// Route definition...
+// 路由定義
 Route::get('/users/{user}', [UserController::class, 'show']);
 
 // Controller method definition...
@@ -646,7 +646,7 @@ use Illuminate\Database\Eloquent\Model;
 #[RouteKey('slug')]
 class Post extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -750,7 +750,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -764,7 +764,7 @@ public function boot(): void
 use App\Models\User;
 
 Route::get('/users/{user}', function (User $user) {
-    // ...
+    // ……
 });
 ```
 
@@ -782,7 +782,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -832,7 +832,7 @@ public function resolveChildRouteBinding($childType, $value, $field)
 
 ```php
 Route::fallback(function () {
-    // ...
+    // ……
 });
 ```
 
@@ -852,7 +852,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -870,7 +870,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -965,7 +965,7 @@ RateLimiter::for('resource-not-found', function (Request $request) {
     return Limit::perMinute(10)
         ->by($request->user()?->id ?: $request->ip())
         ->after(function (Response $response) {
-            // Only count 404 responses toward the rate limit to prevent enumeration...
+            // 僅將 404 回應計入速率限制，以防止列舉
             return $response->status() === 404;
         });
 });
@@ -979,11 +979,11 @@ RateLimiter::for('resource-not-found', function (Request $request) {
 ```php
 Route::middleware(['throttle:uploads'])->group(function () {
     Route::post('/audio', function () {
-        // ...
+        // ……
     });
 
     Route::post('/video', function () {
-        // ...
+        // ……
     });
 });
 ```
@@ -996,7 +996,7 @@ Route::middleware(['throttle:uploads'])->group(function () {
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
     $middleware->throttleWithRedis();
-    // ...
+    // ……
 })
 ```
 

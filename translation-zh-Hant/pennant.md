@@ -85,7 +85,7 @@ use Laravel\Pennant\Feature;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
@@ -132,7 +132,7 @@ use Illuminate\Support\Lottery;
 class NewApi
 {
     /**
-     * Resolve the feature's initial value.
+     * 解析功能旗標的初始值
      */
     public function resolve(User $user): mixed
     {
@@ -171,7 +171,7 @@ use Laravel\Pennant\Attributes\Name;
 #[Name('new-api')]
 class NewApi
 {
-    // ...
+    // ……
 }
 ```
 
@@ -192,7 +192,7 @@ use Laravel\Pennant\Feature;
 class PodcastController
 {
     /**
-     * Display a listing of the resource.
+     * 顯示資源的清單
      */
     public function index(Request $request): Response
     {
@@ -201,7 +201,7 @@ class PodcastController
             : $this->resolveLegacyApiResponse($request);
     }
 
-    // ...
+    // ……
 }
 ```
 
@@ -253,7 +253,7 @@ use Laravel\Pennant\Feature;
 class PodcastController
 {
     /**
-     * Display a listing of the resource.
+     * 顯示資源的清單
      */
     public function index(Request $request): Response
     {
@@ -262,7 +262,7 @@ class PodcastController
             : $this->resolveLegacyApiResponse($request);
     }
 
-    // ...
+    // ……
 }
 ```
 
@@ -284,7 +284,7 @@ use Laravel\Pennant\Feature;
 class PodcastController
 {
     /**
-     * Display a listing of the resource.
+     * 顯示資源的清單
      */
     public function index(Request $request): Response
     {
@@ -294,7 +294,7 @@ class PodcastController
         );
     }
 
-    // ...
+    // ……
 }
 ```
 
@@ -324,7 +324,7 @@ class User extends Authenticatable
 {
     use HasFeatures;
 
-    // ...
+    // ……
 }
 ```
 
@@ -332,7 +332,7 @@ class User extends Authenticatable
 
 ```php
 if ($user->features()->active('new-api')) {
-    // ...
+    // ……
 }
 ```
 
@@ -352,15 +352,15 @@ $user->features()->inactive('new-api');
 $user->features()->allAreInactive(['new-api', 'server-api']);
 $user->features()->someAreInactive(['new-api', 'server-api']);
 
-// Conditional execution...
+// 條件式執行
 $user->features()->when('new-api',
-    fn () => /* ... */,
-    fn () => /* ... */,
+    fn () => /* …… */,
+    fn () => /* …… */,
 );
 
 $user->features()->unless('new-api',
-    fn () => /* ... */,
-    fn () => /* ... */,
+    fn () => /* …… */,
+    fn () => /* …… */,
 );
 ```
 
@@ -391,7 +391,7 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
 Route::get('/api/servers', function () {
-    // ...
+    // ……
 })->middleware(EnsureFeaturesAreActive::using('new-api', 'servers-api'));
 ```
 
@@ -416,7 +416,7 @@ public function boot(): void
         }
     );
 
-    // ...
+    // ……
 }
 ```
 
@@ -439,7 +439,7 @@ use Illuminate\Support\Lottery;
 class NewApi
 {
     /**
-     * Run an always-in-memory check before the stored value is retrieved.
+     * 在擷取已儲存的值之前，執行一律在記憶體中的檢查
      */
     public function before(User $user): mixed
     {
@@ -449,7 +449,7 @@ class NewApi
     }
 
     /**
-     * Resolve the feature's initial value.
+     * 解析功能旗標的初始值
      */
     public function resolve(User $user): mixed
     {
@@ -475,7 +475,7 @@ use Illuminate\Support\Facades\Config;
 class NewApi
 {
     /**
-     * Run an always-in-memory check before the stored value is retrieved.
+     * 在擷取已儲存的值之前，執行一律在記憶體中的檢查
      */
     public function before(User $user): mixed
     {
@@ -488,7 +488,7 @@ class NewApi
         }
     }
 
-    // ...
+    // ……
 }
 ```
 
@@ -545,7 +545,7 @@ if (Feature::for($user->team)->active('billing-v2')) {
     return redirect('/billing/v2');
 }
 
-// ...
+// ……
 ```
 
 <a name="global-scope"></a>
@@ -576,13 +576,13 @@ use Laravel\Pennant\Feature;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
         Feature::resolveScopeUsing(fn ($driver) => Auth::user()?->team);
 
-        // ...
+        // ……
     }
 }
 ```
@@ -641,7 +641,7 @@ use Laravel\Pennant\Contracts\FeatureScopeable;
 class User extends Model implements FeatureScopeable
 {
     /**
-     * Cast the object to a feature scope identifier for the given driver.
+     * 將物件轉型為指定驅動程式的功能範圍識別碼
      */
     public function toFeatureIdentifier(string $driver): mixed
     {
@@ -715,8 +715,8 @@ Pennant 內含的 Blade 指令也讓您可以根據功能的目前值，輕鬆�
 
 ```php
 Feature::when('purchase-button',
-    fn ($color) => /* ... */,
-    fn () => /* ... */,
+    fn ($color) => /* …… */,
+    fn () => /* …… */,
 );
 ```
 
@@ -724,8 +724,8 @@ Feature::when('purchase-button',
 
 ```php
 Feature::unless('purchase-button',
-    fn () => /* ... */,
-    fn ($color) => /* ... */,
+    fn () => /* …… */,
+    fn ($color) => /* …… */,
 );
 ```
 
@@ -770,13 +770,13 @@ use Laravel\Pennant\Feature;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
         Feature::discover();
 
-        // ...
+        // ……
     }
 }
 ```
@@ -1006,10 +1006,10 @@ public function test_it_can_control_feature_values()
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit colors="true">
-    <!-- ... -->
+    <!-- …… -->
     <php>
         <env name="PENNANT_STORE" value="array"/>
-        <!-- ... -->
+        <!-- …… -->
     </php>
 </phpunit>
 ```
@@ -1065,15 +1065,15 @@ use Laravel\Pennant\Feature;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
@@ -1094,7 +1094,7 @@ class AppServiceProvider extends ServiceProvider
         'connection' => null,
     ],
 
-    // ...
+    // ……
 
 ],
 ```
@@ -1115,11 +1115,11 @@ use Laravel\Pennant\Contracts\DefinesFeaturesExternally;
 class FeatureFlagServiceDriver implements Driver, DefinesFeaturesExternally
 {
     /**
-     * Get the features defined for the given scope.
+     * 取得為指定範圍定義的功能
      */
     public function definedFeaturesForScope(mixed $scope): array {}
 
-    /* ... */
+    /* …… */
 }
 ```
 
@@ -1155,7 +1155,7 @@ use Laravel\Pennant\Events\UnknownFeatureResolved;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
@@ -1181,7 +1181,7 @@ use Illuminate\Support\Facades\Log;
 use Laravel\Pennant\Events\UnexpectedNullScopeEncountered;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {

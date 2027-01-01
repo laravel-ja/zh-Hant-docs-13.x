@@ -137,7 +137,7 @@ import laravel from 'laravel-vite-plugin';
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // ……
             detectTls: 'my-app.test', // [tl! add]
         }),
     ],
@@ -147,13 +147,13 @@ export default defineConfig({
 使用其他 Web 伺服器時，您應該產生受信任的憑證，並手動設定 Vite 以使用產生的憑證：
 
 ```js
-// ...
+// ……
 import fs from 'fs'; // [tl! add]
 
 const host = 'my-app.test'; // [tl! add]
 
 export default defineConfig({
-    // ...
+    // ……
     server: { // [tl! add]
         host, // [tl! add]
         hmr: { host }, // [tl! add]
@@ -173,10 +173,10 @@ export default defineConfig({
 在 Windows Subsystem for Linux 2 (WSL2) 上的 [Laravel Sail](/docs/{{version}}/sail) 中執行 Vite 開發伺服器時，您應該將下列設定新增至 `vite.config.js` 檔案，以確保瀏覽器能與開發伺服器通訊：
 
 ```js
-// ...
+// ……
 
 export default defineConfig({
-    // ...
+    // ……
     server: { // [tl! add:start]
         hmr: {
             host: 'localhost',
@@ -195,7 +195,7 @@ export default defineConfig({
 ```blade
 <!DOCTYPE html>
 <head>
-    {{-- ... --}}
+    {{-- …… --}}
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -206,7 +206,7 @@ export default defineConfig({
 ```blade
 <!DOCTYPE html>
 <head>
-    {{-- ... --}}
+    {{-- …… --}}
 
     @vite('resources/js/app.js')
 </head>
@@ -235,7 +235,7 @@ export default defineConfig({
 
 <!doctype html>
 <head>
-    {{-- ... --}}
+    {{-- …… --}}
 
     <style>
         {!! Vite::content('resources/css/app.css') !!}
@@ -456,7 +456,7 @@ resources/
 下列範例說明 Vite 如何處理相對與絕對 URL：
 
 ```html
-<!-- This asset is not handled by Vite and will not be included in the build -->
+<!-- 此資源未由 Vite 處理，且不會包含在建置中-->
 <img src="/taylor.png">
 
 <!-- This asset will be re-written, versioned, and bundled by Vite -->
@@ -638,7 +638,7 @@ import laravel from 'laravel-vite-plugin';
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // ……
             refresh: true,
         }),
     ],
@@ -665,7 +665,7 @@ import laravel from 'laravel-vite-plugin';
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // ……
             refresh: ['resources/views/**'],
         }),
     ],
@@ -681,7 +681,7 @@ import laravel from 'laravel-vite-plugin';
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // ……
             refresh: [{
                 paths: ['path/to/watch/**'],
                 config: { delay: 300 }
@@ -730,15 +730,15 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
@@ -751,7 +751,7 @@ class AppServiceProvider extends ServiceProvider
 
 ```php
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -763,7 +763,7 @@ public function boot(): void
 
 ```php
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -824,7 +824,7 @@ Laravel 的 Vite 整合在執行測試時會嘗試解析您的資源，這需要
 test('without vite example', function () {
     $this->withoutVite();
 
-    // ...
+    // ……
 });
 ```
 
@@ -837,7 +837,7 @@ class ExampleTest extends TestCase
     {
         $this->withoutVite();
 
-        // ...
+        // ……
     }
 }
 ```
@@ -928,7 +928,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AddContentSecurityPolicyHeaders
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -976,7 +976,7 @@ import manifestSRI from 'vite-plugin-manifest-sri';// [tl! add]
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // ……
         }),
         manifestSRI(),// [tl! add]
     ],
@@ -1041,7 +1041,7 @@ Vite::useStyleTagAttributes(fn (string $src, string $url, array|null $chunk, arr
 ```blade
 <!doctype html>
 <head>
-    {{-- ... --}}
+    {{-- …… --}}
 
     {{
         Vite::useHotFile(storage_path('vite.hot')) // Customize the "hot" file...
@@ -1066,7 +1066,7 @@ export default defineConfig({
         laravel({
             hotFile: 'storage/vite.hot', // Customize the "hot" file...
             buildDirectory: 'bundle', // Customize the build directory...
-            input: ['resources/js/app.js'], // Specify the entry points...
+            input: ['resources/js/app.js'], // 指定進入點
         }),
     ],
     build: {
@@ -1164,7 +1164,7 @@ import { imagetools } from 'vite-imagetools';
 export default defineConfig({
     plugins: [
         laravel({
-            // ...
+            // ……
             transformOnServe: (code, devServerUrl) => code.replaceAll('/@imagetools', devServerUrl+'/@imagetools'),
         }),
         imagetools(),

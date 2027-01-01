@@ -84,7 +84,7 @@ Route::post('/avatar', function (Request $request) {
         ->toWebp()
         ->storePublicly('avatars', 'public');
 
-    // ...
+    // ……
 });
 ```
 
@@ -344,23 +344,23 @@ class VipsDriver implements Driver
      */
     public function process(string $contents, ImagePipeline $pipeline): string
     {
-        // Apply the pipeline's transformations and output options...
+        // 套用管線的轉換與輸出選項
 
         return $contents;
     }
 
     /**
-     * Get the dimensions of the given image contents.
+     * 取得指定映像檔內容的尺寸
      */
     public function dimensions(string $contents): array
     {
-        // Read the image's width and height...
+        // 讀取映像檔的寬度與高度
 
         return [0, 0];
     }
 
     /**
-     * Get the dominant (average) color of the image as a hex string.
+     * 取得映像檔的主要（平均）色彩作為十六進位字串
      */
     public function dominantColor(string $contents): string
     {
@@ -370,11 +370,11 @@ class VipsDriver implements Driver
     }
 
     /**
-     * Register a transformation handler.
+     * 註冊轉換處理常式
      */
     public function transformUsing(string $transformation, callable $callback): static
     {
-        // Store the handler so it may be applied while processing the pipeline...
+        // 儲存處理常式，以便在處理管線時套用
 
         return $this;
     }
@@ -391,7 +391,7 @@ use Illuminate\Support\Facades\Image;
 use Illuminate\Image\ImageManager;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {

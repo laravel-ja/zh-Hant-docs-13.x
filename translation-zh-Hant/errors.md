@@ -44,7 +44,7 @@ use App\Exceptions\InvalidOrderException;
 
 ->withExceptions(function (Exceptions $exceptions): void {
     $exceptions->report(function (InvalidOrderException $e) {
-        // ...
+        // ……
     });
 })
 ```
@@ -56,7 +56,7 @@ use App\Exceptions\InvalidOrderException;
 
 ->withExceptions(function (Exceptions $exceptions): void {
     $exceptions->report(function (InvalidOrderException $e) {
-        // ...
+        // ……
     })->stop();
 
     $exceptions->report(function (InvalidOrderException $e) {
@@ -95,10 +95,10 @@ use Exception;
 
 class InvalidOrderException extends Exception
 {
-    // ...
+    // ……
 
     /**
-     * Get the exception's context information.
+     * 取得例外的情境資訊
      *
      * @return array<string, mixed>
      */
@@ -327,15 +327,15 @@ class InvalidOrderException extends Exception
      */
     public function report(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Render the exception as an HTTP response.
+     * 將例外渲染為 HTTP 回應
      */
     public function render(Request $request): Response
     {
-        return response(/* ... */);
+        return response(/* …… */);
     }
 }
 ```
@@ -348,9 +348,9 @@ class InvalidOrderException extends Exception
  */
 public function render(Request $request): Response|bool
 {
-    if (/** Determine if the exception needs custom rendering */) {
+    if (/** 判斷例外是否需要自訂渲染*/) {
 
-        return response(/* ... */);
+        return response(/* …… */);
     }
 
     return false;
@@ -365,9 +365,9 @@ public function render(Request $request): Response|bool
  */
 public function report(): bool
 {
-    if (/** Determine if the exception needs custom reporting */) {
+    if (/** 判斷例外是否需要自訂回報*/) {
 
-        // ...
+        // ……
 
         return true;
     }

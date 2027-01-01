@@ -143,7 +143,7 @@ REDIS_PREFIX=laravel-staging-database-
         ],
     ],
 
-    // ...
+    // ……
 ],
 ```
 
@@ -159,10 +159,10 @@ Laravel 在使用 Predis 時也支援用戶端分片。不過，用戶端分片�
     'client' => env('REDIS_CLIENT', 'phpredis'),
 
     'clusters' => [
-        // ...
+        // ……
     ],
 
-    // ...
+    // ……
 ],
 ```
 
@@ -176,7 +176,7 @@ Laravel 在使用 Predis 時也支援用戶端分片。不過，用戶端分片�
 
     'client' => env('REDIS_CLIENT', 'predis'),
 
-    // ...
+    // ……
 ],
 ```
 
@@ -204,7 +204,7 @@ Laravel 在使用 Predis 時也支援用戶端分片。不過，用戶端分片�
 
     'client' => env('REDIS_CLIENT', 'phpredis'),
 
-    // ...
+    // ……
 ],
 ```
 
@@ -250,7 +250,7 @@ Laravel 會在暫時性連線失敗後自動重試安全的讀取指令一次。
 
 ```php
 'default' => [
-    // ...
+    // ……
     'command_retries' => env('REDIS_COMMAND_RETRIES', 0),
 ],
 ```
@@ -262,12 +262,12 @@ use Predis\Retry\Strategy\ExponentialBackoff;
 
 'default' => [
     'url' => env('REDIS_URL'),
-    // ...
+    // ……
     'retry' => [
         ExponentialBackoff::class => [
             env('REDIS_BACKOFF_BASE', 100),
             env('REDIS_BACKOFF_CAP', 1000),
-            true, // Enable jitter...
+            true, // 啟用抖動
         ],
     ],
     'max_retries' => env('REDIS_MAX_RETRIES', 3),
@@ -281,7 +281,7 @@ use Predis\Retry\Strategy\NoBackoff;
 
 'clusters' => [
     'default' => [
-        // ...
+        // ……
     ],
 ],
 
@@ -323,7 +323,7 @@ PhpRedis 擴充功能也可以設定為使用多種序列化器與壓縮演算�
         'compression' => Redis::COMPRESSION_LZ4,
     ],
 
-    // ...
+    // ……
 ],
 ```
 
@@ -347,7 +347,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for the given user.
+     * 顯示指定使用者的個人檔案
      */
     public function show(string $id): View
     {
@@ -495,7 +495,7 @@ class RedisSubscribe extends Command
 use Illuminate\Support\Facades\Redis;
 
 Route::get('/publish', function () {
-    // ...
+    // ……
 
     Redis::publish('test-channel', json_encode([
         'name' => 'Adam Wathan'

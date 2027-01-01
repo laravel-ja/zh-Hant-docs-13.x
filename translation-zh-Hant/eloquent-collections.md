@@ -350,7 +350,7 @@ use Illuminate\Database\Eloquent\Model;
 #[CollectedBy(UserCollection::class)]
 class User extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -368,7 +368,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Create a new Eloquent Collection instance.
+     * 建立新的 Eloquent Collection 執行個體
      *
      * @param  array<int, \Illuminate\Database\Eloquent\Model>  $models
      * @return \Illuminate\Database\Eloquent\Collection<int, \Illuminate\Database\Eloquent\Model>

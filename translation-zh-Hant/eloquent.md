@@ -121,7 +121,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -143,7 +143,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Table('my_flights')]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -164,7 +164,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(key: 'flight_id')]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -181,7 +181,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(key: 'uuid', keyType: 'string', incrementing: false)]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -198,7 +198,7 @@ use Illuminate\Database\Eloquent\Model;
 #[WithoutIncrementing]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -222,7 +222,7 @@ class Article extends Model
 {
     use HasUuids;
 
-    // ...
+    // ……
 }
 
 $article = Article::create(['title' => 'Traveling to Europe']);
@@ -246,7 +246,7 @@ public function newUniqueId(): string
 }
 
 /**
- * Get the columns that should receive a unique identifier.
+ * 取得應接收唯一識別碼的欄位
  *
  * @return array<int, string>
  */
@@ -266,7 +266,7 @@ class Article extends Model
 {
     use HasUlids;
 
-    // ...
+    // ……
 }
 
 $article = Article::create(['title' => 'Traveling to Asia']);
@@ -290,7 +290,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(timestamps: false)]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -307,7 +307,7 @@ use Illuminate\Database\Eloquent\Model;
 #[WithoutTimestamps]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -324,7 +324,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(dateFormat: 'U')]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -341,7 +341,7 @@ use Illuminate\Database\Eloquent\Model;
 #[DateFormat('U')]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -390,7 +390,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Connection('mysql')]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -409,7 +409,7 @@ use Illuminate\Database\Eloquent\Model;
 class Flight extends Model
 {
     /**
-     * The model's default values for attributes.
+     * 模型的屬性預設值
      *
      * @var array<string, mixed>
      */
@@ -431,7 +431,7 @@ use Illuminate\Database\Eloquent\Attributes\Refreshes;
 #[Refreshes('name')]
 class User extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -454,7 +454,7 @@ Laravel 提供數種方法，讓您在各種情況下設定 Eloquent 的行為�
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -567,7 +567,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 Flight::chunk(200, function (Collection $flights) {
     foreach ($flights as $flight) {
-        // ...
+        // ……
     }
 });
 ```
@@ -605,7 +605,7 @@ Flight::where(function ($query) {
 use App\Models\Flight;
 
 foreach (Flight::lazy() as $flight) {
-    // ...
+    // ……
 }
 ```
 
@@ -635,7 +635,7 @@ Flight::where('departed', true)
 use App\Models\Flight;
 
 foreach (Flight::where('destination', 'Zurich')->cursor() as $flight) {
-    // ...
+    // ……
 }
 ```
 
@@ -712,11 +712,11 @@ $flight = Flight::firstWhere('active', 1);
 
 ```php
 $flight = Flight::findOr(1, function () {
-    // ...
+    // ……
 });
 
 $flight = Flight::where('legs', '>', 3)->firstOr(function () {
-    // ...
+    // ……
 });
 ```
 
@@ -826,7 +826,7 @@ use Illuminate\Http\Request;
 class FlightController extends Controller
 {
     /**
-     * Store a new flight in the database.
+     * 在資料庫中儲存新的航班
      */
     public function store(Request $request): RedirectResponse
     {
@@ -899,7 +899,7 @@ $flight = Flight::updateOrCreate(
 
 ```php
 $flight = Flight::updateOrCreate(
-    // ...
+    // ……
 );
 
 if ($flight->wasRecentlyCreated) {
@@ -989,7 +989,7 @@ $user->name = 'Jack';
 $user->name; // Jack
 
 $user->getOriginal('name'); // John
-$user->getOriginal(); // Array of original attributes...
+$user->getOriginal(); // 原始屬性的陣列
 ```
 
 `getChanges` 方法會傳回一個包含最後一次儲存模型時所變更屬性的陣列，而 `getPrevious` 方法則會傳回一個包含模型最後一次儲存前原始屬性值的陣列：
@@ -1054,7 +1054,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['name'])]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1081,7 +1081,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 #[Fillable(['options->enabled'])]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1101,7 +1101,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Unguarded]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1116,7 +1116,7 @@ class Flight extends Model
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -1243,7 +1243,7 @@ Schema::table('flights', function (Blueprint $table) {
 
 ```php
 if ($flight->trashed()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1354,7 +1354,7 @@ class Flight extends Model
  */
 protected function pruning(): void
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1537,7 +1537,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * The "booted" method of the model.
+     * 模型的「booted」方法
      */
     protected static function booted(): void
     {
@@ -1568,7 +1568,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * The "booted" method of the model.
+     * 模型的「booted」方法
      */
     protected static function booted(): void
     {
@@ -1630,7 +1630,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Scope a query to only include popular users.
+     * 將查詢範圍限制為僅包含熱門使用者
      */
     #[Scope]
     protected function popular(Builder $query): void
@@ -1639,7 +1639,7 @@ class User extends Model
     }
 
     /**
-     * Scope a query to only include active users.
+     * 將查詢範圍限制為僅包含活躍使用者
      */
     #[Scope]
     protected function active(Builder $query): void
@@ -1691,7 +1691,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Scope a query to only include users of a given type.
+     * 將查詢範圍限制為僅包含指定類型的使用者
      */
     #[Scope]
     protected function ofType(Builder $query, string $type): void
@@ -1726,7 +1726,7 @@ use Illuminate\Database\Eloquent\Model;
 class Post extends Model
 {
     /**
-     * Scope the query to only include drafts.
+     * 限定查詢範圍，使其僅包含草稿
      */
     #[Scope]
     protected function draft(Builder $query): void
@@ -1763,7 +1763,7 @@ $query->withAttributes([
 #[Scope]
 protected function matching(Builder $query, string $term): void
 {
-    // Add a blog post excerpt property on each Post in the resulting collection...
+    // 在結果集合中的每個 Post 上新增部落格文章摘要屬性
     $query->whereFullText('body', $term)->afterQuery(function (Collection $posts) use ($term) {
         $posts->each(fn (Post $post) => $post->excerpt = Str::excerpt($post->body, $term));
     });
@@ -1777,11 +1777,11 @@ protected function matching(Builder $query, string $term): void
 
 ```php
 if ($post->is($anotherPost)) {
-    // ...
+    // ……
 }
 
 if ($post->isNot($anotherPost)) {
-    // ...
+    // ……
 }
 ```
 
@@ -1789,7 +1789,7 @@ if ($post->isNot($anotherPost)) {
 
 ```php
 if ($post->author()->is($user)) {
-    // ...
+    // ……
 }
 ```
 
@@ -1820,7 +1820,7 @@ class User extends Authenticatable
     use Notifiable;
 
     /**
-     * The event map for the model.
+     * 模型的事件對應
      *
      * @var array<string, string>
      */
@@ -1851,12 +1851,12 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * The "booted" method of the model.
+     * 模型的「booted」方法
      */
     protected static function booted(): void
     {
         static::created(function (User $user) {
-            // ...
+            // ……
         });
     }
 }
@@ -1868,7 +1868,7 @@ class User extends Model
 use function Illuminate\Events\queueable;
 
 static::created(queueable(function (User $user) {
-    // ...
+    // ……
 }));
 ```
 
@@ -1896,43 +1896,43 @@ use App\Models\User;
 class UserObserver
 {
     /**
-     * Handle the User "created" event.
+     * 處理 User 的 "created" 事件
      */
     public function created(User $user): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Handle the User "updated" event.
+     * 處理 User 的 "updated" 事件
      */
     public function updated(User $user): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Handle the User "deleted" event.
+     * 處理 User 的 "deleted" 事件
      */
     public function deleted(User $user): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Handle the User "restored" event.
+     * 處理 User 的 "restored" 事件
      */
     public function restored(User $user): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Handle the User "forceDeleted" event.
+     * 處理 User 的 "forceDeleted" 事件
      */
     public function forceDeleted(User $user): void
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -1988,7 +1988,7 @@ class UserObserver implements ShouldHandleEventsAfterCommit
      */
     public function created(User $user): void
     {
-        // ...
+        // ……
     }
 }
 ```

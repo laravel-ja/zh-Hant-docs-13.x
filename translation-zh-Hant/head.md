@@ -199,7 +199,7 @@ public function __invoke(Post $post): Response
 {
     Head::title($post->title);
 
-    // ...
+    // ……
 }
 ```
 
@@ -254,7 +254,7 @@ use Laravel\Head\ErrorPages;
 use Laravel\Head\Facades\Head;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -734,7 +734,7 @@ Livewire 應用程式在其文件版面配置中使用相同的 `@head` 指令�
 
 ```js
 createInertiaApp({
-    // ...
+    // ……
     serverHead: true,
 });
 ```

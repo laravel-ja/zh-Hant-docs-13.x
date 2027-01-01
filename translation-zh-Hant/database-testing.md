@@ -26,7 +26,7 @@ pest()->use(RefreshDatabase::class);
 test('basic example', function () {
     $response = $this->get('/');
 
-    // ...
+    // ……
 });
 ```
 
@@ -49,7 +49,7 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        // ...
+        // ……
     }
 }
 ```
@@ -71,7 +71,7 @@ use App\Models\User;
 test('models can be instantiated', function () {
     $user = User::factory()->create();
 
-    // ...
+    // ……
 });
 ```
 
@@ -82,7 +82,7 @@ public function test_models_can_be_instantiated(): void
 {
     $user = User::factory()->create();
 
-    // ...
+    // ……
 }
 ```
 
@@ -107,13 +107,13 @@ test('orders can be created', function () {
     // Run a specific seeder...
     $this->seed(OrderStatusSeeder::class);
 
-    // ...
+    // ……
 
     // Run an array of specific seeders...
     $this->seed([
         OrderStatusSeeder::class,
         TransactionStatusSeeder::class,
-        // ...
+        // ……
     ]);
 });
 ```
@@ -133,23 +133,23 @@ class ExampleTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * Test creating a new order.
+     * 測試建立新訂單
      */
     public function test_orders_can_be_created(): void
     {
-        // Run the DatabaseSeeder...
+        // 執行 DatabaseSeeder
         $this->seed();
 
         // Run a specific seeder...
         $this->seed(OrderStatusSeeder::class);
 
-        // ...
+        // ……
 
         // Run an array of specific seeders...
         $this->seed([
             OrderStatusSeeder::class,
             TransactionStatusSeeder::class,
-            // ...
+            // ……
         ]);
     }
 }
@@ -188,7 +188,7 @@ class OrderTest extends TestCase
 {
     use RefreshDatabase;
 
-    // ...
+    // ……
 }
 ```
 

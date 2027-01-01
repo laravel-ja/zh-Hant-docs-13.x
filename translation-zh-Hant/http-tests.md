@@ -643,7 +643,7 @@ test('fluent json', function () {
 use Illuminate\Testing\Fluent\AssertableJson;
 
 /**
- * A basic functional test example.
+ * 基本功能測試範例
  */
 public function test_fluent_json(): void
 {
@@ -870,7 +870,7 @@ class ExampleTest extends TestCase
 ```php
 Storage::fake('avatars');
 
-// ...
+// ……
 
 Storage::disk('avatars')->assertMissing('missing.jpg');
 ```
@@ -990,7 +990,7 @@ pest()->use(WithCachedRoutes::class);
 test('basic example', function () {
     $this->get(action([UserController::class, 'index']));
 
-    // ...
+    // ……
 });
 ```
 
@@ -1014,7 +1014,7 @@ class BasicTest extends TestCase
     {
         $response = $this->get(action([UserController::class, 'index']));
 
-        // ...
+        // ……
     }
 }
 ```

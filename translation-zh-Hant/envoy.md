@@ -123,7 +123,7 @@ Envoy 讓您能夠輕鬆地在多部伺服器上執行任務。首先，請將�
 @include('vendor/autoload.php')
 
 @task('restart-queues')
-    # ...
+    # ……
 @endtask
 ```
 
@@ -197,7 +197,7 @@ php vendor/bin/envoy run deploy
 ```blade
 @before
     if ($task === 'deploy') {
-        // ...
+        // ……
     }
 @endbefore
 ```
@@ -210,7 +210,7 @@ php vendor/bin/envoy run deploy
 ```blade
 @after
     if ($task === 'deploy') {
-        // ...
+        // ……
     }
 @endafter
 ```
@@ -223,7 +223,7 @@ php vendor/bin/envoy run deploy
 ```blade
 @error
     if ($task === 'deploy') {
-        // ...
+        // ……
     }
 @enderror
 ```
@@ -235,7 +235,7 @@ php vendor/bin/envoy run deploy
 
 ```blade
 @success
-    // ...
+    // ……
 @endsuccess
 ```
 

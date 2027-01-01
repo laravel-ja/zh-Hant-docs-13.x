@@ -49,7 +49,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for a given user.
+     * 顯示指定使用者的個人檔案
      */
     public function show(string $id): View
     {
@@ -90,7 +90,7 @@ class ProvisionServer extends Controller
      */
     public function __invoke()
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -145,7 +145,7 @@ class UserController implements HasMiddleware
         ];
     }
 
-    // ...
+    // ……
 }
 ```
 
@@ -185,7 +185,7 @@ use Illuminate\Routing\Attributes\Controllers\Middleware;
 #[Middleware('subscribed', except: ['store'])]
 class UserController
 {
-    // ...
+    // ……
 }
 ```
 
@@ -207,17 +207,17 @@ class UserController
     #[Middleware('subscribed')]
     public function index()
     {
-        // ...
+        // ……
     }
 
     #[Middleware(static function (Request $request, Closure $next) {
-        // ...
+        // ……
 
         return $next($request);
     })]
     public function store()
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -238,12 +238,12 @@ class UserController
     #[WithoutMiddleware(EnsureTokenIsValid::class)]
     public function index()
     {
-        // ...
+        // ……
     }
 
     public function show()
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -269,13 +269,13 @@ class CommentController
     #[Authorize('create', [Comment::class, 'post'])]
     public function store(Post $post)
     {
-        // ...
+        // ……
     }
 
     #[Authorize('delete', 'comment')]
     public function destroy(Comment $comment)
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -544,7 +544,7 @@ Route::resource('photos.comments', PhotoCommentController::class)->scoped([
 
 ```php
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -741,7 +741,7 @@ use App\Repositories\UserRepository;
 class UserController extends Controller
 {
     /**
-     * Create a new controller instance.
+     * 建立新的控制器執行個體
      */
     public function __construct(
         protected UserRepository $users,
@@ -765,7 +765,7 @@ use Illuminate\Http\Request;
 class UserController extends Controller
 {
     /**
-     * Store a new user.
+     * 儲存新的使用者
      */
     public function store(Request $request): RedirectResponse
     {
@@ -799,7 +799,7 @@ use Illuminate\Http\Request;
 class UserController extends Controller
 {
     /**
-     * Update the given user.
+     * 更新指定的使用者
      */
     public function update(Request $request, string $id): RedirectResponse
     {

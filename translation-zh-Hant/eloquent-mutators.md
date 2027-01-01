@@ -82,7 +82,7 @@ use App\Support\Address;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
 /**
- * Interact with the user's address.
+ * 與使用者的地址互動
  */
 protected function address(): Attribute
 {
@@ -126,7 +126,7 @@ protected function hash(): Attribute
 
 ```php
 /**
- * Interact with the user's address.
+ * 與使用者的地址互動
  */
 protected function address(): Attribute
 {
@@ -189,7 +189,7 @@ use App\Support\Address;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
 /**
- * Interact with the user's address.
+ * 與使用者的地址互動
  */
 protected function address(): Attribute
 {
@@ -254,7 +254,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * 取得應轉型的屬性
      *
      * @return array<string, string>
      */
@@ -273,7 +273,7 @@ class User extends Model
 $user = App\Models\User::find(1);
 
 if ($user->is_admin) {
-    // ...
+    // ……
 }
 ```
 
@@ -305,7 +305,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * 取得應轉型的屬性
      *
      * @return array<string, string>
      */
@@ -333,7 +333,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * 取得應轉型的屬性
      *
      * @return array<string, string>
      */
@@ -469,7 +469,7 @@ use App\Collections\OptionCollection;
 use Illuminate\Database\Eloquent\Casts\AsCollection;
 
 /**
- * Get the attributes that should be cast.
+ * 取得應轉型的屬性
  *
  * @return array<string, string>
  */
@@ -488,7 +488,7 @@ use App\ValueObjects\Option;
 use Illuminate\Database\Eloquent\Casts\AsCollection;
 
 /**
- * Get the attributes that should be cast.
+ * 取得應轉型的屬性
  *
  * @return array<string, string>
  */
@@ -517,7 +517,7 @@ class Option implements Arrayable, JsonSerializable
     public bool $isLocked;
 
     /**
-     * Create a new Option instance.
+     * 建立新的 Option 執行個體
      */
     public function __construct(array $data)
     {
@@ -527,7 +527,7 @@ class Option implements Arrayable, JsonSerializable
     }
 
     /**
-     * Get the instance as an array.
+     * 取得執行個體作為陣列
      *
      * @return array{name: string, data: string, is_locked: bool}
      */
@@ -541,7 +541,7 @@ class Option implements Arrayable, JsonSerializable
     }
 
     /**
-     * Specify the data which should be serialized to JSON.
+     * 指定應序列化為 JSON 的資料
      *
      * @return array{name: string, data: string, is_locked: bool}
      */
@@ -561,7 +561,7 @@ class Option implements Arrayable, JsonSerializable
 use Illuminate\Database\Eloquent\Casts\AsVector;
 
 /**
- * Get the attributes that should be cast.
+ * 取得應轉型的屬性
  *
  * @return array<string, string>
  */
@@ -584,7 +584,7 @@ protected function casts(): array
 use Illuminate\Database\Eloquent\Casts\AsBinary;
 
 /**
- * Get the attributes that should be cast.
+ * 取得應轉型的屬性
  *
  * @return array<string, string>
  */
@@ -636,7 +636,7 @@ protected function casts(): array
 
 ```php
 /**
- * Prepare a date for array / JSON serialization.
+ * 準備日期以供陣列 / JSON 序列化
  */
 protected function serializeDate(DateTimeInterface $date): string
 {
@@ -652,7 +652,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 #[Table(dateFormat: 'U')]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -704,7 +704,7 @@ use App\Enums\ServerStatus;
 use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 
 /**
- * Get the attributes that should be cast.
+ * 取得應轉型的屬性
  *
  * @return array<string, string>
  */
@@ -778,7 +778,7 @@ use Illuminate\Database\Eloquent\Model;
 class AsJson implements CastsAttributes
 {
     /**
-     * Cast the given value.
+     * 轉型指定的值
      *
      * @param  array<string, mixed>  $attributes
      * @return array<string, mixed>
@@ -793,7 +793,7 @@ class AsJson implements CastsAttributes
     }
 
     /**
-     * Prepare the given value for storage.
+     * 準備指定的值以供儲存
      *
      * @param  array<string, mixed>  $attributes
      */
@@ -821,7 +821,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * 取得應轉型的屬性
      *
      * @return array<string, string>
      */
@@ -854,7 +854,7 @@ use InvalidArgumentException;
 class AsAddress implements CastsAttributes
 {
     /**
-     * Cast the given value.
+     * 轉型指定的值
      *
      * @param  array<string, mixed>  $attributes
      */
@@ -871,7 +871,7 @@ class AsAddress implements CastsAttributes
     }
 
     /**
-     * Prepare the given value for storage.
+     * 準備指定的值以供儲存
      *
      * @param  array<string, mixed>  $attributes
      * @return array<string, string>
@@ -921,7 +921,7 @@ class AsAddress implements CastsAttributes
 {
     public bool $withoutObjectCaching = true;
 
-    // ...
+    // ……
 }
 ```
 
@@ -972,14 +972,14 @@ use Illuminate\Database\Eloquent\Model;
 class AsHash implements CastsInboundAttributes
 {
     /**
-     * Create a new cast class instance.
+     * 建立新的轉型類別執行個體
      */
     public function __construct(
         protected string|null $algorithm = null,
     ) {}
 
     /**
-     * Prepare the given value for storage.
+     * 準備指定的值以供儲存
      *
      * @param  array<string, mixed>  $attributes
      */
@@ -1003,7 +1003,7 @@ class AsHash implements CastsInboundAttributes
 
 ```php
 /**
- * Get the attributes that should be cast.
+ * 取得應轉型的屬性
  *
  * @return array<string, string>
  */
@@ -1110,7 +1110,7 @@ use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
 class Address implements Castable
 {
-    // ...
+    // ……
 
     /**
      * Get the caster class to use when casting from / to this cast target.

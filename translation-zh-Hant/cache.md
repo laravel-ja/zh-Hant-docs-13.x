@@ -61,7 +61,7 @@ php artisan migrate
 
 ```php
 'memcached' => [
-    // ...
+    // ……
 
     'servers' => [
         [
@@ -77,7 +77,7 @@ php artisan migrate
 
 ```php
 'memcached' => [
-    // ...
+    // ……
 
     'servers' => [
         [
@@ -162,14 +162,14 @@ use Illuminate\Support\Facades\Cache;
 class UserController extends Controller
 {
     /**
-     * Show a list of all users of the application.
+     * 顯示應用程式的所有使用者清單
      */
     public function index(): array
     {
         $value = Cache::get('key');
 
         return [
-            // ...
+            // ……
         ];
     }
 }
@@ -201,7 +201,7 @@ $value = Cache::get('key', 'default');
 
 ```php
 $value = Cache::get('key', function () {
-    return DB::table(/* ... */)->get();
+    return DB::table(/* …… */)->get();
 });
 ```
 
@@ -212,7 +212,7 @@ $value = Cache::get('key', function () {
 
 ```php
 if (Cache::has('key')) {
-    // ...
+    // ……
 }
 ```
 
@@ -222,7 +222,7 @@ if (Cache::has('key')) {
 `increment` 與 `decrement` 方法可用於調整快取中整數項目的值。這兩個方法都接受一個選擇性的第二引數，表示要將項目的值遞增或遞減多少：
 
 ```php
-// Initialize the value if it does not exist...
+// 若值不存在則初始化
 Cache::add('key', 0, now()->plus(hours: 4));
 
 // Increment or decrement the value...
@@ -509,7 +509,7 @@ use Illuminate\Support\Facades\Cache;
 $lock = Cache::lock('foo', 10);
 
 if ($lock->get()) {
-    // Lock acquired for 10 seconds...
+    // 已取得鎖定 10 秒
 
     $lock->release();
 }
@@ -605,7 +605,7 @@ Laravel 的原子鎖定功能也提供了幾種限制閉包並行執行的方法
 
 ```php
 Cache::withoutOverlapping('foo', function () {
-    // Lock acquired after waiting a maximum of 10 seconds...
+    // 等待最多 10 秒後取得鎖定
 });
 ```
 
@@ -627,7 +627,7 @@ Cache::funnel('foo')
     ->releaseAfter(60)
     ->block(10)
     ->then(function () {
-        // Concurrency lock acquired...
+        // 已取得並行鎖定
     }, function () {
         // Could not acquire concurrency lock...
     });
@@ -646,7 +646,7 @@ try {
         ->releaseAfter(60)
         ->block(10)
         ->then(function () {
-            // Concurrency lock acquired...
+            // 已取得並行鎖定
         });
 } catch (LimiterTimeoutException $e) {
     // Unable to acquire concurrency lock...
@@ -752,7 +752,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
@@ -764,11 +764,11 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -811,7 +811,7 @@ class AppServiceProvider extends ServiceProvider
 ```php
 'database' => [
     'driver' => 'database',
-    // ...
+    // ……
     'events' => false,
 ],
 ```

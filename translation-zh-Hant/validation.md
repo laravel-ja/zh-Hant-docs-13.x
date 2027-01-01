@@ -81,7 +81,7 @@ use Illuminate\View\View;
 class PostController extends Controller
 {
     /**
-     * Show the form to create a new blog post.
+     * 顯示用於建立新部落格文章的表單
      */
     public function create(): View
     {
@@ -89,7 +89,7 @@ class PostController extends Controller
     }
 
     /**
-     * Store a new blog post.
+     * 儲存新的部落格文章
      */
     public function store(Request $request): RedirectResponse
     {
@@ -345,20 +345,20 @@ public function rules(): array
 
 ```php
 /**
- * Store a new blog post.
+ * 儲存新的部落格文章
  */
 public function store(StorePostRequest $request): RedirectResponse
 {
-    // The incoming request is valid...
+    // 傳入的請求有效
 
-    // Retrieve the validated input data...
+    // 擷取已驗證的輸入資料
     $validated = $request->validated();
 
     // Retrieve a portion of the validated input data...
     $validated = $request->safe()->only(['name', 'email']);
     $validated = $request->safe()->except(['name', 'email']);
 
-    // Store the blog post...
+    // 儲存部落格文章
 
     return redirect('/posts');
 }
@@ -405,7 +405,7 @@ use App\Validation\ValidateUserStatus;
 use Illuminate\Validation\Validator;
 
 /**
- * Get the "after" validation callables for the request.
+ * 取得請求的 "after" 驗證可呼叫物件
  */
 public function after(): array
 {
@@ -435,7 +435,7 @@ use Illuminate\Foundation\Http\FormRequest;
 #[StopOnFirstFailure]
 class StorePostRequest extends FormRequest
 {
-    // ...
+    // ……
 }
 ```
 
@@ -471,7 +471,7 @@ class StorePostRequest extends FormRequest
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -485,7 +485,7 @@ public function boot(): void
 #[FailOnUnknownFields(false)]
 class PublicWebhookRequest extends FormRequest
 {
-    // ...
+    // ……
 }
 ```
 
@@ -507,7 +507,7 @@ use Illuminate\Foundation\Http\FormRequest;
 #[RedirectTo('/dashboard')]
 class StorePostRequest extends FormRequest
 {
-    // ...
+    // ……
 }
 ```
 
@@ -524,7 +524,7 @@ use Illuminate\Foundation\Http\FormRequest;
 #[RedirectToRoute('dashboard')]
 class StorePostRequest extends FormRequest
 {
-    // ...
+    // ……
 }
 ```
 
@@ -544,7 +544,7 @@ use Illuminate\Foundation\Http\FormRequest;
 #[ErrorBag('login')]
 class LoginRequest extends FormRequest
 {
-    // ...
+    // ……
 }
 ```
 
@@ -683,7 +683,7 @@ use Illuminate\Support\Facades\Validator;
 class PostController extends Controller
 {
     /**
-     * Store a new blog post.
+     * 儲存新的部落格文章
      */
     public function store(Request $request): RedirectResponse
     {
@@ -705,7 +705,7 @@ class PostController extends Controller
         $validated = $validator->safe()->only(['name', 'email']);
         $validated = $validator->safe()->except(['name', 'email']);
 
-        // Store the blog post...
+        // 儲存部落格文章
 
         return redirect('/posts');
     }
@@ -722,7 +722,7 @@ class PostController extends Controller
 
 ```php
 if ($validator->stopOnFirstFailure()->fails()) {
-    // ...
+    // ……
 }
 ```
 
@@ -814,7 +814,7 @@ $validator = Validator::make($input, $rules, $messages, [
 ```php
 use Illuminate\Support\Facades\Validator;
 
-$validator = Validator::make(/* ... */);
+$validator = Validator::make(/* …… */);
 
 $validator->after(function ($validator) {
     if ($this->somethingElseIsInvalid()) {
@@ -825,7 +825,7 @@ $validator->after(function ($validator) {
 });
 
 if ($validator->fails()) {
-    // ...
+    // ……
 }
 ```
 
@@ -839,7 +839,7 @@ $validator->after([
     new ValidateUserStatus,
     new ValidateShippingTime,
     function ($validator) {
-        // ...
+        // ……
     },
 ]);
 ```
@@ -870,7 +870,7 @@ $validated = $request->safe()->all();
 ```php
 // Validated data may be iterated...
 foreach ($request->safe() as $key => $value) {
-    // ...
+    // ……
 }
 
 // Validated data may be accessed as an array...
@@ -914,7 +914,7 @@ echo $errors->first('email');
 
 ```php
 foreach ($errors->get('email') as $message) {
-    // ...
+    // ……
 }
 ```
 
@@ -922,7 +922,7 @@ foreach ($errors->get('email') as $message) {
 
 ```php
 foreach ($errors->get('attachments.*') as $message) {
-    // ...
+    // ……
 }
 ```
 
@@ -933,7 +933,7 @@ foreach ($errors->get('attachments.*') as $message) {
 
 ```php
 foreach ($errors->all() as $message) {
-    // ...
+    // ……
 }
 ```
 
@@ -944,7 +944,7 @@ foreach ($errors->all() as $message) {
 
 ```php
 if ($errors->has('email')) {
-    // ...
+    // ……
 }
 ```
 
@@ -1433,7 +1433,7 @@ Validator::make($input, [
 
 ```php
 if ($validator->stopOnFirstFailure()->fails()) {
-    // ...
+    // ……
 }
 ```
 
@@ -2481,7 +2481,7 @@ Validator::make($request->all(), [
 // Validate that an array has exactly 5 elements...
 'tags' => ['array', 'size:5'];
 
-// Validate that an uploaded file is exactly 512 kilobytes...
+// 驗證上傳的檔案恰好為 512 KB
 'image' => ['file', 'size:512'];
 ```
 
@@ -3082,7 +3082,7 @@ use App\Rules\ZxcvbnRule;
 Password::defaults(function () {
     $rule = Password::min(8)->rules([new ZxcvbnRule]);
 
-    // ...
+    // ……
 });
 ```
 
@@ -3129,7 +3129,7 @@ use Illuminate\JsonSchema\JsonSchema;
 class StoreUserRequest extends FormRequest
 {
     /**
-     * Get the validation rules that apply to the request.
+     * 取得適用於該請求的驗證規則
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
@@ -3228,10 +3228,10 @@ class Uppercase implements DataAwareRule, ValidationRule
      */
     protected $data = [];
 
-    // ...
+    // ……
 
     /**
-     * Set the data under validation.
+     * 設定驗證中的資料
      *
      * @param  array<string, mixed>  $data
      */
@@ -3264,10 +3264,10 @@ class Uppercase implements ValidationRule, ValidatorAwareRule
      */
     protected $validator;
 
-    // ...
+    // ……
 
     /**
-     * Set the current validator.
+     * 設定目前的驗證器
      */
     public function setValidator(Validator $validator): static
     {

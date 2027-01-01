@@ -194,7 +194,7 @@ $users = DB::connection()->usingWritePdo(fn ($connection) => $connection->table(
 ```php
 'pgsql' => [
     'driver' => 'pgsql',
-    // ...
+    // ……
     'pooled' => env('DB_POOLED', false),
     'direct' => array_filter([
         'host' => env('DB_DIRECT_HOST'),
@@ -241,7 +241,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show a list of all of the application's users.
+     * 顯示應用程式的所有使用者清單
      */
     public function index(): View
     {
@@ -373,7 +373,7 @@ DB::unprepared('create table a (col varchar(1) null)');
 ```php
 use Illuminate\Support\Facades\DB;
 
-$users = DB::connection('sqlite')->select(/* ... */);
+$users = DB::connection('sqlite')->select(/* …… */);
 ```
 
 您可以使用連線執行個體上的 `getPdo` 方法，存取連線原始且底層的 PDO 執行個體：
@@ -422,15 +422,15 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
@@ -462,20 +462,20 @@ use Illuminate\Database\Events\QueryExecuted;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
         DB::whenQueryingForLongerThan(500, function (Connection $connection, QueryExecuted $event) {
-            // Notify development team...
+            // 通知開發團隊
         });
     }
 }
@@ -620,7 +620,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {

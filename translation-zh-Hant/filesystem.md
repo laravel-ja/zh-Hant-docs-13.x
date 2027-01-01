@@ -153,7 +153,7 @@ Laravel 的 Flysystem 整合與 SFTP 搭配良好；不過，框架預設的 `co
     'driver' => 'sftp',
     'host' => env('SFTP_HOST'),
 
-    // Settings for basic authentication...
+    // 基本身分驗證的設定
     'username' => env('SFTP_USERNAME'),
     'password' => env('SFTP_PASSWORD'),
 
@@ -161,7 +161,7 @@ Laravel 的 Flysystem 整合與 SFTP 搭配良好；不過，框架預設的 `co
     'privateKey' => env('SFTP_PRIVATE_KEY'),
     'passphrase' => env('SFTP_PASSPHRASE'),
 
-    // Settings for file / directory permissions...
+    // 檔案／目錄權限的設定
     'visibility' => 'private', // `private` = 0600, `public` = 0644
     'directory_visibility' => 'private', // `private` = 0700, `public` = 0755
 
@@ -206,7 +206,7 @@ composer require league/flysystem-read-only "^3.0"
 ```php
 's3-videos' => [
     'driver' => 's3',
-    // ...
+    // ……
     'read-only' => true,
 ],
 ```
@@ -286,7 +286,7 @@ $orders = Storage::json('orders.json');
 
 ```php
 if (Storage::disk('s3')->exists('file.jpg')) {
-    // ...
+    // ……
 }
 ```
 
@@ -294,7 +294,7 @@ if (Storage::disk('s3')->exists('file.jpg')) {
 
 ```php
 if (Storage::disk('s3')->missing('file.jpg')) {
-    // ...
+    // ……
 }
 ```
 
@@ -401,7 +401,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
@@ -499,7 +499,7 @@ if (! Storage::put('file.jpg', $contents)) {
 ```php
 'public' => [
     'driver' => 'local',
-    // ...
+    // ……
     'throw' => true,
 ],
 ```
@@ -509,7 +509,7 @@ if (! Storage::put('file.jpg', $contents)) {
 ```php
 'public' => [
     'driver' => 'local',
-    // ...
+    // ……
     'report' => true,
 ],
 ```
@@ -568,10 +568,10 @@ Storage::disk('local')->copyToDisk('s3', 'tmp/report.pdf', 'reports/report.pdf',
 use Illuminate\Http\File;
 use Illuminate\Support\Facades\Storage;
 
-// Automatically generate a unique ID for filename...
+// 自動為檔名產生唯一 ID
 $path = Storage::putFile('photos', new File('/path/to/photo'));
 
-// Manually specify a filename...
+// 手動指定檔名
 $path = Storage::putFileAs('photos', new File('/path/to/photo'), 'photo.jpg');
 ```
 
@@ -680,8 +680,8 @@ $extension = $file->getClientOriginalExtension();
 ```php
 $file = $request->file('avatar');
 
-$name = $file->hashName(); // Generate a unique, random name...
-$extension = $file->extension(); // Determine the file's extension based on the file's MIME type...
+$name = $file->hashName(); // 產生唯一的隨機名稱
+$extension = $file->extension(); // 根據檔案的 MIME 類型判斷副檔名
 ```
 
 <a name="file-visibility"></a>
@@ -843,7 +843,7 @@ test('albums can be uploaded', function () {
         UploadedFile::fake()->image('photo2.jpg')
     ]);
 
-    // Assert one or more files were stored...
+    // 斷言已儲存一個或多個檔案
     Storage::disk('photos')->assertExists('photo1.jpg');
     Storage::disk('photos')->assertExists(['photo1.jpg', 'photo2.jpg']);
 
@@ -851,7 +851,7 @@ test('albums can be uploaded', function () {
     Storage::disk('photos')->assertMissing('missing.jpg');
     Storage::disk('photos')->assertMissing(['missing.jpg', 'non-existing.jpg']);
 
-    // Assert that the number of files in a given directory matches the expected count...
+    // 斷言指定目錄中的檔案數量符合預期數量
     Storage::disk('photos')->assertCount('/wallpapers', 2);
 
     // Assert that a given directory is empty...
@@ -882,7 +882,7 @@ class ExampleTest extends TestCase
             UploadedFile::fake()->image('photo2.jpg')
         ]);
 
-        // Assert one or more files were stored...
+        // 斷言已儲存一個或多個檔案
         Storage::disk('photos')->assertExists('photo1.jpg');
         Storage::disk('photos')->assertExists(['photo1.jpg', 'photo2.jpg']);
 
@@ -890,7 +890,7 @@ class ExampleTest extends TestCase
         Storage::disk('photos')->assertMissing('missing.jpg');
         Storage::disk('photos')->assertMissing(['missing.jpg', 'non-existing.jpg']);
 
-        // Assert that the number of files in a given directory matches the expected count...
+        // 斷言指定目錄中的檔案數量符合預期數量
         Storage::disk('photos')->assertCount('/wallpapers', 2);
 
         // Assert that a given directory is empty...
@@ -936,15 +936,15 @@ use Spatie\FlysystemDropbox\DropboxAdapter;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {

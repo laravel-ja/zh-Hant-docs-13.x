@@ -88,7 +88,7 @@ Fetch and follow the instructions from https://laravel.com/for/agents. Treat the
 ```
 
 ```shell tab=Windows PowerShell
-# Run as administrator...
+# 以系統管理員身分執行
 Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
 ```
 

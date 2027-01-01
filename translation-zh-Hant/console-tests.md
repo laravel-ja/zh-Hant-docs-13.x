@@ -79,7 +79,7 @@ test('console command', function () {
 
 ```php tab=PHPUnit
 /**
- * Test a console command.
+ * 測試主控台指令
  */
 public function test_console_command(): void
 {
@@ -108,7 +108,7 @@ test('console command', function () {
 
 ```php tab=PHPUnit
 /**
- * Test a console command.
+ * 測試主控台指令
  */
 public function test_console_command(): void
 {
@@ -134,7 +134,7 @@ test('console command', function () {
 
 ```php tab=PHPUnit
 /**
- * Test a console command.
+ * 測試主控台指令
  */
 public function test_console_command(): void
 {
@@ -156,7 +156,7 @@ test('console command', function () {
 
 ```php tab=PHPUnit
 /**
- * Test a console command.
+ * 測試主控台指令
  */
 public function test_console_command(): void
 {
@@ -205,7 +205,7 @@ use Illuminate\Foundation\Testing\WithConsoleEvents;
 
 pest()->use(WithConsoleEvents::class);
 
-// ...
+// ……
 ```
 
 ```php tab=PHPUnit
@@ -220,6 +220,6 @@ class ConsoleEventTest extends TestCase
 {
     use WithConsoleEvents;
 
-    // ...
+    // ……
 }
 ```

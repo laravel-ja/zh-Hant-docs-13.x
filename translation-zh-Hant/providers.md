@@ -84,7 +84,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * All of the container bindings that should be registered.
+     * 應註冊的所有容器繫結
      *
      * @var array
      */
@@ -93,7 +93,7 @@ class AppServiceProvider extends ServiceProvider
     ];
 
     /**
-     * All of the container singletons that should be registered.
+     * 應註冊的所有容器單例
      *
      * @var array
      */
@@ -120,12 +120,12 @@ use Illuminate\Support\ServiceProvider;
 class ComposerServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
         View::composer('view', function () {
-            // ...
+            // ……
         });
     }
 }
@@ -140,12 +140,12 @@ class ComposerServiceProvider extends ServiceProvider
 use Illuminate\Contracts\Routing\ResponseFactory;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(ResponseFactory $response): void
 {
     $response->macro('serialized', function (mixed $value) {
-        // ...
+        // ……
     });
 }
 ```
@@ -196,7 +196,7 @@ use Illuminate\Support\ServiceProvider;
 class RiakServiceProvider extends ServiceProvider implements DeferrableProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
@@ -206,7 +206,7 @@ class RiakServiceProvider extends ServiceProvider implements DeferrableProvider
     }
 
     /**
-     * Get the services provided by the provider.
+     * 取得服務提供者提供的服務
      *
      * @return array<int, string>
      */

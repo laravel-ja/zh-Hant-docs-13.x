@@ -84,13 +84,13 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for the given user.
+     * 顯示指定使用者的個人檔案
      */
     public function show(Request $request, string $id): View
     {
         $value = $request->session()->get('key');
 
-        // ...
+        // ……
 
         $user = $this->users->find($id);
 
@@ -119,7 +119,7 @@ Route::get('/home', function () {
     // Retrieve a piece of data from the session...
     $value = session('key');
 
-    // Specifying a default value...
+    // 指定預設值
     $value = session('key', 'default');
 
     // Store a piece of data in the session...
@@ -157,7 +157,7 @@ $data = $request->session()->except(['username', 'email']);
 
 ```php
 if ($request->session()->has('users')) {
-    // ...
+    // ……
 }
 ```
 
@@ -165,7 +165,7 @@ if ($request->session()->has('users')) {
 
 ```php
 if ($request->session()->exists('users')) {
-    // ...
+    // ……
 }
 ```
 
@@ -173,7 +173,7 @@ if ($request->session()->exists('users')) {
 
 ```php
 if ($request->session()->missing('users')) {
-    // ...
+    // ……
 }
 ```
 
@@ -252,7 +252,7 @@ $request->session()->now('status', 'Task was successful!');
 `forget` 方法會從工作階段中移除一筆資料。如果您想要移除工作階段中的所有資料，您可以使用 `flush` 方法：
 
 ```php
-// Forget a single key...
+// 忘記單一索引鍵
 $request->session()->forget('name');
 
 // Forget multiple keys...
@@ -309,11 +309,11 @@ $request->session()->cache()->put(
 
 ```php
 Route::post('/profile', function () {
-    // ...
+    // ……
 })->block($lockSeconds = 10, $waitSeconds = 10);
 
 Route::post('/order', function () {
-    // ...
+    // ……
 })->block($lockSeconds = 10, $waitSeconds = 10);
 ```
 
@@ -325,7 +325,7 @@ Route::post('/order', function () {
 
 ```php
 Route::post('/profile', function () {
-    // ...
+    // ……
 })->block();
 ```
 
@@ -386,20 +386,20 @@ use Illuminate\Support\ServiceProvider;
 class SessionServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
         Session::extend('mongo', function (Application $app) {
-            // Return an implementation of SessionHandlerInterface...
+            // 傳回 SessionHandlerInterface 的實作
             return new MongoSessionHandler;
         });
     }

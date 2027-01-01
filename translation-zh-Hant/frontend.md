@@ -123,7 +123,7 @@ use Inertia\Response;
 class UserController extends Controller
 {
     /**
-     * Show the profile for a given user.
+     * 顯示指定使用者的個人檔案
      */
     public function show(string $id): Response
     {

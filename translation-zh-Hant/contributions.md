@@ -113,7 +113,7 @@ Laravel 遵循 [PSR-2](https://github.com/php-fig/fig-standards/blob/master/acce
 
 ```php
 /**
- * Register a binding with the container.
+ * 向容器註冊繫結
  *
  * @param  string|array  $abstract
  * @param  \Closure|string|null  $concrete
@@ -124,7 +124,7 @@ Laravel 遵循 [PSR-2](https://github.com/php-fig/fig-standards/blob/master/acce
  */
 public function bind($abstract, $concrete = null, $shared = false)
 {
-    // ...
+    // ……
 }
 ```
 
@@ -132,13 +132,13 @@ public function bind($abstract, $concrete = null, $shared = false)
 
 ```php
 /**
- * Execute the job.
+ * 執行任務
  * [tl! remove]
  * @return void [tl! remove]
  */
 public function handle(AudioProcessor $processor): void
 {
-    // ...
+    // ……
 }
 ```
 
@@ -146,7 +146,7 @@ public function handle(AudioProcessor $processor): void
 
 ```php
 /**
- * Get the attachments for the message.
+ * 取得訊息的附件
  * [tl! add]
  * @return array<int, \Illuminate\Mail\Mailables\Attachment> [tl! add]
  */

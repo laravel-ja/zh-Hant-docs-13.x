@@ -69,7 +69,7 @@ echo urldecode($url);
 如果未提供路徑給 `url` 輔助函式，則會傳回 `Illuminate\Routing\UrlGenerator` 執行個體，讓您能夠存取目前 URL 的相關資訊：
 
 ```php
-// Get the current URL without the query string...
+// 取得不含查詢字串的目前 URL
 echo url()->current();
 
 // Get the current URL including the query string...
@@ -90,7 +90,7 @@ echo URL::current();
 有時，了解使用者先前造訪的 URL 會很有幫助。您可以透過 `url` 輔助函式的 `previous` 與 `previousPath` 方法來存取上一個 URL：
 
 ```php
-// Get the full URL for the previous request...
+// 取得上一個請求的完整 URL
 echo url()->previous();
 
 // Get the path for the previous request...
@@ -105,7 +105,7 @@ use Illuminate\Http\Request;
 Route::post('/users', function (Request $request) {
     $previousUri = $request->session()->previousUri();
 
-    // ...
+    // ……
 });
 ```
 
@@ -122,7 +122,7 @@ $previousRoute = $request->session()->previousRoute();
 
 ```php
 Route::get('/post/{post}', function (Post $post) {
-    // ...
+    // ……
 })->name('post.show');
 ```
 
@@ -138,7 +138,7 @@ echo route('post.show', ['post' => 1]);
 
 ```php
 Route::get('/post/{post}/comment/{comment}', function (Post $post, Comment $comment) {
-    // ...
+    // ……
 })->name('comment.show');
 
 echo route('comment.show', ['post' => 1, 'comment' => 3]);
@@ -205,7 +205,7 @@ Route::get('/unsubscribe/{user}', function (Request $request) {
         abort(401);
     }
 
-    // ...
+    // ……
 })->name('unsubscribe');
 ```
 
@@ -221,7 +221,7 @@ if (! $request->hasValidSignatureWhileIgnoring(['page', 'order'])) {
 
 ```php
 Route::post('/unsubscribe/{user}', function (Request $request) {
-    // ...
+    // ……
 })->name('unsubscribe')->middleware('signed');
 ```
 
@@ -229,7 +229,7 @@ Route::post('/unsubscribe/{user}', function (Request $request) {
 
 ```php
 Route::post('/unsubscribe/{user}', function (Request $request) {
-    // ...
+    // ……
 })->name('unsubscribe')->middleware('signed:relative');
 ```
 
@@ -291,7 +291,7 @@ $uri = Uri::temporarySignedRoute('user.index', now()->plus(minutes: 5));
 $uri = Uri::action([UserController::class, 'index']);
 $uri = Uri::action(InvokableController::class);
 
-// Generate a URI instance from the current request URL...
+// 從目前的請求 URL 產生 URI 執行個體
 $uri = $request->uri();
 
 // Generate a URI instance from the previous request URL...
@@ -319,7 +319,7 @@ $uri = Uri::of('https://example.com')
 
 ```php
 Route::get('/{locale}/posts', function () {
-    // ...
+    // ……
 })->name('post.index');
 ```
 
@@ -338,7 +338,7 @@ use Symfony\Component\HttpFoundation\Response;
 class SetDefaultLocaleForUrls
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */

@@ -122,7 +122,7 @@ php artisan passport:keys
 
 ```php
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -168,7 +168,7 @@ PASSPORT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----
 use Carbon\CarbonInterval;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -191,7 +191,7 @@ use Laravel\Passport\Client as PassportClient;
 
 class Client extends PassportClient
 {
-    // ...
+    // ……
 }
 ```
 
@@ -206,7 +206,7 @@ use App\Models\Passport\Token;
 use Laravel\Passport\Passport;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -261,11 +261,11 @@ use Inertia\Inertia;
 use Laravel\Passport\Passport;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
-    // By providing a view name...
+    // 藉由提供視圖名稱
     Passport::authorizationView('auth.oauth.authorize');
 
     // By providing a closure...
@@ -323,7 +323,7 @@ $client = app(ClientRepository::class)->createAuthorizationCodeGrantClient(
     enableDeviceFlow: true
 );
 
-// Retrieving all the OAuth app clients that belong to the user...
+// 擷取屬於該使用者的所有 OAuth 應用程式用戶端
 $clients = $user->oauthApps()->get();
 ```
 
@@ -384,7 +384,7 @@ use Laravel\Passport\Client as BaseClient;
 class Client extends BaseClient
 {
     /**
-     * Determine if the client should skip the authorization prompt.
+     * 判斷用戶端是否應略過授權提示
      *
      * @param  \Laravel\Passport\Scope[]  $scopes
      */
@@ -449,7 +449,7 @@ $tokens = $user->tokens()
     ->where('expires_at', '>', Date::now())
     ->get();
 
-// Retrieving all the user's connections to third-party OAuth app clients...
+// 擷取使用者與第三方 OAuth 應用程式用戶端的所有連線
 $connections = $tokens->load('client')
     ->reject(fn (Token $token) => $token->client->firstParty())
     ->groupBy('client_id')
@@ -473,7 +473,7 @@ $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
     'grant_type' => 'refresh_token',
     'refresh_token' => 'the-refresh-token',
     'client_id' => 'your-client-id',
-    'client_secret' => 'your-client-secret', // Required for confidential clients only...
+    'client_secret' => 'your-client-secret', // 僅機密用戶端需要
     'scope' => 'user:read orders:create',
 ]);
 
@@ -647,11 +647,11 @@ use Inertia\Inertia;
 use Laravel\Passport\Passport;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
-    // By providing a view name...
+    // 藉由提供視圖名稱
     Passport::deviceUserCodeView('auth.oauth.device.user-code');
     Passport::deviceAuthorizationView('auth.oauth.device.authorize');
 
@@ -670,7 +670,7 @@ public function boot(): void
         ])
     );
 
-    // ...
+    // ……
 }
 ```
 
@@ -748,7 +748,7 @@ do {
     $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
         'grant_type' => 'urn:ietf:params:oauth:grant-type:device_code',
         'client_id' => 'your-client-id',
-        'client_secret' => 'your-client-secret', // Required for confidential clients only...
+        'client_secret' => 'your-client-secret', // 僅機密用戶端需要
         'device_code' => 'the-device-code',
     ]);
 
@@ -802,7 +802,7 @@ use Illuminate\Support\Facades\Http;
 $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
     'grant_type' => 'password',
     'client_id' => 'your-client-id',
-    'client_secret' => 'your-client-secret', // Required for confidential clients only...
+    'client_secret' => 'your-client-secret', // 僅機密用戶端需要
     'username' => 'taylor@laravel.com',
     'password' => 'my-password',
     'scope' => 'user:read orders:create',
@@ -825,7 +825,7 @@ use Illuminate\Support\Facades\Http;
 $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
     'grant_type' => 'password',
     'client_id' => 'your-client-id',
-    'client_secret' => 'your-client-secret', // Required for confidential clients only...
+    'client_secret' => 'your-client-secret', // 僅機密用戶端需要
     'username' => 'taylor@laravel.com',
     'password' => 'my-password',
     'scope' => '*',
@@ -858,7 +858,7 @@ class User extends Authenticatable implements OAuthenticatable
     use HasApiTokens, Notifiable;
 
     /**
-     * Find the user instance for the given username.
+     * 尋找指定使用者名稱的使用者執行個體
      */
     public function findForPassport(string $username, Client $client): User
     {
@@ -1038,7 +1038,7 @@ $token = $user->createToken('My Token', ['user:read', 'orders:create'])->accessT
 // Creating a token with all scopes...
 $token = $user->createToken('My Token', ['*'])->accessToken;
 
-// Retrieving all the valid personal access tokens that belong to the user...
+// 擷取屬於該使用者的所有有效個人存取權杖
 $tokens = $user->tokens()
     ->with('client')
     ->where('revoked', false)
@@ -1087,7 +1087,7 @@ Route::get('/user', function () {
 
 ```php
 Route::get('/customer', function () {
-    // ...
+    // ……
 })->middleware('auth:api-customers');
 ```
 
@@ -1122,7 +1122,7 @@ return $response->json();
 
 ```php
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -1256,7 +1256,7 @@ use Illuminate\Http\Request;
 
 Route::get('/orders', function (Request $request) {
     if ($request->user()->tokenCan('orders:create')) {
-        // ...
+        // ……
     }
 });
 ```
@@ -1326,7 +1326,7 @@ axios.get('/api/user')
 
 ```php
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {

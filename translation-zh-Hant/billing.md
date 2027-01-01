@@ -142,7 +142,7 @@ use App\Models\Cashier\User;
 use Laravel\Cashier\Cashier;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -194,7 +194,7 @@ CASHIER_CURRENCY_LOCALE=nl_BE
 use Laravel\Cashier\Cashier;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -227,7 +227,7 @@ use Laravel\Cashier\Subscription as CashierSubscription;
 
 class Subscription extends CashierSubscription
 {
-    // ...
+    // ……
 }
 ```
 
@@ -238,7 +238,7 @@ use App\Models\Cashier\Subscription;
 use App\Models\Cashier\SubscriptionItem;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -409,12 +409,12 @@ use Symfony\Component\HttpFoundation\Response;
 class Subscribed
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      */
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user()?->subscribed()) {
-            // Redirect user to billing page and ask them to subscribe...
+            // 將使用者重新導向至帳務頁面並要求其訂閱
             return redirect('/billing');
         }
 
@@ -429,7 +429,7 @@ class Subscribed
 use App\Http\Middleware\Subscribed;
 
 Route::get('/dashboard', function () {
-    // ...
+    // ……
 })->middleware([Subscribed::class]);
 ```
 
@@ -540,7 +540,7 @@ foreach ($transactions as $transaction) {
     // Transaction amount...
     $amount = $transaction->amount(); // $2.31
 
-    // Retrieve the related invoice when available...
+    // 在可用時擷取相關發票
     $invoice = $transaction->invoice();
 }
 ```
@@ -691,7 +691,7 @@ return view('subscribe', [
         });
 
         if (error) {
-            // Display "error.message" to the user...
+            // 向使用者顯示 "error.message"
         }
     });
 </script>
@@ -774,7 +774,7 @@ Route::post('/pay', function (Request $request) {
         });
 
         if (error) {
-            // Display "error.message" to the user...
+            // 向使用者顯示 "error.message"
         }
     });
 </script>
@@ -841,7 +841,7 @@ $paymentMethod = $user->findPaymentMethod($paymentMethodId);
 
 ```php
 if ($user->hasDefaultPaymentMethod()) {
-    // ...
+    // ……
 }
 ```
 
@@ -849,7 +849,7 @@ if ($user->hasDefaultPaymentMethod()) {
 
 ```php
 if ($user->hasPaymentMethod()) {
-    // ...
+    // ……
 }
 ```
 
@@ -857,7 +857,7 @@ if ($user->hasPaymentMethod()) {
 
 ```php
 if ($user->hasPaymentMethod('sepa_debit')) {
-    // ...
+    // ……
 }
 ```
 
@@ -939,7 +939,7 @@ Route::post('/user/subscribe', function (Request $request) {
         'default', 'price_monthly'
     )->create($request->paymentMethodId);
 
-    // ...
+    // ……
 });
 ```
 
@@ -1093,7 +1093,7 @@ $user->newSubscription('default', 'price_monthly')->add();
 
 ```php
 if ($user->subscribed('default')) {
-    // ...
+    // ……
 }
 ```
 
@@ -1111,14 +1111,14 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserIsSubscribed
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user() && ! $request->user()->subscribed('default')) {
-            // This user is not a paying customer...
+            // 此使用者不是付費客戶
             return redirect('/billing');
         }
 
@@ -1131,7 +1131,7 @@ class EnsureUserIsSubscribed
 
 ```php
 if ($user->subscription('default')->onTrial()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1139,7 +1139,7 @@ if ($user->subscription('default')->onTrial()) {
 
 ```php
 if ($user->subscribedToProduct('prod_premium', 'default')) {
-    // ...
+    // ……
 }
 ```
 
@@ -1147,7 +1147,7 @@ if ($user->subscribedToProduct('prod_premium', 'default')) {
 
 ```php
 if ($user->subscribedToProduct(['prod_basic', 'prod_premium'], 'default')) {
-    // ...
+    // ……
 }
 ```
 
@@ -1155,7 +1155,7 @@ if ($user->subscribedToProduct(['prod_basic', 'prod_premium'], 'default')) {
 
 ```php
 if ($user->subscribedToPrice('price_basic_monthly', 'default')) {
-    // ...
+    // ……
 }
 ```
 
@@ -1163,7 +1163,7 @@ if ($user->subscribedToPrice('price_basic_monthly', 'default')) {
 
 ```php
 if ($user->subscription('default')->recurring()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1177,7 +1177,7 @@ if ($user->subscription('default')->recurring()) {
 
 ```php
 if ($user->subscription('default')->canceled()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1185,7 +1185,7 @@ if ($user->subscription('default')->canceled()) {
 
 ```php
 if ($user->subscription('default')->onGracePeriod()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1193,7 +1193,7 @@ if ($user->subscription('default')->onGracePeriod()) {
 
 ```php
 if ($user->subscription('default')->ended()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1206,11 +1206,11 @@ if ($user->subscription('default')->ended()) {
 
 ```php
 if ($user->hasIncompletePayment('default')) {
-    // ...
+    // ……
 }
 
 if ($user->subscription('default')->hasIncompletePayment()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1228,7 +1228,7 @@ if ($user->subscription('default')->hasIncompletePayment()) {
 use Laravel\Cashier\Cashier;
 
 /**
- * Register any application services.
+ * 註冊任何應用程式服務
  */
 public function register(): void
 {
@@ -1246,7 +1246,7 @@ public function register(): void
 大多數訂閱狀態也以查詢範圍的形式提供，讓您可以輕鬆查詢資料庫中處於指定狀態的訂閱：
 
 ```php
-// Get all active subscriptions...
+// 取得所有作用中的訂閱
 $subscriptions = Subscription::query()->active()->get();
 
 // Get all of the canceled subscriptions for a user...
@@ -1326,7 +1326,7 @@ $user = User::find(1);
 
 $user->subscription('default')->incrementQuantity();
 
-// Add five to the subscription's current quantity...
+// 將五加到訂閱目前的數量
 $user->subscription('default')->incrementQuantity(5);
 
 $user->subscription('default')->decrementQuantity();
@@ -1374,7 +1374,7 @@ Route::post('/user/subscribe', function (Request $request) {
         'price_chat',
     ])->create($request->paymentMethodId);
 
-    // ...
+    // ……
 });
 ```
 
@@ -1494,7 +1494,7 @@ $user = User::find(1);
 
 $subscriptionItem = $user->subscription('default')->items->first();
 
-// Retrieve the Stripe price and quantity for a specific item...
+// 擷取特定項目的 Stripe 價格與數量
 $stripePrice = $subscriptionItem->stripe_price;
 $quantity = $subscriptionItem->quantity;
 ```
@@ -1522,7 +1522,7 @@ Route::post('/swimming/subscribe', function (Request $request) {
         ->price('price_swimming_monthly')
         ->create($request->paymentMethodId);
 
-    // ...
+    // ……
 });
 ```
 
@@ -1553,7 +1553,7 @@ Route::post('/user/subscribe', function (Request $request) {
         ->meteredPrice('price_metered')
         ->create($request->paymentMethodId);
 
-    // ...
+    // ……
 });
 ```
 
@@ -1694,7 +1694,7 @@ Route::post('/user/subscribe', function (Request $request) {
         ->anchorBillingCycleOn($anchor->startOfDay())
         ->create($request->paymentMethodId);
 
-    // ...
+    // ……
 });
 ```
 
@@ -1717,7 +1717,7 @@ $user->subscription('default')->cancel();
 
 ```php
 if ($user->subscription('default')->onGracePeriod()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1776,7 +1776,7 @@ Route::post('/user/subscribe', function (Request $request) {
         ->trialDays(10)
         ->create($request->paymentMethodId);
 
-    // ...
+    // ……
 });
 ```
 
@@ -1799,11 +1799,11 @@ $user->newSubscription('default', 'price_monthly')
 
 ```php
 if ($user->onTrial('default')) {
-    // ...
+    // ……
 }
 
 if ($user->subscription('default')->onTrial()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1817,11 +1817,11 @@ $user->subscription('default')->endTrial();
 
 ```php
 if ($user->hasExpiredTrial('default')) {
-    // ...
+    // ……
 }
 
 if ($user->subscription('default')->hasExpiredTrial()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1839,7 +1839,7 @@ if ($user->subscription('default')->hasExpiredTrial()) {
 use App\Models\User;
 
 $user = User::create([
-    // ...
+    // ……
     'trial_ends_at' => now()->plus(days: 10),
 ]);
 ```
@@ -2015,7 +2015,7 @@ Route::post('/purchase', function (Request $request) {
         100, $request->paymentMethodId
     );
 
-    // ...
+    // ……
 });
 ```
 
@@ -2041,7 +2041,7 @@ $payment = (new User)->charge(100, $paymentMethod);
 try {
     $payment = $user->charge(100, $paymentMethod);
 } catch (Exception $e) {
-    // ...
+    // ……
 }
 ```
 
@@ -2259,7 +2259,7 @@ use Laravel\Cashier\Invoice;
 class ApiInvoiceRenderer implements InvoiceRenderer
 {
     /**
-     * Render the given invoice and return the raw PDF bytes.
+     * 渲染指定的發票並傳回原始 PDF 位元組
      */
     public function render(Invoice $invoice, array $data = [], array $options = []): string
     {
@@ -2527,11 +2527,11 @@ try {
 
 ```php
 if ($user->hasIncompletePayment('default')) {
-    // ...
+    // ……
 }
 
 if ($user->subscription('default')->hasIncompletePayment()) {
-    // ...
+    // ……
 }
 ```
 
@@ -2546,11 +2546,11 @@ try {
     // Get the payment intent status...
     $exception->payment->status;
 
-    // Check specific conditions...
+    // 檢查特定條件
     if ($exception->payment->requiresPaymentMethod()) {
-        // ...
+        // ……
     } elseif ($exception->payment->requiresConfirmation()) {
-        // ...
+        // ……
     }
 }
 ```

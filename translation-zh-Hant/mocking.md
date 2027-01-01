@@ -78,7 +78,7 @@ use App\Service;
 
 $spy = $this->spy(Service::class);
 
-// ...
+// ……
 
 $spy->shouldHaveReceived('process');
 ```
@@ -98,14 +98,14 @@ use Illuminate\Support\Facades\Cache;
 class UserController extends Controller
 {
     /**
-     * Retrieve a list of all users of the application.
+     * 擷取應用程式的所有使用者清單
      */
     public function index(): array
     {
         $value = Cache::get('key');
 
         return [
-            // ...
+            // ……
         ];
     }
 }
@@ -125,7 +125,7 @@ test('get index', function () {
 
     $response = $this->get('/users');
 
-    // ...
+    // ……
 });
 ```
 
@@ -147,7 +147,7 @@ class UserControllerTest extends TestCase
 
         $response = $this->get('/users');
 
-        // ...
+        // ……
     }
 }
 ```
@@ -210,10 +210,10 @@ test('time can be manipulated', function () {
     // Travel into the past...
     $this->travel(-5)->hours();
 
-    // Travel to an explicit time...
+    // 前往指定的時間
     $this->travelTo(now()->minus(hours: 6));
 
-    // Return back to the present time...
+    // 返回目前時間
     $this->travelBack();
 });
 ```
@@ -233,10 +233,10 @@ public function test_time_can_be_manipulated(): void
     // Travel into the past...
     $this->travel(-5)->hours();
 
-    // Travel to an explicit time...
+    // 前往指定的時間
     $this->travelTo(now()->minus(hours: 6));
 
-    // Return back to the present time...
+    // 返回目前時間
     $this->travelBack();
 }
 ```
@@ -245,11 +245,11 @@ public function test_time_can_be_manipulated(): void
 
 ```php
 $this->travel(5)->days(function () {
-    // Test something five days into the future...
+    // 測試五天後的某個時間
 });
 
 $this->travelTo(now()->minus(days: 10), function () {
-    // Test something during a given moment...
+    // 在指定時刻測試某個項目
 });
 ```
 
@@ -258,14 +258,14 @@ $this->travelTo(now()->minus(days: 10), function () {
 ```php
 use Illuminate\Support\Carbon;
 
-// Freeze time and resume normal time after executing closure...
+// 凍結時間，並在執行閉包後恢復正常時間
 $this->freezeTime(function (Carbon $time) {
-    // ...
+    // ……
 });
 
 // Freeze time at the current second and resume normal time after executing closure...
 $this->freezeSecond(function (Carbon $time) {
-    // ...
+    // ……
 });
 ```
 

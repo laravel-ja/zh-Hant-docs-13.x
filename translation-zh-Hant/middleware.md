@@ -41,7 +41,7 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureTokenIsValid
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -180,7 +180,7 @@ use Illuminate\Http\Middleware\TrustProxies;
 use App\Http\Middleware\EnsureTokenIsValid;
 
 Route::get('/profile', function () {
-    // ...
+    // ……
 })->middleware(EnsureTokenIsValid::class);
 ```
 
@@ -188,7 +188,7 @@ Route::get('/profile', function () {
 
 ```php
 Route::get('/', function () {
-    // ...
+    // ……
 })->middleware([First::class, Second::class]);
 ```
 
@@ -202,11 +202,11 @@ use App\Http\Middleware\EnsureTokenIsValid;
 
 Route::middleware([EnsureTokenIsValid::class])->group(function () {
     Route::get('/', function () {
-        // ...
+        // ……
     });
 
     Route::get('/profile', function () {
-        // ...
+        // ……
     })->withoutMiddleware([EnsureTokenIsValid::class]);
 });
 ```
@@ -218,7 +218,7 @@ use App\Http\Middleware\EnsureTokenIsValid;
 
 Route::withoutMiddleware([EnsureTokenIsValid::class])->group(function () {
     Route::get('/profile', function () {
-        // ...
+        // ……
     });
 });
 ```
@@ -251,11 +251,11 @@ use App\Http\Middleware\Second;
 
 ```php
 Route::get('/', function () {
-    // ...
+    // ……
 })->middleware('group-name');
 
 Route::middleware(['group-name'])->group(function () {
-    // ...
+    // ……
 });
 ```
 
@@ -377,7 +377,7 @@ use App\Http\Middleware\EnsureUserIsSubscribed;
 
 ```php
 Route::get('/profile', function () {
-    // ...
+    // ……
 })->middleware('subscribed');
 ```
 
@@ -463,7 +463,7 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserHasRole
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -484,7 +484,7 @@ class EnsureUserHasRole
 use App\Http\Middleware\EnsureUserHasRole;
 
 Route::put('/post/{id}', function (string $id) {
-    // ...
+    // ……
 })->middleware(EnsureUserHasRole::class.':editor');
 ```
 
@@ -492,7 +492,7 @@ Route::put('/post/{id}', function (string $id) {
 
 ```php
 Route::put('/post/{id}', function (string $id) {
-    // ...
+    // ……
 })->middleware(EnsureUserHasRole::class.':editor,publisher');
 ```
 
@@ -513,7 +513,7 @@ use Symfony\Component\HttpFoundation\Response;
 class TerminatingMiddleware
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -523,11 +523,11 @@ class TerminatingMiddleware
     }
 
     /**
-     * Handle tasks after the response has been sent to the browser.
+     * 在回應傳送至瀏覽器後處理任務
      */
     public function terminate(Request $request, Response $response): void
     {
-        // ...
+        // ……
     }
 }
 ```

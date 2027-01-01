@@ -146,13 +146,13 @@ use Illuminate\Http\Request;
 class FlightController extends Controller
 {
     /**
-     * Update the flight information for an existing flight.
+     * 更新現有航班的航班資訊
      */
     public function update(Request $request): RedirectResponse
     {
         $user = $request->user();
 
-        // ...
+        // ……
 
         return redirect('/flights');
     }
@@ -197,7 +197,7 @@ use Illuminate\Http\Request;
 ->withMiddleware(function (Middleware $middleware): void {
     $middleware->redirectGuestsTo('/login');
 
-    // Using a closure...
+    // 使用閉包
     $middleware->redirectGuestsTo(fn (Request $request) => route('login'));
 })
 ```
@@ -213,7 +213,7 @@ use Illuminate\Http\Request;
 ->withMiddleware(function (Middleware $middleware): void {
     $middleware->redirectUsersTo('/panel');
 
-    // Using a closure...
+    // 使用閉包
     $middleware->redirectUsersTo(fn (Request $request) => route('panel'));
 })
 ```
@@ -256,7 +256,7 @@ use Illuminate\Support\Facades\Auth;
 class LoginController extends Controller
 {
     /**
-     * Handle an authentication attempt.
+     * 處理身分驗證嘗試
      */
     public function authenticate(Request $request): RedirectResponse
     {
@@ -307,7 +307,7 @@ if (Auth::attempt([
     'password' => $password,
     fn (Builder $query) => $query->has('activeSubscription'),
 ])) {
-    // Authentication was successful...
+    // 身分驗證成功
 }
 ```
 
@@ -323,7 +323,7 @@ if (Auth::attemptWhen([
 ], function (User $user) {
     return $user->isNotBanned();
 })) {
-    // Authentication was successful...
+    // 身分驗證成功
 }
 ```
 
@@ -336,7 +336,7 @@ if (Auth::attemptWhen([
 
 ```php
 if (Auth::guard('admin')->attempt($credentials)) {
-    // ...
+    // ……
 }
 ```
 
@@ -361,7 +361,7 @@ if (Auth::attempt(['email' => $email, 'password' => $password], $remember)) {
 use Illuminate\Support\Facades\Auth;
 
 if (Auth::viaRemember()) {
-    // ...
+    // ……
 }
 ```
 
@@ -413,7 +413,7 @@ Auth::loginUsingId(1, remember: true);
 
 ```php
 if (Auth::once($credentials)) {
-    // ...
+    // ……
 }
 ```
 
@@ -458,7 +458,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AuthenticateOnceWithBasicAuth
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -515,7 +515,7 @@ Laravel 也提供一種機制，可讓使用者在其他裝置上作用中的工
 ```php
 Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::get('/', function () {
-        // ...
+        // ……
     });
 });
 ```
@@ -590,11 +590,11 @@ Route::post('/confirm-password', function (Request $request) {
 
 ```php
 Route::get('/settings', function () {
-    // ...
+    // ……
 })->middleware(['password.confirm']);
 
 Route::post('/settings', function () {
-    // ...
+    // ……
 })->middleware(['password.confirm']);
 ```
 
@@ -615,15 +615,15 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    // ...
+    // ……
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
         Auth::extend('jwt', function (Application $app, string $name, array $config) {
-            // Return an instance of Illuminate\Contracts\Auth\Guard...
+            // 傳回 Illuminate\Contracts\Auth\Guard 的執行個體
 
             return new JwtGuard(Auth::createUserProvider($config['provider']));
         });
@@ -655,7 +655,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -679,7 +679,7 @@ public function boot(): void
 
 ```php
 Route::middleware('auth:api')->group(function () {
-    // ...
+    // ……
 });
 ```
 
@@ -700,15 +700,15 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    // ...
+    // ……
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
         Auth::provider('mongo', function (Application $app, array $config) {
-            // Return an instance of Illuminate\Contracts\Auth\UserProvider...
+            // 傳回 Illuminate\Contracts\Auth\UserProvider 的執行個體
 
             return new MongoUserProvider($app->make('mongo.connection'));
         });

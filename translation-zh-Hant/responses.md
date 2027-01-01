@@ -113,11 +113,11 @@ Laravel 包含一個 `cache.headers` 中介層，可用於快速為一組路由�
 ```php
 Route::middleware('cache.headers:public;max_age=30;s_maxage=300;stale_while_revalidate=600;etag')->group(function () {
     Route::get('/privacy', function () {
-        // ...
+        // ……
     });
 
     Route::get('/terms', function () {
-        // ...
+        // ……
     });
 });
 ```
@@ -212,7 +212,7 @@ Route::get('/dashboard', function () {
 
 ```php
 Route::post('/user/profile', function () {
-    // Validate the request...
+    // 驗證請求
 
     return back()->withInput();
 });
@@ -293,7 +293,7 @@ return redirect()->away('https://www.google.com');
 
 ```php
 Route::post('/user/profile', function () {
-    // ...
+    // ……
 
     return redirect('/dashboard')->with('status', 'Profile updated!');
 });
@@ -408,7 +408,7 @@ Route::get('/stream', function () {
             echo $string;
             ob_flush();
             flush();
-            sleep(2); // Simulate delay between chunks...
+            sleep(2); // 模擬區塊之間的延遲
         }
     }, 200, ['X-Accel-Buffering' => 'no']);
 });
@@ -997,13 +997,13 @@ import { useEventStream } from "@laravel/stream-vue";
 const { message } = useEventStream("/chat", {
   eventName: "update",
   onMessage: (message) => {
-    // ...
+    // ……
   },
   onError: (error) => {
-    // ...
+    // ……
   },
   onComplete: () => {
-    // ...
+    // ……
   },
   endSignal: "</stream>",
   glue: " ",
@@ -1053,7 +1053,7 @@ source.addEventListener('update', (event) => {
 
 ```php
 return response()->eventStream(function () {
-    // ...
+    // ……
 }, endStreamWith: new StreamedEvent(event: 'update', data: '</stream>'));
 ```
 
@@ -1088,7 +1088,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {

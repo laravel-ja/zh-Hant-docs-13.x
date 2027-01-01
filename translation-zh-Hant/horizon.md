@@ -115,7 +115,7 @@ public function handle(Request $request, Closure $next): Response
 
 ```php
 'environments' => [
-    // ...
+    // ……
 
     '*' => [
         'supervisor-1' => [
@@ -146,7 +146,7 @@ public function handle(Request $request, Closure $next): Response
 'environments' => [
     'production' => [
         'supervisor-1' => [
-            // ...
+            // ……
             'force' => true,
         ],
     ],
@@ -196,7 +196,7 @@ protected function gate(): void
 'environments' => [
     'production' => [
         'supervisor-1' => [
-            // ...
+            // ……
             'tries' => 10,
         ],
     ],
@@ -221,7 +221,7 @@ protected function gate(): void
 'environments' => [
     'production' => [
         'supervisor-1' => [
-            // ...
+            // ……
             'timeout' => 60,
         ],
     ],
@@ -240,7 +240,7 @@ protected function gate(): void
 'environments' => [
     'production' => [
         'supervisor-1' => [
-            // ...
+            // ……
             'backoff' => 10,
         ],
     ],
@@ -253,7 +253,7 @@ protected function gate(): void
 'environments' => [
     'production' => [
         'supervisor-1' => [
-            // ...
+            // ……
             'backoff' => [1, 5, 10],
         ],
     ],
@@ -269,7 +269,7 @@ protected function gate(): void
 'environments' => [
     'production' => [
         'supervisor-1' => [
-            // ...
+            // ……
             'memory' => 128,
             'maxJobs' => 1000,
             'maxTime' => 3600,
@@ -320,7 +320,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 {
     use Queueable;
 
-    // ...
+    // ……
 }
 ```
 
@@ -385,7 +385,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 'environments' => [
     'production' => [
         'supervisor-1' => [
-            // ...
+            // ……
             'queue' => ['high', 'default'],
             'minProcesses' => 1,
             'maxProcesses' => 10,
@@ -400,13 +400,13 @@ class ProcessPodcast implements ShouldQueue, Silenced
 'environments' => [
     'production' => [
         'supervisor-1' => [
-            // ...
+            // ……
             'queue' => ['default'],
             'minProcesses' => 1,
             'maxProcesses' => 10,
         ],
         'supervisor-2' => [
-            // ...
+            // ……
             'queue' => ['images'],
             'minProcesses' => 1,
             'maxProcesses' => 1,
@@ -429,7 +429,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 'environments' => [
     'production' => [
         'supervisor-1' => [
-            // ...
+            // ……
             'queue' => ['default', 'notifications'],
             'balance' => 'simple',
             'processes' => 10,
@@ -446,13 +446,13 @@ class ProcessPodcast implements ShouldQueue, Silenced
 'environments' => [
     'production' => [
         'supervisor-1' => [
-            // ...
+            // ……
             'queue' => ['default'],
             'balance' => 'simple',
             'processes' => 10,
         ],
         'supervisor-notifications' => [
-            // ...
+            // ……
             'queue' => ['notifications'],
             'balance' => 'simple',
             'processes' => 2,
@@ -472,7 +472,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 'environments' => [
     'production' => [
         'supervisor-1' => [
-            // ...
+            // ……
             'queue' => ['default', 'notifications'],
             'balance' => false,
             'minProcesses' => 1,
@@ -658,7 +658,7 @@ class RenderVideo implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * 建立新的任務執行個體
      */
     public function __construct(
         public Video $video,
@@ -669,7 +669,7 @@ class RenderVideo implements ShouldQueue
      */
     public function handle(): void
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -735,7 +735,7 @@ class SendRenderNotifications implements ShouldQueue
 
 ```php
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {

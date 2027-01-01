@@ -71,7 +71,7 @@ php artisan vendor:publish --tag=pulse-config
 
 ```php
 'serializable_classes' => [
-    // ...
+    // ……
     Carbon\CarbonImmutable::class,
     Illuminate\Support\Collection::class,
     stdClass::class,
@@ -91,7 +91,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -99,7 +99,7 @@ public function boot(): void
         return $user->isAdmin();
     });
 
-    // ...
+    // ……
 }
 ```
 
@@ -165,7 +165,7 @@ public function boot(): void
         'avatar' => $user->avatar_url,
     ]);
 
-    // ...
+    // ……
 }
 ```
 
@@ -290,7 +290,7 @@ php artisan pulse:restart
 
 ```php
 Recorders\CacheInteractions::class => [
-    // ...
+    // ……
     'groups' => [
         // '/:\d+/' => ':*',
     ],
@@ -324,7 +324,7 @@ Recorders\CacheInteractions::class => [
 
 ```php
 Recorders\SlowJobs::class => [
-    // ...
+    // ……
     'threshold' => [
         '#^App\\Jobs\\GenerateYearlyReports$#' => 5000,
         'default' => env('PULSE_SLOW_JOBS_THRESHOLD', 1000),
@@ -345,7 +345,7 @@ Recorders\SlowJobs::class => [
 
 ```php
 Recorders\SlowOutgoingRequests::class => [
-    // ...
+    // ……
     'threshold' => [
         '#backup.zip$#' => 5000,
         'default' => env('PULSE_SLOW_OUTGOING_REQUESTS_THRESHOLD', 1000),
@@ -359,7 +359,7 @@ Recorders\SlowOutgoingRequests::class => [
 
 ```php
 Recorders\SlowOutgoingRequests::class => [
-    // ...
+    // ……
     'groups' => [
         // '#^https://api\.github\.com/repos/.*$#' => 'api.github.com/repos/*',
         // '#^https?://([^/]*).*$#' => '\1',
@@ -381,7 +381,7 @@ Recorders\SlowOutgoingRequests::class => [
 
 ```php
 Recorders\SlowQueries::class => [
-    // ...
+    // ……
     'threshold' => [
         '#^insert into `yearly_reports`#' => 5000,
         'default' => env('PULSE_SLOW_QUERIES_THRESHOLD', 1000),
@@ -402,7 +402,7 @@ Recorders\SlowQueries::class => [
 
 ```php
 Recorders\SlowRequests::class => [
-    // ...
+    // ……
     'threshold' => [
         '#^/admin/#' => 5000,
         'default' => env('PULSE_SLOW_REQUESTS_THRESHOLD', 1000),
@@ -451,7 +451,7 @@ use Laravel\Pulse\Facades\Pulse;
 use Laravel\Pulse\Value;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -459,7 +459,7 @@ public function boot(): void
         return Auth::user()->isNotAdmin();
     });
 
-    // ...
+    // ……
 }
 ```
 
@@ -624,7 +624,7 @@ class TopSellers extends Card
 laravel({
     input: [
         'resources/css/pulse/top-sellers.css',
-        // ...
+        // ……
     ],
 }),
 ```
@@ -647,7 +647,7 @@ laravel({
 ```php
 class TopSellers extends Card
 {
-    // ...
+    // ……
 
     protected function css()
     {
@@ -670,7 +670,7 @@ class TopSellers extends Card
 @source "./../../views/livewire/pulse/top-sellers.blade.php";
 
 @theme {
-  /* ... */
+  /* …… */
 }
 
 #top-sellers {
@@ -786,13 +786,13 @@ return view('livewire.pulse.top-sellers', [
 
 ```php
 [
-    // ...
+    // ……
     'recorders' => [
         Acme\Recorders\Deployments::class => [
-            // ...
+            // ……
         ],
 
-        // ...
+        // ……
     ],
 ]
 ```
@@ -827,7 +827,7 @@ class Deployments
         $config = Config::get('pulse.recorders.'.static::class);
 
         Pulse::record(
-            // ...
+            // ……
         );
     }
 }

@@ -36,7 +36,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AddContext
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -63,11 +63,11 @@ User authenticated. {"auth_id":27} {"url":"https://example.com/login","trace_id"
 加入情境的資訊也會提供給派送至佇列的任務使用。例如，假設我們在將某些資訊加入情境後，將 `ProcessPodcast` 任務派送至佇列：
 
 ```php
-// In our middleware...
+// 在我們的中介層中
 Context::add('url', $request->url());
 Context::add('trace_id', Str::uuid()->toString());
 
-// In our controller...
+// 在我們的控制器中
 ProcessPodcast::dispatch($podcast);
 ```
 
@@ -78,10 +78,10 @@ class ProcessPodcast implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // ……
 
     /**
-     * Execute the job.
+     * 執行任務
      */
     public function handle(): void
     {
@@ -89,7 +89,7 @@ class ProcessPodcast implements ShouldQueue
             'podcast_id' => $this->podcast->id,
         ]);
 
-        // ...
+        // ……
     }
 }
 ```
@@ -317,11 +317,11 @@ $data = Context::all();
 use Illuminate\Support\Facades\Context;
 
 if (Context::has('key')) {
-    // ...
+    // ……
 }
 
 if (Context::missing('key')) {
-    // ...
+    // ……
 }
 ```
 
@@ -377,18 +377,18 @@ Context::get('key');
 這些「隱藏」方法的功能與上述非隱藏方法相對應：
 
 ```php
-Context::addHidden(/* ... */);
-Context::addHiddenIf(/* ... */);
-Context::pushHidden(/* ... */);
-Context::getHidden(/* ... */);
-Context::pullHidden(/* ... */);
-Context::popHidden(/* ... */);
-Context::onlyHidden(/* ... */);
-Context::exceptHidden(/* ... */);
-Context::allHidden(/* ... */);
-Context::hasHidden(/* ... */);
-Context::missingHidden(/* ... */);
-Context::forgetHidden(/* ... */);
+Context::addHidden(/* …… */);
+Context::addHiddenIf(/* …… */);
+Context::pushHidden(/* …… */);
+Context::getHidden(/* …… */);
+Context::pullHidden(/* …… */);
+Context::popHidden(/* …… */);
+Context::onlyHidden(/* …… */);
+Context::exceptHidden(/* …… */);
+Context::allHidden(/* …… */);
+Context::hasHidden(/* …… */);
+Context::missingHidden(/* …… */);
+Context::forgetHidden(/* …… */);
 ```
 
 <a name="events"></a>
@@ -411,7 +411,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Context;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -437,7 +437,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Context;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {

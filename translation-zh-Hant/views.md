@@ -108,7 +108,7 @@ return View::first(['custom.admin', 'admin'], $data);
 use Illuminate\Support\Facades\View;
 
 if (View::exists('admin.profile')) {
-    // ...
+    // ……
 }
 ```
 
@@ -147,15 +147,15 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
@@ -186,28 +186,28 @@ use Illuminate\View\View;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
-        // Using class-based composers...
+        // 使用以類別為基礎的合成器
         Facades\View::composer('profile', ProfileComposer::class);
 
         // Using closure-based composers...
         Facades\View::composer('welcome', function (View $view) {
-            // ...
+            // ……
         });
 
         Facades\View::composer('dashboard', function (View $view) {
-            // ...
+            // ……
         });
     }
 }
@@ -233,7 +233,7 @@ class ProfileComposer
     ) {}
 
     /**
-     * Bind data to the view.
+     * 將資料繫結至視圖
      */
     public function compose(View $view): void
     {
@@ -266,7 +266,7 @@ use Illuminate\Support\Facades;
 use Illuminate\View\View;
 
 Facades\View::composer('*', function (View $view) {
-    // ...
+    // ……
 });
 ```
 

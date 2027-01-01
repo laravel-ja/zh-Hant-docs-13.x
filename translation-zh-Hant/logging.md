@@ -115,7 +115,7 @@ PHP、Laravel 與其他程式庫經常通知使用者其部分功能已棄用，
 ],
 
 'channels' => [
-    // ...
+    // ……
 ]
 ```
 
@@ -212,7 +212,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for the given user.
+     * 顯示指定使用者的個人檔案
      */
     public function show(string $id): View
     {
@@ -252,7 +252,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AssignRequestId
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -289,7 +289,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AssignRequestId
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -301,7 +301,7 @@ class AssignRequestId
             'request-id' => $requestId
         ]);
 
-        // ...
+        // ……
     }
 }
 ```
@@ -461,10 +461,10 @@ Monolog 也可以在記錄訊息之前處理這些訊息。您可以建立自己
         'stream' => 'php://stderr',
     ],
     'processors' => [
-        // Simple syntax...
+        // 簡單語法
         Monolog\Processor\MemoryUsageProcessor::class,
 
-        // With options...
+        // 使用選項
         [
             'processor' => Monolog\Processor\PsrLogMessageProcessor::class,
             'with' => ['removeUsedContextFields' => true],
@@ -503,7 +503,7 @@ class CreateCustomLogger
      */
     public function __invoke(array $config): Logger
     {
-        return new Logger(/* ... */);
+        return new Logger(/* …… */);
     }
 }
 ```

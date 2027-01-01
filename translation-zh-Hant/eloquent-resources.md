@@ -67,7 +67,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
+     * 將資源轉換為陣列
      *
      * @return array<string, mixed>
      */
@@ -119,7 +119,7 @@ use Illuminate\Database\Eloquent\Attributes\UseResource;
 #[UseResource(CustomUserResource::class)]
 class User extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -165,7 +165,7 @@ use Illuminate\Database\Eloquent\Attributes\UseResourceCollection;
 #[UseResourceCollection(CustomUserCollection::class)]
 class User extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -248,7 +248,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 #[PreserveKeys]
 class UserResource extends JsonResource
 {
-    // ...
+    // ……
 }
 ```
 
@@ -281,7 +281,7 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 #[Collects(Member::class)]
 class UserCollection extends ResourceCollection
 {
-    // ...
+    // ……
 }
 ```
 
@@ -304,7 +304,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
+     * 將資源轉換為陣列
      *
      * @return array<string, mixed>
      */
@@ -457,15 +457,15 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
@@ -625,7 +625,7 @@ public function paginationInformation($request, $paginated, $default)
 
 ```php
 /**
- * Transform the resource into an array.
+ * 將資源轉換為陣列
  *
  * @return array<string, mixed>
  */
@@ -671,7 +671,7 @@ public function toArray(Request $request): array
 
 ```php
 /**
- * Transform the resource into an array.
+ * 將資源轉換為陣列
  *
  * @return array<string, mixed>
  */
@@ -707,7 +707,7 @@ public function toArray(Request $request): array
 use App\Http\Resources\PostResource;
 
 /**
- * Transform the resource into an array.
+ * 將資源轉換為陣列
  *
  * @return array<string, mixed>
  */
@@ -739,7 +739,7 @@ new UserResource($user->loadCount('posts'));
 
 ```php
 /**
- * Transform the resource into an array.
+ * 將資源轉換為陣列
  *
  * @return array<string, mixed>
  */
@@ -774,7 +774,7 @@ public function toArray(Request $request): array
 
 ```php
 /**
- * Transform the resource into an array.
+ * 將資源轉換為陣列
  *
  * @return array<string, mixed>
  */
@@ -802,7 +802,7 @@ public function toArray(Request $request): array
 
 ```php
 /**
- * Transform the resource into an array.
+ * 將資源轉換為陣列
  *
  * @return array<string, mixed>
  */
@@ -867,7 +867,7 @@ class UserCollection extends ResourceCollection
     }
 
     /**
-     * Get additional data that should be returned with the resource array.
+     * 取得應隨資源陣列傳回的額外資料
      *
      * @return array<string, mixed>
      */
@@ -929,14 +929,14 @@ class PostResource extends JsonApiResource
      * The resource's attributes.
      */
     public $attributes = [
-        // ...
+        // ……
     ];
 
     /**
      * The resource's relationships.
      */
     public $relationships = [
-        // ...
+        // ……
     ];
 }
 ```
@@ -1156,7 +1156,7 @@ public function toType(Request $request): string
 }
 
 /**
- * Get the resource's ID.
+ * 取得資源的 ID
  */
 public function toId(Request $request): string
 {
@@ -1215,7 +1215,7 @@ public function toLinks(Request $request): array
 }
 
 /**
- * Get the resource's meta information.
+ * 取得資源的中繼資訊
  */
 public function toMeta(Request $request): array
 {
@@ -1286,7 +1286,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
+     * 將資源轉換為陣列
      *
      * @return array<string, mixed>
      */
@@ -1298,7 +1298,7 @@ class UserResource extends JsonResource
     }
 
     /**
-     * Customize the outgoing response for the resource.
+     * 自訂資源的傳出回應
      */
     public function withResponse(Request $request, JsonResponse $response): void
     {

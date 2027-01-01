@@ -231,7 +231,7 @@ class Post extends Model
     use Searchable;
 
     /**
-     * Get the indexable data array for the model.
+     * 取得模型的可索引資料陣列
      *
      * @return array<string, mixed>
      */
@@ -239,7 +239,7 @@ class Post extends Model
     {
         $array = $this->toArray();
 
-        // Customize the data array...
+        // 自訂資料陣列
 
         return $array;
     }
@@ -307,7 +307,7 @@ class User extends Model
     use Searchable;
 
     /**
-     * Get the engine used to index the model.
+     * 取得用於索引模型的引擎
      */
     public function searchableUsing(): Engine
     {
@@ -344,7 +344,7 @@ SCOUT_DRIVER=database
 Schema::ensureVectorExtensionExists();
 
 Schema::table('articles', function (Blueprint $table) {
-    // ...
+    // ……
 
     $table->vector('embedding', dimensions: 1536)->nullable();
     $table->vectorIndex('embedding');
@@ -425,7 +425,7 @@ Schema::table('posts', function (Blueprint $table) {
 use Laravel\Scout\Attributes\SearchUsingFullText;
 
 /**
- * Get the indexable data array for the model.
+ * 取得模型的可索引資料陣列
  *
  * @return array<string, mixed>
  */
@@ -533,7 +533,7 @@ class Post extends Model
     use Searchable;
 
     /**
-     * Get the name of the index associated with the model.
+     * 取得與模型關聯的索引名稱
      */
     public function searchableAs(): string
     {
@@ -581,7 +581,7 @@ class User extends Model
     use Searchable;
 
     /**
-     * Get the value used to index the model.
+     * 取得用於索引模型的值
      */
     public function getScoutKey(): mixed
     {
@@ -589,7 +589,7 @@ class User extends Model
     }
 
     /**
-     * Get the key name used to index the model.
+     * 取得用於索引模型的索引鍵名稱
      */
     public function getScoutKeyName(): mixed
     {
@@ -597,7 +597,7 @@ class User extends Model
     }
 
     /**
-     * Get the key type used to query the model.
+     * 取得用於查詢模型的索引鍵類型
      */
     public function getScoutKeyType(): string
     {
@@ -715,7 +715,7 @@ php artisan scout:sync-index-settings
 
 ```php
 'meilisearch' => [
-    // ...
+    // ……
     'index-settings' => [
         Article::class => [
             'embedders' => [
@@ -819,7 +819,7 @@ public function toSearchableArray(): array
 User::class => [
     'collection-schema' => [
         'fields' => [
-            // ...
+            // ……
             [
                 'name' => '__soft_deleted',
                 'type' => 'int32',
@@ -886,7 +886,7 @@ Turbopuffer 需要為每個模型定義結構描述與可搜尋屬性。請在 `
 use App\Models\Article;
 
 'turbopuffer' => [
-    // ...
+    // ……
     'model-settings' => [
         Article::class => [
             'searchable-attributes' => [
@@ -909,7 +909,7 @@ use App\Models\Article;
 
 ```php
 'turbopuffer' => [
-    // ...
+    // ……
     'model-settings' => [
         Article::class => [
             'searchable-attributes' => [
@@ -941,7 +941,7 @@ use App\Models\Article;
 ],
 
 'schema' => [
-    // ...
+    // ……
     'embedding_text' => [
         'type' => 'string',
         'embed' => [
@@ -1012,7 +1012,7 @@ use App\Models\Order;
 
 $order = new Order;
 
-// ...
+// ……
 
 $order->save();
 ```

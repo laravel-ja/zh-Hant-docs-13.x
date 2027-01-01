@@ -239,7 +239,7 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * 建立新的任務執行個體
      */
     public function __construct(
         public Podcast $podcast,
@@ -250,7 +250,7 @@ class ProcessPodcast implements ShouldQueue
      */
     public function handle(AudioProcessor $processor): void
     {
-        // Process uploaded podcast...
+        // 處理上傳的 Podcast
     }
 }
 ```
@@ -309,7 +309,7 @@ $this->podcast = $podcast->withoutRelation('comments');
 use Illuminate\Queue\Attributes\WithoutRelations;
 
 /**
- * Create a new job instance.
+ * 建立新的任務執行個體
  */
 public function __construct(
     #[WithoutRelations]
@@ -336,7 +336,7 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * 建立新的任務執行個體
      */
     public function __construct(
         public Podcast $podcast,
@@ -366,7 +366,7 @@ use Illuminate\Contracts\Queue\ShouldBeUnique;
 
 class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 {
-    // ...
+    // ……
 }
 ```
 
@@ -387,14 +387,14 @@ use Illuminate\Queue\Attributes\UniqueFor;
 class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 {
     /**
-     * The product instance.
+     * 產品執行個體
      *
      * @var \App\Models\Product
      */
     public $product;
 
     /**
-     * Get the unique ID for the job.
+     * 取得任務的唯一 ID
      */
     public function uniqueId(): string
     {
@@ -420,7 +420,7 @@ use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 
 class UpdateSearchIndex implements ShouldQueue, ShouldBeUniqueUntilProcessing
 {
-    // ...
+    // ……
 }
 ```
 
@@ -435,10 +435,10 @@ use Illuminate\Support\Facades\Cache;
 
 class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 {
-    // ...
+    // ……
 
     /**
-     * Get the cache driver for the unique job lock.
+     * 取得唯一任務鎖定的快取驅動程式
      */
     public function uniqueVia(): Repository
     {
@@ -470,14 +470,14 @@ class UpdateSearchIndex implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * 建立新的任務執行個體
      */
     public function __construct(public int $productId)
     {
     }
 
     /**
-     * Get the debounce ID for the job.
+     * 取得任務的去抖 ID
      */
     public function debounceId(): string
     {
@@ -496,7 +496,7 @@ class UpdateSearchIndex implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // ……
 }
 ```
 
@@ -533,7 +533,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class UpdateSearchIndex implements ShouldQueue, ShouldBeEncrypted
 {
-    // ...
+    // ……
 }
 ```
 
@@ -575,7 +575,7 @@ use Illuminate\Support\Facades\Redis;
 class RateLimited
 {
     /**
-     * Process the queued job.
+     * 處理佇列中的任務
      *
      * @param  \Closure(object): void  $next
      */
@@ -604,7 +604,7 @@ class RateLimited
 use App\Jobs\Middleware\RateLimited;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -629,7 +629,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -653,7 +653,7 @@ return Limit::perMinute(50)->by($job->user->id);
 use Illuminate\Queue\Middleware\RateLimited;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -669,7 +669,7 @@ public function middleware(): array
 
 ```php
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -683,7 +683,7 @@ public function middleware(): array
 
 ```php
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -724,7 +724,7 @@ Laravel 內附一個 `Illuminate\Queue\Middleware\WithoutOverlapping` 中介層�
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -740,7 +740,7 @@ public function middleware(): array
 
 ```php
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -754,7 +754,7 @@ public function middleware(): array
 
 ```php
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -768,7 +768,7 @@ public function middleware(): array
 
 ```php
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -791,7 +791,7 @@ use Illuminate\Queue\Middleware\WithoutOverlapping;
 
 class ProviderIsDown
 {
-    // ...
+    // ……
 
     public function middleware(): array
     {
@@ -803,7 +803,7 @@ class ProviderIsDown
 
 class ProviderIsUp
 {
-    // ...
+    // ……
 
     public function middleware(): array
     {
@@ -826,7 +826,7 @@ use DateTime;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -836,7 +836,7 @@ public function middleware(): array
 }
 
 /**
- * Determine the time at which the job should timeout.
+ * 判斷任務應逾時的時間
  */
 public function retryUntil(): DateTime
 {
@@ -852,7 +852,7 @@ public function retryUntil(): DateTime
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -870,7 +870,7 @@ use Illuminate\Queue\Middleware\ThrottlesExceptions;
 use Throwable;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -890,7 +890,7 @@ public function middleware(): array
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -907,7 +907,7 @@ use Illuminate\Http\Client\HttpClientException;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -926,7 +926,7 @@ use App\Exceptions\CustomerDeletedException;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -943,7 +943,7 @@ use Illuminate\Http\Client\HttpClientException;
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  *
  * @return array<int, object>
  */
@@ -984,7 +984,7 @@ return [(new ThrottlesExceptionsWithRedis(10, 10 * 60))->connection('limiter')];
 use Illuminate\Queue\Middleware\Release;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  */
 public function middleware(): array
 {
@@ -1023,7 +1023,7 @@ public function middleware(): array
 use Illuminate\Queue\Middleware\Skip;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  */
 public function middleware(): array
 {
@@ -1039,7 +1039,7 @@ public function middleware(): array
 use Illuminate\Queue\Middleware\Skip;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  */
 public function middleware(): array
 {
@@ -1069,13 +1069,13 @@ use Illuminate\Http\Request;
 class PodcastController extends Controller
 {
     /**
-     * Store a new podcast.
+     * 儲存新的 Podcast
      */
     public function store(Request $request): RedirectResponse
     {
-        $podcast = Podcast::create(/* ... */);
+        $podcast = Podcast::create(/* …… */);
 
-        // ...
+        // ……
 
         ProcessPodcast::dispatch($podcast);
 
@@ -1112,13 +1112,13 @@ use Illuminate\Http\Request;
 class PodcastController extends Controller
 {
     /**
-     * Store a new podcast.
+     * 儲存新的 Podcast
      */
     public function store(Request $request): RedirectResponse
     {
-        $podcast = Podcast::create(/* ... */);
+        $podcast = Podcast::create(/* …… */);
 
-        // ...
+        // ……
 
         ProcessPodcast::dispatch($podcast)
             ->delay(now()->plus(minutes: 10));
@@ -1155,11 +1155,11 @@ use Illuminate\Http\Request;
 class PodcastController extends Controller
 {
     /**
-     * Store a new podcast.
+     * 儲存新的 Podcast
      */
     public function store(Request $request): RedirectResponse
     {
-        $podcast = Podcast::create(/* ... */);
+        $podcast = Podcast::create(/* …… */);
 
         // Create podcast...
 
@@ -1221,14 +1221,14 @@ class SyncPodcasts implements PreparesForDispatch, ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * 建立新的任務執行個體
      */
     public function __construct(
         public array $podcastIds,
     ) {}
 
     /**
-     * Prepare the job before dispatching.
+     * 在派送前準備任務
      */
     public function prepareForDispatch(): bool
     {
@@ -1249,7 +1249,7 @@ class SyncPodcasts implements PreparesForDispatch, ShouldQueue
 ```php
 'redis' => [
     'driver' => 'redis',
-    // ...
+    // ……
     'after_commit' => true,
 ],
 ```
@@ -1303,7 +1303,7 @@ Bus::chain([
     new ProcessPodcast,
     new OptimizePodcast,
     function () {
-        Podcast::update(/* ... */);
+        Podcast::update(/* …… */);
     },
 ])->dispatch();
 ```
@@ -1335,9 +1335,9 @@ Bus::chain([
  */
 public function handle(): void
 {
-    // ...
+    // ……
 
-    // Prepend to the current chain, run job immediately after current job...
+    // 前置至目前的任務鏈，在目前任務之後立即執行任務
     $this->prependToChain(new TranscribePodcast);
 
     // Append to the current chain, run job at end of chain...
@@ -1359,7 +1359,7 @@ Bus::chain([
     new OptimizePodcast,
     new ReleasePodcast,
 ])->catch(function (Throwable $e) {
-    // A job within the chain has failed...
+    // 任務鏈中的某個任務已失敗
 })->dispatch();
 ```
 
@@ -1387,11 +1387,11 @@ use Illuminate\Http\Request;
 class PodcastController extends Controller
 {
     /**
-     * Store a new podcast.
+     * 儲存新的 Podcast
      */
     public function store(Request $request): RedirectResponse
     {
-        $podcast = Podcast::create(/* ... */);
+        $podcast = Podcast::create(/* …… */);
 
         // Create podcast...
 
@@ -1417,7 +1417,7 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * 建立新的任務執行個體
      */
     public function __construct()
     {
@@ -1444,11 +1444,11 @@ use Illuminate\Http\Request;
 class PodcastController extends Controller
 {
     /**
-     * Store a new podcast.
+     * 儲存新的 Podcast
      */
     public function store(Request $request): RedirectResponse
     {
-        $podcast = Podcast::create(/* ... */);
+        $podcast = Podcast::create(/* …… */);
 
         // Create podcast...
 
@@ -1482,7 +1482,7 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * 建立新的任務執行個體
      */
     public function __construct()
     {
@@ -1508,7 +1508,7 @@ use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Support\Facades\Queue;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -1602,7 +1602,7 @@ use Illuminate\Queue\Attributes\Tries;
 #[Tries(5)]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1692,12 +1692,12 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Execute the job.
+     * 執行任務
      */
     public function handle(): void
     {
         Redis::throttle('key')->allow(10)->every(60)->then(function () {
-            // Lock obtained, process the podcast...
+            // 已取得鎖定，處理 Podcast
         }, function () {
             // Unable to obtain lock...
             return $this->release(10);
@@ -1720,7 +1720,7 @@ use Illuminate\Queue\Attributes\Tries;
 #[CountCrashesAsExceptions]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1780,7 +1780,7 @@ use Illuminate\Queue\Attributes\Timeout;
 #[Timeout(120)]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1804,7 +1804,7 @@ use Illuminate\Queue\Attributes\FailOnTimeout;
 #[FailOnTimeout]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1841,10 +1841,10 @@ class ProcessSubscriptionRenewal implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // ……
 
     /**
-     * Get the job's deduplication ID.
+     * 取得任務的去重 ID
      */
     public function deduplicationId(): string
     {
@@ -1872,10 +1872,10 @@ class ProcessOrder implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // ……
 
     /**
-     * Get the job's message group.
+     * 取得任務的訊息群組
      */
     public function messageGroup(): string
     {
@@ -1901,10 +1901,10 @@ use Closure;
 
 class SendShipmentNotification
 {
-    // ...
+    // ……
 
     /**
-     * Get the job's message group.
+     * 取得任務的訊息群組
      */
     public function messageGroup(): string
     {
@@ -1912,7 +1912,7 @@ class SendShipmentNotification
     }
 
     /**
-     * Get the job's deduplicator.
+     * 取得任務的去重器
      */
     public function deduplicator(OrderShipped $event): Closure
     {
@@ -2001,7 +2001,7 @@ php artisan queue:work database
  */
 public function handle(): void
 {
-    // ...
+    // ……
 
     $this->release();
 }
@@ -2024,7 +2024,7 @@ use Illuminate\Queue\Attributes\Backoff;
 class CheckPaymentStatus implements ShouldQueue
 {
     /**
-     * Execute the job.
+     * 執行任務
      */
     public function handle(): void
     {
@@ -2034,7 +2034,7 @@ class CheckPaymentStatus implements ShouldQueue
             return;
         }
 
-        // ...
+        // ……
     }
 }
 ```
@@ -2050,7 +2050,7 @@ class CheckPaymentStatus implements ShouldQueue
  */
 public function handle(): void
 {
-    // ...
+    // ……
 
     $this->fail();
 }
@@ -2091,7 +2091,7 @@ class SyncChatHistory implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * 建立新的任務執行個體
      */
     public function __construct(
         public User $user,
@@ -2108,11 +2108,11 @@ class SyncChatHistory implements ShouldQueue
             "https://chat.laravel.test/?user={$this->user->uuid}"
         );
 
-        // ...
+        // ……
     }
 
     /**
-     * Get the middleware the job should pass through.
+     * 取得任務應通過的中介層
      */
     public function middleware(): array
     {
@@ -2155,7 +2155,7 @@ class ImportCsv implements ShouldQueue
     use Batchable, Queueable;
 
     /**
-     * Execute the job.
+     * 執行任務
      */
     public function handle(): void
     {
@@ -2165,7 +2165,7 @@ class ImportCsv implements ShouldQueue
             return;
         }
 
-        // Import a portion of the CSV file...
+        // 匯入 CSV 檔案的一部分
     }
 }
 ```
@@ -2192,15 +2192,15 @@ $batch = Bus::batch([
     new ImportCsv(301, 400),
     new ImportCsv(401, 500),
 ])->before(function (Batch $batch) {
-    // The batch has been created but no jobs have been added...
+    // 批次已建立，但尚未加入任何任務
 })->progress(function (Batch $batch) {
-    // A single job has completed successfully...
+    // 單一任務已成功完成
 })->then(function (Batch $batch) {
     // All jobs completed successfully...
 })->catch(function (Batch $batch, Throwable $e) {
     // Batch job failure detected...
 })->finally(function (Batch $batch) {
-    // The batch has finished executing...
+    // 批次已完成執行
 })->dispatch();
 
 return $batch->id;
@@ -2218,9 +2218,9 @@ return $batch->id;
 
 ```php
 $batch = Bus::batch([
-    // ...
+    // ……
 ])->then(function (Batch $batch) {
-    // All jobs completed successfully...
+    // 所有任務已成功完成
 })->name('Import CSV')->dispatch();
 ```
 
@@ -2231,9 +2231,9 @@ $batch = Bus::batch([
 
 ```php
 $batch = Bus::batch([
-    // ...
+    // ……
 ])->then(function (Batch $batch) {
-    // All jobs completed successfully...
+    // 所有任務已成功完成
 })->onConnection('redis')->onQueue('imports')->dispatch();
 ```
 
@@ -2258,7 +2258,7 @@ Bus::batch([
         new SendPodcastReleaseNotification(2),
     ],
 ])->then(function (Batch $batch) {
-    // All jobs completed successfully...
+    // 所有任務已成功完成
 })->dispatch();
 ```
 
@@ -2294,7 +2294,7 @@ $batch = Bus::batch([
     new LoadImportBatch,
     new LoadImportBatch,
 ])->then(function (Batch $batch) {
-    // All jobs completed successfully...
+    // 所有任務已成功完成
 })->name('Import Contacts')->dispatch();
 ```
 
@@ -2346,10 +2346,10 @@ $batch->failedJobs;
 // The number of jobs that have been processed thus far...
 $batch->processedJobs();
 
-// The completion percentage of the batch (0-100)...
+// 批次的完成百分比（0-100）
 $batch->progress();
 
-// Indicates if the batch has finished executing...
+// 指出批次是否已完成執行
 $batch->finished();
 
 // Cancel the execution of the batch...
@@ -2404,7 +2404,7 @@ public function handle(): void
 use Illuminate\Queue\Middleware\SkipIfBatchCancelled;
 
 /**
- * Get the middleware the job should pass through.
+ * 取得任務應通過的中介層
  */
 public function middleware(): array
 {
@@ -2424,9 +2424,9 @@ public function middleware(): array
 
 ```php
 $batch = Bus::batch([
-    // ...
+    // ……
 ])->then(function (Batch $batch) {
-    // All jobs completed successfully...
+    // 所有任務已成功完成
 })->allowFailures()->dispatch();
 ```
 
@@ -2434,7 +2434,7 @@ $batch = Bus::batch([
 
 ```php
 $batch = Bus::batch([
-    // ...
+    // ……
 ])->allowFailures(function (Batch $batch, $exception) {
     // Handle individual job failures...
 })->dispatch();
@@ -2534,7 +2534,7 @@ composer require aws/aws-sdk-php
     'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     'table' => 'job_batches',
     'ttl_attribute' => 'ttl',
-    'ttl' => 60 * 60 * 24 * 7, // 7 days...
+    'ttl' => 60 * 60 * 24 * 7, // 7 天
 ],
 ```
 
@@ -2557,7 +2557,7 @@ dispatch(function () use ($podcast) {
 
 ```php
 dispatch(function () {
-    // ...
+    // ……
 })->name('Publish Podcast');
 ```
 
@@ -2745,7 +2745,7 @@ class ImportProducts implements ShouldQueue, Interruptible
     protected bool $shouldStop = false;
 
     /**
-     * Create a new job instance.
+     * 建立新的任務執行個體
      */
     public function __construct(
         public Import $import,
@@ -2768,7 +2768,7 @@ class ImportProducts implements ShouldQueue, Interruptible
     }
 
     /**
-     * Handle a signal received by the queue worker.
+     * 處理佇列工作者收到的訊號
      */
     public function interrupted(int $signal): void
     {
@@ -2848,7 +2848,7 @@ php artisan queue:resume --all
 use Illuminate\Support\Facades\Queue;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -2862,7 +2862,7 @@ public function boot(): void
 use Illuminate\Queue\Worker;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -2970,7 +2970,7 @@ use Illuminate\Queue\Attributes\Backoff;
 #[Backoff(3)]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -2978,7 +2978,7 @@ class ProcessPodcast implements ShouldQueue
 
 ```php
 /**
- * Calculate the number of seconds to wait before retrying the job.
+ * 計算重試任務前要等待的秒數
  */
 public function backoff(): int
 {
@@ -2998,7 +2998,7 @@ use Illuminate\Queue\Attributes\Backoff;
 #[Backoff([1, 5, 10])]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -3026,7 +3026,7 @@ class ProcessPodcast implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new job instance.
+     * 建立新的任務執行個體
      */
     public function __construct(
         public Podcast $podcast,
@@ -3037,15 +3037,15 @@ class ProcessPodcast implements ShouldQueue
      */
     public function handle(AudioProcessor $processor): void
     {
-        // Process uploaded podcast...
+        // 處理上傳的 Podcast
     }
 
     /**
-     * Handle a job failure.
+     * 處理任務失敗
      */
     public function failed(?Throwable $exception): void
     {
-        // Send user notification of failure, etc...
+        // 傳送失敗等使用者通知
     }
 }
 ```
@@ -3136,7 +3136,7 @@ use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 #[DeleteWhenMissingModels]
 class ProcessPodcast implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -3206,15 +3206,15 @@ use Illuminate\Queue\Events\JobFailed;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {
@@ -3268,7 +3268,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -3300,9 +3300,9 @@ use Illuminate\Support\Facades\Queue;
 test('orders can be shipped', function () {
     Queue::fake();
 
-    // Perform order shipping...
+    // 執行訂單出貨
 
-    // Assert that no jobs were pushed...
+    // 斷言未推送任何任務
     Queue::assertNothingPushed();
 
     // Assert a job was pushed to a given queue...
@@ -3347,9 +3347,9 @@ class ExampleTest extends TestCase
     {
         Queue::fake();
 
-        // Perform order shipping...
+        // 執行訂單出貨
 
-        // Assert that no jobs were pushed...
+        // 斷言未推送任何任務
         Queue::assertNothingPushed();
 
         // Assert a job was pushed to a given queue...
@@ -3414,9 +3414,9 @@ test('orders can be shipped', function () {
         ShipOrder::class,
     ]);
 
-    // Perform order shipping...
+    // 執行訂單出貨
 
-    // Assert a job was pushed twice...
+    // 斷言某個任務被推送兩次
     Queue::assertPushedTimes(ShipOrder::class, 2);
 });
 ```
@@ -3428,9 +3428,9 @@ public function test_orders_can_be_shipped(): void
         ShipOrder::class,
     ]);
 
-    // Perform order shipping...
+    // 執行訂單出貨
 
-    // Assert a job was pushed twice...
+    // 斷言某個任務被推送兩次
     Queue::assertPushedTimes(ShipOrder::class, 2);
 }
 ```
@@ -3456,7 +3456,7 @@ use Illuminate\Support\Facades\Bus;
 
 Bus::fake();
 
-// ...
+// ……
 
 Bus::assertChained([
     ShipOrder::class,
@@ -3535,7 +3535,7 @@ use Illuminate\Support\Facades\Bus;
 
 Bus::fake();
 
-// ...
+// ……
 
 Bus::assertBatched(function (PendingBatch $batch) {
     return $batch->name == 'Import CSV' &&
@@ -3644,15 +3644,15 @@ use Illuminate\Queue\Events\JobProcessing;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 註冊任何應用程式服務
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 啟動任何應用程式服務
      */
     public function boot(): void
     {

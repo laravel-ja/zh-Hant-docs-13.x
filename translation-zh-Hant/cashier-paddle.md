@@ -183,7 +183,7 @@ use Laravel\Paddle\Subscription as CashierSubscription;
 
 class Subscription extends CashierSubscription
 {
-    // ...
+    // ……
 }
 ```
 
@@ -194,7 +194,7 @@ use App\Models\Cashier\Subscription;
 use App\Models\Cashier\Transaction;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -277,7 +277,7 @@ use Illuminate\Support\Facades\Event;
 use Laravel\Paddle\Events\TransactionCompleted;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -297,7 +297,7 @@ use Laravel\Paddle\Events\TransactionCompleted;
 class CompleteOrder
 {
     /**
-     * Handle the incoming Cashier webhook event.
+     * 處理傳入的 Cashier webhook 事件
      */
     public function handle(TransactionCompleted $event): void
     {
@@ -382,12 +382,12 @@ use Symfony\Component\HttpFoundation\Response;
 class Subscribed
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      */
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user()?->subscribed()) {
-            // Redirect user to billing page and ask them to subscribe...
+            // 將使用者重新導向至帳務頁面並要求其訂閱
             return redirect('/subscribe');
         }
 
@@ -402,7 +402,7 @@ class Subscribed
 use App\Http\Middleware\Subscribed;
 
 Route::get('/dashboard', function () {
-    // ...
+    // ……
 })->middleware([Subscribed::class]);
 ```
 
@@ -700,7 +700,7 @@ public function paddleName(): string|null
 }
 
 /**
- * Get the customer's email address to associate with Paddle.
+ * 取得要與 Paddle 關聯的客戶電子郵件地址
  */
 public function paddleEmail(): string|null
 {
@@ -782,7 +782,7 @@ $checkout = $request->user()->subscribe($premium = 'pri_123', 'default')
 
 ```php
 if ($user->subscribed()) {
-    // ...
+    // ……
 }
 ```
 
@@ -790,7 +790,7 @@ if ($user->subscribed()) {
 
 ```php
 if ($user->subscribed('default')) {
-    // ...
+    // ……
 }
 ```
 
@@ -808,14 +808,14 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserIsSubscribed
 {
     /**
-     * Handle an incoming request.
+     * 處理傳入的請求
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user() && ! $request->user()->subscribed()) {
-            // This user is not a paying customer...
+            // 此使用者不是付費客戶
             return redirect('/billing');
         }
 
@@ -828,7 +828,7 @@ class EnsureUserIsSubscribed
 
 ```php
 if ($user->subscription()->onTrial()) {
-    // ...
+    // ……
 }
 ```
 
@@ -836,7 +836,7 @@ if ($user->subscription()->onTrial()) {
 
 ```php
 if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
-    // ...
+    // ……
 }
 ```
 
@@ -844,7 +844,7 @@ if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
 
 ```php
 if ($user->subscription()->recurring()) {
-    // ...
+    // ……
 }
 ```
 
@@ -855,7 +855,7 @@ if ($user->subscription()->recurring()) {
 
 ```php
 if ($user->subscription()->canceled()) {
-    // ...
+    // ……
 }
 ```
 
@@ -863,7 +863,7 @@ if ($user->subscription()->canceled()) {
 
 ```php
 if ($user->subscription()->onGracePeriod()) {
-    // ...
+    // ……
 }
 ```
 
@@ -874,7 +874,7 @@ if ($user->subscription()->onGracePeriod()) {
 
 ```php
 if ($user->subscription()->pastDue()) {
-    // ...
+    // ……
 }
 ```
 
@@ -886,7 +886,7 @@ if ($user->subscription()->pastDue()) {
 use Laravel\Paddle\Cashier;
 
 /**
- * Register any application services.
+ * 註冊任何應用程式服務
  */
 public function register(): void
 {
@@ -903,7 +903,7 @@ public function register(): void
 大多數訂閱狀態也都可以作為查詢範圍使用，讓您可以輕鬆查詢資料庫中處於特定狀態的訂閱：
 
 ```php
-// Get all valid subscriptions...
+// 取得所有有效訂閱
 $subscriptions = Subscription::query()->valid()->get();
 
 // Get all of the canceled subscriptions for a user...
@@ -1020,7 +1020,7 @@ $user = User::find(1);
 
 $user->subscription()->incrementQuantity();
 
-// Add five to the subscription's current quantity...
+// 將五加到訂閱目前的數量
 $user->subscription()->incrementQuantity(5);
 
 $user->subscription()->decrementQuantity();
@@ -1163,7 +1163,7 @@ $user->subscription()->pauseNowUntil(now()->plus(months: 1));
 
 ```php
 if ($user->subscription()->onPausedGracePeriod()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1191,7 +1191,7 @@ $user->subscription()->cancel();
 
 ```php
 if ($user->subscription()->onGracePeriod()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1239,7 +1239,7 @@ Route::get('/user/subscribe', function (Request $request) {
 
 ```php
 if ($user->onTrial()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1247,7 +1247,7 @@ if ($user->onTrial()) {
 
 ```php
 if ($user->hasExpiredTrial()) {
-    // ...
+    // ……
 }
 ```
 
@@ -1255,11 +1255,11 @@ if ($user->hasExpiredTrial()) {
 
 ```php
 if ($user->onTrial('default')) {
-    // ...
+    // ……
 }
 
 if ($user->hasExpiredTrial('default')) {
-    // ...
+    // ……
 }
 ```
 
@@ -1272,7 +1272,7 @@ if ($user->hasExpiredTrial('default')) {
 use App\Models\User;
 
 $user = User::create([
-    // ...
+    // ……
 ]);
 
 $user->createAsCustomer([

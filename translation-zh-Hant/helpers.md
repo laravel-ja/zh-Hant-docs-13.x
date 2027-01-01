@@ -2004,7 +2004,7 @@ $number = Number::trim(12.30);
 use Illuminate\Support\Number;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -2034,7 +2034,7 @@ $number = Number::withLocale('de', function () {
 use Illuminate\Support\Number;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -2051,7 +2051,7 @@ public function boot(): void
 use Illuminate\Support\Number;
 
 $number = Number::withCurrency('GBP', function () {
-    // ...
+    // ……
 });
 ```
 
@@ -2786,7 +2786,7 @@ $value = old('value', 'default');
 ```blade
 {{ old('name', $user->name) }}
 
-// Is equivalent to...
+// 等同於
 
 {{ old('name', $user) }}
 ```
@@ -2805,7 +2805,7 @@ function random(): int
 }
 
 random(); // 123
-random(); // 123 (cached result)
+random(); // 123（快取結果）
 random(); // 123 (cached result)
 ```
 
@@ -2983,7 +2983,7 @@ return response()->json(['foo' => 'bar'], 200, $headers);
 
 ```php
 return retry(5, function () {
-    // Attempt 5 times while resting 100ms between attempts...
+    // 嘗試 5 次，每次嘗試之間休息 100ms
 }, 100);
 ```
 
@@ -2993,7 +2993,7 @@ return retry(5, function () {
 use function Illuminate\Support\seconds;
 
 return retry(5, function () {
-    // Attempt 5 times while resting 5 seconds between attempts...
+    // 嘗試 5 次，每次嘗試之間休息 5 秒
 }, seconds(5));
 ```
 
@@ -3003,7 +3003,7 @@ return retry(5, function () {
 use Exception;
 
 return retry(5, function () {
-    // ...
+    // ……
 }, function (int $attempt, Exception $exception) {
     return $attempt * 100;
 });
@@ -3024,7 +3024,7 @@ use App\Exceptions\TemporaryException;
 use Exception;
 
 return retry(5, function () {
-    // ...
+    // ……
 }, 100, function (Exception $exception) {
     return $exception instanceof TemporaryException;
 });
@@ -3079,7 +3079,7 @@ $user = tap($user)->update([
 
 ```php
 return $user->tap(function (User $user) {
-    // ...
+    // ……
 });
 ```
 
@@ -3372,7 +3372,7 @@ defer()->forget('reportMetrics');
 test('without defer', function () {
     $this->withoutDefer();
 
-    // ...
+    // ……
 });
 ```
 
@@ -3385,7 +3385,7 @@ class ExampleTest extends TestCase
     {
         $this->withoutDefer();
 
-        // ...
+        // ……
     }
 }
 ```
@@ -3443,13 +3443,13 @@ DB::whenQueryingForLongerThan(
 Laravel 提供了一些簡單的方法，讓您能輕鬆測試應用程式的樂透叫用：
 
 ```php
-// Lottery will always win...
+// 樂透將總是中獎
 Lottery::alwaysWin();
 
 // Lottery will always lose...
 Lottery::alwaysLose();
 
-// Lottery will win then lose, and finally return to normal behavior...
+// 樂透將先中獎後落空，最後恢復正常行為
 Lottery::fix([true, false]);
 
 // Lottery will return to normal behavior...
@@ -3469,12 +3469,12 @@ use Illuminate\Support\Facades\Pipeline;
 $user = Pipeline::send($user)
     ->through([
         function (User $user, Closure $next) {
-            // ...
+            // ……
 
             return $next($user);
         },
         function (User $user, Closure $next) {
-            // ...
+            // ……
 
             return $next($user);
         },
@@ -3524,20 +3524,20 @@ $waiting = true;
 while ($waiting) {
     Sleep::for(1)->second();
 
-    $waiting = /* ... */;
+    $waiting = /* …… */;
 }
 ```
 
 `Sleep` 類別提供多種方法，讓您能使用不同的時間單位：
 
 ```php
-// Return a value after sleeping...
+// 睡眠後傳回值
 $result = Sleep::for(1)->second()->then(fn () => 1 + 1);
 
 // Sleep while a given value is true...
 Sleep::for(1)->second()->while(fn () => shouldKeepSleeping());
 
-// Pause execution for 90 seconds...
+// 暫停執行 90 秒
 Sleep::for(1.5)->minutes();
 
 // Pause execution for 2 seconds...
@@ -3549,10 +3549,10 @@ Sleep::for(500)->milliseconds();
 // Pause execution for 5,000 microseconds...
 Sleep::for(5000)->microseconds();
 
-// Pause execution until a given time...
+// 暫停執行直到指定時間
 Sleep::until(now()->plus(minutes: 1));
 
-// Alias of PHP's native "sleep" function...
+// PHP 原生 "sleep" 函式的別名
 Sleep::sleep(2);
 
 // Alias of PHP's native "usleep" function...
@@ -3571,14 +3571,14 @@ Sleep::for(1)->second()->and(10)->milliseconds();
 當測試使用 `Sleep` 類別或 PHP 原生睡眠函式的程式碼時，您的測試會暫停執行。如您所預期，這會使您的測試套件明顯變慢。例如，假設您正在測試以下程式碼：
 
 ```php
-$waiting = /* ... */;
+$waiting = /* …… */;
 
 $seconds = 1;
 
 while ($waiting) {
     Sleep::for($seconds++)->seconds();
 
-    $waiting = /* ... */;
+    $waiting = /* …… */;
 }
 ```
 
@@ -3588,7 +3588,7 @@ while ($waiting) {
 it('waits until ready', function () {
     Sleep::fake();
 
-    // ...
+    // ……
 });
 ```
 
@@ -3597,7 +3597,7 @@ public function test_it_waits_until_ready()
 {
     Sleep::fake();
 
-    // ...
+    // ……
 }
 ```
 
@@ -3609,7 +3609,7 @@ public function test_it_waits_until_ready()
 it('checks if ready three times', function () {
     Sleep::fake();
 
-    // ...
+    // ……
 
     Sleep::assertSequence([
         Sleep::for(1)->second(),
@@ -3624,7 +3624,7 @@ public function test_it_checks_if_ready_three_times()
 {
     Sleep::fake();
 
-    // ...
+    // ……
 
     Sleep::assertSequence([
         Sleep::for(1)->second(),
@@ -3645,13 +3645,13 @@ Sleep::assertSleptTimes(3);
 
 // Assert against the duration of sleep...
 Sleep::assertSlept(function (Duration $duration): bool {
-    return /* ... */;
+    return /* …… */;
 }, times: 1);
 
-// Assert that the Sleep class was never invoked...
+// 斷言 Sleep 類別從未被叫用
 Sleep::assertNeverSlept();
 
-// Assert that, even if Sleep was called, no execution paused occurred...
+// 斷言即使呼叫了 Sleep，也未發生執行暫停
 Sleep::assertInsomniac();
 ```
 
@@ -3697,7 +3697,7 @@ call 方法接受一個閉包與以微秒為單位的時間限制，然後執行
 use Illuminate\Support\Timebox;
 
 (new Timebox)->call(function ($timebox) {
-    // ...
+    // ……
 }, microseconds: 10000);
 ```
 
@@ -3726,7 +3726,7 @@ $uri = Uri::temporarySignedRoute('user.index', now()->plus(minutes: 5));
 $uri = Uri::action([UserController::class, 'index']);
 $uri = Uri::action(InvokableController::class);
 
-// Generate a URI instance from the current request URL...
+// 從目前的請求 URL 產生 URI 執行個體
 $uri = $request->uri();
 ```
 

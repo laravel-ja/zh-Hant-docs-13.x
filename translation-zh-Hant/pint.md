@@ -193,7 +193,7 @@ Pint 建立於 [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) 之�
 
 ```php
 /**
- * Get the posts for the user. [tl! remove]
+ * 取得該使用者的文章 [tl! remove]
  * [tl! remove]
  * @return HasMany<Post, $this>
  */

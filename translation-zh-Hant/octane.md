@@ -581,14 +581,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 /**
- * Handle an incoming request.
+ * 處理傳入的請求
  */
 public function index(Request $request): array
 {
     Service::$data[] = Str::random(10);
 
     return [
-        // ...
+        // ……
     ];
 }
 ```

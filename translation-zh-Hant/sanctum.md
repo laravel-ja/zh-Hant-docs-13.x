@@ -75,7 +75,7 @@ use Laravel\Sanctum\PersonalAccessToken as SanctumPersonalAccessToken;
 
 class PersonalAccessToken extends SanctumPersonalAccessToken
 {
-    // ...
+    // ……
 }
 ```
 
@@ -86,7 +86,7 @@ use App\Models\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\Sanctum;
 
 /**
- * Bootstrap any application services.
+ * 啟動任何應用程式服務
  */
 public function boot(): void
 {
@@ -132,7 +132,7 @@ Route::post('/tokens/create', function (Request $request) {
 
 ```php
 foreach ($user->tokens as $token) {
-    // ...
+    // ……
 }
 ```
 
@@ -149,11 +149,11 @@ return $user->createToken('token-name', ['server:update'])->plainTextToken;
 
 ```php
 if ($user->tokenCan('server:update')) {
-    // ...
+    // ……
 }
 
 if ($user->tokenCant('server:update')) {
-    // ...
+    // ……
 }
 ```
 
@@ -178,7 +178,7 @@ use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
 
 ```php
 Route::get('/orders', function () {
-    // Token has both "check-status" and "place-orders" abilities...
+    // 權杖同時具有 "check-status" 與 "place-orders" 能力
 })->middleware(['auth:sanctum', 'abilities:check-status,place-orders']);
 ```
 
@@ -230,7 +230,7 @@ Route::get('/user', function (Request $request) {
 // Revoke all tokens...
 $user->tokens()->delete();
 
-// Revoke the token that was used to authenticate the current request...
+// 撤銷用於驗證目前請求的權杖
 $request->user()->currentAccessToken()->delete();
 
 // Revoke a specific token...
@@ -374,7 +374,7 @@ Route::get('/user', function (Request $request) {
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
-        // ...
+        // ……
     )
     ->withBroadcasting(
         __DIR__.'/../routes/channels.php',
